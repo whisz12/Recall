@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261130184638";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261130194643";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -4754,6 +4754,7 @@ body.desktop .mmrtop [data-act="drl-exit"]{display:none}
 .drlfill{padding:1px 4px;background:color-mix(in srgb, var(--accent) 16%, transparent)}
 .drlhint{padding:1px 4px;background:color-mix(in srgb, var(--accent) 10%, transparent)}
 .drlhint i{font-style:normal;color:transparent;border-bottom:1px solid color-mix(in srgb, var(--fg-3) 55%, transparent)}
+.drlfv{box-shadow:inset 0 -2px 0 color-mix(in srgb, var(--accent) 55%, transparent)}
 .drlfoot{flex-direction:column;align-items:stretch}
 .drlin{min-height:64px}
 .drlin[readonly]{color:var(--fg-2)}
@@ -4789,6 +4790,8 @@ body.desktop .mmrtop [data-act="drl-exit"]{display:none}
 .mklpa{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mklpa .hint{margin:0}
 @media (pointer:coarse){ .mklpx{width:32px;height:32px} .mklpa .btn{min-height:36px} }
+/* ---- Memorise: the essay fills the room when the sidebar (⌘S) or the projects column is hidden (30 Nov 2026) ---- */
+body.sidebar-hidden .mmtx,.mmw.navh .mmtx{max-width:none}
 
 /* iPad / browser tweaks */
 html.hosted body.desktop .toolbar{padding-top:max(22px, var(--sat))}
@@ -16902,7 +16905,10 @@ function fAutoOn(subj){
    Flag the parts of a project you keep forgetting (select words → Flag, or "Flag these" on a result). Flags are word ranges
    kept on the project (p.flags = [{ id, a, b, at, r: last scores 0–100, d: last drilled }]), so they sync and undo with it.
    Memorise › Drill asks about each flagged part with its neighbours as the clue: what comes next, what came before, what fits
-   the gap (typed), or which phrase fits (4 choices). Weakest first, 20 a round; a miss comes back once more before the end. */
+   the gap (typed), or which phrase fits (4 choices). Weakest first, 20 a round; a miss comes back once more before the end.
+   Long flags (6+ words) hide a different part each time (the end, the start, the middle, a few words, or all of it), aimed at
+   the words you've missed before (f.wm), so you can get back into the phrase from anywhere, not just from its usual first word.
+   A long flag is "solid" once it's been right first try with 3 different parts hidden (f.h = last results by kind). */
 const DRL_TYPES = [['next', 'What comes next'], ['prev', 'What came before'], ['gap', 'Fill the gap'], ['pick', 'Pick the phrase']];
 const DRL_ASK = { next: 'What comes next?', prev: 'What came before this?', gap: 'What fits in the gap?', pick: 'Which phrase fits here?' };
 const DRL_MAX = 80, DRL_ROUND = 20;
@@ -16941,10 +16947,50 @@ function drlFlagSel(){
 function drlItems(pid){
   const out = [];
   for (const p of mmAll()) if (pid === 'all' || pid === p.id) for (const f of drlFlags(p)) out.push({ p, f });
-  const key = x => { const l = drlLast(x.f); return l == null ? -1 : l; };
+  const key = x => { const l = drlLast(x.f); return l == null ? -1 : drlLong(x.p, x.f) && !drlSolid(x.f) ? Math.min(l, 99) : l; };
   return out.sort((x, y) => key(x) - key(y) || (x.f.d || 0) - (y.f.d || 0));
 }
 function drlSecLabel(p, i){ const so = mmSecOf(p), SC = mmSections(p), w = mmParsed(p).W[i]; return SC[so[w?.p]]?.label || ''; }
+
+/* ---------- long flags: which part to hide ---------- */
+const DRL_LONG = 6, DRL_WAYS = 3;
+const DRL_STOP = new Set("a an the of to in on at by for and or but nor so as is are was were be been being it its it's this that these those his her their our your my with from into than then which who whom whose".split(' '));
+const drlSc = (p, f) => { const W = mmParsed(p).W, out = []; for (let i = f.a; i <= f.b; i++) if (mmScore(W[i])) out.push(i); return out; };
+const drlLong = (p, f) => drlSc(p, f).length >= DRL_LONG;
+const drlWays = f => new Set((f.h || []).slice(-6).filter(x => x.s >= 100 && x.k !== 'short').map(x => x.k)).size;
+const drlSolid = f => drlWays(f) >= DRL_WAYS && drlLast(f) === 100;
+/* pick a kind (not the one asked last, and kinds you haven't got right yet more often), then the stretch of it that covers
+   the words you miss most; never the exact same gaps twice running */
+function drlHide(p, f, avoidV, noWords){
+  const sc = drlSc(p, f), n = sc.length, W = mmParsed(p).W, wm = i => (f.wm || {})[i - f.a] || 0, rnd = Math.random;
+  const span = (x, y) => { const o = []; for (let i = sc[x]; i <= sc[y]; i++) o.push(i); return o; };
+  const best = cands => { let bs = -1, out = cands[0]; for (const c of cands){ const v = c.reduce((t, i) => t + wm(i), 0) * 2 + rnd() * 1.5; if (v > bs){ bs = v; out = c; } } return out; };
+  const got = new Set((f.h || []).slice(-6).filter(x => x.s >= 100).map(x => x.k));
+  let kinds = ['whole', 'end', 'start', 'mid', 'words'].filter(k => !(noWords && k === 'words'));
+  const fresh = kinds.filter(k => k !== avoidV && k !== f.lv); if (fresh.length) kinds = fresh;
+  const wts = kinds.map(k => (got.has(k) ? 1 : 2) * (k === 'whole' ? .6 : 1));
+  for (let tries = 0; tries < 8; tries++){
+    let r = rnd() * wts.reduce((a, b) => a + b, 0), v = kinds[kinds.length - 1];
+    for (let i = 0; i < kinds.length; i++){ r -= wts[i]; if (r <= 0){ v = kinds[i]; break; } }
+    let H = null;
+    if (v === 'whole') H = span(0, n - 1);
+    else if (v === 'end' || v === 'start'){ const c = []; for (let k = Math.max(1, Math.ceil(n * .3)); k <= Math.min(n - 1, Math.floor(n * .7)); k++) c.push(v === 'end' ? span(k, n - 1) : span(0, k - 1)); H = best(c); }
+    else if (v === 'mid'){ const L = Math.max(2, Math.min(5, Math.round(n * .35))), c = []; for (let x = 1; x + L - 1 <= n - 2; x++) c.push(span(x, x + L - 1)); if (c.length) H = best(c); }
+    else {
+      const m = Math.max(2, Math.min(4, Math.round(n / 4))), pool = sc.filter(i => !DRL_STOP.has(W[i].core)), cand = [...(pool.length >= m ? pool : sc)], chosen = [];
+      while (chosen.length < m && cand.length){
+        const w = cand.map(i => (1 + 3 * wm(i)) * (chosen.some(j => Math.abs(sc.indexOf(j) - sc.indexOf(i)) <= 1) ? 0 : 1)), tot = w.reduce((a, b) => a + b, 0); if (!tot) break;
+        let r2 = rnd() * tot, k = 0; for (; k < cand.length - 1; k++){ r2 -= w[k]; if (r2 <= 0) break; }
+        chosen.push(cand[k]); cand.splice(k, 1);
+      }
+      if (chosen.length >= 2) H = chosen.sort((a, b) => a - b);
+    }
+    if (!H || !H.length) continue;
+    const sig = v + ':' + H.join(','); if (sig === f.lh && tries < 7) continue;
+    return { v, H, sig };
+  }
+  const H = span(0, n - 1); return { v: 'whole', H, sig: 'whole:' + H.join(',') };
+}
 
 /* ---------- questions ---------- */
 /* the words either side of a flag: the rest of its own sentence plus one whole sentence before and after
@@ -16976,7 +17022,27 @@ function drlOptions(p, f){
   if (out.length < 3) return null;
   return mmShuffle([{ t: right, ok: true }, ...out.slice(0, 3).map(t => ({ t, ok: false }))], rnd);
 }
-function drlBuild(item, avoid){
+/* for a long flag, the choices are other wordings of the hidden part: a word swapped for one from the same text, two words
+   the other way round, or a word left out, so it tests the exact wording rather than which chunk looks familiar */
+function drlWording(p, H){
+  const W = mmParsed(p).W, toks = H.map(i => W[i].t), right = drlClean(toks.join(' ')), seen = new Set([mmNorm(right.replace(/\s+/g, ''))]), out = [], rnd = Math.random;
+  const add = t => { t = drlClean(t); const k = mmNorm(t.replace(/\s+/g, '')); if (!k || seen.has(k)) return; seen.add(k); out.push(t); };
+  const content = toks.map((_, k) => k).filter(k => mmScore(W[H[k]]) && !DRL_STOP.has(W[H[k]].core)), hs = new Set(H);
+  /* stand-in words: ones you used elsewhere in the text, written in lower case there (so no names or sentence openers) */
+  const vocab = [...new Set(W.filter((w, i) => !hs.has(i) && mmScore(w) && !DRL_STOP.has(w.core) && w.core.length >= 4).map(w => w.t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}'’-]+$/gu, '')).filter(t => /^\p{Ll}/u.test(t)))];
+  const any = a => a[Math.floor(rnd() * a.length)];
+  const swapWord = () => {
+    if (!content.length || !vocab.length) return; const k = any(content), t = [...toks], m = t[k].match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}'’-]+)(.*)$/u); if (!m) return;
+    const near = vocab.filter(v => Math.abs(v.length - m[2].length) <= 2 && mmNorm(v) !== mmNorm(m[2])); let nw = any(near.length ? near : vocab);
+    if (/^\p{Lu}/u.test(m[2])) nw = nw[0].toUpperCase() + nw.slice(1); t[k] = m[1] + nw + m[3]; add(t.join(' '));
+  };
+  const swapOrder = () => { if (toks.length < 3) return; const k = Math.floor(rnd() * (toks.length - 1)), t = [...toks]; if (mmNorm(t[k]) === mmNorm(t[k + 1])) return; [t[k], t[k + 1]] = [t[k + 1], t[k]]; if (t.some((x, j) => j && mmNorm(x) === mmNorm(t[j - 1]))) return; add(t.join(' ')); };
+  const drop = () => { if (toks.length < 3 || !content.length) return; const k = any(content), t = toks.filter((_, j) => j !== k); if (t.some((x, j) => j && mmNorm(x) === mmNorm(t[j - 1]))) return; add(t.join(' ')); };
+  for (let tries = 0; out.length < 3 && tries < 60; tries++) [swapWord, swapWord, swapOrder, drop][Math.floor(rnd() * 4)]();
+  if (out.length < 3) return null;
+  return mmShuffle([{ t: right, ok: true }, ...out.slice(0, 3).map(t => ({ t, ok: false }))], rnd);
+}
+function drlBuild(item, avoid, avoidV){
   const p = mmGet(item.pid); if (!p) return null;
   const f = drlFlags(p).find(x => x.id === item.fid); if (!f) return null;
   const { W } = mmParsed(p), hasB = f.a > 0, hasA = f.b < W.length - 1;
@@ -16984,12 +17050,18 @@ function drlBuild(item, avoid){
   let ok = drl.types.filter(fits); if (!ok.length) ok = DRL_TYPES.map(x => x[0]).filter(fits);
   let pool = ok.filter(t => t !== avoid); if (!pool.length) pool = ok;
   let type = pool[Math.floor(Math.random() * pool.length)], opts = null;
-  if (type === 'pick'){ opts = drlOptions(p, f); if (!opts){ const alt = ok.filter(t => t !== 'pick'); type = alt.length ? alt[Math.floor(Math.random() * alt.length)] : (hasB ? 'next' : 'prev'); } }
-  return { pid: p.id, fid: f.id, type, a: f.a, b: f.b, ctx: drlCtx(W, f.a, f.b), opts, typed: '', hint: false, done: false, score: null, item };
+  const long = drlLong(p, f), whole = () => { const H = []; for (let i = f.a; i <= f.b; i++) H.push(i); return { v: 'short', H, sig: 'short' }; };
+  let hide = long ? drlHide(p, f, avoidV, type === 'pick') : whole();
+  if (type === 'pick'){
+    opts = long ? drlWording(p, hide.H) : drlOptions(p, f);
+    if (!opts && long){ hide = drlHide(p, f, null, true); opts = drlWording(p, hide.H) || (hide.v === 'whole' ? drlOptions(p, f) : null); }
+    if (!opts){ const alt = ok.filter(t => t !== 'pick'); type = alt.length ? alt[Math.floor(Math.random() * alt.length)] : (hasB ? 'next' : 'prev'); }
+  }
+  return { pid: p.id, fid: f.id, type, a: f.a, b: f.b, v: hide.v, H: hide.H, hs: new Set(hide.H), sig: hide.sig, long, ctx: drlCtx(W, f.a, f.b), opts, typed: '', hint: false, done: false, score: null, item };
 }
 /* typed answers: words matched in order (one-letter slips forgiven on long words), extra words count against */
-function drlGrade(p, a, b, typed){
-  const T = mmParsed(p).W.slice(a, b + 1).map((w, k) => ({ w, k })).filter(x => mmScore(x.w)), U = String(typed || '').split(/\s+/).map(mmNorm).filter(Boolean);
+function drlGrade(p, idx, typed){
+  const W = mmParsed(p).W, T = idx.filter(i => mmScore(W[i])).map(i => ({ w: W[i], k: i })), U = String(typed || '').split(/\s+/).map(mmNorm).filter(Boolean);
   const m = T.length, n = U.length, D = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) D[i][j] = mmSame(U[j - 1], T[i - 1].w.core) ? D[i - 1][j - 1] + 1 : Math.max(D[i - 1][j], D[i][j - 1]);
   const hit = new Set(); for (let i = m, j = n; i > 0 && j > 0;){ if (mmSame(U[j - 1], T[i - 1].w.core) && D[i][j] === D[i - 1][j - 1] + 1){ hit.add(T[i - 1].k); i--; j--; } else if (D[i - 1][j] >= D[i][j - 1]) i--; else j--; }
@@ -17001,7 +17073,7 @@ function drlStart(only){
   const items = (only || drlItems(drl.pid).slice(0, DRL_ROUND).map(x => ({ pid: x.p.id, fid: x.f.id }))).map(x => ({ pid: x.pid, fid: x.fid, re: false }));
   if (!items.length) return toast('Nothing flagged there');
   mm.run = null; mm.sheet = false; $('#mmfmt')?.remove(); getSelection()?.removeAllRanges();
-  const R = drl.run = { queue: items, i: 0, first: {}, last: {}, t0: Date.now(), n: items.length, q: null };
+  const R = drl.run = { queue: items, i: 0, first: {}, last: {}, lastV: {}, res: [], t0: Date.now(), n: items.length, q: null };
   if (!drlAdvance(R, true)) return;
   try { fAutoOn(mmSubName(mmGet(items[0].pid))); } catch {}
   render(); window.scrollTo(0, 0); drlFocus();
@@ -17009,17 +17081,19 @@ function drlStart(only){
 /* build the question at R.i, skipping parts that were unflagged or deleted meanwhile; false if the drill ended */
 function drlAdvance(R, first){
   if (!first) R.i++;
-  while (R.i < R.queue.length){ const it = R.queue[R.i], q = drlBuild(it, R.last[it.fid]); if (q){ R.q = q; R.last[it.fid] = q.type; return true; } R.i++; }
+  while (R.i < R.queue.length){ const it = R.queue[R.i], q = drlBuild(it, R.last[it.fid], R.lastV[it.fid]); if (q){ R.q = q; R.last[it.fid] = q.type; R.lastV[it.fid] = q.v; return true; } R.i++; }
   drlFinish(); return false;
 }
 function drlRecord(R, q){
-  if (!q.item.re && !(q.fid in R.first)) R.first[q.fid] = { pid: q.pid, s: q.score };
+  const W = mmParsed(mmGet(q.pid)).W, sc = q.H.filter(i => mmScore(W[i])), typed = q.type !== 'pick';
+  q.rec = { pid: q.pid, fid: q.fid, v: q.v, sig: q.sig, a: q.a, miss: typed ? sc.filter(i => !q.g?.hit.has(i)) : [], hit: typed ? sc.filter(i => q.g?.hit.has(i)) : [] }; R.res.push(q.rec);
+  if (!q.item.re && !(q.fid in R.first)) R.first[q.fid] = { pid: q.pid, s: q.score, v: q.v };
   if (q.score < 1 && !q.item.re && !q.re){ q.re = { pid: q.pid, fid: q.fid, re: true }; R.queue.splice(Math.min(R.queue.length, R.i + 4), 0, q.re); }
 }
 function drlCheck(){
   const R = drl.run, q = R?.q; if (!q || q.done || q.type === 'pick') return;
   const el = $('#drlin'); q.typed = el ? el.value : q.typed;
-  const g = drlGrade(mmGet(q.pid), q.a, q.b, q.typed);
+  const g = drlGrade(mmGet(q.pid), q.H, q.typed);
   q.done = true; q.g = g; q.score = g.empty ? 0 : q.hint ? Math.min(.5, g.score) : g.score;
   drlRecord(R, q); drlPaint();
 }
@@ -17029,17 +17103,27 @@ function drlPick(i){
 }
 function drlRight(){
   const R = drl.run, q = R?.q; if (!q || !q.done) return;
-  q.score = 1; if (!q.item.re) R.first[q.fid] = { pid: q.pid, s: 1 };
+  q.score = 1; if (!q.item.re) R.first[q.fid] = { pid: q.pid, s: 1, v: q.v };
+  if (q.rec){ q.rec.hit = [...q.rec.hit, ...q.rec.miss]; q.rec.miss = []; }
   if (q.re){ const k = R.queue.indexOf(q.re); if (k > R.i) R.queue.splice(k, 1); q.re = null; }
   drlNext();
 }
 function drlNext(){ const R = drl.run; if (!R || R.done) return; if (drlAdvance(R)){ render(); window.scrollTo(0, 0); drlFocus(); } }
 function drlSave(R){
   if (R.saved) return; R.saved = true;
-  const by = {}; for (const [fid, x] of Object.entries(R.first)) (by[x.pid] = by[x.pid] || {})[fid] = x.s;
-  for (const [pid, sc] of Object.entries(by)){
+  const pids = new Set([...Object.values(R.first).map(x => x.pid), ...R.res.map(x => x.pid)]);
+  for (const pid of pids){
     const p = mmGet(pid); if (!p) continue;
-    mmPut({ ...p, flags: (p.flags || []).map(f => f && f.id in sc ? { ...f, r: [...(f.r || []), Math.round(sc[f.id] * 100)].slice(-6), d: Date.now() } : f), used: Date.now() }, 'drill', true);
+    const flags = (p.flags || []).map(f => {
+      if (!f) return f; const fst = R.first[f.id], recs = R.res.filter(x => x.fid === f.id && x.pid === pid); if (!fst && !recs.length) return f;
+      const g = { ...f };
+      if (fst){ g.r = [...(f.r || []), Math.round(fst.s * 100)].slice(-6); g.h = [...(f.h || []), { k: fst.v, s: Math.round(fst.s * 100) }].slice(-8); g.d = Date.now(); }
+      const wm = { ...(f.wm || {}) };
+      for (const x of recs){ x.miss.forEach(i => { const k = i - f.a; wm[k] = Math.min(9, (wm[k] || 0) + 2); }); x.hit.forEach(i => { const k = i - f.a; if (wm[k]){ wm[k]--; if (!wm[k]) delete wm[k]; } }); }
+      g.wm = wm; const last = recs.at(-1); if (last){ g.lv = last.v; g.lh = last.sig; }
+      return g;
+    });
+    mmPut({ ...p, flags, used: Date.now() }, 'drill', true);
   }
 }
 function drlFinish(){ const R = drl.run; if (!R || R.done) return; R.done = true; R.ms = Date.now() - R.t0; drlSave(R); render(); }
@@ -17051,22 +17135,28 @@ function drlWords(W, a, b){
   let h = ''; for (let i = a; i <= b; i++){ if (i > a) h += W[i].p !== W[i - 1].p ? '<br>' : ' '; h += esc(W[i].t); } return h;
 }
 function drlGapHtml(q, W){
-  const n = q.b - q.a + 1;
-  if (q.type === 'pick' && q.done){ return `<span class="drlgap drlfill">${esc(drlClean(drlText(W, q.a, q.b)))}</span>`; }
-  if (q.done){
-    let h = ''; for (let i = q.a; i <= q.b; i++){ const miss = mmScore(W[i]) && !q.g?.hit.has(i - q.a); h += (i > q.a ? ' ' : '') + `<span class="${miss ? 'mrx' : ''}">${esc(W[i].t)}</span>`; }
-    return `<span class="drlgap drlfill">${h}</span>`;
+  const out = []; let i = q.a;
+  while (i <= q.b){
+    if (!q.hs.has(i)){ out.push(q.long ? `<span class="drlfv">${esc(W[i].t)}</span>` : esc(W[i].t)); i++; continue; }
+    let j = i; while (j < q.b && q.hs.has(j + 1)) j++;
+    const n = j - i + 1; let h = '';
+    if (q.done){ for (let k = i; k <= j; k++){ const miss = q.type !== 'pick' && mmScore(W[k]) && !q.g?.hit.has(k); h += (k > i ? ' ' : '') + `<span class="${miss ? 'mrx' : ''}">${esc(W[k].t)}</span>`; } out.push(`<span class="drlgap drlfill">${h}</span>`); }
+    else if (q.hint){ for (let k = i; k <= j; k++) h += (k > i ? ' ' : '') + mmHintH(W[k]); out.push(`<span class="drlgap drlhint">${h}</span>`); }
+    else out.push(`<span class="drlgap drlblank" style="width:${Math.min(26, 3 + n * 4)}ch" aria-label="${n} missing ${n === 1 ? 'word' : 'words'}"></span>`);
+    i = j + 1;
   }
-  if (q.hint){ let h = ''; for (let i = q.a; i <= q.b; i++) h += (i > q.a ? ' ' : '') + mmHintH(W[i]); return `<span class="drlgap drlhint">${h}</span>`; }
-  return `<span class="drlgap drlblank" style="width:${Math.min(26, 3 + n * 4)}ch" aria-label="${n} missing ${n === 1 ? 'word' : 'words'}"></span>`;
+  return out.join(' ');
 }
+const DRL_VASK = { end: 'How does it finish?', start: 'How does it start?', mid: 'What’s missing in the middle?', words: 'Which words are missing?' };
+const drlHidN = q => { const W = mmParsed(mmGet(q.pid)).W; return q.H.filter(i => mmScore(W[i])).length; };
 function drlBody(q){
   const p = mmGet(q.pid), { W } = mmParsed(p), c = q.ctx, n = q.b - q.a + 1;
   const showPre = q.type !== 'prev' && c.pre[1] >= c.pre[0], showPost = q.type !== 'next' && c.post[1] >= c.post[0];
   const pre = showPre ? `${c.preCut ? '…' : ''}${drlWords(W, c.pre[0], c.pre[1])}${W[c.pre[1]].p !== W[q.a].p ? '<br>' : ' '}` : '';
   const post = showPost ? `${W[c.post[0]].p !== W[q.b].p ? '<br>' : ' '}${drlWords(W, c.post[0], c.post[1])}${c.postCut ? '…' : ''}` : '';
-  const sec = drlSecLabel(p, q.a);
-  return `<p class="drlask">${DRL_ASK[q.type]}</p><p class="drlctx">${pre}${drlGapHtml(q, W)}${post}</p><p class="drlsrc">${esc(p.t || 'Untitled')}${sec ? ' › ' + esc(sec) : ''} · ${n} ${n === 1 ? 'word' : 'words'}</p>`;
+  const sec = drlSecLabel(p, q.a), part = q.v !== 'short' && q.v !== 'whole', hn = drlHidN(q), fn = drlSc(p, q).length;
+  const ask = !part ? DRL_ASK[q.type] : q.type === 'pick' ? 'Which wording is right?' : DRL_VASK[q.v];
+  return `<p class="drlask">${ask}</p><p class="drlctx">${pre}${drlGapHtml(q, W)}${post}</p><p class="drlsrc">${esc(p.t || 'Untitled')}${sec ? ' › ' + esc(sec) : ''} · ${part ? `${hn} of ${fn} flagged words missing` : `${n} ${n === 1 ? 'word' : 'words'}`}</p>`;
 }
 function drlVerdict(q){
   const ok = q.score >= 1, bad = !ok;
@@ -17076,8 +17166,8 @@ function drlVerdict(q){
 }
 function drlFoot(q){
   if (q.type === 'pick') return `<div class="drlopts">${q.opts.map((o, i) => `<button class="mmopt${q.done && o.ok ? ' drlok' : ''}${q.done && q.sel === i && !o.ok ? ' bad' : ''}" data-act="drl-pick" data-i="${i}" ${q.done ? 'aria-disabled="true"' : ''}><kbd>${i + 1}</kbd>${esc(o.t)}</button>`).join('')}</div>${q.done ? `<div class="drlfb" id="drlfb">${drlVerdict(q)}</div>` : ''}`;
-  const n = q.b - q.a + 1;
-  return `<textarea class="in mmta drlin" id="drlin" rows="${n > 14 ? 3 : 2}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="${q.done ? 'next' : 'done'}" placeholder="Type the missing ${n === 1 ? 'word' : n + ' words'}" aria-label="The missing words"${q.done ? ' readonly' : ''}>${esc(q.typed)}</textarea>
+  const n = drlHidN(q);
+  return `<textarea class="in mmta drlin" id="drlin" rows="${n > 14 ? 3 : 2}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="${q.done ? 'next' : 'done'}" placeholder="Type the missing ${n === 1 ? 'word' : n + ' words'}${q.v === 'words' ? ', in order' : ''}" aria-label="The missing words"${q.done ? ' readonly' : ''}>${esc(q.typed)}</textarea>
     <div class="drlfb" id="drlfb">${q.done ? drlVerdict(q) : `<button class="btn" data-act="drl-hint"${q.hint ? ' disabled' : ''}>Hint</button><span class="grow"></span><button class="btn primary" data-act="drl-check" id="drlchk">${q.typed.trim() ? 'Check' : 'Show answer'}<kbd>↵</kbd></button>`}</div>`;
 }
 const drlAccNow = R => { const v = Object.values(R.first); return v.length ? Math.round(v.reduce((s, x) => s + x.s, 0) / v.length * 100) : null; };
@@ -17125,13 +17215,14 @@ function drlRenderPage(root, phone){
   const from = ps.length > 1 ? `<div class="drlopt"><span class="mmgl">From</span><div class="mmchips"><button class="mmchip" data-act="drl-from" data-v="all" aria-pressed="${drl.pid === 'all'}">All projects</button>${ps.map(p => `<button class="mmchip" data-act="drl-from" data-v="${esc(p.id)}" aria-pressed="${drl.pid === p.id}">${esc(p.t || 'Untitled')} <span class="num">${drlFlags(p).length}</span></button>`).join('')}</div></div>` : '';
   const types = `<div class="drlopt"><span class="mmgl">Ask</span><div class="mmchips">${DRL_TYPES.map(([k, n]) => `<button class="mmchip" data-act="drl-type" data-v="${k}" aria-pressed="${drl.types.includes(k)}">${n}</button>`).join('')}</div></div>`;
   const rows = items.map(({ p, f }) => {
-    const W = mmParsed(p).W, l = drlLast(f), sec = drlSecLabel(p, f.a), n = f.b - f.a + 1;
-    return `<div class="drlrow"><button class="drlrt" data-act="drl-open" data-pid="${esc(p.id)}" data-id="${esc(f.id)}" title="Show it in the project"><span class="drlph">${esc(drlText(W, f.a, f.b))}</span><span class="drlmeta">${esc([drl.pid === 'all' && nP > 1 ? p.t || 'Untitled' : '', sec, n + (n === 1 ? ' word' : ' words')].filter(Boolean).join(' · '))}</span></button><span class="drlacc num">${l == null ? 'New' : l + '%'}</span><button class="abi drlx" data-act="drl-unflag" data-pid="${esc(p.id)}" data-id="${esc(f.id)}" aria-label="Unflag" title="Unflag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>`;
+    const W = mmParsed(p).W, l = drlLast(f), sec = drlSecLabel(p, f.a), n = f.b - f.a + 1, long = drlLong(p, f), ways = Math.min(DRL_WAYS, drlWays(f));
+    const acc = !long ? (l == null ? 'New' : l + '%') : drlSolid(f) ? 'Solid' : `${l == null ? 'New' : l + '%'} · ${ways} of ${DRL_WAYS} ways`;
+    return `<div class="drlrow"><button class="drlrt" data-act="drl-open" data-pid="${esc(p.id)}" data-id="${esc(f.id)}" title="Show it in the project"><span class="drlph">${esc(drlText(W, f.a, f.b))}</span><span class="drlmeta">${esc([drl.pid === 'all' && nP > 1 ? p.t || 'Untitled' : '', sec, n + (n === 1 ? ' word' : ' words')].filter(Boolean).join(' · '))}</span></button><span class="drlacc num"${long ? ` title="Solid once it’s right first try with ${DRL_WAYS} different parts hidden"` : ''}>${acc}</span><button class="abi drlx" data-act="drl-unflag" data-pid="${esc(p.id)}" data-id="${esc(f.id)}" aria-label="Unflag" title="Unflag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>`;
   }).join('');
   root.innerHTML = `${head}<div class="mbw drlw">
     <div class="drltop"><div class="drlsum"><b class="num">${items.length}</b><span>flagged ${items.length === 1 ? 'part' : 'parts'}${nP > 1 ? ` in ${nP} projects` : ''}</span></div><span class="grow"></span><button class="btn primary drlgo" data-act="drl-start">Start drill</button></div>
     ${from}${types}
-    <p class="drlnote">${items.length > DRL_ROUND ? `Each drill asks the ${DRL_ROUND} weakest first.` : 'Weakest first.'} Anything you miss comes back once more before the end.</p>
+    <p class="drlnote">${items.length > DRL_ROUND ? `Each drill asks the ${DRL_ROUND} weakest first.` : 'Weakest first.'} Anything you miss comes back once more before the end. Longer parts hide a different piece each time, aimed at the words you miss.</p>
     <div class="mblist drllist">${rows}</div></div>`;
 }
 
@@ -17259,6 +17350,7 @@ addEventListener('keydown', e => {
   if (document.activeElement?.id === 'drlin' && !q.done) { e.stopImmediatePropagation(); return; }   // typing: let the box have it
   if (e.key.length === 1 || e.key === 'Backspace'){ if (!isTyping(document.activeElement)) e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
+
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
 render();
 </script>
