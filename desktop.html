@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261130194643 min-shell:1.27.0 -->
+<!-- recall-build:20261130201703 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -4857,6 +4857,39 @@ body.desktop .mmrtop [data-act="drl-exit"]{display:none}
 @media (pointer:coarse){ .mklpx{width:32px;height:32px} .mklpa .btn{min-height:36px} }
 /* ---- Memorise: the essay fills the room when the sidebar (⌘S) or the projects column is hidden (30 Nov 2026) ---- */
 body.sidebar-hidden .mmtx,.mmw.navh .mmtx{max-width:none}
+/* ---- Announcements (30 Nov 2026) ---- */
+#annbar{position:fixed;z-index:75;top:calc(env(safe-area-inset-top,0px) + var(--sat,0px) + 10px);left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:flex-start;gap:8px;padding:8px 6px 8px 14px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);color:var(--fg);font:400 13px/1.5 var(--ui);-webkit-app-region:no-drag;animation:annin .22s cubic-bezier(.2,.7,.2,1)}
+body.desktop #annbar{top:8px}
+#annbar.out{opacity:0;transform:translate(-50%,-8px);transition:opacity .18s,transform .18s}
+@keyframes annin{from{opacity:0;transform:translate(-50%,-8px)}}
+.annt{flex:1;min-width:0;padding:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.annt b{font-weight:600;margin-right:8px}
+.annt a{color:color-mix(in srgb,var(--accent) 70%,var(--fg))}
+.annx{flex:none;width:28px;height:28px}
+.annx svg{width:14px;height:14px}
+.anninfo{margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--fg-2)}
+.annrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:end}
+.annlive{list-style:none;margin:0;padding:0 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.annlive li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:13px}
+.annlive li+li{border-top:1px solid var(--border)}
+.annlive li>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.annlive small{display:block;margin-top:2px;font-size:12px;color:var(--fg-3)}
+@media (max-width:700px){ .annrow{grid-template-columns:1fr} }
+@media (pointer:coarse){ .annx{width:44px;height:44px} }
+@media (prefers-reduced-motion:reduce){ #annbar{animation:none} #annbar.out{transition:none} }
+/* ---- Memorise: edit in place, find (30 Nov 2026) ---- */
+.mmedw{max-width:68ch}
+body.sidebar-hidden .mmedw,.mmw.navh .mmedw{max-width:none}
+.mmedit{display:block;width:calc(100% + 18px);box-sizing:border-box;margin:-3px -9px 0;padding:2px 8px;font:400 16px/1.75 var(--serif);color:var(--fg);background:var(--surface);border:1px solid var(--accent);border-radius:6px;resize:none;overflow:hidden;outline:none}
+.mmedh{display:block;margin-top:6px;font-size:12px;color:var(--fg-3)}
+.mw.mwfind{outline:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px;border-radius:2px}
+.mw.mwfcur{outline:2px solid var(--accent);outline-offset:1px;border-radius:2px;background-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+#mmfind{position:fixed;z-index:65;display:flex;align-items:center;gap:4px;padding:5px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.35);-webkit-app-region:no-drag}
+#mmfind .in{width:220px;height:28px;font-size:13px}
+#mmfind .mfn{min-width:70px;text-align:right;padding-right:4px;font-size:12px;color:var(--fg-3)}
+#mmfind .abi{width:28px;height:28px}
+#mmfind .abi svg{width:14px;height:14px}
+@media (max-width:700px){ #mmfind{left:8px} #mmfind .in{flex:1;width:auto;min-width:0} }
 </style>
 
 <header class="toolbar"><button class="sidetoggle" data-act="toggle-sidebar" aria-label="Hide sidebar" title="Hide sidebar (⌘S)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg></button><div class="tin">
@@ -16983,13 +17016,14 @@ function fAutoOn(subj){
 /* ===================== Weakness drill (30 Nov 2026) =====================
    Flag the parts of a project you keep forgetting (select words → Flag, or "Flag these" on a result). Flags are word ranges
    kept on the project (p.flags = [{ id, a, b, at, r: last scores 0–100, d: last drilled }]), so they sync and undo with it.
-   Memorise › Drill asks about each flagged part with its neighbours as the clue: what comes next, what came before, what fits
-   the gap (typed), or which phrase fits (4 choices). Weakest first, 20 a round; a miss comes back once more before the end.
-   Long flags (6+ words) hide a different part each time (the end, the start, the middle, a few words, or all of it), aimed at
-   the words you've missed before (f.wm), so you can get back into the phrase from anywhere, not just from its usual first word.
-   A long flag is "solid" once it's been right first try with 3 different parts hidden (f.h = last results by kind). */
-const DRL_TYPES = [['next', 'What comes next'], ['prev', 'What came before'], ['gap', 'Fill the gap'], ['pick', 'Pick the phrase']];
-const DRL_ASK = { next: 'What comes next?', prev: 'What came before this?', gap: 'What fits in the gap?', pick: 'Which phrase fits here?' };
+   Memorise › Drill asks about each flagged part with only the words BEFORE it as the clue, like writing the essay in the exam
+   (nothing after the blank is ever shown, Jeremy's rule): type what comes next, or pick it from 4. Weakest first, 20 a round;
+   a miss comes back once more before the end. Long flags (6+ words) start you at a different point each time: from the start
+   of the flag, from partway in (type the rest), or partway in for just the next few words, aimed at the words you've missed
+   (f.wm), so you can carry on from anywhere in the phrase. A long flag is "solid" once it's been right first try from
+   3 different starting points (f.h = last first-try results with their gaps). */
+const DRL_TYPES = [['next', 'Type it'], ['pick', 'Pick it from 4']];
+const DRL_ASK = { next: 'What comes next?', pick: 'Which comes next?' };
 const DRL_MAX = 80, DRL_ROUND = 20;
 const drl = { run: null, pid: ls.get('drl-pid', 'all'), types: (() => { const t = ls.get('drl-types', null); return Array.isArray(t) && t.length ? t.filter(k => DRL_TYPES.some(x => x[0] === k)) : DRL_TYPES.map(x => x[0]); })(), cf: null };
 if (!drl.types.length) drl.types = DRL_TYPES.map(x => x[0]);
@@ -17036,7 +17070,7 @@ const DRL_LONG = 6, DRL_WAYS = 3;
 const DRL_STOP = new Set("a an the of to in on at by for and or but nor so as is are was were be been being it its it's this that these those his her their our your my with from into than then which who whom whose".split(' '));
 const drlSc = (p, f) => { const W = mmParsed(p).W, out = []; for (let i = f.a; i <= f.b; i++) if (mmScore(W[i])) out.push(i); return out; };
 const drlLong = (p, f) => drlSc(p, f).length >= DRL_LONG;
-const drlWays = f => new Set((f.h || []).slice(-6).filter(x => x.s >= 100 && x.k !== 'short').map(x => x.k)).size;
+const drlWays = f => new Set((f.h || []).slice(-6).filter(x => x.s >= 100 && x.k !== 'short').map(x => x.g || x.k)).size;
 const drlSolid = f => drlWays(f) >= DRL_WAYS && drlLast(f) === 100;
 /* pick a kind (not the one asked last, and kinds you haven't got right yet more often), then the stretch of it that covers
    the words you miss most; never the exact same gaps twice running */
@@ -17044,8 +17078,8 @@ function drlHide(p, f, avoidV, noWords){
   const sc = drlSc(p, f), n = sc.length, W = mmParsed(p).W, wm = i => (f.wm || {})[i - f.a] || 0, rnd = Math.random;
   const span = (x, y) => { const o = []; for (let i = sc[x]; i <= sc[y]; i++) o.push(i); return o; };
   const best = cands => { let bs = -1, out = cands[0]; for (const c of cands){ const v = c.reduce((t, i) => t + wm(i), 0) * 2 + rnd() * 1.5; if (v > bs){ bs = v; out = c; } } return out; };
-  const got = new Set((f.h || []).slice(-6).filter(x => x.s >= 100).map(x => x.k));
-  let kinds = ['whole', 'end', 'start', 'mid', 'words'].filter(k => !(noWords && k === 'words'));
+  const got = new Set((f.h || []).slice(-6).filter(x => x.s >= 100).map(x => x.k));   // kinds already right first try come up less
+  let kinds = ['whole', 'end', 'mid'];
   const fresh = kinds.filter(k => k !== avoidV && k !== f.lv); if (fresh.length) kinds = fresh;
   const wts = kinds.map(k => (got.has(k) ? 1 : 2) * (k === 'whole' ? .6 : 1));
   for (let tries = 0; tries < 8; tries++){
@@ -17053,17 +17087,8 @@ function drlHide(p, f, avoidV, noWords){
     for (let i = 0; i < kinds.length; i++){ r -= wts[i]; if (r <= 0){ v = kinds[i]; break; } }
     let H = null;
     if (v === 'whole') H = span(0, n - 1);
-    else if (v === 'end' || v === 'start'){ const c = []; for (let k = Math.max(1, Math.ceil(n * .3)); k <= Math.min(n - 1, Math.floor(n * .7)); k++) c.push(v === 'end' ? span(k, n - 1) : span(0, k - 1)); H = best(c); }
+    else if (v === 'end'){ const c = []; for (let k = Math.max(1, Math.ceil(n * .3)); k <= Math.min(n - 1, Math.floor(n * .7)); k++) c.push(span(k, n - 1)); H = best(c); }
     else if (v === 'mid'){ const L = Math.max(2, Math.min(5, Math.round(n * .35))), c = []; for (let x = 1; x + L - 1 <= n - 2; x++) c.push(span(x, x + L - 1)); if (c.length) H = best(c); }
-    else {
-      const m = Math.max(2, Math.min(4, Math.round(n / 4))), pool = sc.filter(i => !DRL_STOP.has(W[i].core)), cand = [...(pool.length >= m ? pool : sc)], chosen = [];
-      while (chosen.length < m && cand.length){
-        const w = cand.map(i => (1 + 3 * wm(i)) * (chosen.some(j => Math.abs(sc.indexOf(j) - sc.indexOf(i)) <= 1) ? 0 : 1)), tot = w.reduce((a, b) => a + b, 0); if (!tot) break;
-        let r2 = rnd() * tot, k = 0; for (; k < cand.length - 1; k++){ r2 -= w[k]; if (r2 <= 0) break; }
-        chosen.push(cand[k]); cand.splice(k, 1);
-      }
-      if (chosen.length >= 2) H = chosen.sort((a, b) => a - b);
-    }
     if (!H || !H.length) continue;
     const sig = v + ':' + H.join(','); if (sig === f.lh && tries < 7) continue;
     return { v, H, sig };
@@ -17124,9 +17149,8 @@ function drlWording(p, H){
 function drlBuild(item, avoid, avoidV){
   const p = mmGet(item.pid); if (!p) return null;
   const f = drlFlags(p).find(x => x.id === item.fid); if (!f) return null;
-  const { W } = mmParsed(p), hasB = f.a > 0, hasA = f.b < W.length - 1;
-  const fits = t => t === 'next' ? hasB : t === 'prev' ? hasA : t === 'gap' ? hasB && hasA : true;
-  let ok = drl.types.filter(fits); if (!ok.length) ok = DRL_TYPES.map(x => x[0]).filter(fits);
+  const { W } = mmParsed(p);
+  let ok = drl.types.filter(t => DRL_TYPES.some(x => x[0] === t)); if (!ok.length) ok = DRL_TYPES.map(x => x[0]);
   let pool = ok.filter(t => t !== avoid); if (!pool.length) pool = ok;
   let type = pool[Math.floor(Math.random() * pool.length)], opts = null;
   const long = drlLong(p, f), whole = () => { const H = []; for (let i = f.a; i <= f.b; i++) H.push(i); return { v: 'short', H, sig: 'short' }; };
@@ -17134,7 +17158,7 @@ function drlBuild(item, avoid, avoidV){
   if (type === 'pick'){
     opts = long ? drlWording(p, hide.H) : drlOptions(p, f);
     if (!opts && long){ hide = drlHide(p, f, null, true); opts = drlWording(p, hide.H) || (hide.v === 'whole' ? drlOptions(p, f) : null); }
-    if (!opts){ const alt = ok.filter(t => t !== 'pick'); type = alt.length ? alt[Math.floor(Math.random() * alt.length)] : (hasB ? 'next' : 'prev'); }
+    if (!opts) type = 'next';
   }
   return { pid: p.id, fid: f.id, type, a: f.a, b: f.b, v: hide.v, H: hide.H, hs: new Set(hide.H), sig: hide.sig, long, ctx: drlCtx(W, f.a, f.b), opts, typed: '', hint: false, done: false, score: null, item };
 }
@@ -17166,7 +17190,7 @@ function drlAdvance(R, first){
 function drlRecord(R, q){
   const W = mmParsed(mmGet(q.pid)).W, sc = q.H.filter(i => mmScore(W[i])), typed = q.type !== 'pick';
   q.rec = { pid: q.pid, fid: q.fid, v: q.v, sig: q.sig, a: q.a, miss: typed ? sc.filter(i => !q.g?.hit.has(i)) : [], hit: typed ? sc.filter(i => q.g?.hit.has(i)) : [] }; R.res.push(q.rec);
-  if (!q.item.re && !(q.fid in R.first)) R.first[q.fid] = { pid: q.pid, s: q.score, v: q.v };
+  if (!q.item.re && !(q.fid in R.first)) R.first[q.fid] = { pid: q.pid, s: q.score, v: q.v, sig: q.sig };
   if (q.score < 1 && !q.item.re && !q.re){ q.re = { pid: q.pid, fid: q.fid, re: true }; R.queue.splice(Math.min(R.queue.length, R.i + 4), 0, q.re); }
 }
 function drlCheck(){
@@ -17182,7 +17206,7 @@ function drlPick(i){
 }
 function drlRight(){
   const R = drl.run, q = R?.q; if (!q || !q.done) return;
-  q.score = 1; if (!q.item.re) R.first[q.fid] = { pid: q.pid, s: 1, v: q.v };
+  q.score = 1; if (!q.item.re) R.first[q.fid] = { pid: q.pid, s: 1, v: q.v, sig: q.sig };
   if (q.rec){ q.rec.hit = [...q.rec.hit, ...q.rec.miss]; q.rec.miss = []; }
   if (q.re){ const k = R.queue.indexOf(q.re); if (k > R.i) R.queue.splice(k, 1); q.re = null; }
   drlNext();
@@ -17196,7 +17220,7 @@ function drlSave(R){
     const flags = (p.flags || []).map(f => {
       if (!f) return f; const fst = R.first[f.id], recs = R.res.filter(x => x.fid === f.id && x.pid === pid); if (!fst && !recs.length) return f;
       const g = { ...f };
-      if (fst){ g.r = [...(f.r || []), Math.round(fst.s * 100)].slice(-6); g.h = [...(f.h || []), { k: fst.v, s: Math.round(fst.s * 100) }].slice(-8); g.d = Date.now(); }
+      if (fst){ g.r = [...(f.r || []), Math.round(fst.s * 100)].slice(-6); g.h = [...(f.h || []), { k: fst.v, g: fst.sig, s: Math.round(fst.s * 100) }].slice(-8); g.d = Date.now(); }
       const wm = { ...(f.wm || {}) };
       for (const x of recs){ x.miss.forEach(i => { const k = i - f.a; wm[k] = Math.min(9, (wm[k] || 0) + 2); }); x.hit.forEach(i => { const k = i - f.a; if (wm[k]){ wm[k]--; if (!wm[k]) delete wm[k]; } }); }
       g.wm = wm; const last = recs.at(-1); if (last){ g.lv = last.v; g.lh = last.sig; }
@@ -17214,10 +17238,10 @@ function drlWords(W, a, b){
   let h = ''; for (let i = a; i <= b; i++){ if (i > a) h += W[i].p !== W[i - 1].p ? '<br>' : ' '; h += esc(W[i].t); } return h;
 }
 function drlGapHtml(q, W){
-  const out = []; let i = q.a;
-  while (i <= q.b){
+  const out = [], end = Math.max(...q.H); let i = q.a;   // nothing after the blank: the flag stops where the hidden part does
+  while (i <= end){
     if (!q.hs.has(i)){ out.push(q.long ? `<span class="drlfv">${esc(W[i].t)}</span>` : esc(W[i].t)); i++; continue; }
-    let j = i; while (j < q.b && q.hs.has(j + 1)) j++;
+    let j = i; while (j < end && q.hs.has(j + 1)) j++;
     const n = j - i + 1; let h = '';
     if (q.done){ for (let k = i; k <= j; k++){ const miss = q.type !== 'pick' && mmScore(W[k]) && !q.g?.hit.has(k); h += (k > i ? ' ' : '') + `<span class="${miss ? 'mrx' : ''}">${esc(W[k].t)}</span>`; } out.push(`<span class="drlgap drlfill">${h}</span>`); }
     else if (q.hint){ for (let k = i; k <= j; k++) h += (k > i ? ' ' : '') + mmHintH(W[k]); out.push(`<span class="drlgap drlhint">${h}</span>`); }
@@ -17226,16 +17250,15 @@ function drlGapHtml(q, W){
   }
   return out.join(' ');
 }
-const DRL_VASK = { end: 'How does it finish?', start: 'How does it start?', mid: 'What’s missing in the middle?', words: 'Which words are missing?' };
+const drlAsk = (q, hn) => q.type === 'pick' ? DRL_ASK.pick : q.v === 'mid' ? `What are the next ${hn} words?` : q.a === 0 && q.v !== 'end' ? 'How does it begin?' : DRL_ASK.next;
 const drlHidN = q => { const W = mmParsed(mmGet(q.pid)).W; return q.H.filter(i => mmScore(W[i])).length; };
 function drlBody(q){
   const p = mmGet(q.pid), { W } = mmParsed(p), c = q.ctx, n = q.b - q.a + 1;
-  const showPre = q.type !== 'prev' && c.pre[1] >= c.pre[0], showPost = q.type !== 'next' && c.post[1] >= c.post[0];
+  const showPre = c.pre[1] >= c.pre[0];
   const pre = showPre ? `${c.preCut ? '…' : ''}${drlWords(W, c.pre[0], c.pre[1])}${W[c.pre[1]].p !== W[q.a].p ? '<br>' : ' '}` : '';
-  const post = showPost ? `${W[c.post[0]].p !== W[q.b].p ? '<br>' : ' '}${drlWords(W, c.post[0], c.post[1])}${c.postCut ? '…' : ''}` : '';
   const sec = drlSecLabel(p, q.a), part = q.v !== 'short' && q.v !== 'whole', hn = drlHidN(q), fn = drlSc(p, q).length;
-  const ask = !part ? DRL_ASK[q.type] : q.type === 'pick' ? 'Which wording is right?' : DRL_VASK[q.v];
-  return `<p class="drlask">${ask}</p><p class="drlctx">${pre}${drlGapHtml(q, W)}${post}</p><p class="drlsrc">${esc(p.t || 'Untitled')}${sec ? ' › ' + esc(sec) : ''} · ${part ? `${hn} of ${fn} flagged words missing` : `${n} ${n === 1 ? 'word' : 'words'}`}</p>`;
+  const ask = drlAsk(q, hn);
+  return `<p class="drlask">${ask}</p><p class="drlctx">${pre}${drlGapHtml(q, W)}</p><p class="drlsrc">${esc(p.t || 'Untitled')}${sec ? ' › ' + esc(sec) : ''} · ${part ? `${hn} of ${fn} flagged words missing` : `${n} ${n === 1 ? 'word' : 'words'}`}</p>`;
 }
 function drlVerdict(q){
   const ok = q.score >= 1, bad = !ok;
@@ -17246,7 +17269,7 @@ function drlVerdict(q){
 function drlFoot(q){
   if (q.type === 'pick') return `<div class="drlopts">${q.opts.map((o, i) => `<button class="mmopt${q.done && o.ok ? ' drlok' : ''}${q.done && q.sel === i && !o.ok ? ' bad' : ''}" data-act="drl-pick" data-i="${i}" ${q.done ? 'aria-disabled="true"' : ''}><kbd>${i + 1}</kbd>${esc(o.t)}</button>`).join('')}</div>${q.done ? `<div class="drlfb" id="drlfb">${drlVerdict(q)}</div>` : ''}`;
   const n = drlHidN(q);
-  return `<textarea class="in mmta drlin" id="drlin" rows="${n > 14 ? 3 : 2}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="${q.done ? 'next' : 'done'}" placeholder="Type the missing ${n === 1 ? 'word' : n + ' words'}${q.v === 'words' ? ', in order' : ''}" aria-label="The missing words"${q.done ? ' readonly' : ''}>${esc(q.typed)}</textarea>
+  return `<textarea class="in mmta drlin" id="drlin" rows="${n > 14 ? 3 : 2}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="${q.done ? 'next' : 'done'}" placeholder="Type the next ${n === 1 ? 'word' : n + ' words'}" aria-label="The missing words"${q.done ? ' readonly' : ''}>${esc(q.typed)}</textarea>
     <div class="drlfb" id="drlfb">${q.done ? drlVerdict(q) : `<button class="btn" data-act="drl-hint"${q.hint ? ' disabled' : ''}>Hint</button><span class="grow"></span><button class="btn primary" data-act="drl-check" id="drlchk">${q.typed.trim() ? 'Check' : 'Show answer'}<kbd>↵</kbd></button>`}</div>`;
 }
 const drlAccNow = R => { const v = Object.values(R.first); return v.length ? Math.round(v.reduce((s, x) => s + x.s, 0) / v.length * 100) : null; };
@@ -17296,12 +17319,12 @@ function drlRenderPage(root, phone){
   const rows = items.map(({ p, f }) => {
     const W = mmParsed(p).W, l = drlLast(f), sec = drlSecLabel(p, f.a), n = f.b - f.a + 1, long = drlLong(p, f), ways = Math.min(DRL_WAYS, drlWays(f));
     const acc = !long ? (l == null ? 'New' : l + '%') : drlSolid(f) ? 'Solid' : `${l == null ? 'New' : l + '%'} · ${ways} of ${DRL_WAYS} ways`;
-    return `<div class="drlrow"><button class="drlrt" data-act="drl-open" data-pid="${esc(p.id)}" data-id="${esc(f.id)}" title="Show it in the project"><span class="drlph">${esc(drlText(W, f.a, f.b))}</span><span class="drlmeta">${esc([drl.pid === 'all' && nP > 1 ? p.t || 'Untitled' : '', sec, n + (n === 1 ? ' word' : ' words')].filter(Boolean).join(' · '))}</span></button><span class="drlacc num"${long ? ` title="Solid once it’s right first try with ${DRL_WAYS} different parts hidden"` : ''}>${acc}</span><button class="abi drlx" data-act="drl-unflag" data-pid="${esc(p.id)}" data-id="${esc(f.id)}" aria-label="Unflag" title="Unflag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>`;
+    return `<div class="drlrow"><button class="drlrt" data-act="drl-open" data-pid="${esc(p.id)}" data-id="${esc(f.id)}" title="Show it in the project"><span class="drlph">${esc(drlText(W, f.a, f.b))}</span><span class="drlmeta">${esc([drl.pid === 'all' && nP > 1 ? p.t || 'Untitled' : '', sec, n + (n === 1 ? ' word' : ' words')].filter(Boolean).join(' · '))}</span></button><span class="drlacc num"${long ? ` title="Solid once it’s right first try from ${DRL_WAYS} different starting points"` : ''}>${acc}</span><button class="abi drlx" data-act="drl-unflag" data-pid="${esc(p.id)}" data-id="${esc(f.id)}" aria-label="Unflag" title="Unflag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>`;
   }).join('');
   root.innerHTML = `${head}<div class="mbw drlw">
     <div class="drltop"><div class="drlsum"><b class="num">${items.length}</b><span>flagged ${items.length === 1 ? 'part' : 'parts'}${nP > 1 ? ` in ${nP} projects` : ''}</span></div><span class="grow"></span><button class="btn primary drlgo" data-act="drl-start">Start drill</button></div>
     ${from}${types}
-    <p class="drlnote">${items.length > DRL_ROUND ? `Each drill asks the ${DRL_ROUND} weakest first.` : 'Weakest first.'} Anything you miss comes back once more before the end. Longer parts hide a different piece each time, aimed at the words you miss.</p>
+    <p class="drlnote">${items.length > DRL_ROUND ? `Each drill asks the ${DRL_ROUND} weakest first.` : 'Weakest first.'} Anything you miss comes back once more before the end. You only ever see what comes before, like writing it in the exam; longer parts start you at a different point each time, aimed at the words you miss.</p>
     <div class="mblist drllist">${rows}</div></div>`;
 }
 
@@ -17429,6 +17452,251 @@ addEventListener('keydown', e => {
   if (document.activeElement?.id === 'drlin' && !q.done) { e.stopImmediatePropagation(); return; }   // typing: let the box have it
   if (e.key.length === 1 || e.key === 'Backspace'){ if (!isTyping(document.activeElement)) e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
+/* ===================== Announcements (30 Nov 2026) =====================
+   Jeremy can send everyone using Recall a short message. It slides in at the top of the screen for a minute (longer while the
+   pointer is on it), once per device, and × takes it away. Stored in Supabase `announcements` (supabase/announcements.sql):
+   anyone can read live ones, only admins (private.app_admins, checked by is_recall_admin()) can post or take them down.
+   Works signed in to sync or not; new ones arrive live over Realtime, otherwise on open, on coming back to Recall and every 15 min.
+   Settings gets an Announcement tab for admins only. */
+const ANN_MS = 60000;
+const ann = { admin: ls.get('md-ann-admin', false), cur: null, t: null, left: ANN_MS, t0: 0, chan: null, last: 0 };
+const annSeen = () => new Set(ls.get('md-ann-seen', []));
+function annMark(id){ const s = [...annSeen()].filter(x => x !== id); s.push(id); ls.set('md-ann-seen', s.slice(-60)); }
+/* plain text with web links made clickable */
+function annText(t){
+  return esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"”’]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//, '')}</a>`);
+}
+async function annCheck(force){
+  if (!cloud.sb || (!force && Date.now() - ann.last < 60000)) return; ann.last = Date.now();
+  try {
+    const { data, error } = await cloud.sb.from('announcements').select('id,body,from_name,created_at,expires_at').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(1);
+    if (error) return; const a = data?.[0]; ann.live = a || null;
+    if (a && !annSeen().has(a.id)) annShow(a);
+  } catch {}
+}
+function annShow(a){
+  if (!a?.id || !a.body || (a.expires_at && new Date(a.expires_at) <= new Date())) return;
+  annMark(a.id); annHide(true); ann.cur = a; ann.left = ANN_MS;
+  const el = document.createElement('div'); el.id = 'annbar'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+  el.innerHTML = `<div class="annt"><b>${esc(a.from_name || 'Jeremy')}</b><span>${annText(a.body)}</span></div><button type="button" class="abi annx" data-annx aria-label="Close the announcement" title="Close">${I.x}</button><i class="annbar" aria-hidden="true"></i>`;
+  document.body.appendChild(el);
+  el.addEventListener('pointerenter', () => annPause(true)); el.addEventListener('pointerleave', () => annPause(false));
+  annPause(false);
+}
+function annPause(on){
+  const el = $('#annbar'); if (!el) return; clearTimeout(ann.t);
+  if (on){ ann.left = Math.max(4000, ann.left - (Date.now() - ann.t0)); el.classList.add('paused'); return; }
+  el.classList.remove('paused'); ann.t0 = Date.now(); el.style.setProperty('--annleft', ann.left + 'ms'); el.querySelector('.annbar')?.style.setProperty('animation-duration', ann.left + 'ms');
+  ann.t = setTimeout(() => annHide(), ann.left);
+}
+function annHide(now){
+  clearTimeout(ann.t); const el = $('#annbar'); ann.cur = null; if (!el) return;
+  if (now || matchMedia('(prefers-reduced-motion: reduce)').matches) return el.remove();
+  el.classList.add('out'); setTimeout(() => el.remove(), 200);
+}
+document.addEventListener('click', e => { if (e.target.closest?.('[data-annx]')){ e.preventDefault(); e.stopPropagation(); annHide(); } }, true);
+function annListen(){
+  if (!cloud.sb || ann.chan) return;
+  try {
+    ann.chan = cloud.sb.channel('recall-announcements')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'announcements' }, p => { ann.live = p.new; if (!annSeen().has(p.new?.id)) annShow(p.new); })
+      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'announcements' }, p => { const id = p.old?.id; if (ann.live?.id === id) ann.live = null; if (ann.cur?.id === id) annHide(); })
+      .subscribe();
+  } catch {}
+}
+async function annAdminCheck(){
+  if (!cloud.sb || !cloud.user){ ann.admin = false; ls.set('md-ann-admin', false); return; }
+  try { const { data, error } = await cloud.sb.rpc('is_recall_admin'); if (!error){ ann.admin = data === true; ls.set('md-ann-admin', ann.admin); if (view.name === 'themes' && !dialogOpen()) render(); } } catch {}
+}
+{ const o = cloudBoot; cloudBoot = async function(...a){ const r = await o.apply(this, a); try { annListen(); annCheck(true); } catch {} return r; }; }
+{ const o = cloudStart; cloudStart = async function(user, ...a){ const r = await o.call(this, user, ...a); try { annAdminCheck(); } catch {} return r; }; }
+{ const o = cloudStop; cloudStop = function(...a){ const r = o.apply(this, a); ann.admin = false; ls.set('md-ann-admin', false); return r; }; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) annCheck(); });
+setInterval(() => { if (!document.hidden) annCheck(); }, 15 * 60000);
+
+/* ---------- admin: Settings › Announcement ---------- */
+{ const o = renderThemes; renderThemes = function(...a){
+  const r = o.apply(this, a);
+  if (ann.admin && cloud.user){ const nav = $('.h7settabs'); if (nav && !nav.querySelector('[data-act="ann-admin"]')) nav.insertAdjacentHTML('beforeend', `<button type="button" data-act="ann-admin">Announcement</button>`); }
+  return r;
+}; }
+const ANN_FOR = [['1', '1 day'], ['3', '3 days'], ['7', '1 week']];
+async function annAdminDialog(){
+  if (!ann.admin || !cloud.user) return toast('Only Recall’s admin can send announcements');
+  let live = null; try { const { data } = await cloud.sb.from('announcements').select('id,body,from_name,created_at,expires_at').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(5); live = data || []; } catch { live = []; }
+  ann.liveList = live; const days = ls.get('md-ann-days', '3'), from = ls.get('md-ann-from', 'Jeremy');
+  const left = a => { const h = Math.round((new Date(a.expires_at) - Date.now()) / 3600e3); return h >= 48 ? `${Math.round(h / 24)} more days` : h >= 1 ? `${h} more ${h === 1 ? 'hour' : 'hours'}` : 'under an hour'; };
+  openDialog(`<div class="dialog anndlg" role="dialog" aria-modal="true" aria-labelledby="annh" style="max-width:520px"><header><h2 id="annh">Announcement</h2></header>
+    <div class="body">
+      <p class="anninfo">Everyone using Recall sees it at the top of the screen for a minute, once, the next time they open it within the time you pick. Anyone with it open sees it straight away.</p>
+      <div class="field"><label for="annb">Message</label><textarea class="in" id="annb" rows="3" maxlength="300" placeholder="e.g. Recall 1.31 is out: Memorise has a Drill tab. Mac and Windows: Recall › Check for Updates."></textarea><span class="hint" id="annc">0 / 300 · links work</span></div>
+      <div class="annrow"><div class="field"><label for="annf">From</label><input class="in" id="annf" maxlength="40" value="${esc(from)}"></div>
+        <div class="field"><span class="lbl">Show to people who open Recall in the next</span><div class="seg" role="group" aria-label="How long">${ANN_FOR.map(([k, l]) => `<button type="button" data-act="ann-days" data-v="${k}" aria-pressed="${days === k}">${l}</button>`).join('')}</div></div></div>
+      ${live.length ? `<div class="field"><span class="lbl">Showing now</span><ul class="annlive">${live.map(a => `<li><span><b>${esc(a.from_name)}</b> ${esc(a.body)}<small>${esc(left(a))}</small></span><button type="button" class="btn sm" data-act="ann-down" data-id="${esc(a.id)}">Take it down</button></li>`).join('')}</ul></div>` : ''}
+    </div>
+    <footer><button type="button" class="link" data-act="ann-preview">Preview</button><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="ann-send">Send to everyone</button></footer></div>`,
+    d => d.querySelector('#annb').focus());
+}
+async function annSend(btn){
+  const body = ($('#annb')?.value || '').trim().replace(/\s+\n/g, '\n'), from = ($('#annf')?.value || '').trim() || 'Jeremy', days = +ls.get('md-ann-days', '3');
+  if (!body) return $('#annb')?.focus();
+  if (btn.dataset.confirm !== '1'){ btn.dataset.confirm = '1'; btn.firstChild.textContent = 'Send it?'; setTimeout(() => { if (btn.isConnected){ btn.dataset.confirm = ''; btn.firstChild.textContent = 'Send to everyone'; } }, 4000); return; }
+  btn.disabled = true; ls.set('md-ann-from', from);
+  try {
+    const { data, error } = await cloud.sb.from('announcements').insert({ body, from_name: from, expires_at: new Date(Date.now() + days * DAY).toISOString(), created_by: cloud.user.id }).select('id,body,from_name,created_at,expires_at').single();
+    if (error) throw error;
+    closeDialog(); toast('Sent to everyone using Recall'); if (data && !annSeen().has(data.id)) annShow(data);
+  } catch (e){ btn.disabled = false; btn.dataset.confirm = ''; btn.firstChild.textContent = 'Send to everyone'; toast(/announcements|relation|schema cache/i.test(e?.message || '') ? 'Announcements need announcements.sql run in Supabase first' : /row-level|permission|violates/i.test(e?.message || '') ? 'Supabase says this account isn’t an admin' : 'Couldn’t send it: ' + (e?.message || e), 4500); }
+}
+async function annDown(btn){
+  const id = btn.dataset.id; if (btn.dataset.confirm !== '1'){ btn.dataset.confirm = '1'; btn.textContent = 'Take it down?'; return; }
+  btn.disabled = true;
+  try { const { error } = await cloud.sb.from('announcements').delete().eq('id', id); if (error) throw error; btn.closest('li')?.remove(); if (ann.cur?.id === id) annHide(); if (!$('.annlive li')) $('.annlive')?.closest('.field')?.remove(); toast('Taken down. Nobody else will see it'); }
+  catch (e){ btn.disabled = false; toast('Couldn’t take it down: ' + (e?.message || e), 4000); }
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('[data-act]'); if (!a) return; const act = a.dataset.act; if (!act.startsWith('ann-')) return;
+  e.preventDefault();
+  switch (act){
+    case 'ann-admin': return annAdminDialog();
+    case 'ann-days': ls.set('md-ann-days', a.dataset.v); a.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === a))); return;
+    case 'ann-preview': { const body = ($('#annb')?.value || '').trim(); if (!body) return $('#annb')?.focus(); return annShow({ id: 'preview-' + Date.now(), body, from_name: ($('#annf')?.value || '').trim() || 'Jeremy' }); }
+    case 'ann-send': return annSend(a);
+    case 'ann-down': return annDown(a);
+  }
+});
+document.addEventListener('input', e => { if (e.target.id === 'annb'){ const c = $('#annc'); if (c) c.textContent = `${e.target.value.length} / 300 · links work`; } });
+/* ===================== Memorise: edit in place, find (30 Nov 2026) =====================
+   Double-click a paragraph of the essay to edit it right there (Enter or clicking away saves, Esc cancels, Shift+Enter starts a
+   new paragraph). Formatting, flags and scores move with the words, like Edit text. ⌘F on a project finds words in the essay. */
+function mmLineOf(text, pi){
+  const lines = String(text || '').replace(/\r/g, '').split('\n'); let k = -1;
+  for (let i = 0; i < lines.length; i++) if (lines[i].trim() && ++k === pi) return { lines, i };
+  return null;
+}
+/* replace a project's text, keeping formatting, flags, sections and scores with the words that didn't change */
+function mmSetText(old, text, label){
+  const nOld = mmParse(old.text).P.length, nNew = mmParse(text).P.length, same = nOld === nNew, pm = same ? null : mmParaMap(old.text, text);
+  const p = { ...old, text, marks: mmMapMarks(old.text, text, old.marks), upd: Date.now() };
+  if (old.flags?.length) p.flags = mmMapMarks(old.text, text, old.flags);
+  if (!same){
+    p.secs = mmRemap(old.secs, pm);
+    p.hist = (old.hist || []).map(h => h.pa ? { ...h, pa: mmRemap(h.pa, pm) } : h);
+    if (Array.isArray(old.roles)){ const r = new Array(nNew).fill(null); pm.forEach((j, i) => { r[j] = old.roles[i]; }); p.roles = r.map((x, i) => x || (i ? 'join' : 'intro')); }
+  }
+  mmPut(p, label || 'edit text');
+}
+function mmEditStart(pi, w){
+  const p = mmCur(); if (!p || mm.run) return;
+  const { P } = mmParsed(p), pp = P[pi], at = mmLineOf(p.text, pi); if (!pp || !at) return;
+  const el = $(`#mmtext .mw[data-w="${pp.a}"]`)?.closest('.mmtx'); if (!el) return;
+  if (mm.edit) mmEditEnd(true);
+  $('#mmfmt')?.remove(); getSelection()?.removeAllRanges(); mm.selW = null;
+  const line = at.lines[at.i].trim();
+  mm.edit = { pid: p.id, pi, orig: line };
+  const box = document.createElement('div'); box.className = 'mmedw';
+  box.innerHTML = `<textarea class="mmedit" id="mmedit" rows="1" spellcheck="true" aria-label="Edit this paragraph"></textarea><span class="mmedh">Enter to save · Esc to cancel · Shift+Enter for a new paragraph</span>`;
+  el.replaceWith(box);
+  const ta = box.querySelector('textarea'); ta.value = line; mmEditFit(ta);
+  /* cursor just after the word you double-clicked */
+  let pos = line.length; if (w != null){ const re = /\S+/g; let m, k = 0, want = w - pp.a; while ((m = re.exec(line))){ if (k++ === want){ pos = m.index + m[0].length; break; } } }
+  ta.focus({ preventScroll: true }); ta.setSelectionRange(pos, pos);
+}
+function mmEditFit(ta){ ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
+function mmEditEnd(save){
+  const e = mm.edit; if (!e) return; mm.edit = null;
+  const ta = $('#mmedit'), val = ta ? ta.value.replace(/\r/g, '') : e.orig;
+  if (save && val.trim() !== e.orig){
+    const p = mmGet(e.pid), at = p && mmLineOf(p.text, e.pi);
+    if (p && at){
+      const parts = val.split('\n').map(s => s.trim()).filter(Boolean);
+      at.lines.splice(at.i, 1, ...parts);
+      const text = at.lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (text){ mmSetText(p, text, 'edit text'); if (!parts.length) toast('Paragraph removed · ⌘Z to undo'); }
+      else toast('A project needs some text');
+    }
+  }
+  if (view.name === 'memo') renderMemo();
+}
+document.addEventListener('dblclick', e => {
+  if (view.name !== 'memo' || mm.run || dialogOpen() || mm.tab !== 'projects') return;
+  const t = e.target.closest?.('#mmtext .mmtx'); if (!t || e.target.closest('.mmedw')) return;
+  const wEl = e.target.closest('.mw') || t.querySelector('.mw'), w = wEl ? +wEl.dataset.w : null, p = mmCur(); if (!p || w == null) return;
+  e.preventDefault(); mmEditStart(mmParsed(p).W[w].p, w);
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id !== 'mmedit') return;
+  if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); return mmEditEnd(false); }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); e.stopImmediatePropagation(); return mmEditEnd(true); }
+  e.stopImmediatePropagation();   // typing here never triggers app shortcuts
+}, true);
+document.addEventListener('input', e => { if (e.target.id === 'mmedit') mmEditFit(e.target); });
+document.addEventListener('focusout', e => { if (e.target.id === 'mmedit' && mm.edit) setTimeout(() => { if (mm.edit && document.activeElement?.id !== 'mmedit') mmEditEnd(true); }, 0); });
+/* the hint under the section chips mentions it */
+{ const o = mmChips; mmChips = function(...a){ return o.apply(this, a).replace(/(or drag over the text to practise just that|or select text to practise just that)<\/span>/, '$1 · double-click to edit</span>'); }; }
+
+/* ---------- find in the essay ---------- */
+const mf = { open: false, q: '', hits: [], i: 0, pid: null };
+function mfFind(){
+  const p = mmCur(); mf.hits = []; mf.pid = p?.id || null; if (!p) return;
+  const toks = mf.q.trim().split(/\s+/).map(mmNorm).filter(Boolean); if (!toks.length) return;
+  const { W } = mmParsed(p), S = []; W.forEach((w, i) => { if (w.core) S.push(i); });
+  const k = toks.length;
+  /* whole words first; if the last word has no whole-word match yet (you're still typing it), words starting with it; then anywhere in a word */
+  const run = mode => { const out = [];
+    for (let s = 0; s + k <= S.length; s++){
+      let ok = true;
+      for (let j = 0; j < k && ok; j++){ const c = W[S[s + j]].core, t = toks[j], last = j === k - 1; ok = !last ? (j === 0 && k > 1 ? c === t || c.endsWith(t) && mode > 0 : c === t) : mode === 0 ? c === t : mode === 1 ? c.startsWith(t) : c.includes(t); }
+      if (ok){ const h = []; for (let i = S[s]; i <= S[s + k - 1]; i++) h.push(i); out.push(h); }
+    }
+    return out; };
+  for (const mode of [0, 1, 2]){ mf.hits = run(mode); if (mf.hits.length) break; }
+}
+function mfPaint(scroll){
+  document.querySelectorAll('#mmtext .mwfind, #mmtext .mwfcur').forEach(x => x.classList.remove('mwfind', 'mwfcur'));
+  const n = $('#mfn'); if (n) n.textContent = !mf.q.trim() ? '' : mf.hits.length ? `${mf.i + 1} of ${mf.hits.length}` : 'No matches';
+  if (!mf.open) return;
+  mf.hits.forEach((h, k) => h.forEach(i => $(`#mmtext .mw[data-w="${i}"]`)?.classList.add(k === mf.i ? 'mwfcur' : 'mwfind')));
+  const cur = $('#mmtext .mwfcur');
+  if (cur && scroll){ const r = cur.getBoundingClientRect(), box = $('.mmmain'), br = box?.getBoundingClientRect(); const top = br && box.scrollHeight > box.clientHeight ? br.top : 60, bot = br && box.scrollHeight > box.clientHeight ? br.bottom : innerHeight; if (r.top < top + 60 || r.bottom > bot - 40) cur.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+}
+function mfPlace(){
+  const bar = $('#mmfind'), m = $('.mmmain') || $('#mmtext'); if (!bar || !m) return;
+  const r = m.getBoundingClientRect(), top = document.body.classList.contains('desktop') ? Math.max(8, r.top + 8) : Math.max(8, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0) + 8);
+  bar.style.top = top + 'px'; bar.style.right = Math.max(8, innerWidth - r.right + 16) + 'px';
+}
+function mfOpen(){
+  if (!mf.open){
+    mf.open = true; const bar = document.createElement('div'); bar.id = 'mmfind'; bar.setAttribute('role', 'search');
+    bar.innerHTML = `<input class="in" id="mfq" type="search" placeholder="Find in this essay" autocomplete="off" spellcheck="false" aria-label="Find in this essay"><span class="mfn num" id="mfn" aria-live="polite"></span><button type="button" class="abi" data-mf="prev" aria-label="Previous match" title="Previous (⇧↵)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="abi" data-mf="next" aria-label="Next match" title="Next (↵)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="abi" data-mf="x" aria-label="Close" title="Close (Esc)">${I.x}</button>`;
+    document.body.appendChild(bar); $('#mfq').value = mf.q;
+  }
+  mfPlace(); const q = $('#mfq'); q.focus(); q.select(); mfFind(); mf.i = Math.min(mf.i, Math.max(0, mf.hits.length - 1)); mfPaint(true);
+}
+function mfClose(){ mf.open = false; $('#mmfind')?.remove(); mfPaint(false); }
+function mfStep(d){ if (!mf.hits.length) return; mf.i = (mf.i + d + mf.hits.length) % mf.hits.length; mfPaint(true); }
+const mfHere = () => view.name === 'memo' && !mm.run && !drl.run && (mm.tab || 'projects') === 'projects' && !!mmCur() && !dialogOpen() && !(mmPhone() && mm.screen !== 'project');
+addEventListener('keydown', e => {
+  const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if (mod && !e.altKey && k === 'f' && !e.shiftKey && mfHere()){ e.preventDefault(); e.stopImmediatePropagation(); return mfOpen(); }
+  if (mf.open && mod && k === 'g'){ e.preventDefault(); e.stopImmediatePropagation(); return mfStep(e.shiftKey ? -1 : 1); }
+  if (e.target.id === 'mfq'){
+    if (e.key === 'Enter'){ e.preventDefault(); e.stopImmediatePropagation(); return mfStep(e.shiftKey ? -1 : 1); }
+    if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); return mfClose(); }
+    if (!mod) e.stopImmediatePropagation();
+  } else if (mf.open && e.key === 'Escape' && !dialogOpen() && !$('#mmfmt') && !mm.edit){ e.preventDefault(); e.stopImmediatePropagation(); mfClose(); }
+}, true);
+document.addEventListener('input', e => { if (e.target.id !== 'mfq') return; mf.q = e.target.value; mf.i = 0; mfFind(); mfPaint(true); });
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-mf]'); if (!b) return; e.preventDefault(); const v = b.dataset.mf; if (v === 'x') return mfClose(); mfStep(v === 'next' ? 1 : -1); $('#mfq')?.focus(); });
+addEventListener('resize', () => mf.open && mfPlace());
+/* keep the matches lit after the page redraws, and close the bar when you leave the essay */
+{ const o = renderMemo; renderMemo = function(...a){
+  if (mm.edit && $('#mmedit') && view.name === 'memo') return;   // don't throw away a paragraph you're typing in
+  const r = o.apply(this, a);
+  if (mf.open){ if (!mfHere()) mfClose(); else { if (mf.pid !== mmCur()?.id){ mfFind(); mf.i = 0; } else mfFind(); mf.i = Math.min(mf.i, Math.max(0, mf.hits.length - 1)); mfPlace(); mfPaint(false); } }
+  return r;
+}; }
+{ const o = mmRenderHook; mmRenderHook = function(...a){ const r = o.apply(this, a); if (mf.open && view.name !== 'memo') mfClose(); if (mm.edit && view.name !== 'memo') mm.edit = null; return r; }; }
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
 render();
