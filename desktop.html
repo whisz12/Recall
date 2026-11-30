@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261128215503 min-shell:1.27.0 -->
+<!-- recall-build:20261130172443 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -4781,6 +4781,65 @@ html.win body.desktop .builder > .bhead{padding-right:152px !important}
 /* group: owner's member menu */
 .grppl li .grmact{display:flex;gap:4px;align-items:center}
 .grppl li .grmem{min-width:30px;padding:0 6px;font-size:16px;line-height:1}
+/* ---- Weakness drill (30 Nov 2026) ---- */
+.mw.mwf,.mwg.mwf{box-shadow:inset 0 -2px 0 color-mix(in srgb, var(--accent) 85%, transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.drlflag{color:var(--fg)}
+.mmp .mmtabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.drlpanel{align-self:flex-start;margin-top:2px;font-size:13px}
+.mmpanel .drlpanel,.mmsheet .drlpanel{display:block;margin:10px auto 0}
+.drlmissh{display:flex;align-items:baseline;gap:12px;margin:0}
+.drlmissh .link{font-size:12px}
+.drldone{font-size:12px;color:var(--fg-2)}
+.drlw{max-width:760px}
+.drltop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.drlsum{display:flex;align-items:baseline;gap:8px}
+.drlsum b{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.01em}
+.drlsum span{font-size:14px;color:var(--fg-2)}
+.drlopt{display:flex;align-items:baseline;gap:12px}
+.drlopt>.mmgl{flex:none;width:40px}
+.drlopt .mmchip .num{color:var(--fg-3)}
+.drlnote{margin:0;font-size:12px;color:var(--fg-3)}
+.drlrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:4px 8px 4px 0;border-top:1px solid var(--border)}
+.drlrow:first-child{border-top:0}
+.drlrow:hover{background:var(--hover)}
+.drlrt{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 0 10px 16px;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer}
+.drlph{font:400 15px/1.45 var(--serif);color:var(--fg);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.drlmeta{font-size:12px;color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drlacc{font-size:12px;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.drlx{width:28px;height:28px;color:var(--fg-3)}
+.drlx:hover{color:var(--fg)}
+.drlx svg{width:14px;height:14px}
+body.desktop .mmrtop [data-act="drl-exit"]{display:none}
+.drlbody{display:flex;flex-direction:column;gap:14px;padding-top:4vh}
+.drlask{margin:0;font:500 15px var(--ui);color:var(--fg-2)}
+.drlctx{margin:0;font:400 20px/1.85 var(--serif);color:var(--fg)}
+.drlsrc{margin:0;font-size:12px;color:var(--fg-3)}
+.drlgap{border-radius:3px}
+.drlblank{display:inline-block;height:1.15em;vertical-align:-.2em;border-bottom:2px solid var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)}
+.drlfill{padding:1px 4px;background:color-mix(in srgb, var(--accent) 16%, transparent)}
+.drlhint{padding:1px 4px;background:color-mix(in srgb, var(--accent) 10%, transparent)}
+.drlhint i{font-style:normal;color:transparent;border-bottom:1px solid color-mix(in srgb, var(--fg-3) 55%, transparent)}
+.drlfoot{flex-direction:column;align-items:stretch}
+.drlin{min-height:64px}
+.drlin[readonly]{color:var(--fg-2)}
+.drlfb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drlverd{font-size:14px;color:var(--fg-2)}
+.drlverd b{font-weight:600;color:var(--fg)}
+.drlverd.bad b{color:var(--again)}
+.drlopts{display:flex;flex-direction:column;gap:6px}
+.mmopt.drlok{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.drlopts .mmopt[aria-disabled="true"]{cursor:default}
+.drlopts .mmopt[aria-disabled="true"]:not(.drlok):not(.bad){opacity:.55}
+@media (max-width:700px){
+  .drltop .drlgo{width:100%;min-height:44px}
+  .drlopt{flex-direction:column;align-items:stretch;gap:6px;min-width:0}
+  .drlopt .mmchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .drlopt .mmchip{flex:none;height:36px;font-size:13px}
+  .drlx{width:44px;height:44px}
+  .drlctx{font-size:18px;line-height:1.75}
+  .drlbody{padding-top:8px}
+}
+@media (pointer:coarse){ .drlx{width:44px;height:44px} }
 </style>
 
 <header class="toolbar"><button class="sidetoggle" data-act="toggle-sidebar" aria-label="Hide sidebar" title="Hide sidebar (⌘S)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg></button><div class="tin">
@@ -15955,7 +16014,7 @@ function mmRender0(){
 function mmTopbar(){
   return `<div class="mmtop"><h1>Memorise</h1><span class="grow"></span>${mmTabs()}<button class="btn" data-act="mm-new">New project</button></div>`;
 }
-const mmTabs = () => `<div class="seg mmtabs" role="group" aria-label="Memorise">${[['projects', 'Projects'], ['banks', 'Banks'], ['guide', 'Rubric guide']].map(([k, n]) => `<button aria-pressed="${(mm.tab || 'projects') === k}" data-act="mm-tab" data-v="${k}">${n}</button>`).join('')}</div>`;
+const mmTabs = () => `<div class="seg mmtabs" role="group" aria-label="Memorise">${[['projects', 'Projects'], ['banks', 'Banks'], ['drill', 'Drill'], ['guide', 'Rubric guide']].map(([k, n]) => `<button aria-pressed="${(mm.tab || 'projects') === k}" data-act="mm-tab" data-v="${k}">${n}</button>`).join('')}</div>`;
 function mmSubCol(p){ return p.sid && S.nodes[p.sid] ? scol(p.sid) : 'var(--fg-3)'; }
 function mmSubName(p){ return (p.sid && S.nodes[p.sid]?.name) || p.sub || ''; }
 function mmNavHtml(ps, p){
@@ -16863,6 +16922,363 @@ function fAutoOn(subj){
   } catch {}
   return r;
 }; }
+/* ===================== Weakness drill (30 Nov 2026) =====================
+   Flag the parts of a project you keep forgetting (select words → Flag, or "Flag these" on a result). Flags are word ranges
+   kept on the project (p.flags = [{ id, a, b, at, r: last scores 0–100, d: last drilled }]), so they sync and undo with it.
+   Memorise › Drill asks about each flagged part with its neighbours as the clue: what comes next, what came before, what fits
+   the gap (typed), or which phrase fits (4 choices). Weakest first, 20 a round; a miss comes back once more before the end. */
+const DRL_TYPES = [['next', 'What comes next'], ['prev', 'What came before'], ['gap', 'Fill the gap'], ['pick', 'Pick the phrase']];
+const DRL_ASK = { next: 'What comes next?', prev: 'What came before this?', gap: 'What fits in the gap?', pick: 'Which phrase fits here?' };
+const DRL_MAX = 80, DRL_ROUND = 20;
+const drl = { run: null, pid: ls.get('drl-pid', 'all'), types: (() => { const t = ls.get('drl-types', null); return Array.isArray(t) && t.length ? t.filter(k => DRL_TYPES.some(x => x[0] === k)) : DRL_TYPES.map(x => x[0]); })(), cf: null };
+if (!drl.types.length) drl.types = DRL_TYPES.map(x => x[0]);
+
+/* ---------- flags on a project ---------- */
+function drlFlags(p){ const n = mmParsed(p).W.length; return (p?.flags || []).filter(f => f && f.id && f.a >= 0 && f.b >= f.a && f.b < n); }
+function drlMap(p){ const F = new Array(mmParsed(p).W.length).fill(null); drlFlags(p).forEach(f => { for (let i = f.a; i <= f.b; i++) F[i] = f.id; }); return F; }
+const drlText = (W, a, b) => W.slice(a, b + 1).map(w => w.t).join(' ');
+const drlLast = f => f.r?.length ? f.r.at(-1) : null;
+/* trim punctuation-only words off the ends of a range */
+function drlTrim(p, s){ const { W } = mmParsed(p); let a = s.a, b = s.b; while (a <= b && !mmScore(W[a])) a++; while (b >= a && !mmScore(W[b])) b--; return a <= b ? { a, b } : null; }
+function drlCovered(p, s){ const F = drlMap(p), { W } = mmParsed(p); let any = false; for (let i = s.a; i <= s.b; i++){ if (!mmScore(W[i])) continue; any = true; if (!F[i]) return false; } return any; }
+/* add ranges, joining any that overlap or touch an existing flag */
+function drlAdd(p, ranges){
+  let flags = drlFlags(p).map(f => ({ ...f }));
+  for (const r of ranges){
+    const hit = flags.filter(f => f.b >= r.a - 1 && f.a <= r.b + 1), a = Math.min(r.a, ...hit.map(f => f.a)), b = Math.max(r.b, ...hit.map(f => f.b));
+    if (hit.length === 1 && hit[0].a === a && hit[0].b === b) continue;
+    flags = flags.filter(f => !hit.includes(f)); flags.push({ id: uid('fl'), a, b, at: Date.now(), r: [] });
+  }
+  return flags.sort((x, y) => x.a - y.a);
+}
+function drlFlagSel(){
+  const p = mmCur(), s = mm.selW; if (!p || !s) return;
+  if (drlCovered(p, s)){ mmPut({ ...p, flags: drlFlags(p).filter(f => f.b < s.a || f.a > s.b) }, 'unflag'); toast('Unflagged · ⌘Z to undo'); }
+  else {
+    const t = drlTrim(p, s); if (!t) return;
+    if (t.b - t.a + 1 > DRL_MAX) return toast(`Flag up to ${DRL_MAX} words at a time`, 3000);
+    mmPut({ ...p, flags: drlAdd(p, [t]) }, 'flag'); toast('Flagged · drill it in the Drill tab', 2600);
+  }
+  mm.selW = null; getSelection()?.removeAllRanges(); $('#mmfmt')?.remove(); renderMemo();
+}
+/* every flagged part, weakest first: never drilled, then lowest last score, then longest since drilled */
+function drlItems(pid){
+  const out = [];
+  for (const p of mmAll()) if (pid === 'all' || pid === p.id) for (const f of drlFlags(p)) out.push({ p, f });
+  const key = x => { const l = drlLast(x.f); return l == null ? -1 : l; };
+  return out.sort((x, y) => key(x) - key(y) || (x.f.d || 0) - (y.f.d || 0));
+}
+function drlSecLabel(p, i){ const so = mmSecOf(p), SC = mmSections(p), w = mmParsed(p).W[i]; return SC[so[w?.p]]?.label || ''; }
+
+/* ---------- questions ---------- */
+const DRL_END = /[.!?…:;]["”’')\]]*$/;
+/* the words either side of a flag, cut at a sentence edge when there is one */
+function drlCtx(W, a, b){
+  const MAX = 12, MIN = 4;
+  let s = Math.max(0, a - MAX); for (let i = s; i <= a - MIN; i++){ if (i === 0 || DRL_END.test(W[i - 1].t)){ s = i; break; } }
+  let e = Math.min(W.length - 1, b + MAX); for (let j = e; j >= b + MIN; j--){ if (j === W.length - 1 || DRL_END.test(W[j].t)){ e = j; break; } }
+  return { pre: [s, a - 1], post: [b + 1, e], preCut: s > 0 && !DRL_END.test(W[s - 1].t), postCut: e < W.length - 1 && !DRL_END.test(W[e].t) };
+}
+const drlClean = t => t.replace(/^["“‘(]+|["”’),.;:!?…]+$/g, '');
+function drlOptions(p, f){
+  const { W } = mmParsed(p), n = f.b - f.a + 1, right = drlClean(drlText(W, f.a, f.b)), seen = new Set([mmNorm(right.replace(/\s+/g, ''))]), out = [];
+  const add = t => { t = drlClean(t); const k = mmNorm(t.replace(/\s+/g, '')); if (!k || seen.has(k)) return; seen.add(k); out.push(t); };
+  const rnd = Math.random;
+  /* other flagged parts of a similar length first: they're the ones you mix up */
+  mmShuffle(drlItems('all').filter(x => x.f.id !== f.id && Math.abs((x.f.b - x.f.a + 1) - n) <= Math.max(2, n / 2)), rnd).slice(0, 6).forEach(x => out.length < 3 && add(drlText(mmParsed(x.p).W, x.f.a, x.f.b)));
+  /* then stretches of the same length from the same text, away from the answer */
+  for (let tries = 0; out.length < 3 && tries < 60; tries++){
+    const st = Math.floor(rnd() * Math.max(1, W.length - n + 1)); if (st + n - 1 >= W.length) continue;
+    if (st + n - 1 >= f.a - 1 && st <= f.b + 1) continue;
+    if (!mmScore(W[st]) || !mmScore(W[st + n - 1])) continue;
+    add(drlText(W, st, st + n - 1));
+  }
+  if (out.length < 3) return null;
+  return mmShuffle([{ t: right, ok: true }, ...out.slice(0, 3).map(t => ({ t, ok: false }))], rnd);
+}
+function drlBuild(item, avoid){
+  const p = mmGet(item.pid); if (!p) return null;
+  const f = drlFlags(p).find(x => x.id === item.fid); if (!f) return null;
+  const { W } = mmParsed(p), hasB = f.a > 0, hasA = f.b < W.length - 1;
+  const fits = t => t === 'next' ? hasB : t === 'prev' ? hasA : t === 'gap' ? hasB && hasA : true;
+  let ok = drl.types.filter(fits); if (!ok.length) ok = DRL_TYPES.map(x => x[0]).filter(fits);
+  let pool = ok.filter(t => t !== avoid); if (!pool.length) pool = ok;
+  let type = pool[Math.floor(Math.random() * pool.length)], opts = null;
+  if (type === 'pick'){ opts = drlOptions(p, f); if (!opts){ const alt = ok.filter(t => t !== 'pick'); type = alt.length ? alt[Math.floor(Math.random() * alt.length)] : (hasB ? 'next' : 'prev'); } }
+  return { pid: p.id, fid: f.id, type, a: f.a, b: f.b, ctx: drlCtx(W, f.a, f.b), opts, typed: '', hint: false, done: false, score: null, item };
+}
+/* typed answers: words matched in order (one-letter slips forgiven on long words), extra words count against */
+function drlGrade(p, a, b, typed){
+  const T = mmParsed(p).W.slice(a, b + 1).map((w, k) => ({ w, k })).filter(x => mmScore(x.w)), U = String(typed || '').split(/\s+/).map(mmNorm).filter(Boolean);
+  const m = T.length, n = U.length, D = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) D[i][j] = mmSame(U[j - 1], T[i - 1].w.core) ? D[i - 1][j - 1] + 1 : Math.max(D[i - 1][j], D[i][j - 1]);
+  const hit = new Set(); for (let i = m, j = n; i > 0 && j > 0;){ if (mmSame(U[j - 1], T[i - 1].w.core) && D[i][j] === D[i - 1][j - 1] + 1){ hit.add(T[i - 1].k); i--; j--; } else if (D[i - 1][j] >= D[i][j - 1]) i--; else j--; }
+  return { hit, got: D[m][n], of: m, score: m ? D[m][n] / Math.max(m, n) : 1, empty: !n };
+}
+
+/* ---------- a drill ---------- */
+function drlStart(only){
+  const items = (only || drlItems(drl.pid).slice(0, DRL_ROUND).map(x => ({ pid: x.p.id, fid: x.f.id }))).map(x => ({ pid: x.pid, fid: x.fid, re: false }));
+  if (!items.length) return toast('Nothing flagged there');
+  mm.run = null; mm.sheet = false; $('#mmfmt')?.remove(); getSelection()?.removeAllRanges();
+  const R = drl.run = { queue: items, i: 0, first: {}, last: {}, t0: Date.now(), n: items.length, q: null };
+  if (!drlAdvance(R, true)) return;
+  try { fAutoOn(mmSubName(mmGet(items[0].pid))); } catch {}
+  render(); window.scrollTo(0, 0); drlFocus();
+}
+/* build the question at R.i, skipping parts that were unflagged or deleted meanwhile; false if the drill ended */
+function drlAdvance(R, first){
+  if (!first) R.i++;
+  while (R.i < R.queue.length){ const it = R.queue[R.i], q = drlBuild(it, R.last[it.fid]); if (q){ R.q = q; R.last[it.fid] = q.type; return true; } R.i++; }
+  drlFinish(); return false;
+}
+function drlRecord(R, q){
+  if (!q.item.re && !(q.fid in R.first)) R.first[q.fid] = { pid: q.pid, s: q.score };
+  if (q.score < 1 && !q.item.re && !q.re){ q.re = { pid: q.pid, fid: q.fid, re: true }; R.queue.splice(Math.min(R.queue.length, R.i + 4), 0, q.re); }
+}
+function drlCheck(){
+  const R = drl.run, q = R?.q; if (!q || q.done || q.type === 'pick') return;
+  const el = $('#drlin'); q.typed = el ? el.value : q.typed;
+  const g = drlGrade(mmGet(q.pid), q.a, q.b, q.typed);
+  q.done = true; q.g = g; q.score = g.empty ? 0 : q.hint ? Math.min(.5, g.score) : g.score;
+  drlRecord(R, q); drlPaint();
+}
+function drlPick(i){
+  const R = drl.run, q = R?.q; if (!q || q.done || q.type !== 'pick' || !q.opts?.[i]) return;
+  q.done = true; q.sel = i; q.score = q.opts[i].ok ? 1 : 0; drlRecord(R, q); drlPaint();
+}
+function drlRight(){
+  const R = drl.run, q = R?.q; if (!q || !q.done) return;
+  q.score = 1; if (!q.item.re) R.first[q.fid] = { pid: q.pid, s: 1 };
+  if (q.re){ const k = R.queue.indexOf(q.re); if (k > R.i) R.queue.splice(k, 1); q.re = null; }
+  drlNext();
+}
+function drlNext(){ const R = drl.run; if (!R || R.done) return; if (drlAdvance(R)){ render(); window.scrollTo(0, 0); drlFocus(); } }
+function drlSave(R){
+  if (R.saved) return; R.saved = true;
+  const by = {}; for (const [fid, x] of Object.entries(R.first)) (by[x.pid] = by[x.pid] || {})[fid] = x.s;
+  for (const [pid, sc] of Object.entries(by)){
+    const p = mmGet(pid); if (!p) continue;
+    mmPut({ ...p, flags: (p.flags || []).map(f => f && f.id in sc ? { ...f, r: [...(f.r || []), Math.round(sc[f.id] * 100)].slice(-6), d: Date.now() } : f), used: Date.now() }, 'drill', true);
+  }
+}
+function drlFinish(){ const R = drl.run; if (!R || R.done) return; R.done = true; R.ms = Date.now() - R.t0; drlSave(R); render(); }
+function drlExit(){ const R = drl.run; if (R) drlSave(R); drl.run = null; document.body.classList.remove('mmrun'); render(); }
+function drlFocus(){ const el = $('#drlin'); if (el && document.activeElement !== el){ el.focus({ preventScroll: true }); el.setSelectionRange(el.value.length, el.value.length); } }
+
+/* ---------- drawing ---------- */
+function drlWords(W, a, b){
+  let h = ''; for (let i = a; i <= b; i++){ if (i > a) h += W[i].p !== W[i - 1].p ? '<br>' : ' '; h += esc(W[i].t); } return h;
+}
+function drlGapHtml(q, W){
+  const n = q.b - q.a + 1;
+  if (q.type === 'pick' && q.done){ return `<span class="drlgap drlfill">${esc(drlClean(drlText(W, q.a, q.b)))}</span>`; }
+  if (q.done){
+    let h = ''; for (let i = q.a; i <= q.b; i++){ const miss = mmScore(W[i]) && !q.g?.hit.has(i - q.a); h += (i > q.a ? ' ' : '') + `<span class="${miss ? 'mrx' : ''}">${esc(W[i].t)}</span>`; }
+    return `<span class="drlgap drlfill">${h}</span>`;
+  }
+  if (q.hint){ let h = ''; for (let i = q.a; i <= q.b; i++) h += (i > q.a ? ' ' : '') + mmHintH(W[i]); return `<span class="drlgap drlhint">${h}</span>`; }
+  return `<span class="drlgap drlblank" style="width:${Math.min(26, 3 + n * 4)}ch" aria-label="${n} missing ${n === 1 ? 'word' : 'words'}"></span>`;
+}
+function drlBody(q){
+  const p = mmGet(q.pid), { W } = mmParsed(p), c = q.ctx, n = q.b - q.a + 1;
+  const showPre = q.type !== 'prev' && c.pre[1] >= c.pre[0], showPost = q.type !== 'next' && c.post[1] >= c.post[0];
+  const pre = showPre ? `${c.preCut ? '…' : ''}${drlWords(W, c.pre[0], c.pre[1])}${W[c.pre[1]].p !== W[q.a].p ? '<br>' : ' '}` : '';
+  const post = showPost ? `${W[c.post[0]].p !== W[q.b].p ? '<br>' : ' '}${drlWords(W, c.post[0], c.post[1])}${c.postCut ? '…' : ''}` : '';
+  const sec = drlSecLabel(p, q.a);
+  return `<p class="drlask">${DRL_ASK[q.type]}</p><p class="drlctx">${pre}${drlGapHtml(q, W)}${post}</p><p class="drlsrc">${esc(p.t || 'Untitled')}${sec ? ' › ' + esc(sec) : ''} · ${n} ${n === 1 ? 'word' : 'words'}</p>`;
+}
+function drlVerdict(q){
+  const ok = q.score >= 1, bad = !ok;
+  const what = ok ? 'Right' : q.type === 'pick' ? 'Not that one' : q.g?.empty ? 'Here it is' : 'Not quite';
+  const more = q.type !== 'pick' && !ok && !q.g?.empty ? ` · ${q.g.got} of ${q.g.of} words${q.hint ? ', with a hint' : ''}` : ok && q.hint ? ' · with a hint, so half marks' : '';
+  return `<span class="drlverd${bad ? ' bad' : ''}"><b>${what}</b>${more}</span><span class="grow"></span>${bad && q.type !== 'pick' && !q.g?.empty ? `<button class="btn" data-act="drl-right">I was right</button>` : ''}<button class="btn primary" data-act="drl-next">Next<kbd>↵</kbd></button>`;
+}
+function drlFoot(q){
+  if (q.type === 'pick') return `<div class="drlopts">${q.opts.map((o, i) => `<button class="mmopt${q.done && o.ok ? ' drlok' : ''}${q.done && q.sel === i && !o.ok ? ' bad' : ''}" data-act="drl-pick" data-i="${i}" ${q.done ? 'aria-disabled="true"' : ''}><kbd>${i + 1}</kbd>${esc(o.t)}</button>`).join('')}</div>${q.done ? `<div class="drlfb" id="drlfb">${drlVerdict(q)}</div>` : ''}`;
+  const n = q.b - q.a + 1;
+  return `<textarea class="in mmta drlin" id="drlin" rows="${n > 14 ? 3 : 2}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="${q.done ? 'next' : 'done'}" placeholder="Type the missing ${n === 1 ? 'word' : n + ' words'}" aria-label="The missing words"${q.done ? ' readonly' : ''}>${esc(q.typed)}</textarea>
+    <div class="drlfb" id="drlfb">${q.done ? drlVerdict(q) : `<button class="btn" data-act="drl-hint"${q.hint ? ' disabled' : ''}>Hint</button><span class="grow"></span><button class="btn primary" data-act="drl-check" id="drlchk">${q.typed.trim() ? 'Check' : 'Show answer'}<kbd>↵</kbd></button>`}</div>`;
+}
+const drlAccNow = R => { const v = Object.values(R.first); return v.length ? Math.round(v.reduce((s, x) => s + x.s, 0) / v.length * 100) : null; };
+function drlRenderRun(root){
+  const R = drl.run; if (R.done) return drlRenderResult(root, R);
+  const q = R.q, acc = drlAccNow(R);
+  root.innerHTML = `<div class="mmrun drlrun mode-drill">
+    <div class="mmrtop"><button class="abi" data-act="drl-exit" aria-label="Stop drilling" title="Stop (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><span class="mmrtt">Weakness drill</span><span class="grow"></span><span class="mmracc num" id="drlacc">${acc == null ? 'Accuracy –' : `Accuracy ${acc}%`}</span><span class="mmrprog num">${R.i + 1} of ${R.queue.length}</span></div>
+    <div class="mmrbar"><i style="width:${Math.min(100, R.i / R.queue.length * 100)}%"></i></div>
+    <div class="mmrbody drlbody" id="drlq">${drlBody(q)}</div>
+    <div class="mmrfoot drlfoot" id="drlfoot">${drlFoot(q)}</div></div>`;
+}
+/* after checking: redraw the passage and the buttons, keep the typing box (and the iPad keyboard) where it is */
+function drlPaint(){
+  const R = drl.run, q = R?.q; if (!q || view.name !== 'memo') return;
+  const b = $('#drlq'); if (!b) return render();
+  b.innerHTML = drlBody(q);
+  if (q.type === 'pick') $('#drlfoot').innerHTML = drlFoot(q);
+  else { const fb = $('#drlfb'); if (fb) fb.innerHTML = q.done ? drlVerdict(q) : $('#drlfb').innerHTML; const t = $('#drlin'); if (t && q.done){ t.readOnly = true; t.setAttribute('enterkeyhint', 'next'); } }
+  const acc = drlAccNow(R), ae = $('#drlacc'); if (ae) ae.textContent = acc == null ? 'Accuracy –' : `Accuracy ${acc}%`;
+  const pg = $('.drlrun .mmrprog'); if (pg) pg.textContent = `${R.i + 1} of ${R.queue.length}`;
+  try { renderAppbar(); } catch {}
+  drlFocus();
+}
+function drlRenderResult(root, R){
+  const firsts = Object.entries(R.first), n = firsts.length, right = firsts.filter(([, x]) => x.s >= 1).length, acc = drlAccNow(R);
+  const shaky = firsts.filter(([, x]) => x.s < 1).map(([fid, x]) => { const p = mmGet(x.pid), f = p && drlFlags(p).find(y => y.id === fid); return f ? { pid: x.pid, fid, t: drlClean(drlText(mmParsed(p).W, f.a, f.b)) } : null; }).filter(Boolean);
+  R.shaky = shaky.map(x => ({ pid: x.pid, fid: x.fid }));
+  const mins = Math.floor(R.ms / 60000), secs = Math.round(R.ms / 1000) % 60;
+  root.innerHTML = `<div class="mmres">
+    <div class="mmresh">${acc == null ? '<b class="num">Done</b>' : `<b class="num">${acc}%</b><span>first try</span>`}</div>
+    <p class="mmresm">Weakness drill · ${n} flagged ${n === 1 ? 'part' : 'parts'} · ${right} right first time · ${mins}:${String(secs).padStart(2, '0')}</p>
+    ${shaky.length ? `<div class="mmmiss"><span class="mmgl">Still shaky</span><div>${shaky.slice(0, 20).map(x => `<span>${esc(x.t.length > 90 ? x.t.slice(0, 88) + '…' : x.t)}</span>`).join('')}${shaky.length > 20 ? `<em>and ${shaky.length - 20} more</em>` : ''}</div></div>` : ''}
+    <div class="mmresb"><button class="btn" data-act="drl-home">Back to Drill</button>${shaky.length ? `<button class="btn primary" data-act="drl-again" data-v="miss">Drill ${shaky.length === 1 ? 'that one' : 'those ' + shaky.length} again</button><button class="btn" data-act="drl-again">Drill again</button>` : `<button class="btn primary" data-act="drl-again">Drill again</button>`}</div></div>`;
+}
+function drlRenderPage(root, phone){
+  const head = document.body.classList.contains('desktop') ? '' : `<div class="mmp mmpg"><div class="mmtop"><h1>Memorise</h1><span class="grow"></span>${phone ? '' : mmTabs()}</div>${phone ? mmTabs() : ''}</div>`;
+  const ps = mmAll().filter(p => drlFlags(p).length);
+  if (!ps.length){
+    root.innerHTML = `${head}<div class="mmempty drlempty"><h2>Drill the parts you keep forgetting</h2><p>In a project, select the words you keep getting wrong and press Flag, or press Flag these after a practice. Each flagged part comes back here as a question, with the words around it as the clue: what comes next, what came before, or what fits the gap.</p></div>`;
+    return;
+  }
+  if (drl.pid !== 'all' && !ps.some(p => p.id === drl.pid)) drl.pid = 'all';
+  const items = drlItems(drl.pid), nP = new Set(items.map(x => x.p.id)).size, take = Math.min(DRL_ROUND, items.length);
+  const from = ps.length > 1 ? `<div class="drlopt"><span class="mmgl">From</span><div class="mmchips"><button class="mmchip" data-act="drl-from" data-v="all" aria-pressed="${drl.pid === 'all'}">All projects</button>${ps.map(p => `<button class="mmchip" data-act="drl-from" data-v="${esc(p.id)}" aria-pressed="${drl.pid === p.id}">${esc(p.t || 'Untitled')} <span class="num">${drlFlags(p).length}</span></button>`).join('')}</div></div>` : '';
+  const types = `<div class="drlopt"><span class="mmgl">Ask</span><div class="mmchips">${DRL_TYPES.map(([k, n]) => `<button class="mmchip" data-act="drl-type" data-v="${k}" aria-pressed="${drl.types.includes(k)}">${n}</button>`).join('')}</div></div>`;
+  const rows = items.map(({ p, f }) => {
+    const W = mmParsed(p).W, l = drlLast(f), sec = drlSecLabel(p, f.a), n = f.b - f.a + 1;
+    return `<div class="drlrow"><button class="drlrt" data-act="drl-open" data-pid="${esc(p.id)}" data-id="${esc(f.id)}" title="Show it in the project"><span class="drlph">${esc(drlText(W, f.a, f.b))}</span><span class="drlmeta">${esc([drl.pid === 'all' && nP > 1 ? p.t || 'Untitled' : '', sec, n + (n === 1 ? ' word' : ' words')].filter(Boolean).join(' · '))}</span></button><span class="drlacc num">${l == null ? 'New' : l + '%'}</span><button class="abi drlx" data-act="drl-unflag" data-pid="${esc(p.id)}" data-id="${esc(f.id)}" aria-label="Unflag" title="Unflag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>`;
+  }).join('');
+  root.innerHTML = `${head}<div class="mbw drlw">
+    <div class="drltop"><div class="drlsum"><b class="num">${items.length}</b><span>flagged ${items.length === 1 ? 'part' : 'parts'}${nP > 1 ? ` in ${nP} projects` : ''}</span></div><span class="grow"></span><button class="btn primary drlgo" data-act="drl-start">Start drill</button></div>
+    ${from}${types}
+    <p class="drlnote">${items.length > DRL_ROUND ? `Each drill asks the ${DRL_ROUND} weakest first.` : 'Weakest first.'} Anything you miss comes back once more before the end.</p>
+    <div class="mblist drllist">${rows}</div></div>`;
+}
+
+/* ---------- hooks into Memorise ---------- */
+{ const o = mmRender0; mmRender0 = function(...a){
+  if (!mm.run && (drl.run || mm.tab === 'drill')){
+    const root = $('#root'), phone = mmPhone(); mm.wasPhone = phone; mm.wk = mmWidthKey();
+    document.body.classList.toggle('mmrun', !!drl.run && !drl.run.done); root.classList.remove('mmfull');
+    return drl.run ? drlRenderRun(root) : drlRenderPage(root, phone);
+  }
+  return o.apply(this, a);
+}; }
+{ const o = mmRenderHook; mmRenderHook = function(...a){ const r = o.apply(this, a); if (view.name === 'memo' && drl.run && !drl.run.done && !mm.run) document.body.classList.add('mmrun'); return r; }; }
+{ const o = mmAppbar; mmAppbar = function(...a){
+  const R = drl.run;
+  if (R && !mm.run){
+    if (R.done) return { title: `<b>Memorise</b><span class="abmeta">Drill results</span>`, act: '' };
+    return { title: `<b>Weakness drill</b><span class="abmeta">${R.i + 1} of ${R.queue.length}</span>`, act: `<button class="btn" data-act="drl-exit">Stop<kbd>Esc</kbd></button>` };
+  }
+  return o.apply(this, a);
+}; }
+{ const o = mmCanBack; mmCanBack = function(...a){ return (view.name === 'memo' && !!drl.run && !mm.run) || o.apply(this, a); }; }
+{ const o = mmBack; mmBack = function(...a){
+  if (view.name === 'memo' && drl.run && !mm.run){ if (drl.run.done){ drl.run = null; render(); } else drlExit(); return true; }
+  return o.apply(this, a);
+}; }
+/* flagged words get a line under them in the reader */
+{ const o = mmReaderHtml; mmReaderHtml = function(p, ...a){ drl.cf = p ? drlMap(p) : null; try { return o.call(this, p, ...a); } finally { drl.cf = null; } }; }
+mmParaHtml = function(W, pp, M){
+  const F = drl.cf; let words = '';
+  for (let i = pp.a; i <= pp.b; i++){
+    const s = mmWStyle(M, i), g = i < pp.b ? mmGapStyle(M, i) : '', inR = mm.range && i >= mm.range.a && i <= mm.range.b, f = F && F[i], fg = !!f && i < pp.b && F[i + 1] === f;
+    words += `<span class="mw${inR ? ' mwsel' : ''}${f ? ' mwf' : ''}" data-w="${i}"${s ? ` style="${s}"` : ''}>${esc(W[i].t)}</span>` + (i < pp.b ? (g || fg ? `<span class="mwg${fg ? ' mwf' : ''}"${g ? ` style="${g}"` : ''}> </span>` : ' ') : '');
+  }
+  return words;
+};
+/* Flag / Unflag in the bar that appears when you select text */
+{ const o = mmFmtBar; mmFmtBar = function(...a){
+  const r = o.apply(this, a), el = $('#mmfmt'), p = mmCur();
+  if (el && mm.selW && p){
+    el.querySelector('.mmprac')?.insertAdjacentHTML('beforebegin', `<button class="mmfx drlflag" data-act="drl-flag">${drlCovered(p, mm.selW) ? 'Unflag' : 'Flag'}</button>`);
+    try { const rect = getSelection().getRangeAt(0).getBoundingClientRect(), w = el.offsetWidth; el.style.left = Math.max(8, Math.min(innerWidth - w - 8, rect.left + rect.width / 2 - w / 2)) + 'px'; } catch {}
+  }
+  return r;
+}; }
+/* the practise panel offers the drill when the project has flags */
+{ const o = mmPanelHtml; mmPanelHtml = function(p, ...a){
+  const h = o.call(this, p, ...a), n = p ? drlFlags(p).length : 0;
+  return n ? h + `<button class="link drlpanel" data-act="drl-go" data-id="${esc(p.id)}">Drill the ${n === 1 ? 'flagged part' : n + ' flagged parts'}</button>` : h;
+}; }
+{ const o = mmMenuHtml; mmMenuHtml = function(id, ...a){
+  const h = o.call(this, id, ...a), p = mmGet(id);
+  return p && drlFlags(p).length ? h.replace('<button data-act="mm-resetp"', `<button data-act="drl-clearp" data-id="${esc(id)}">Remove all flags</button><button data-act="mm-resetp"`) : h;
+}; }
+/* results: flag the words you missed */
+{ const o = mmRenderResult; mmRenderResult = function(root, r, ...a){
+  const out = o.call(this, root, r, ...a), lab = root.querySelector('.mmmiss > .mmgl');
+  if (lab && r.mode !== 'listen' && mmGet(r.pid)){
+    const h = document.createElement('p'); h.className = 'drlmissh'; lab.replaceWith(h); h.appendChild(lab);
+    h.insertAdjacentHTML('beforeend', r.drlFlagged ? `<span class="drldone">Flagged for the drill</span>` : `<button class="link" data-act="drl-flagmiss">Flag these to drill</button>`);
+  }
+  return out;
+}; }
+function drlFlagMissed(){
+  const r = mm.run, p = r && mmGet(r.pid); if (!r?.done || !p) return;
+  const idx = r.words.map((w, k) => r.res[k] === 0 && mmScore(w) ? w.i : -1).filter(i => i >= 0).sort((a, b) => a - b), ranges = [];
+  for (const i of idx){ const last = ranges.at(-1); if (last && i <= last.b + 2 && i - last.a < DRL_MAX) last.b = i; else ranges.push({ a: i, b: i }); }
+  if (!ranges.length) return;
+  const flags = drlAdd(p, ranges), map = drlMap(p), fresh = ranges.filter(x => { for (let i = x.a; i <= x.b; i++) if (!map[i]) return true; return false; }).length;
+  r.drlFlagged = true;
+  if (!fresh){ toast('Already flagged'); return render(); }
+  mmPut({ ...p, flags }, 'flag missed words');
+  toast(`Flagged ${fresh} ${fresh === 1 ? 'part' : 'parts'} · ⌘Z to undo`); render();
+}
+/* editing a project's text moves its flags with the words, like formatting */
+{ const o = mmSaveDialog; mmSaveDialog = async function(id, ...a){
+  const old = id ? mmGet(id) : null, r = await o.call(this, id, ...a);
+  try { const p = old && mmGet(id); if (p && old.flags?.length && p.text !== old.text) mmPut({ ...p, flags: mmMapMarks(old.text, p.text, old.flags) }, 'edit project', true); } catch {}
+  return r;
+}; }
+/* "Try again" and "Next" rebuilt the page after starting, which dropped the cursor out of the typing box */
+{ const o = mmRestart; mmRestart = function(...a){ const r = o.apply(this, a); try { mmFocus(); } catch {} return r; }; }
+/* tapping the passage while practising puts the cursor back in the typing box */
+document.addEventListener('click', e => {
+  if (view.name !== 'memo' || !mm.run || mm.run.done || !e.target.closest?.('#mmbody') || e.target.closest('button, input, textarea, [data-act], .mrw[data-k]')) return;
+  mmFocus();
+});
+
+/* ---------- events ---------- */
+document.addEventListener('pointerdown', e => { if (drl.run && e.target.closest?.('#drlfb button, .drlopts button') && document.activeElement?.id === 'drlin') e.preventDefault(); }, true);
+document.addEventListener('input', e => { if (e.target.id !== 'drlin' || !drl.run?.q || drl.run.q.done) return; drl.run.q.typed = e.target.value; const b = $('#drlchk'); if (b) b.firstChild.textContent = e.target.value.trim() ? 'Check' : 'Show answer'; });
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('[data-act]'); if (!a) return; const act = a.dataset.act; if (!act.startsWith('drl-')) return;
+  e.preventDefault();
+  switch (act){
+    case 'drl-flag': return drlFlagSel();
+    case 'drl-flagmiss': return drlFlagMissed();
+    case 'drl-go': mmNav(); mm.tab = 'drill'; ls.set('mm-tab', 'drill'); drl.pid = a.dataset.id || 'all'; ls.set('drl-pid', drl.pid); mm.sheet = false; if (view.name !== 'memo') return go('memo'); render(); window.scrollTo(0, 0); return;
+    case 'drl-from': drl.pid = a.dataset.v; ls.set('drl-pid', drl.pid); return render();
+    case 'drl-type': { const k = a.dataset.v, on = drl.types.includes(k); if (on && drl.types.length === 1) return toast('Keep at least one kind of question'); drl.types = on ? drl.types.filter(x => x !== k) : DRL_TYPES.map(x => x[0]).filter(x => x === k || drl.types.includes(x)); ls.set('drl-types', drl.types); return render(); }
+    case 'drl-start': return drlStart();
+    case 'drl-open': { const p = mmGet(a.dataset.pid), f = p && drlFlags(p).find(x => x.id === a.dataset.id); if (!f) return; mmNav(); mm.tab = 'projects'; ls.set('mm-tab', 'projects'); mmPick(p.id); mm.range = { a: f.a, b: f.b }; mm.sel.clear(); render(); requestAnimationFrame(() => $('#mmtext .mwsel')?.scrollIntoView({ block: 'center' })); return; }
+    case 'drl-unflag': { const p = mmGet(a.dataset.pid); if (!p) return; mmPut({ ...p, flags: (p.flags || []).filter(f => f?.id !== a.dataset.id) }, 'unflag'); render(); return toast('Unflagged · ⌘Z to undo'); }
+    case 'drl-clearp': { closeMenu?.(); const p = mmGet(a.dataset.id); if (!p) return; mmPut({ ...p, flags: [] }, 'remove flags'); render(); return toast('Flags removed · ⌘Z to undo'); }
+    case 'drl-exit': return drlExit();
+    case 'drl-hint': { const q = drl.run?.q; if (!q || q.done) return; q.hint = true; q.typed = $('#drlin')?.value || q.typed; $('#drlq').innerHTML = drlBody(q); a.disabled = true; return drlFocus(); }
+    case 'drl-check': return drlCheck();
+    case 'drl-pick': return drlPick(+a.dataset.i);
+    case 'drl-right': return drlRight();
+    case 'drl-next': return drlNext();
+    case 'drl-home': drl.run = null; document.body.classList.remove('mmrun'); mm.tab = 'drill'; return render();
+    case 'drl-again': { const R = drl.run, only = a.dataset.v === 'miss' && R?.shaky?.length ? R.shaky : null; drl.run = null; return drlStart(only); }
+  }
+});
+/* keys during a drill: Enter checks, then goes on; 1–4 pick; Esc stops. Nothing else leaves the page mid-drill. */
+addEventListener('keydown', e => {
+  const R = drl.run; if (!R || mm.run || view.name !== 'memo' || dialogOpen()) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+  if (R.done){ if (e.key === 'Enter' || e.key === 'Escape'){ stop(); (e.key === 'Enter' ? $('.mmresb .btn.primary') : $('[data-act="drl-home"]'))?.click(); } return; }
+  const q = R.q; if (!q) return;
+  if (e.key === 'Escape'){ stop(); return drlExit(); }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ stop(); return q.done ? drlNext() : q.type === 'pick' ? undefined : drlCheck(); }
+  if (q.type === 'pick' && !q.done && /^[1-9]$/.test(e.key)){ stop(); return drlPick(+e.key - 1); }
+  if (document.activeElement?.id === 'drlin' && !q.done) { e.stopImmediatePropagation(); return; }   // typing: let the box have it
+  if (e.key.length === 1 || e.key === 'Backspace'){ if (!isTyping(document.activeElement)) e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
 render();
 </script>
