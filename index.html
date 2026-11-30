@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261130201703";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261130204349";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -4756,6 +4756,7 @@ body.desktop .mmrtop [data-act="drl-exit"]{display:none}
 .drlhint i{font-style:normal;color:transparent;border-bottom:1px solid color-mix(in srgb, var(--fg-3) 55%, transparent)}
 .drlfv{box-shadow:inset 0 -2px 0 color-mix(in srgb, var(--accent) 55%, transparent)}
 .drlfoot{flex-direction:column;align-items:stretch}
+.drllive{font-size:12px;color:var(--fg-3);padding-left:4px}
 .drlin{min-height:64px}
 .drlin[readonly]{color:var(--fg-2)}
 .drlfb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -17089,8 +17090,36 @@ function drlGrade(p, idx, typed){
   const m = T.length, n = U.length, D = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) D[i][j] = mmSame(U[j - 1], T[i - 1].w.core) ? D[i - 1][j - 1] + 1 : Math.max(D[i - 1][j], D[i][j - 1]);
   const hit = new Set(); for (let i = m, j = n; i > 0 && j > 0;){ if (mmSame(U[j - 1], T[i - 1].w.core) && D[i][j] === D[i - 1][j - 1] + 1){ hit.add(T[i - 1].k); i--; j--; } else if (D[i - 1][j] >= D[i][j - 1]) i--; else j--; }
-  return { hit, got: D[m][n], of: m, score: m ? D[m][n] / Math.max(m, n) : 1, empty: !n };
+  return { hit, got: D[m][n], of: m, typedN: n, score: m ? D[m][n] / Math.max(m, n) : 1, empty: !n };
 }
+
+/* ---------- typing into the blank, like Memorise's Type it ----------
+   What you type appears in the blank word by word. A finished word that's right shows as itself, a wrong one turns red; the
+   word you're typing shows as you type it, red as soon as it stops matching. Getting every word right marks you right straight
+   away (the last word counts the moment it's spelt exactly). With a red word in it nothing happens on its own: fix it, or press
+   Enter to be marked. */
+function drlLive(q){
+  const W = mmParsed(mmGet(q.pid)).W, T = q.H.filter(i => mmScore(W[i])), raw = String(q.typed || ''), toks = raw.split(/\s+/).filter(Boolean);
+  const ends = /\s$/.test(raw), fin = ends ? toks.length : Math.max(0, toks.length - 1);
+  const L = { T, n: Math.min(fin, T.length), ok: [], partial: '', extra: Math.max(0, fin - T.length), of: T.length };
+  for (let j = 0; j < L.n; j++) L.ok.push(mmSame(toks[j], W[T[j]].core));
+  if (!ends && toks.length && L.n < T.length){
+    const u = toks[toks.length - 1];
+    if (L.n === T.length - 1 && mmNorm(u) === W[T[L.n]].core){ L.ok.push(true); L.n++; }   // last word: counts once it's spelt exactly
+    else L.partial = u;
+  }
+  L.got = L.ok.filter(Boolean).length; L.all = L.n >= T.length; L.right = L.all && L.got === T.length && !L.extra;
+  return L;
+}
+function drlTyped(el){
+  const q = drl.run?.q; if (!q || q.done || q.type === 'pick') return;
+  q.typed = el.value; const L = q.live = drlLive(q);
+  if (L.right) return drlCheck();
+  const b = $('#drlq'); if (b) b.innerHTML = drlBody(q);
+  const c = $('#drllive'); if (c) c.textContent = drlCount(L);
+  const k = $('#drlchk'); if (k) k.firstChild.textContent = el.value.trim() ? 'Check' : 'Show answer';
+}
+const drlCount = L => !L || (!L.n && !L.partial) ? '' : L.all ? `${L.of} of ${L.of} words${L.got < L.of || L.extra ? ' · fix the red, or Enter' : ''}` : `${L.n} of ${L.of} words`;
 
 /* ---------- a drill ---------- */
 function drlStart(only){
@@ -17117,7 +17146,9 @@ function drlRecord(R, q){
 function drlCheck(){
   const R = drl.run, q = R?.q; if (!q || q.done || q.type === 'pick') return;
   const el = $('#drlin'); q.typed = el ? el.value : q.typed;
-  const g = drlGrade(mmGet(q.pid), q.H, q.typed);
+  const L = drlLive(q), toks = String(q.typed || '').split(/\s+/).filter(Boolean), W = mmParsed(mmGet(q.pid)).W;
+  const hit = new Set(L.T.filter((i, j) => j < toks.length && mmSame(toks[j], W[i].core)));
+  const g = { hit, got: hit.size, of: L.T.length, typedN: toks.length, score: L.T.length ? hit.size / Math.max(L.T.length, toks.length) : 1, empty: !toks.length };
   q.done = true; q.g = g; q.score = g.empty ? 0 : q.hint ? Math.min(.5, g.score) : g.score;
   drlRecord(R, q); drlPaint();
 }
@@ -17165,8 +17196,29 @@ function drlGapHtml(q, W){
     let j = i; while (j < end && q.hs.has(j + 1)) j++;
     const n = j - i + 1; let h = '';
     if (q.done){ for (let k = i; k <= j; k++){ const miss = q.type !== 'pick' && mmScore(W[k]) && !q.g?.hit.has(k); h += (k > i ? ' ' : '') + `<span class="${miss ? 'mrx' : ''}">${esc(W[k].t)}</span>`; } out.push(`<span class="drlgap drlfill">${h}</span>`); }
-    else if (q.hint){ for (let k = i; k <= j; k++) h += (k > i ? ' ' : '') + mmHintH(W[k]); out.push(`<span class="drlgap drlhint">${h}</span>`); }
-    else out.push(`<span class="drlgap drlblank" style="width:${Math.min(26, 3 + n * 4)}ch" aria-label="${n} missing ${n === 1 ? 'word' : 'words'}"></span>`);
+    else {
+      const L = q.live && (q.live.n || q.live.partial) ? q.live : null, pos = k => L.T.indexOf(k), cur = L ? L.n : 0;
+      if (!L){
+        if (q.hint){ let hh = ''; for (let x = i; x <= j; x++) hh += (x > i ? ' ' : '') + mmHintH(W[x]); out.push(`<span class="drlgap drlhint">${hh}</span>`); }
+        else out.push(`<span class="drlgap drlblank" style="width:${Math.min(26, 3 + n * 4)}ch" aria-label="${n} missing ${n === 1 ? 'word' : 'words'}"></span>`);
+        i = j + 1; continue;
+      }
+      for (let k = i; k <= j; k++){
+        const at = mmScore(W[k]) ? pos(k) : -2;
+        if (at === -2){ const nxt = L && L.T.find(x => x > k); if (L && nxt != null && L.T.indexOf(nxt) < cur) out.push(esc(W[k].t)); continue; }
+        if (at < cur){ out.push(L.ok[at] ? `<span class="drlgap drlfill">${esc(W[k].t)}</span>` : `<span class="drlgap drlfill"><span class="mrx">${esc(W[k].t)}</span></span>`); continue; }
+        if (at === cur){
+          if (L?.partial){ const good = W[k].core.startsWith(mmNorm(L.partial)) || mmSame(L.partial, W[k].core); out.push(`<span class="mrnext mrtyping${good ? '' : ' mrbad'}">${esc(L.partial)}</span>`); }
+          else out.push(q.hint ? `<span class="drlgap drlhint">${mmHintH(W[k])}</span>` : `<span class="mrnext"><i class="mrcaret"></i></span>`);
+          continue;
+        }
+        /* the rest: one blank for all of it (or first letters with a hint) */
+        const left = L.T.length - cur - 1;
+        if (q.hint){ let hh = ''; for (let x = k; x <= j; x++) hh += (x > k ? ' ' : '') + mmHintH(W[x]); out.push(`<span class="drlgap drlhint">${hh}</span>`); }
+        else if (left > 0) out.push(`<span class="drlgap drlblank" style="width:${Math.min(26, 3 + left * 4)}ch" aria-label="${left} more ${left === 1 ? 'word' : 'words'}"></span>`);
+        break;
+      }
+    }
     i = j + 1;
   }
   return out.join(' ');
@@ -17184,14 +17236,15 @@ function drlBody(q){
 function drlVerdict(q){
   const ok = q.score >= 1, bad = !ok;
   const what = ok ? 'Right' : q.type === 'pick' ? 'Not that one' : q.g?.empty ? 'Here it is' : 'Not quite';
-  const more = q.type !== 'pick' && !ok && !q.g?.empty ? ` · ${q.g.got} of ${q.g.of} words${q.hint ? ', with a hint' : ''}` : ok && q.hint ? ' · with a hint, so half marks' : '';
+  const xtra = q.g ? q.g.typedN - q.g.got : 0;
+  const more = q.type !== 'pick' && !ok && !q.g?.empty ? (q.g.got === q.g.of && xtra > 0 ? ` · all ${q.g.of} words, but ${xtra} extra` : ` · ${q.g.got} of ${q.g.of} words`) + (q.hint ? ', with a hint' : '') : ok && q.hint ? ' · with a hint, so half marks' : '';
   return `<span class="drlverd${bad ? ' bad' : ''}"><b>${what}</b>${more}</span><span class="grow"></span>${bad && q.type !== 'pick' && !q.g?.empty ? `<button class="btn" data-act="drl-right">I was right</button>` : ''}<button class="btn primary" data-act="drl-next">Next<kbd>↵</kbd></button>`;
 }
 function drlFoot(q){
   if (q.type === 'pick') return `<div class="drlopts">${q.opts.map((o, i) => `<button class="mmopt${q.done && o.ok ? ' drlok' : ''}${q.done && q.sel === i && !o.ok ? ' bad' : ''}" data-act="drl-pick" data-i="${i}" ${q.done ? 'aria-disabled="true"' : ''}><kbd>${i + 1}</kbd>${esc(o.t)}</button>`).join('')}</div>${q.done ? `<div class="drlfb" id="drlfb">${drlVerdict(q)}</div>` : ''}`;
   const n = drlHidN(q);
   return `<textarea class="in mmta drlin" id="drlin" rows="${n > 14 ? 3 : 2}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="${q.done ? 'next' : 'done'}" placeholder="Type the next ${n === 1 ? 'word' : n + ' words'}" aria-label="The missing words"${q.done ? ' readonly' : ''}>${esc(q.typed)}</textarea>
-    <div class="drlfb" id="drlfb">${q.done ? drlVerdict(q) : `<button class="btn" data-act="drl-hint"${q.hint ? ' disabled' : ''}>Hint</button><span class="grow"></span><button class="btn primary" data-act="drl-check" id="drlchk">${q.typed.trim() ? 'Check' : 'Show answer'}<kbd>↵</kbd></button>`}</div>`;
+    <div class="drlfb" id="drlfb">${q.done ? drlVerdict(q) : `<button class="btn" data-act="drl-hint"${q.hint ? ' disabled' : ''}>Hint</button><span class="drllive num" id="drllive" aria-live="polite">${drlCount(q.live)}</span><span class="grow"></span><button class="btn primary" data-act="drl-check" id="drlchk">${q.typed.trim() ? 'Check' : 'Show answer'}<kbd>↵</kbd></button>`}</div>`;
 }
 const drlAccNow = R => { const v = Object.values(R.first); return v.length ? Math.round(v.reduce((s, x) => s + x.s, 0) / v.length * 100) : null; };
 function drlRenderRun(root){
@@ -17336,7 +17389,7 @@ document.addEventListener('click', e => {
 
 /* ---------- events ---------- */
 document.addEventListener('pointerdown', e => { if (drl.run && e.target.closest?.('#drlfb button, .drlopts button') && document.activeElement?.id === 'drlin') e.preventDefault(); }, true);
-document.addEventListener('input', e => { if (e.target.id !== 'drlin' || !drl.run?.q || drl.run.q.done) return; drl.run.q.typed = e.target.value; const b = $('#drlchk'); if (b) b.firstChild.textContent = e.target.value.trim() ? 'Check' : 'Show answer'; });
+document.addEventListener('input', e => { if (e.target.id === 'drlin') drlTyped(e.target); });
 document.addEventListener('click', e => {
   const a = e.target.closest?.('[data-act]'); if (!a) return; const act = a.dataset.act; if (!act.startsWith('drl-')) return;
   e.preventDefault();
