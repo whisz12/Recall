@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261130172443 min-shell:1.27.0 -->
+<!-- recall-build:20261130184638 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -4840,6 +4840,20 @@ body.desktop .mmrtop [data-act="drl-exit"]{display:none}
   .drlbody{padding-top:8px}
 }
 @media (pointer:coarse){ .drlx{width:44px;height:44px} }
+/* ---- Mistakes: pictures (30 Nov 2026) ---- */
+.mklims{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mklims img{height:56px;width:auto;min-width:40px;max-width:200px;object-fit:contain;border-radius:4px;border:1px solid var(--border);background:#fff;cursor:zoom-in}
+.mklimn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:56px;border-radius:4px;background:var(--surface-2);color:var(--fg-2);font-size:12px;font-variant-numeric:tabular-nums;cursor:zoom-in}
+.mklpics{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mklpic{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:72px;height:80px;border-radius:6px;border:1px solid var(--border-2);background:var(--surface-2);overflow:hidden}
+.mklpic.loading{width:96px;font-size:12px;color:var(--fg-3)}
+.mklpv{display:block;height:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.mklpv img{display:block;height:100%;width:auto;min-width:72px;max-width:240px;object-fit:contain}
+.mklpx{position:absolute;top:4px;right:4px;width:22px;height:22px;display:grid;place-items:center;padding:0;border:0;border-radius:4px;background:rgba(0,0,0,.62);color:#fff;cursor:pointer}
+.mklpx svg{width:12px;height:12px}
+.mklpa{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mklpa .hint{margin:0}
+@media (pointer:coarse){ .mklpx{width:32px;height:32px} .mklpa .btn{min-height:36px} }
 </style>
 
 <header class="toolbar"><button class="sidetoggle" data-act="toggle-sidebar" aria-label="Hide sidebar" title="Hide sidebar (⌘S)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg></button><div class="tin">
@@ -7706,6 +7720,7 @@ function cloudSettingsIn(row){
   S.settings = { ...M, layout: S.settings?.layout }; ls.set('md-theme', S.settings.theme || null); themeKey = '';
   setSnap = clone(S.settings); saveSettingsRaw0();
   if (window.desktop && S.settings.theme?.img?.file) cloudEnsureLocal(S.settings.theme.img.file).then(() => { themeKey = ''; applyTheme(); });
+  if (window.desktop) try { const fs = mklImgFiles(); if (fs.length) Promise.all(fs.map(f => cloudEnsureLocal(f).catch(() => {}))).then(() => { if (view.name === 'mistakes' && !dialogOpen()) renderMistakes(); }); } catch {}
   cloudRefresh();
 }
 async function cloudPush(force){
@@ -7715,7 +7730,7 @@ async function cloudPush(force){
     const batch = [...cloud.dirty], rows = { nodes: [], cards: [] }; let srow = null; const files = new Set();
     for (const [k, ts] of batch){
       const [coll, id] = k.split('/');
-      if (coll === '$settings'){ srow = { user_id: cloud.user.id, data: cloudSettingsOut(), updated_at: ts }; const bg = S.settings?.theme?.img?.file; if (bg) files.add(bg); continue; }
+      if (coll === '$settings'){ srow = { user_id: cloud.user.id, data: cloudSettingsOut(), updated_at: ts }; const bg = S.settings?.theme?.img?.file; if (bg) files.add(bg); try { mklImgFiles().forEach(f => files.add(f)); } catch {} continue; }
       if (!rows[coll]) continue;
       const doc = S[coll][id]; let data = null; if (doc){ const { id: _i, ...b } = doc; data = b; }
       rows[coll].push({ user_id: cloud.user.id, id, data, deleted: !doc, updated_at: ts });
@@ -7757,14 +7772,14 @@ function cloudImg(f){ const u = cloud.urls[f]; if (u) return u; if (cloudOn()){ 
 async function cloudFetchUrls(){
   if (!cloudOn() || window.desktop) return;
   const want = new Set(cloud.pendingUrls); cloud.pendingUrls.clear();
-  Object.values(S.cards).forEach(c => imgsOfCard(c).forEach(f => want.add(f))); const bg = S.settings?.theme?.img?.file; if (bg) want.add(bg);
+  Object.values(S.cards).forEach(c => imgsOfCard(c).forEach(f => want.add(f))); const bg = S.settings?.theme?.img?.file; if (bg) want.add(bg); try { mklImgFiles().forEach(f => want.add(f)); } catch {}
   const need = [...want].filter(f => !cloud.urls[f]); if (!need.length) return;
   let got = 0;
   for (let i = 0; i < need.length; i += 200){
     const { data } = await cloud.sb.storage.from('images').createSignedUrls(need.slice(i, i + 200).map(cloudPath), 60 * 60 * 24 * 6);
     (data || []).forEach(d => { if (d.signedUrl){ cloud.urls[d.path.split('/').pop()] = d.signedUrl; got++; } });
   }
-  if (got){ ls.set('cloud-urls', Object.fromEntries(Object.entries(cloud.urls).filter(([, u]) => /^https:/.test(u)))); themeKey = ''; if (view.name === 'study' && study) renderStudy(); else if (!dialogOpen()) render(); cloudPrefetch(); }
+  if (got){ ls.set('cloud-urls', Object.fromEntries(Object.entries(cloud.urls).filter(([, u]) => /^https:/.test(u)))); themeKey = ''; if (view.name === 'study' && study) renderStudy(); else if (!dialogOpen()) render(); try { if (mkd && $('.mkldlg')) mklImgsDraw(); } catch {} cloudPrefetch(); }
 }
 /* download every image once in the background so the iPad app works with no internet */
 let cloudPrefetching = false;
@@ -8340,7 +8355,7 @@ function pickImportFile(){
   inp.click();
 }
 /* drop a deck file anywhere to import it */
-document.addEventListener('dragover', e => { if ([...(e.dataTransfer?.items || [])].some(i => i.kind === 'file') && (!e.target.closest?.('.drop, .zone, #layer .dialog') || $('.pdfx'))) e.preventDefault(); });
+document.addEventListener('dragover', e => { if ([...(e.dataTransfer?.items || [])].some(i => i.kind === 'file') && (!e.target.closest?.('.drop, .zone, #layer .dialog') || $('.pdfx') || e.target.closest?.('.mkldlg'))) e.preventDefault(); });
 /* pictures dropped anywhere: on a past paper they're the picked question's correct solution; in the card builder they go in
    the box you're on; anywhere else they open Add card with the picture as the question */
 const dropPics = dt => [...(dt?.files || [])].filter(f => f.type?.startsWith('image/') || isHeic(f));
@@ -8348,7 +8363,9 @@ const dropHasFiles = dt => [...(dt?.items || [])].some(i => i.kind === 'file') |
 function dropWhere(t){
   if (!S.ready || cleanerOpen() || t?.closest?.('#zq, #zs, #tq, #ts, .drop, .zone, .ppaddz')) return null;
   if (ed) return 'ed';
+  if ($('.mkldlg')) return 'mkl';
   if (dialogOpen() || view.name === 'study') return null;
+  if (view.name === 'mistakes') return 'mkl';
   if (view.name === 'ppmark' && ppm?.R) return 'pp';
   return 'card';
 }
@@ -8358,7 +8375,7 @@ function dropCue(on, t){
   $('#pppanel')?.classList.toggle('drophi', w === 'pp');
   let c = $('#dropcue'); if (!on || !w || w === 'ed'){ c?.remove(); return; }
   if (!c){ c = document.createElement('div'); c.id = 'dropcue'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); }
-  c.textContent = w === 'pp' ? (it ? `Drop to add it to ${it.label}’s correct solution` : 'Pick a question first, then drop the screenshot') : 'Drop to make a card with this picture';
+  c.textContent = w === 'pp' ? (it ? `Drop to add it to ${it.label}’s correct solution` : 'Pick a question first, then drop the screenshot') : w === 'mkl' ? ($('.mkldlg') ? 'Drop to add it to this mistake' : 'Drop to log a mistake with this picture') : 'Drop to make a card with this picture';
 }
 document.addEventListener('dragenter', e => { if (dragCard || dragId || !dropHasFiles(e.dataTransfer)) return; dropDepth++; dropCue(true, e.target); });
 document.addEventListener('dragover', e => { if (document.body.classList.contains('filedrag')) dropCue(true, e.target); });
@@ -8370,6 +8387,7 @@ document.addEventListener('drop', e => {
     e.preventDefault(); e.stopPropagation(); dropDepth = 0; dropCue(false);
     if (w === 'pp') return ppmAddSolPics(pics);
     if (w === 'ed') return addFiles(pics, ed.zone);
+    if (w === 'mkl') return mklAddPics(pics);
     editor(null, view.node || brRef(), pics[0]);
     if (pics.length > 1) setTimeout(() => ed && addFiles(pics.slice(1), 'q'), 60);
     return;
@@ -10783,6 +10801,7 @@ document.addEventListener('paste', e => {
   if (cleanerOpen()){ e.preventDefault(); return clLoad(files[0]); }
   if (ed){ e.preventDefault(); return addFiles(files, ed.zone); }
   if (!dialogOpen() && S.ready && view.name === 'ppmark' && ppm?.R){ e.preventDefault(); return ppmAddSolPics(files); }
+  if (S.ready && ($('.mkldlg') || (!dialogOpen() && view.name === 'mistakes'))){ e.preventDefault(); return mklAddPics(files); }
   if (!dialogOpen() && S.ready && view.name !== 'study'){ e.preventDefault(); editor(null, view.node || brRef(), files[0]); }
 });
 /* right-click on a card that's part of a multi-selection acts on the whole selection */
@@ -14464,7 +14483,7 @@ function mklRow(x){
   const h = x.h && mhab(x.h), n = h ? mklEntries('all').filter(y => y.h === h.id).length : 0;
   return `<li><button type="button" class="mklr" data-act="mkl-open" data-id="${esc(x.id)}" data-s="${esc(x.s)}">
     <span class="dot" style="background:${scol(x.s)}" aria-hidden="true"></span>
-    <span class="mklm"><span class="mklt">${esc(x.t)}</span>${x.w || (h && (n > 1 || h.n !== x.t)) || mkl.subj === 'all' ? `<span class="mklmeta">${mkl.subj === 'all' ? `<span>${esc(nodeOf(x.s)?.name || '')}</span>` : ''}${x.w ? `<span>${esc(x.w)}</span>` : ''}${h && (n > 1 || h.n !== x.t) ? `<span class="mklpill">${esc(h.n)}${n > 1 ? ` · ${n}×` : ''}</span>` : ''}</span>` : ''}</span>
+    <span class="mklm"><span class="mklt">${esc(x.t)}</span>${x.w || (h && (n > 1 || h.n !== x.t)) || mkl.subj === 'all' ? `<span class="mklmeta">${mkl.subj === 'all' ? `<span>${esc(nodeOf(x.s)?.name || '')}</span>` : ''}${x.w ? `<span>${esc(x.w)}</span>` : ''}${h && (n > 1 || h.n !== x.t) ? `<span class="mklpill">${esc(h.n)}${n > 1 ? ` · ${n}×` : ''}</span>` : ''}</span>` : ''}${mklThumbs(x)}</span>
     <span class="mklr2">${+x.m ? `<span class="mklmk">−${+x.m} mark${+x.m === 1 ? '' : 's'}</span>` : ''}<span class="mkld">${esc(mklDate(x.at))}</span></span></button></li>`;
 }
 function mklRulesHtml(){
@@ -14507,6 +14526,36 @@ function renderMistakes(){
   placeTabInd(); const n = $('#mklnew'); if (n) mklFit(n);
 }
 function mklFit(el){ el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
+/* pictures on a mistake (30 Nov 2026): an example, your working, the equation you mean. Stored like card pictures (storeImage) in
+   the entry's img list; on the Mac they're files in ~/Recall/images that go up to the cloud with settings, on the web cloud files. */
+function mklThumbs(x){
+  const im = x.img || []; if (!im.length) return '';
+  return `<span class="mklims">${im.slice(0, 4).map((o, i) => `<img src="${esc(imgSrc(o))}" alt="Picture ${i + 1}" loading="lazy" data-act="mkl-img" data-id="${esc(x.id)}" data-i="${i}">`).join('')}${im.length > 4 ? `<span class="mklimn" data-act="mkl-img" data-id="${esc(x.id)}" data-i="4">+${im.length - 4}</span>` : ''}</span>`;
+}
+function mklImgsDraw(){
+  const box = $('#mkdimg'); if (!box || !mkd) return;
+  box.innerHTML = mkd.img.map((o, i) => `<span class="mklpic"><button type="button" class="mklpv" data-act="mkl-img" data-i="${i}" aria-label="View picture ${i + 1}"><img src="${esc(imgSrc(o))}" alt=""></button><button type="button" class="mklpx" data-act="mkl-imgx" data-i="${i}" aria-label="Remove picture ${i + 1}" title="Remove">${I.x}</button></span>`).join('')
+    + '<span class="mklpic loading">Adding…</span>'.repeat(mkd.pend)
+    + `<span class="mklpa"><button type="button" class="btn sm" data-act="mkl-imgadd">Add picture</button><span class="hint">${mkd.img.length || mkd.pend ? 'or paste or drop more in' : 'or paste or drop one in: your working, an example, the equation'}</span></span>`;
+}
+async function mklAddPics(files){
+  files = (files || []).filter(f => f && (f.type?.startsWith('image/') || isHeic(f))); if (!files.length) return;
+  if (!$('.mkldlg') || !mkd){ const q = $('#mklnew'), t = (q?.value || '').trim(); if (q){ q.value = ''; mklFit(q); } mklDialog({ t }); }
+  const d = mkd; if (!d) return;
+  d.pend += files.length; mklImgsDraw();
+  for (const f of files){
+    try { const im = await storeImage(await normaliseFile(f)); if (mkd === d) d.img = [...d.img, im]; }
+    catch (err){ toast(String(err?.message) === 'heic' ? 'HEIC photos can only be added in the Mac app. Export the photo as JPEG and try again.' : 'That file could not be read as an image.', 4000); }
+    d.pend--; if (mkd === d) mklImgsDraw();
+  }
+}
+function mklImgView(a){
+  const x = a.dataset.id ? mklEntries('all').find(y => y.id === a.dataset.id) : null, list = x ? x.img || [] : mkd?.img || [], t = x ? x.t : ($('#mkdt')?.value || '').trim();
+  if (!list.length) return;
+  const lab = t.length > 60 ? t.slice(0, 58) + '…' : t;
+  openGallery(list.map((o, k) => ({ src: imgSrc(o), label: (lab ? lab + ' · ' : '') + 'Picture' + (list.length > 1 ? ` ${k + 1} of ${list.length}` : '') })), +a.dataset.i || 0);
+}
+const mklImgFiles = () => Object.values(mlogAll() || {}).flat().flatMap(x => (x?.img || []).map(o => o?.file)).filter(Boolean);
 
 /* ---------- the log dialog: new, or editing one ---------- */
 let mkd = null;
@@ -14524,11 +14573,12 @@ function mklDialog(o = {}){
   // o: { id, s, t, w, m, pp, c, h }
   const ex = o.id ? mklEntries('all').find(x => x.id === o.id) : null, subs = mklSubjects();
   const okS = id => id && subs.some(s => s.id === id), sid = [ex?.s, o.s, mkl.subj !== 'all' ? mkl.subj : null, mklSubjFor(curSubj()?.id)].find(okS) || ex?.s || subs[0]?.id;
-  mkd = { id: ex?.id || null, s: sid, h: ex?.h ?? o.h ?? null, newH: false, pp: ex?.pp || o.pp || null, c: ex?.c || o.c || null, at: ex?.at || Date.now() };
+  mkd = { id: ex?.id || null, s: sid, h: ex?.h ?? o.h ?? null, newH: false, pp: ex?.pp || o.pp || null, c: ex?.c || o.c || null, at: ex?.at || Date.now(), img: [...(ex?.img || o.img || [])], pend: 0 };
   const t = ex?.t ?? o.t ?? '', w = ex?.w ?? o.w ?? '', m = ex?.m ?? o.m ?? '';
   openDialog(`<div class="dialog mkldlg" role="dialog" aria-modal="true" aria-labelledby="mklh" style="max-width:600px"><header><h2 id="mklh">${ex ? 'Mistake' : 'Log a mistake'}</h2></header>
     <div class="body">
       <div class="field"><label for="mkdt">What happened</label><textarea class="in" id="mkdt" rows="2" placeholder="e.g. Solved z² = −4 as z = 2i and forgot −2i">${esc(t)}</textarea></div>
+      <div class="field"><span class="lbl">Pictures</span><div class="mklpics" id="mkdimg"></div><input type="file" id="mkdfile" accept="image/*" multiple hidden></div>
       <div class="field"><label for="mkds">Subject</label><select class="in" id="mkds">${(ex && !subs.some(s => s.id === ex.s) && S.nodes[ex.s] ? [S.nodes[ex.s], ...subs] : subs).map(s => `<option value="${s.id}" ${s.id === sid ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>
       <div class="field"><span class="lbl">Same as a mistake you’ve made before?</span><div class="mklchips" id="mkdh"></div><input class="in" id="mkdhn" maxlength="60" placeholder="Name the habit, e.g. Dropped the ±" hidden></div>
       <div class="mklrow2"><div class="field"><label for="mkdw">Where</label><input class="in" id="mkdw" maxlength="80" value="${esc(w)}" placeholder="e.g. 2023 Ext 2 trial, Q12(a)"></div>
@@ -14536,7 +14586,7 @@ function mklDialog(o = {}){
       <div class="field"><label for="mkdr">Next time I will…</label><input class="in" id="mkdr" maxlength="120" placeholder="e.g. Square-root both sides, write ± straight away"><span class="hint" id="mkdrh"></span></div>
     </div>
     <footer>${ex ? `<button class="btn danger" data-act="mkl-del">Delete</button>` : ''}${!mkd.c ? `<button class="link" data-act="mkl-card">Also make a card from this</button>` : `<button class="link" data-act="edit" data-id="${esc(mkd.c)}">Open its card</button>`}<span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="mkl-save">Save<kbd>⌘↵</kbd></button></footer></div>`,
-    d => { mklChips(); const f = $('#mkdt'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); });
+    d => { mklChips(); mklImgsDraw(); const f = $('#mkdt'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); });
 }
 function mklChips(){
   const box = $('#mkdh'); if (!box || !mkd) return;
@@ -14550,11 +14600,12 @@ function mklChips(){
 }
 async function mklSave(andCard){
   const t = ($('#mkdt')?.value || '').trim(); if (!t){ $('#mkdt')?.focus(); return; }
+  if (mkd?.pend) return toast('Still adding the picture…', 1600);
   const s = $('#mkds').value, w = $('#mkdw').value.trim(), mv = $('#mkdm').value.trim(), m = mv === '' ? undefined : Math.max(0, Math.min(40, Math.round(+mv) || 0)), r = $('#mkdr').value.trim();
   let habs = mhabAll(), h = mkd.newH ? null : mkd.h;
   if (mkd.newH || (!h && r)){ const n = ($('#mkdhn')?.value || '').trim() || t.slice(0, 60); h = uid('h'); habs = [...habs, { id: h, s, n, r, at: Date.now() }]; }
   else if (h){ habs = habs.map(x => x.id === h ? { ...x, s: x.s || s, r } : x); }
-  const e = { id: mkd.id || uid('m'), t, at: mkd.at }; if (h) e.h = h; if (w) e.w = w; if (m !== undefined) e.m = m; if (mkd.pp) e.pp = mkd.pp; if (mkd.c) e.c = mkd.c;
+  const e = { id: mkd.id || uid('m'), t, at: mkd.at }; if (h) e.h = h; if (w) e.w = w; if (m !== undefined) e.m = m; if (mkd.pp) e.pp = mkd.pp; if (mkd.c) e.c = mkd.c; if (mkd.img?.length) e.img = mkd.img;
   const log = { ...mlogAll() }; for (const k of Object.keys(log)) log[k] = log[k].filter(x => x.id !== e.id);
   log[s] = [e, ...(log[s] || [])].sort((a, b) => b.at - a.at);
   mklSet({ mlog: log, mhab: habs }, mkd.id ? 'edit mistake' : 'log mistake');
@@ -14653,6 +14704,9 @@ function mklAction(act, a){
     case 'mkl-per': mkl.per = a.dataset.v; ls.set('md-mkl-per', mkl.per); return renderMistakes();
     case 'mkl-exam': mkl.exam = a.dataset.v; return renderMistakes();
     case 'mkl-open': return mklDialog({ id: a.dataset.id });
+    case 'mkl-img': return mklImgView(a);
+    case 'mkl-imgx': { if (!mkd) return; mkd.img = mkd.img.filter((_, i) => i !== +a.dataset.i); return mklImgsDraw(); }
+    case 'mkl-imgadd': return $('#mkdfile')?.click();
     case 'mkl-details': { const t = ($('#mklnew')?.value || '').trim(); return mklDialog({ t }); }
     case 'mkl-new': return mklDialog(a.dataset.s ? { s: a.dataset.s } : {});
     case 'mkl-h': { if (!mkd) return; const v = a.dataset.v; if (v === 'new'){ mkd.newH = !mkd.newH; if (mkd.newH){ mkd.h = null; const r = $('#mkdr'); if (r && !r.dataset.touched) r.value = ''; } } else { mkd.newH = false; mkd.h = mkd.h === v ? null : v; } mklChips(); if (mkd.newH) $('#mkdhn')?.focus(); return; }
@@ -14684,6 +14738,7 @@ document.addEventListener('input', e => {
   if (e.target.id === 'mkdr') e.target.dataset.touched = '1';
 });
 document.addEventListener('change', e => {
+  if (e.target.id === 'mkdfile'){ const fs = [...(e.target.files || [])]; e.target.value = ''; return mklAddPics(fs); }
   if (e.target.id === 'mkds' && mkd){ mkd.s = e.target.value; mkd.h = null; mkd.newH = false; mklChips(); }
   if (e.target.classList?.contains('mklck')){ const tick = ls.get('md-mkl-tick', {}), k = e.target.dataset.tk, set = new Set(tick[k] || []); e.target.checked ? set.add(e.target.dataset.id) : set.delete(e.target.dataset.id); tick[k] = [...set]; for (const kk of Object.keys(tick)) if (kk.slice(0, 10) < dayKey(Date.now() - 7 * DAY)) delete tick[kk]; ls.set('md-mkl-tick', tick); }
 });
@@ -16971,13 +17026,17 @@ function drlItems(pid){
 function drlSecLabel(p, i){ const so = mmSecOf(p), SC = mmSections(p), w = mmParsed(p).W[i]; return SC[so[w?.p]]?.label || ''; }
 
 /* ---------- questions ---------- */
-const DRL_END = /[.!?…:;]["”’')\]]*$/;
-/* the words either side of a flag, cut at a sentence edge when there is one */
+/* the words either side of a flag: the rest of its own sentence plus one whole sentence before and after
+   (two if the one next to it is very short), at most 40 words a side, cut mid-sentence only past that */
 function drlCtx(W, a, b){
-  const MAX = 12, MIN = 4;
-  let s = Math.max(0, a - MAX); for (let i = s; i <= a - MIN; i++){ if (i === 0 || DRL_END.test(W[i - 1].t)){ s = i; break; } }
-  let e = Math.min(W.length - 1, b + MAX); for (let j = e; j >= b + MIN; j--){ if (j === W.length - 1 || DRL_END.test(W[j].t)){ e = j; break; } }
-  return { pre: [s, a - 1], post: [b + 1, e], preCut: s > 0 && !DRL_END.test(W[s - 1].t), postCut: e < W.length - 1 && !DRL_END.test(W[e].t) };
+  const CAP = 40, SHORT = 10, sa = W[a].s, sb = W[b].s;
+  let s = a; while (s > 0 && W[s - 1].s >= sa - 1) s--;
+  if (a - s < SHORT) while (s > 0 && W[s - 1].s >= sa - 2) s--;
+  let e = b; while (e < W.length - 1 && W[e + 1].s <= sb + 1) e++;
+  if (e - b < SHORT) while (e < W.length - 1 && W[e + 1].s <= sb + 2) e++;
+  const preCut = a - s > CAP, postCut = e - b > CAP;
+  if (preCut) s = a - CAP; if (postCut) e = b + CAP;
+  return { pre: [s, a - 1], post: [b + 1, e], preCut, postCut };
 }
 const drlClean = t => t.replace(/^["“‘(]+|["”’),.;:!?…]+$/g, '');
 function drlOptions(p, f){
