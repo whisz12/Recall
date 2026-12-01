@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261201184531 min-shell:1.27.0 -->
+<!-- recall-build:20261201193705 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -15820,7 +15820,7 @@ const MM_MODES = [
   { k: 'reorder', n: 'Reorder', g: 'Solidify', d: ['Put up to 10 chunks back in order.', 'Put up to 20 chunks back in order.', 'Put up to 30 smaller chunks back in order.'], w: [.35, .45, .55] },
   { k: 'target', n: 'Target it', g: 'Solidify', d: ['A few words have been swapped. Tap the ones that are wrong.', 'One word in every sentence has been swapped.', 'Lots of swaps, including small words like “a” and “the”.'], w: [.4, .5, .6] },
   { k: 'type', n: 'Type it', g: 'Evaluate', d: ['Type just the first letter of every word.', 'First letters shown. Type every word in full.', 'Type the whole passage word for word, no hints.'], w: [.7, .9, 1] },
-  { k: 'extreme', n: 'Extreme typing', g: 'Evaluate', d: ['Type it all on a blank page. Nothing is marked until you finish; a word count shows how far you are.', 'Type it all on a blank page. No word count either, and nothing marked until you finish.', 'No word count, nothing marked, and no going back: Backspace only fixes the word you’re on.'], w: [.9, 1, 1] },
+  { k: 'extreme', n: 'Extreme typing', g: 'Evaluate', d: ['Type it all on a blank page. Nothing is marked until you finish; a word count shows how far you are.', 'Type it all on a blank page. No word count either, and nothing marked until you finish.', 'No word count, nothing marked, and spelling has to be exact: no one-letter slips forgiven.'], w: [.9, 1, 1] },
   { k: 'choice', n: 'Multiple choice', g: 'Evaluate', d: ['Rebuild it one word at a time from 2 choices.', 'Rebuild it from 4 choices.', 'Rebuild it from 6 choices, no skips.'], w: [.5, .6, .7] },
   { k: 'speak', n: 'Speak', g: 'Evaluate', d: ['Say it out loud with the first letter of every word shown.', 'Say it out loud with the first letter of every other word.', 'Say it out loud from memory, no hints.'], w: [.8, .9, 1] }
 ];
@@ -16319,9 +16319,9 @@ const mmEng = r => MM_RUN[r.mode === 'type' && r.diff === 0 ? 'first' : r.mode];
    Between two matched words, leftover original and typed words pair up as "wrong"; the rest are "left out" or "extra".
    st[j]: 1 right, 2 wrong (typed[j] = what you wrote), 0 left out; extra[j] = words you added before original word j
    (extra[T.length] = after the end). */
-function mmAlign(T, U){
+function mmAlign(T, U, exact){
   const m = T.length, n = U.length, Un = U.map(mmNorm);
-  const eq = (i, j) => { const a = T[i], b = Un[j]; if (!b) return false; if (a === b) return true; if (Math.abs(a.length - b.length) > 1) return false; return mmSame(U[j], a); };
+  const eq = (i, j) => { const a = T[i], b = Un[j]; if (!b) return false; if (a === b) return true; if (exact || Math.abs(a.length - b.length) > 1) return false; return mmSame(U[j], a); };
   const D = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
   for (let i = 1; i <= m; i++){ const Di = D[i], Dp = D[i - 1]; for (let j = 1; j <= n; j++) Di[j] = eq(i - 1, j - 1) ? Dp[j - 1] + 1 : (Dp[j] >= Di[j - 1] ? Dp[j] : Di[j - 1]); }
   const pairs = []; for (let i = m, j = n; i > 0 && j > 0;){ if (eq(i - 1, j - 1) && D[i][j] === D[i - 1][j - 1] + 1){ pairs.push([i - 1, j - 1]); i--; j--; } else if (D[i - 1][j] >= D[i][j - 1]) i--; else j--; }
@@ -16624,22 +16624,20 @@ const MM_RUN = {
   /* ---- Extreme typing (1 Dec 2026): a blank page, nothing marked until you finish, then every word you typed is lined up
      against the original (mmAlign), so a skipped or added word doesn't knock everything after it out of place ---- */
   extreme: {
-    init(r){ r.typed = ''; r.keep = ''; },
+    init(r){ r.typed = ''; },
     words(r){ return String(r.typed || '').split(/\s+/).filter(Boolean).length; },
     body(r){ return `<div class="mmxbody" data-count="${r.diff === 0 ? 1 : 0}"><textarea class="mmxta" id="mmta" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Start typing ${esc(r.label === 'Whole text' ? 'the essay' : r.label)} from memory…" aria-label="Type it from memory">${esc(r.typed)}</textarea></div>`; },
     foot(r){ return `<div class="mmfrow"><span class="mmfhint" id="mmxcount">${this.hint(r)}</span><span class="grow"></span><button class="btn primary" data-act="mm-x-done">Finish<kbd>⌘↵</kbd></button></div>`; },
-    hint(r){ const n = this.words(r); return r.diff === 0 ? `${n.toLocaleString()} of ${r.sc.length.toLocaleString()} words` : r.diff === 2 ? 'Nothing is marked until you finish · no going back past a finished word' : 'Nothing is marked until you finish'; },
+    hint(r){ const n = this.words(r); return r.diff === 0 ? `${n.toLocaleString()} of ${r.sc.length.toLocaleString()} words` : r.diff === 2 ? 'Nothing is marked until you finish · spelling must be exact' : 'Nothing is marked until you finish'; },
     input(r, el){
       if (el.id !== 'mmta') return;
-      if (r.diff === 2 && !el.value.startsWith(r.keep)){ el.value = r.typed; el.setSelectionRange(el.value.length, el.value.length); return; }   // no going back
       r.typed = el.value;
-      if (r.diff === 2){ const m = r.typed.match(/^[\s\S]*\s/); r.keep = m ? m[0] : ''; }
       const c = $('#mmxcount'); if (c) c.textContent = this.hint(r);
       if (r.diff === 0){ const pe = $('#mmrprog'); if (pe) pe.textContent = `${this.words(r)} of ${r.sc.length} words`; const bar = $('#mmrbar'); if (bar) bar.style.width = Math.min(100, this.words(r) / r.sc.length * 100) + '%'; }
     },
     finish(r){
       const W = r.words, T = r.sc.map(k => W[k].core), U = String(r.typed || '').split(/\s+/).filter(Boolean);
-      const A = r.xa = mmAlign(T, U);
+      const A = r.xa = mmAlign(T, U, r.diff === 2);
       r.sc.forEach((k, j) => { r.res[k] = A.st[j] === 1 ? 1 : 0; });
       mmFinish();
     },
@@ -17034,9 +17032,7 @@ addEventListener('keydown', e => {
   const r = mm.run; if (!r || r.done || r.mode !== 'extreme' || view.name !== 'memo' || dialogOpen()) return;
   if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); e.stopImmediatePropagation(); return MM_RUN.extreme.finish(r); }
   if (e.key === 'Escape' && MM_RUN.extreme.words(r) >= 15 && !r.escWarn){ e.preventDefault(); e.stopImmediatePropagation(); r.escWarn = true; setTimeout(() => { r.escWarn = false; }, 3000); return toast('Press Esc again to stop. What you’ve typed won’t be kept', 3000); }
-  if (r.diff === 2 && document.activeElement?.id === 'mmta' && ['ArrowLeft', 'ArrowUp', 'Home', 'PageUp'].includes(e.key)) e.preventDefault();   // Hard: no going back
 }, true);
-document.addEventListener('pointerup', e => { const r = mm.run; if (r && !r.done && r.mode === 'extreme' && r.diff === 2 && e.target.id === 'mmta'){ const t = e.target; requestAnimationFrame(() => t.setSelectionRange(t.value.length, t.value.length)); } });
 const mmWidthKey = () => mmPhone() ? 'p' : innerWidth < 1100 ? 'n' : 'w';
 addEventListener('resize', () => { const k = mmWidthKey(); if (view.name === 'memo' && !mm.run && mm.wk !== k) render(); mm.wk = k; if (!matchMedia('(pointer: coarse)').matches) $('#mmfmt')?.remove(); });
 
@@ -17125,7 +17121,7 @@ function fAutoOn(subj){
 const DRL_TYPES = [['next', 'Type it'], ['pick', 'Pick it from 4']];
 const DRL_ASK = { next: 'What comes next?', pick: 'Which comes next?' };
 const DRL_MAX = 80, DRL_ROUND = 20;
-const drl = { run: null, pid: ls.get('drl-pid', 'all'), types: (() => { const t = ls.get('drl-types', null); return Array.isArray(t) && t.length ? t.filter(k => DRL_TYPES.some(x => x[0] === k)) : DRL_TYPES.map(x => x[0]); })(), cf: null };
+const drl = { run: null, whole: ls.get('drl-whole', false), pid: ls.get('drl-pid', 'all'), types: (() => { const t = ls.get('drl-types', null); return Array.isArray(t) && t.length ? t.filter(k => DRL_TYPES.some(x => x[0] === k)) : DRL_TYPES.map(x => x[0]); })(), cf: null };
 if (!drl.types.length) drl.types = DRL_TYPES.map(x => x[0]);
 
 /* ---------- flags on a project ---------- */
@@ -17169,7 +17165,7 @@ function drlSecLabel(p, i){ const so = mmSecOf(p), SC = mmSections(p), w = mmPar
 const DRL_LONG = 6, DRL_WAYS = 3;
 const DRL_STOP = new Set("a an the of to in on at by for and or but nor so as is are was were be been being it its it's this that these those his her their our your my with from into than then which who whom whose".split(' '));
 const drlSc = (p, f) => { const W = mmParsed(p).W, out = []; for (let i = f.a; i <= f.b; i++) if (mmScore(W[i])) out.push(i); return out; };
-const drlLong = (p, f) => drlSc(p, f).length >= DRL_LONG;
+const drlLong = (p, f) => !drl.whole && drlSc(p, f).length >= DRL_LONG;   // with "Only the text before" on, every part is hidden whole
 const drlWays = f => new Set((f.h || []).slice(-6).filter(x => x.s >= 100 && x.k !== 'short').map(x => x.g || x.k)).size;
 const drlSolid = f => drlWays(f) >= DRL_WAYS && drlLast(f) === 100;
 /* pick a kind (not the one asked last, and kinds you haven't got right yet more often), then the stretch of it that covers
@@ -17304,6 +17300,7 @@ function drlStart(only){
   const items = (only || drlItems(drl.pid).slice(0, DRL_ROUND).map(x => ({ pid: x.p.id, fid: x.f.id }))).map(x => ({ pid: x.pid, fid: x.fid, re: false }));
   if (!items.length) return toast('Nothing flagged there');
   mm.run = null; mm.sheet = false; $('#mmfmt')?.remove(); getSelection()?.removeAllRanges();
+  drl.whole = ls.get('drl-whole', false);
   const R = drl.run = { queue: items, i: 0, first: {}, last: {}, lastV: {}, res: [], t0: Date.now(), n: items.length, q: null };
   if (!drlAdvance(R, true)) return;
   try { fAutoOn(mmSubName(mmGet(items[0].pid))); } catch {}
@@ -17475,6 +17472,7 @@ function drlRenderPage(root, phone){
   if (drl.pid !== 'all' && !ps.some(p => p.id === drl.pid)) drl.pid = 'all';
   const items = drlItems(drl.pid), nP = new Set(items.map(x => x.p.id)).size, take = Math.min(DRL_ROUND, items.length);
   const from = ps.length > 1 ? `<div class="drlopt"><span class="mmgl">From</span><div class="mmchips"><button class="mmchip" data-act="drl-from" data-v="all" aria-pressed="${drl.pid === 'all'}">All projects</button>${ps.map(p => `<button class="mmchip" data-act="drl-from" data-v="${esc(p.id)}" aria-pressed="${drl.pid === p.id}">${esc(p.t || 'Untitled')} <span class="num">${drlFlags(p).length}</span></button>`).join('')}</div></div>` : '';
+  const clue = `<div class="drlopt"><span class="mmgl">Clue</span><div class="mmchips"><button class="mmchip" data-act="drl-whole" data-v="0" aria-pressed="${!drl.whole}" title="Long parts sometimes start partway in, so you carry on from the middle">Some of the part</button><button class="mmchip" data-act="drl-whole" data-v="1" aria-pressed="${drl.whole}" title="The whole flagged part is hidden every time; you only see what comes before it">Only the text before</button></div></div>`;
   const types = `<div class="drlopt"><span class="mmgl">Ask</span><div class="mmchips">${DRL_TYPES.map(([k, n]) => `<button class="mmchip" data-act="drl-type" data-v="${k}" aria-pressed="${drl.types.includes(k)}">${n}</button>`).join('')}</div></div>`;
   const rows = items.map(({ p, f }) => {
     const W = mmParsed(p).W, l = drlLast(f), sec = drlSecLabel(p, f.a), n = f.b - f.a + 1, long = drlLong(p, f), ways = Math.min(DRL_WAYS, drlWays(f));
@@ -17483,8 +17481,8 @@ function drlRenderPage(root, phone){
   }).join('');
   root.innerHTML = `${head}<div class="mbw drlw">
     <div class="drltop"><div class="drlsum"><b class="num">${items.length}</b><span>flagged ${items.length === 1 ? 'part' : 'parts'}${nP > 1 ? ` in ${nP} projects` : ''}</span></div><span class="grow"></span><button class="btn primary drlgo" data-act="drl-start">Start drill</button></div>
-    ${from}${types}
-    <p class="drlnote">${items.length > DRL_ROUND ? `Each drill asks the ${DRL_ROUND} weakest first.` : 'Weakest first.'} Anything you miss comes back once more before the end. You only ever see what comes before, like writing it in the exam; longer parts start you at a different point each time, aimed at the words you miss.</p>
+    ${from}${types}${clue}
+    <p class="drlnote">${items.length > DRL_ROUND ? `Each drill asks the ${DRL_ROUND} weakest first.` : 'Weakest first.'} Anything you miss comes back once more before the end. You only ever see what comes before, like writing it in the exam${drl.whole ? ', and the whole flagged part is always hidden' : '; longer parts start you at a different point each time, aimed at the words you miss'}.</p>
     <div class="mblist drllist">${rows}</div></div>`;
 }
 
@@ -17586,6 +17584,7 @@ document.addEventListener('click', e => {
     case 'drl-from': drl.pid = a.dataset.v; ls.set('drl-pid', drl.pid); return render();
     case 'drl-type': { const k = a.dataset.v, on = drl.types.includes(k); if (on && drl.types.length === 1) return toast('Keep at least one kind of question'); drl.types = on ? drl.types.filter(x => x !== k) : DRL_TYPES.map(x => x[0]).filter(x => x === k || drl.types.includes(x)); ls.set('drl-types', drl.types); return render(); }
     case 'drl-start': return drlStart();
+    case 'drl-whole': drl.whole = a.dataset.v === '1'; ls.set('drl-whole', drl.whole); return render();
     case 'drl-open': { const p = mmGet(a.dataset.pid), f = p && drlFlags(p).find(x => x.id === a.dataset.id); if (!f) return; mmNav(); mm.tab = 'projects'; ls.set('mm-tab', 'projects'); mmPick(p.id); mm.range = { a: f.a, b: f.b }; mm.sel.clear(); render(); requestAnimationFrame(() => $('#mmtext .mwsel')?.scrollIntoView({ block: 'center' })); return; }
     case 'drl-unflag': { const p = mmGet(a.dataset.pid); if (!p) return; mmPut({ ...p, flags: (p.flags || []).filter(f => f?.id !== a.dataset.id) }, 'unflag'); render(); return toast('Unflagged · ⌘Z to undo'); }
     case 'drl-clearp': { closeMenu?.(); const p = mmGet(a.dataset.id); if (!p) return; mmPut({ ...p, flags: [] }, 'remove flags'); render(); return toast('Flags removed · ⌘Z to undo'); }
