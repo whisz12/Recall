@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261201181823 min-shell:1.27.0 -->
+<!-- recall-build:20261201184531 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -4894,6 +4894,23 @@ body.sidebar-hidden .mmedw,.mmw.navh .mmedw{max-width:none}
 #mmfind .abi{width:28px;height:28px}
 #mmfind .abi svg{width:14px;height:14px}
 @media (max-width:700px){ #mmfind{left:8px} #mmfind .in{flex:1;width:auto;min-width:0} }
+/* ---- Memorise: Extreme typing (1 Dec 2026) ---- */
+.mmxbody{display:flex;min-height:100%}
+.mmxta{flex:1;width:100%;min-height:52vh;box-sizing:border-box;padding:4px 0;border:0;outline:none;resize:none;background:transparent;color:var(--fg);font:400 17px/1.8 var(--serif);caret-color:var(--accent)}
+.mmxta::placeholder{color:var(--fg-3)}
+#mmbody .mmxta:focus,#mmbody .mmxta:focus-visible{outline:none;box-shadow:none;border:0}
+.mmrun.mode-extreme:has(.mmxbody[data-count="0"]) .mmrprog,.mmrun.mode-extreme:has(.mmxbody[data-count="0"]) .mmrbar,.mmrun.mode-extreme .mmracc{visibility:hidden}
+.mmxsum{margin:-4px 0 0;font-size:14px;color:var(--fg-2)}
+.mmxsum b{font-weight:600;color:var(--fg)}
+.mmxcmp{border-top:1px solid var(--border);padding-top:12px}
+.mmxcmp summary{cursor:pointer;font-size:13px;font-weight:500;color:var(--fg)}
+.mmxkey{margin:10px 0 0;font-size:12px;color:var(--fg-3)}
+.mmxtext{max-height:50vh;overflow:auto;margin-top:10px}
+.mmxtext p{margin:0 0 12px;font:400 15px/1.8 var(--serif);color:var(--fg)}
+.mmxw{color:var(--again)}
+.mmxm{color:var(--again);text-decoration:underline dotted;text-underline-offset:4px}
+.mmxex{color:var(--fg-3);text-decoration-thickness:1px}
+@media (max-width:700px){ .mmxta{font-size:16px;min-height:45vh} }
 </style>
 
 <header class="toolbar"><button class="sidetoggle" data-act="toggle-sidebar" aria-label="Hide sidebar" title="Hide sidebar (⌘S)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg></button><div class="tin">
@@ -15803,6 +15820,7 @@ const MM_MODES = [
   { k: 'reorder', n: 'Reorder', g: 'Solidify', d: ['Put up to 10 chunks back in order.', 'Put up to 20 chunks back in order.', 'Put up to 30 smaller chunks back in order.'], w: [.35, .45, .55] },
   { k: 'target', n: 'Target it', g: 'Solidify', d: ['A few words have been swapped. Tap the ones that are wrong.', 'One word in every sentence has been swapped.', 'Lots of swaps, including small words like “a” and “the”.'], w: [.4, .5, .6] },
   { k: 'type', n: 'Type it', g: 'Evaluate', d: ['Type just the first letter of every word.', 'First letters shown. Type every word in full.', 'Type the whole passage word for word, no hints.'], w: [.7, .9, 1] },
+  { k: 'extreme', n: 'Extreme typing', g: 'Evaluate', d: ['Type it all on a blank page. Nothing is marked until you finish; a word count shows how far you are.', 'Type it all on a blank page. No word count either, and nothing marked until you finish.', 'No word count, nothing marked, and no going back: Backspace only fixes the word you’re on.'], w: [.9, 1, 1] },
   { k: 'choice', n: 'Multiple choice', g: 'Evaluate', d: ['Rebuild it one word at a time from 2 choices.', 'Rebuild it from 4 choices.', 'Rebuild it from 6 choices, no skips.'], w: [.5, .6, .7] },
   { k: 'speak', n: 'Speak', g: 'Evaluate', d: ['Say it out loud with the first letter of every word shown.', 'Say it out loud with the first letter of every other word.', 'Say it out loud from memory, no hints.'], w: [.8, .9, 1] }
 ];
@@ -15818,6 +15836,7 @@ const MM_IC = {
   reorder: '<path d="M3 6h9M3 10h6M3 14h6"/><path d="M14 9v7M11.5 13.5L14 16l2.5-2.5"/>',
   target: '<circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="3"/><circle cx="10" cy="10" r=".5"/>',
   type: '<rect x="2.5" y="5" width="15" height="10" rx="2"/><path d="M5.5 8h.01M8.5 8h.01M11.5 8h.01M14.5 8h.01M7 12h6"/>',
+  extreme: '<path d="M4.5 3.5h11v13h-11z"/><path d="M7 7h6M7 10h6M7 13h3"/><path d="M14.8 12.2l1.7-1.7M16.5 13.9l-1.7-1.7"/>',
   choice: '<path d="M3 6l1.5 1.5L7 5M3 13l1.5 1.5L7 12M10 6.5h7M10 13.5h7"/>',
   speak: '<rect x="7.5" y="3" width="5" height="9" rx="2.5"/><path d="M5 10a5 5 0 0 0 10 0M10 15v2.5"/>'
 };
@@ -16295,6 +16314,29 @@ function mmStart(){
   render(); window.scrollTo(0, 0); mmFocus();
 }
 const mmEng = r => MM_RUN[r.mode === 'type' && r.diff === 0 ? 'first' : r.mode];
+/* line up what was typed (U) with the original words (T, cores). Finds the largest set of words typed in the right order
+   (longest common subsequence, one-letter slips on long words forgiven), so one missing or extra word only costs that word.
+   Between two matched words, leftover original and typed words pair up as "wrong"; the rest are "left out" or "extra".
+   st[j]: 1 right, 2 wrong (typed[j] = what you wrote), 0 left out; extra[j] = words you added before original word j
+   (extra[T.length] = after the end). */
+function mmAlign(T, U){
+  const m = T.length, n = U.length, Un = U.map(mmNorm);
+  const eq = (i, j) => { const a = T[i], b = Un[j]; if (!b) return false; if (a === b) return true; if (Math.abs(a.length - b.length) > 1) return false; return mmSame(U[j], a); };
+  const D = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+  for (let i = 1; i <= m; i++){ const Di = D[i], Dp = D[i - 1]; for (let j = 1; j <= n; j++) Di[j] = eq(i - 1, j - 1) ? Dp[j - 1] + 1 : (Dp[j] >= Di[j - 1] ? Dp[j] : Di[j - 1]); }
+  const pairs = []; for (let i = m, j = n; i > 0 && j > 0;){ if (eq(i - 1, j - 1) && D[i][j] === D[i - 1][j - 1] + 1){ pairs.push([i - 1, j - 1]); i--; j--; } else if (D[i - 1][j] >= D[i][j - 1]) i--; else j--; }
+  pairs.reverse();
+  const st = new Array(m).fill(0), typed = new Array(m).fill(null), extra = Array.from({ length: m + 1 }, () => []);
+  let pi = 0, pj = 0; const fill = (i1, j1) => {   // the gap before original word i1 / typed word j1
+    const k = Math.min(i1 - pi, j1 - pj);
+    for (let x = 0; x < k; x++){ st[pi + x] = 2; typed[pi + x] = U[pj + x]; }
+    for (let y = pj + k; y < j1; y++) extra[pi + k < m ? Math.min(i1, pi + k) : m].push(U[y]);
+  };
+  for (const [i, j] of pairs){ fill(i, j); st[i] = 1; typed[i] = U[j]; pi = i + 1; pj = j + 1; }
+  fill(m, n);
+  const right = st.filter(x => x === 1).length, wrong = st.filter(x => x === 2).length, out = m - right - wrong, added = extra.reduce((s, x) => s + x.length, 0);
+  return { st, typed, extra, right, wrong, out, added, of: m };
+}
 function mmExit(){ const r = mm.run; if (r?.stop) try { r.stop(); } catch {} mm.run = null; document.body.classList.remove('mmrun'); render(); }
 function mmAccNow(r){ const v = r.res.filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) : null; }
 function mmFinish(){
@@ -16579,6 +16621,32 @@ const MM_RUN = {
     key(){ return false; },
     prog(r){ return [r.n, r.sc.length, 'words']; }
   },
+  /* ---- Extreme typing (1 Dec 2026): a blank page, nothing marked until you finish, then every word you typed is lined up
+     against the original (mmAlign), so a skipped or added word doesn't knock everything after it out of place ---- */
+  extreme: {
+    init(r){ r.typed = ''; r.keep = ''; },
+    words(r){ return String(r.typed || '').split(/\s+/).filter(Boolean).length; },
+    body(r){ return `<div class="mmxbody" data-count="${r.diff === 0 ? 1 : 0}"><textarea class="mmxta" id="mmta" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Start typing ${esc(r.label === 'Whole text' ? 'the essay' : r.label)} from memory…" aria-label="Type it from memory">${esc(r.typed)}</textarea></div>`; },
+    foot(r){ return `<div class="mmfrow"><span class="mmfhint" id="mmxcount">${this.hint(r)}</span><span class="grow"></span><button class="btn primary" data-act="mm-x-done">Finish<kbd>⌘↵</kbd></button></div>`; },
+    hint(r){ const n = this.words(r); return r.diff === 0 ? `${n.toLocaleString()} of ${r.sc.length.toLocaleString()} words` : r.diff === 2 ? 'Nothing is marked until you finish · no going back past a finished word' : 'Nothing is marked until you finish'; },
+    input(r, el){
+      if (el.id !== 'mmta') return;
+      if (r.diff === 2 && !el.value.startsWith(r.keep)){ el.value = r.typed; el.setSelectionRange(el.value.length, el.value.length); return; }   // no going back
+      r.typed = el.value;
+      if (r.diff === 2){ const m = r.typed.match(/^[\s\S]*\s/); r.keep = m ? m[0] : ''; }
+      const c = $('#mmxcount'); if (c) c.textContent = this.hint(r);
+      if (r.diff === 0){ const pe = $('#mmrprog'); if (pe) pe.textContent = `${this.words(r)} of ${r.sc.length} words`; const bar = $('#mmrbar'); if (bar) bar.style.width = Math.min(100, this.words(r) / r.sc.length * 100) + '%'; }
+    },
+    finish(r){
+      const W = r.words, T = r.sc.map(k => W[k].core), U = String(r.typed || '').split(/\s+/).filter(Boolean);
+      const A = r.xa = mmAlign(T, U);
+      r.sc.forEach((k, j) => { r.res[k] = A.st[j] === 1 ? 1 : 0; });
+      mmFinish();
+    },
+    act(r, a){ if (a === 'mm-x-done') return this.finish(r); },
+    key(){ return false; },
+    prog(r){ return r.diff === 0 ? [this.words(r), r.sc.length, 'words'] : [0, 0, 'words']; }
+  },
   /* ---- Multiple choice: pick the next word ---- */
   choice: {
     init(r){ r.pos = mmNextSc(r, 0); r.n = [2, 4, 6][r.diff]; r.bad = new Set(); this.opts(r); },
@@ -16709,7 +16777,7 @@ function mmShake(){ const el = $('#mmbody .mrnext') || $('#mmin'); if (!el) retu
 function mmRenderResult(root, r){
   const m = mmMode(r.mode), p = mmGet(r.pid), mins = Math.floor(r.ms / 60000), secs = Math.round(r.ms / 1000) % 60;
   const missed = []; let nMiss = 0; r.words.forEach((w, k) => { if (r.res[k] !== 0) return; nMiss++; if (missed.length < 30) missed.push(w.t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}'’]+$/gu, '')); });
-  const nextDiff = r.diff < 2 ? { m: r.mode, d: r.diff + 1 } : (() => { const order = ['reveal', 'slider', 'first', 'blanks', 'reorder', 'target', 'choice', 'type', 'speak']; let i = order.indexOf(r.mode) + 1; while (i < order.length && mmBlocked(order[i])) i++; return i < order.length ? { m: order[i], d: 1 } : null; })();
+  const nextDiff = r.diff < 2 ? { m: r.mode, d: r.diff + 1 } : (() => { const order = ['reveal', 'slider', 'first', 'blanks', 'reorder', 'target', 'choice', 'type', 'speak']; if (r.mode === 'extreme') return null; let i = order.indexOf(r.mode) + 1; while (i < order.length && mmBlocked(order[i])) i++; return i < order.length ? { m: order[i], d: 1 } : null; })();
   const SC = p ? mmSections(p) : [], secOf = p ? mmSecOf(p) : [], bySec = new Map();
   r.words.forEach((w, k) => { if (r.res[k] == null) return; const si = secOf[w.p] ?? -1; const o = bySec.get(si) || [0, 0]; o[0] += r.res[k]; o[1]++; bySec.set(si, o); });
   const secRows = [...bySec.entries()].sort((a, b) => a[0] - b[0]).map(([si, [x, n]]) => [SC[si]?.label || '', Math.round(x / n * 100)]);
@@ -16723,6 +16791,27 @@ function mmRenderResult(root, r){
     <p class="mmresn">+${r.gain} points${r.lv1 > r.lv0 ? ` · Level ${r.lv1}` : ''}${sched.length ? ` · ${schedSecs.length === 1 ? esc(SC[schedSecs[0]]?.label || 'This section') : 'These sections'} come${schedSecs.length === 1 ? 's' : ''} back ${mmWhen(Math.min(...sched.map(x => x[1])))}` : ''}</p>
     <div class="mmresb"><button class="btn" data-act="mm-home">Back to ${esc(p?.t || 'project')}</button><button class="btn ${good && nextDiff ? '' : 'primary'}" data-act="mm-again">Try again</button>${nextDiff ? `<button class="btn ${good ? 'primary' : ''}" data-act="mm-next" data-m="${nextDiff.m}" data-d="${nextDiff.d}">${nextDiff.m === r.mode ? 'Harder: ' + MM_DIFF[nextDiff.d] : 'Next: ' + esc(mmMode(nextDiff.m).n)}</button>` : ''}</div></div>`;
 }
+
+/* Extreme typing result: how many words you got, and the original with your version marked in */
+{ const o = mmRenderResult; mmRenderResult = function(root, r, ...a){
+  const out = o.call(this, root, r, ...a); const A = r.xa; if (r.mode !== 'extreme' || !A) return out;
+  const pct = x => A.of ? Math.round(x / A.of * 100) : 0;
+  const parts = [`<b>${A.right.toLocaleString()} of ${A.of.toLocaleString()}</b> words right`]; if (A.wrong) parts.push(`${A.wrong.toLocaleString()} wrong`); if (A.out) parts.push(`${A.out.toLocaleString()} left out`); if (A.added) parts.push(`${A.added.toLocaleString()} extra`);
+  const W = r.words, J = new Map(r.sc.map((k, j) => [k, j])); let h = '', lastP = W[0]?.p;
+  const ex = list => list.length ? `<s class="mmxex">${esc(list.join(' '))}</s> ` : '';
+  W.forEach((w, k) => {
+    if (w.p !== lastP){ h += '</p><p>'; lastP = w.p; }
+    const j = J.get(k);
+    if (j == null){ h += esc(w.t) + ' '; return; }
+    h += ex(A.extra[j]);
+    h += A.st[j] === 1 ? esc(w.t) + ' ' : A.st[j] === 2 ? `<s class="mmxex">${esc(A.typed[j])}</s> <span class="mmxw">${esc(w.t)}</span> ` : `<span class="mmxm">${esc(w.t)}</span> `;
+  });
+  h += ex(A.extra[A.of] || []);
+  root.querySelector('.mmresh span')?.replaceChildren(document.createTextNode('of the words, right'));
+  root.querySelector('.mmresm')?.insertAdjacentHTML('afterend', `<p class="mmxsum">${parts.join(' · ')}</p>
+    <details class="mmxcmp"><summary>Compare with the original</summary><p class="mmxkey"><span class="mmxw">Red</span> you wrote something else (struck out before it) · <span class="mmxm">underlined</span> left out · <s class="mmxex">struck out</s> on its own: added</p><div class="mmxtext"><p>${h}</p></div></details>`);
+  return out;
+}; }
 
 /* ===================== banks: vocabulary, techniques, notes ===================== */
 /* each entry is its own settings key (mmb_<id>) so entries added on two devices both survive a sync */
@@ -16793,7 +16882,7 @@ function mmSnapR(r){ const o = {}; for (const [k, v] of Object.entries(r)) if (!
 const mmSigR = o => JSON.stringify(o, (k, v) => v instanceof Set ? [...v] : v instanceof Map ? [...v.entries()] : v);
 /* run something that may change the session; if it did, remember how it was so ⌘Z / Backspace / Back can undo it */
 function mmStep(r, fn){
-  if (r.mode === 'listen' || r.mode === 'type') return fn();
+  if (r.mode === 'listen' || r.mode === 'type' || r.mode === 'extreme') return fn();
   const before = mmSnapR(r), sig = mmSigR(before), out = fn();
   if (mm.run === r && !r.done && mmSigR(mmSnapR(r)) !== sig){ (r.undo = r.undo || []).push(before); if (r.undo.length > 300) r.undo.shift(); mmBackBtn(); }
   return out;
@@ -16941,6 +17030,13 @@ document.addEventListener('keydown', e => {
   if (mmStep(r, () => mmEng(r).key(r, e))){ e.preventDefault(); e.stopImmediatePropagation(); return; }
   if (!isTyping(document.activeElement) && e.key.length === 1){ e.stopImmediatePropagation(); }   // keep app shortcuts (D, B, T…) from leaving mid-session
 }, true);
+addEventListener('keydown', e => {
+  const r = mm.run; if (!r || r.done || r.mode !== 'extreme' || view.name !== 'memo' || dialogOpen()) return;
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); e.stopImmediatePropagation(); return MM_RUN.extreme.finish(r); }
+  if (e.key === 'Escape' && MM_RUN.extreme.words(r) >= 15 && !r.escWarn){ e.preventDefault(); e.stopImmediatePropagation(); r.escWarn = true; setTimeout(() => { r.escWarn = false; }, 3000); return toast('Press Esc again to stop. What you’ve typed won’t be kept', 3000); }
+  if (r.diff === 2 && document.activeElement?.id === 'mmta' && ['ArrowLeft', 'ArrowUp', 'Home', 'PageUp'].includes(e.key)) e.preventDefault();   // Hard: no going back
+}, true);
+document.addEventListener('pointerup', e => { const r = mm.run; if (r && !r.done && r.mode === 'extreme' && r.diff === 2 && e.target.id === 'mmta'){ const t = e.target; requestAnimationFrame(() => t.setSelectionRange(t.value.length, t.value.length)); } });
 const mmWidthKey = () => mmPhone() ? 'p' : innerWidth < 1100 ? 'n' : 'w';
 addEventListener('resize', () => { const k = mmWidthKey(); if (view.name === 'memo' && !mm.run && mm.wk !== k) render(); mm.wk = k; if (!matchMedia('(pointer: coarse)').matches) $('#mmfmt')?.remove(); });
 
