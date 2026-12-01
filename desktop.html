@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261201203056 min-shell:1.27.0 -->
+<!-- recall-build:20261202000928 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -4915,6 +4915,16 @@ body.sidebar-hidden .mmedw,.mmw.navh .mmedw{max-width:none}
 .mmxm{color:var(--again);text-decoration:underline dotted;text-underline-offset:4px}
 .mmxex{color:var(--fg-3);text-decoration-thickness:1px}
 @media (max-width:700px){ .mmxta{font-size:16px;min-height:45vh} }
+/* ---- Memorise › Banks › Notes: read a note (2 Dec 2026) ---- */
+.mbread{display:flex;flex-direction:column;gap:10px;max-width:68ch}
+.mbrbar{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.mbrbar .btn svg{width:14px;height:14px;margin-left:-2px}
+.mbrh{margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.25;overflow-wrap:anywhere}
+.mbrm{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0;font-size:12px;color:var(--fg-3)}
+.mbrm .mbtags{justify-content:flex-start}
+.mbrb{margin-top:8px;font:400 16px/1.75 var(--serif);color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere}
+.mbrb a{color:color-mix(in srgb,var(--accent) 70%,var(--fg))}
+@media (pointer:coarse){ .mbrbar .btn{min-height:36px} }
 </style>
 
 <header class="toolbar"><button class="sidetoggle" data-act="toggle-sidebar" aria-label="Hide sidebar" title="Hide sidebar (⌘S)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg></button><div class="tin">
@@ -16830,12 +16840,29 @@ function mbListHtml(){
   if (mm.bank === 'v') items.sort((a, b) => (a.w || '').localeCompare(b.w || '', undefined, { sensitivity: 'base' }));
   const tags = it => it.g ? `<span class="mbtags">${String(it.g).split(/[,;]/).map(t => t.trim()).filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</span>` : '';
   if (!items.length) return `<p class="mbempty">${q || mm.bf !== 'all' ? 'Nothing matches.' : mm.bank === 'v' ? 'No words yet. Add one, or select a word in one of your projects and press Add to vocab.' : mm.bank === 't' ? 'No techniques yet. Add the ones you use, with the form they suit and an example.' : 'No notes yet.'}</p>`;
-  if (mm.bank === 'n') return `<div class="mbnotes">${items.map(it => `<button class="mbnote" data-act="mb-edit" data-id="${esc(it.id)}"><b>${esc(it.h || 'Untitled')}</b><span>${esc((it.b || '').slice(0, 400))}</span>${tags(it)}</button>`).join('')}</div>`;
+  if (mm.bank === 'n') return `<div class="mbnotes">${items.map(it => `<button class="mbnote" data-act="mb-open" data-id="${esc(it.id)}"><b>${esc(it.h || 'Untitled')}</b><span>${esc((it.b || '').slice(0, 400))}</span>${tags(it)}</button>`).join('')}</div>`;
   return `<div class="mblist">${items.map(it => mm.bank === 'v'
     ? `<button class="mbrow" data-act="mb-edit" data-id="${esc(it.id)}"><span class="mbword">${esc(it.w || '')}</span><span class="mbm">${esc(it.m || '')}${it.e ? `<i>${esc(it.e)}</i>` : ''}</span>${tags(it)}</button>`
     : `<button class="mbrow" data-act="mb-edit" data-id="${esc(it.id)}"><span class="mbword">${esc(it.n || '')}<small>${esc(it.f || 'Any form')}</small></span><span class="mbm">${esc(it.d || '')}${it.x ? `<i>${esc(it.x)}</i>` : ''}</span>${tags(it)}</button>`).join('')}</div>`;
 }
+/* reading a note (2 Dec 2026): the whole note on the page, Edit from there */
+function mbReadHtml(it){
+  const when = new Date(it.upd || it.at || Date.now()).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  const tags = it.g ? `<span class="mbtags">${String(it.g).split(/[,;]/).map(t => t.trim()).filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</span>` : '';
+  const body = String(it.b || '').trim();
+  return `<article class="mbread">
+    <div class="mbrbar"><button class="btn sm" data-act="mb-close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Notes</button><span class="grow"></span><button class="btn sm" data-act="mb-edit" data-id="${esc(it.id)}">Edit</button></div>
+    <h2 class="mbrh">${esc(it.h || 'Untitled')}</h2>
+    <p class="mbrm">Edited ${esc(when)}${tags}</p>
+    ${body ? `<div class="mbrb">${annText(body)}</div>` : '<p class="mbrm">This note is empty.</p>'}
+  </article>`;
+}
 function mmRenderBanks(root, phone){
+  if (mm.bank === 'n' && mm.note){
+    const it = S.settings['mmb_' + mm.note];
+    if (it){ root.innerHTML = `${document.body.classList.contains('desktop') ? '' : `<div class="mmp mmpg"><div class="mmtop"><h1>Memorise</h1><span class="grow"></span>${phone ? '' : mmTabs()}</div>${phone ? mmTabs() : ''}</div>`}<div class="mbw">${mbReadHtml(it)}</div>`; return; }
+    mm.note = null;
+  }
   const n = k => mbAll(k).length, K = MB_KINDS[mm.bank] || MB_KINDS.v;
   const forms = mm.bank === 't' ? `<div class="mmchips mbforms">${['all', ...MB_FORMS].map(f => `<button class="mmchip" data-act="mb-form" data-v="${esc(f)}" aria-pressed="${mm.bf === f}">${f === 'all' ? 'All' : esc(f)}</button>`).join('')}</div>` : '';
   root.innerHTML = `${document.body.classList.contains('desktop') ? '' : `<div class="mmp mmpg"><div class="mmtop"><h1>Memorise</h1><span class="grow"></span>${phone ? '' : mmTabs()}</div>${phone ? mmTabs() : ''}</div>`}<div class="mbw">
@@ -16868,6 +16895,8 @@ function mbFromSelection(){
   getSelection()?.removeAllRanges(); $('#mmfmt')?.remove(); mm.selW = null;
   mbDialog('v', null, { w, e: sent, g: mmSubName(p) || '' });
 }
+/* Esc closes an open note, back to the notes */
+document.addEventListener('keydown', e => { if (e.key !== 'Escape' || view.name !== 'memo' || mm.tab !== 'banks' || !mm.note || mm.run || dialogOpen() || $('.lightbox') || $('#menu') || isTyping(document.activeElement)) return; e.preventDefault(); e.stopImmediatePropagation(); mm.note = null; render(); }, true);
 document.addEventListener('input', e => { if (e.target.id === 'mbq'){ mm.bq = e.target.value; const l = $('#mblist'); if (l) l.innerHTML = mbListHtml(); } });
 
 /* ===================== rubric guide ===================== */
@@ -16899,6 +16928,7 @@ function mmSnapNav(){ return { tab: mm.tab, pid: mm.pid, g: mm.g, bank: mm.bank,
 function mmNav(){ const s = mmSnapNav(), last = mm.hist.at(-1); if (!last || JSON.stringify(last) !== JSON.stringify(s)){ mm.hist.push(s); if (mm.hist.length > 80) mm.hist.shift(); } }
 function mmCanBack(){ return view.name === 'memo' && (!!mm.run || mm.hist.length > 0); }
 function mmBack(){
+  if (view.name === 'memo' && mm.tab === 'banks' && mm.note && !mm.run && !dialogOpen()){ mm.note = null; render(); return true; }
   if (view.name !== 'memo') return false;
   const r = mm.run;
   if (r && !r.done){ if (mmUndoStep()) return true; mmExit(); return true; }
@@ -16963,7 +16993,9 @@ document.addEventListener('click', async e => {
     case 'mm-home': mm.run = null; document.body.classList.remove('mmrun'); return render();
     case 'mm-again': { const o = mm.run; if (!o) return; mm.mode = o.mode; mm.diff = o.diff; mm.run = null; return mmRestart(o); }
     case 'mm-next': { const o = mm.run; if (!o) return; mm.mode = a.dataset.m; mm.diff = +a.dataset.d; ls.set('mm-mode', mm.mode); ls.set('mm-diff', mm.diff); mm.run = null; return mmRestart(o); }
-    case 'mm-bank-tab': mm.bank = a.dataset.v; mm.bf = 'all'; ls.set('mm-bank', mm.bank); return render();
+    case 'mm-bank-tab': mm.bank = a.dataset.v; mm.bf = 'all'; mm.note = null; ls.set('mm-bank', mm.bank); return render();
+    case 'mb-open': mmNav(); mm.note = a.dataset.id; render(); return window.scrollTo(0, 0);
+    case 'mb-close': mm.note = null; return render();
     case 'mb-form': mm.bf = a.dataset.v; return render();
     case 'mb-new': return mbDialog(mm.bank, null);
     case 'mb-edit': return mbDialog(null, a.dataset.id);
