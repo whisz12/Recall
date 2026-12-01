@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261202000928 min-shell:1.27.0 -->
+<!-- recall-build:20261202001833 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -16127,7 +16127,7 @@ function renderMemo(){
 function mmRender0(){
   const root = $('#root'), phone = mmPhone(); mm.wasPhone = phone; mm.wk = mmWidthKey();
   document.body.classList.toggle('mmrun', !!mm.run && !mm.run.done);
-  root.classList.toggle('mmfull', !mm.run && mm.tab !== 'guide' && !phone && document.body.classList.contains('desktop') && mmAll().length > 0);
+  root.classList.toggle('mmfull', !mm.run && mm.tab !== 'guide' && mm.tab !== 'banks' && !phone && document.body.classList.contains('desktop') && mmAll().length > 0);
   if (mm.run) return mmRenderRun(root);
   if (mm.tab === 'guide') return mmRenderGuide(root, phone);
   if (mm.tab === 'banks') return mmRenderBanks(root, phone);

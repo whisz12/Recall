@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261202000928";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261202001833";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -16048,7 +16048,7 @@ function renderMemo(){
 function mmRender0(){
   const root = $('#root'), phone = mmPhone(); mm.wasPhone = phone; mm.wk = mmWidthKey();
   document.body.classList.toggle('mmrun', !!mm.run && !mm.run.done);
-  root.classList.toggle('mmfull', !mm.run && mm.tab !== 'guide' && !phone && document.body.classList.contains('desktop') && mmAll().length > 0);
+  root.classList.toggle('mmfull', !mm.run && mm.tab !== 'guide' && mm.tab !== 'banks' && !phone && document.body.classList.contains('desktop') && mmAll().length > 0);
   if (mm.run) return mmRenderRun(root);
   if (mm.tab === 'guide') return mmRenderGuide(root, phone);
   if (mm.tab === 'banks') return mmRenderBanks(root, phone);
