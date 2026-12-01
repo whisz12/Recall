@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261201193705";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261201203056";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -4731,7 +4731,7 @@ html.win body.desktop .builder > .bhead{padding-right:152px !important}
 .drlsum b{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.01em}
 .drlsum span{font-size:14px;color:var(--fg-2)}
 .drlopt{display:flex;align-items:baseline;gap:12px}
-.drlopt>.mmgl{flex:none;width:40px}
+.drlopt>.mmgl{flex:none;width:64px}
 .drlopt .mmchip .num{color:var(--fg-3)}
 .drlnote{margin:0;font-size:12px;color:var(--fg-3)}
 .drlrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:4px 8px 4px 0;border-top:1px solid var(--border)}
@@ -4760,6 +4760,10 @@ body.desktop .mmrtop [data-act="drl-exit"]{display:none}
 @keyframes drlrest{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){ .drlrest{animation:none} }
 .drllive{font-size:12px;color:var(--fg-3);padding-left:4px}
+.drlsrcw{max-width:760px;margin:0 auto;padding:0 0 12px}
+body.desktop .page.v-memo .drlsrcw{padding-top:24px}
+body.desktop .page.v-memo .drlsrcw + .mbw{padding-top:16px}
+.drlseg{display:inline-flex}
 .drlin{min-height:64px}
 .drlin[readonly]{color:var(--fg-2)}
 .drlfb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -17042,7 +17046,7 @@ function fAutoOn(subj){
 const DRL_TYPES = [['next', 'Type it'], ['pick', 'Pick it from 4']];
 const DRL_ASK = { next: 'What comes next?', pick: 'Which comes next?' };
 const DRL_MAX = 80, DRL_ROUND = 20;
-const drl = { run: null, whole: ls.get('drl-whole', false), pid: ls.get('drl-pid', 'all'), types: (() => { const t = ls.get('drl-types', null); return Array.isArray(t) && t.length ? t.filter(k => DRL_TYPES.some(x => x[0] === k)) : DRL_TYPES.map(x => x[0]); })(), cf: null };
+const drl = { run: null, src: ls.get('drl-src', 'flags'), rpid: ls.get('drl-rpid', 'all'), rn: ls.get('drl-rn', 10), whole: ls.get('drl-whole', false), pid: ls.get('drl-pid', 'all'), types: (() => { const t = ls.get('drl-types', null); return Array.isArray(t) && t.length ? t.filter(k => DRL_TYPES.some(x => x[0] === k)) : DRL_TYPES.map(x => x[0]); })(), cf: null };
 if (!drl.types.length) drl.types = DRL_TYPES.map(x => x[0]);
 
 /* ---------- flags on a project ---------- */
@@ -17165,15 +17169,15 @@ function drlWording(p, H){
 }
 function drlBuild(item, avoid, avoidV){
   const p = mmGet(item.pid); if (!p) return null;
-  const f = drlFlags(p).find(x => x.id === item.fid); if (!f) return null;
   const { W } = mmParsed(p);
+  const f = item.rnd ? (item.b < W.length ? { id: item.fid, a: item.a, b: item.b } : null) : drlFlags(p).find(x => x.id === item.fid); if (!f) return null;
   let ok = drl.types.filter(t => DRL_TYPES.some(x => x[0] === t)); if (!ok.length) ok = DRL_TYPES.map(x => x[0]);
   let pool = ok.filter(t => t !== avoid); if (!pool.length) pool = ok;
   let type = pool[Math.floor(Math.random() * pool.length)], opts = null;
-  const long = drlLong(p, f), whole = () => { const H = []; for (let i = f.a; i <= f.b; i++) H.push(i); return { v: 'short', H, sig: 'short' }; };
+  const long = !item.rnd && drlLong(p, f), whole = () => { const H = []; for (let i = f.a; i <= f.b; i++) H.push(i); return { v: 'short', H, sig: 'short' }; };
   let hide = long ? drlHide(p, f, avoidV, type === 'pick') : whole();
   if (type === 'pick'){
-    opts = long ? drlWording(p, hide.H) : drlOptions(p, f);
+    opts = long ? drlWording(p, hide.H) : item.rnd ? drlWording(p, hide.H) || drlOptions(p, f) : drlOptions(p, f);
     if (!opts && long){ hide = drlHide(p, f, null, true); opts = drlWording(p, hide.H) || (hide.v === 'whole' ? drlOptions(p, f) : null); }
     if (!opts) type = 'next';
   }
@@ -17216,13 +17220,32 @@ function drlTyped(el){
 }
 const drlCount = L => !L || (!L.n && !L.partial) ? '' : L.all ? `${L.of} of ${L.of} words${L.got < L.of || L.extra ? ' · fix the red, or Enter' : ''}` : `${L.n} of ${L.of} words`;
 
+/* ---------- Random sentences (1 Dec 2026): the drill, but on whole sentences picked at random from the essay ---------- */
+const DRL_RN = [5, 10, 20];
+function drlSentences(pid){
+  const out = [];
+  for (const p of mmAll()){
+    if (pid !== 'all' && pid !== p.id) continue;
+    const { W } = mmParsed(p); let a = 0;
+    for (let i = 0; i < W.length; i++){
+      if (i === W.length - 1 || W[i + 1].s !== W[i].s){ const t = drlTrim(p, { a, b: i }); if (t && W.slice(t.a, t.b + 1).filter(mmScore).length >= 4) out.push({ pid: p.id, a: t.a, b: t.b }); a = i + 1; }
+    }
+  }
+  return out;
+}
+function drlStartRnd(only){
+  const items = only || mmShuffle(drlSentences(drl.rpid), Math.random).slice(0, drl.rn).map(x => ({ ...x, fid: `rs:${x.pid}:${x.a}`, rnd: true }));
+  if (!items.length) return toast('No sentences to practise there');
+  drlStart(items, 'rnd');
+}
+
 /* ---------- a drill ---------- */
-function drlStart(only){
-  const items = (only || drlItems(drl.pid).slice(0, DRL_ROUND).map(x => ({ pid: x.p.id, fid: x.f.id }))).map(x => ({ pid: x.pid, fid: x.fid, re: false }));
+function drlStart(only, mode){
+  const items = (only || drlItems(drl.pid).slice(0, DRL_ROUND).map(x => ({ pid: x.p.id, fid: x.f.id }))).map(x => ({ ...x, re: false }));
   if (!items.length) return toast('Nothing flagged there');
   mm.run = null; mm.sheet = false; $('#mmfmt')?.remove(); getSelection()?.removeAllRanges();
   drl.whole = ls.get('drl-whole', false);
-  const R = drl.run = { queue: items, i: 0, first: {}, last: {}, lastV: {}, res: [], t0: Date.now(), n: items.length, q: null };
+  const R = drl.run = { mode: mode || 'flags', queue: items, i: 0, first: {}, last: {}, lastV: {}, res: [], t0: Date.now(), n: items.length, q: null };
   if (!drlAdvance(R, true)) return;
   try { fAutoOn(mmSubName(mmGet(items[0].pid))); } catch {}
   render(); window.scrollTo(0, 0); drlFocus();
@@ -17236,8 +17259,8 @@ function drlAdvance(R, first){
 function drlRecord(R, q){
   const W = mmParsed(mmGet(q.pid)).W, sc = q.H.filter(i => mmScore(W[i])), typed = q.type !== 'pick';
   q.rec = { pid: q.pid, fid: q.fid, v: q.v, sig: q.sig, a: q.a, miss: typed ? sc.filter(i => !q.g?.hit.has(i)) : [], hit: typed ? sc.filter(i => q.g?.hit.has(i)) : [] }; R.res.push(q.rec);
-  if (!q.item.re && !(q.fid in R.first)) R.first[q.fid] = { pid: q.pid, s: q.score, v: q.v, sig: q.sig };
-  if (q.score < 1 && !q.item.re && !q.re){ q.re = { pid: q.pid, fid: q.fid, re: true }; R.queue.splice(Math.min(R.queue.length, R.i + 4), 0, q.re); }
+  if (!q.item.re && !(q.fid in R.first)) R.first[q.fid] = { pid: q.pid, s: q.score, v: q.v, sig: q.sig, a: q.a, b: q.b };
+  if (q.score < 1 && !q.item.re && !q.re){ q.re = { ...q.item, re: true }; R.queue.splice(Math.min(R.queue.length, R.i + 4), 0, q.re); }
 }
 function drlCheck(){
   const R = drl.run, q = R?.q; if (!q || q.done || q.type === 'pick') return;
@@ -17254,7 +17277,7 @@ function drlPick(i){
 }
 function drlRight(){
   const R = drl.run, q = R?.q; if (!q || !q.done) return;
-  q.score = 1; if (!q.item.re) R.first[q.fid] = { pid: q.pid, s: 1, v: q.v, sig: q.sig };
+  q.score = 1; if (!q.item.re) R.first[q.fid] = { pid: q.pid, s: 1, v: q.v, sig: q.sig, a: q.a, b: q.b };
   if (q.rec){ q.rec.hit = [...q.rec.hit, ...q.rec.miss]; q.rec.miss = []; }
   if (q.re){ const k = R.queue.indexOf(q.re); if (k > R.i) R.queue.splice(k, 1); q.re = null; }
   drlNext();
@@ -17262,6 +17285,7 @@ function drlRight(){
 function drlNext(){ const R = drl.run; if (!R || R.done) return; if (drlAdvance(R)){ render(); window.scrollTo(0, 0); drlFocus(); } }
 function drlSave(R){
   if (R.saved) return; R.saved = true;
+  if (R.mode === 'rnd') return;   // random sentences leave your flags alone
   const pids = new Set([...Object.values(R.first).map(x => x.pid), ...R.res.map(x => x.pid)]);
   for (const pid of pids){
     const p = mmGet(pid); if (!p) continue;
@@ -17327,7 +17351,7 @@ function drlGapHtml(q, W){
   }
   return out.join(' ');
 }
-const drlAsk = (q, hn) => q.type === 'pick' ? DRL_ASK.pick : q.v === 'mid' ? `What are the next ${hn} words?` : q.a === 0 && q.v !== 'end' ? 'How does it begin?' : DRL_ASK.next;
+const drlAsk = (q, hn) => q.item?.rnd ? (q.a === 0 ? 'How does it begin?' : q.type === 'pick' ? 'Which sentence comes next?' : 'What’s the next sentence?') : q.type === 'pick' ? DRL_ASK.pick : q.v === 'mid' ? `What are the next ${hn} words?` : q.a === 0 && q.v !== 'end' ? 'How does it begin?' : DRL_ASK.next;
 const drlHidN = q => { const W = mmParsed(mmGet(q.pid)).W; return q.H.filter(i => mmScore(W[i])).length; };
 function drlBody(q){
   const p = mmGet(q.pid), { W } = mmParsed(p), c = q.ctx, n = q.b - q.a + 1;
@@ -17355,7 +17379,7 @@ function drlRenderRun(root){
   const R = drl.run; if (R.done) return drlRenderResult(root, R);
   const q = R.q, acc = drlAccNow(R);
   root.innerHTML = `<div class="mmrun drlrun mode-drill">
-    <div class="mmrtop"><button class="abi" data-act="drl-exit" aria-label="Stop drilling" title="Stop (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><span class="mmrtt">Weakness drill</span><span class="grow"></span><span class="mmracc num" id="drlacc">${acc == null ? 'Accuracy –' : `Accuracy ${acc}%`}</span><span class="mmrprog num">${R.i + 1} of ${R.queue.length}</span></div>
+    <div class="mmrtop"><button class="abi" data-act="drl-exit" aria-label="Stop drilling" title="Stop (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><span class="mmrtt">${R.mode === 'rnd' ? 'Random sentences' : 'Weakness drill'}</span><span class="grow"></span><span class="mmracc num" id="drlacc">${acc == null ? 'Accuracy –' : `Accuracy ${acc}%`}</span><span class="mmrprog num">${R.i + 1} of ${R.queue.length}</span></div>
     <div class="mmrbar"><i style="width:${Math.min(100, R.i / R.queue.length * 100)}%"></i></div>
     <div class="mmrbody drlbody" id="drlq">${drlBody(q)}</div>
     <div class="mmrfoot drlfoot" id="drlfoot">${drlFoot(q)}</div></div>`;
@@ -17374,17 +17398,22 @@ function drlPaint(){
 }
 function drlRenderResult(root, R){
   const firsts = Object.entries(R.first), n = firsts.length, right = firsts.filter(([, x]) => x.s >= 1).length, acc = drlAccNow(R);
-  const shaky = firsts.filter(([, x]) => x.s < 1).map(([fid, x]) => { const p = mmGet(x.pid), f = p && drlFlags(p).find(y => y.id === fid); return f ? { pid: x.pid, fid, t: drlClean(drlText(mmParsed(p).W, f.a, f.b)) } : null; }).filter(Boolean);
-  R.shaky = shaky.map(x => ({ pid: x.pid, fid: x.fid }));
+  const rnd = R.mode === 'rnd';
+  const shaky = firsts.filter(([, x]) => x.s < 1).map(([fid, x]) => { const p = mmGet(x.pid), f = p && (rnd ? { a: x.a, b: x.b } : drlFlags(p).find(y => y.id === fid)); return f && f.b < mmParsed(p).W.length ? { pid: x.pid, fid, a: f.a, b: f.b, t: drlClean(drlText(mmParsed(p).W, f.a, f.b)) } : null; }).filter(Boolean);
+  R.shaky = shaky.map(x => rnd ? { pid: x.pid, fid: x.fid, a: x.a, b: x.b, rnd: true } : { pid: x.pid, fid: x.fid });
+  const flagged = rnd && shaky.length && shaky.every(x => { const F = drlMap(mmGet(x.pid)); for (let i = x.a; i <= x.b; i++) if (!F[i]) return false; return true; });
   const mins = Math.floor(R.ms / 60000), secs = Math.round(R.ms / 1000) % 60;
   root.innerHTML = `<div class="mmres">
     <div class="mmresh">${acc == null ? '<b class="num">Done</b>' : `<b class="num">${acc}%</b><span>first try</span>`}</div>
-    <p class="mmresm">Weakness drill · ${n} flagged ${n === 1 ? 'part' : 'parts'} · ${right} right first time · ${mins}:${String(secs).padStart(2, '0')}</p>
-    ${shaky.length ? `<div class="mmmiss"><span class="mmgl">Still shaky</span><div>${shaky.slice(0, 20).map(x => `<span>${esc(x.t.length > 90 ? x.t.slice(0, 88) + '…' : x.t)}</span>`).join('')}${shaky.length > 20 ? `<em>and ${shaky.length - 20} more</em>` : ''}</div></div>` : ''}
-    <div class="mmresb"><button class="btn" data-act="drl-home">Back to Drill</button>${shaky.length ? `<button class="btn primary" data-act="drl-again" data-v="miss">Drill ${shaky.length === 1 ? 'that one' : 'those ' + shaky.length} again</button><button class="btn" data-act="drl-again">Drill again</button>` : `<button class="btn primary" data-act="drl-again">Drill again</button>`}</div></div>`;
+    <p class="mmresm">${rnd ? `Random sentences · ${n} ${n === 1 ? 'sentence' : 'sentences'}` : `Weakness drill · ${n} flagged ${n === 1 ? 'part' : 'parts'}`} · ${right} right first time · ${mins}:${String(secs).padStart(2, '0')}</p>
+    ${shaky.length ? `<div class="mmmiss">${rnd ? `<p class="drlmissh"><span class="mmgl">Still shaky</span>${flagged ? '<span class="drldone">Flagged for the drill</span>' : '<button class="link" data-act="drl-flagrnd">Flag these to drill</button>'}</p>` : '<span class="mmgl">Still shaky</span>'}<div>${shaky.slice(0, 20).map(x => `<span>${esc(x.t.length > 90 ? x.t.slice(0, 88) + '…' : x.t)}</span>`).join('')}${shaky.length > 20 ? `<em>and ${shaky.length - 20} more</em>` : ''}</div></div>` : ''}
+    <div class="mmresb"><button class="btn" data-act="drl-home">Back to Drill</button>${shaky.length ? `<button class="btn primary" data-act="drl-again" data-v="miss">Drill ${shaky.length === 1 ? 'that one' : 'those ' + shaky.length} again</button><button class="btn" data-act="drl-again">${rnd ? 'New sentences' : 'Drill again'}</button>` : `<button class="btn primary" data-act="drl-again">${rnd ? 'New sentences' : 'Drill again'}</button>`}</div></div>`;
 }
 function drlRenderPage(root, phone){
-  const head = document.body.classList.contains('desktop') ? '' : `<div class="mmp mmpg"><div class="mmtop"><h1>Memorise</h1><span class="grow"></span>${phone ? '' : mmTabs()}</div>${phone ? mmTabs() : ''}</div>`;
+  const head0 = document.body.classList.contains('desktop') ? '' : `<div class="mmp mmpg"><div class="mmtop"><h1>Memorise</h1><span class="grow"></span>${phone ? '' : mmTabs()}</div>${phone ? mmTabs() : ''}</div>`;
+  const srcSeg = `<div class="drlsrcw"><div class="seg drlseg" role="group" aria-label="What to drill"><button type="button" data-act="drl-src" data-v="flags" aria-pressed="${drl.src !== 'rnd'}">Flagged parts</button><button type="button" data-act="drl-src" data-v="rnd" aria-pressed="${drl.src === 'rnd'}">Random sentences</button></div></div>`;
+  const head = head0 + srcSeg;
+  if (drl.src === 'rnd') return drlRenderRndPage(root, head);
   const ps = mmAll().filter(p => drlFlags(p).length);
   if (!ps.length){
     root.innerHTML = `${head}<div class="mmempty drlempty"><h2>Drill the parts you keep forgetting</h2><p>In a project, select the words you keep getting wrong and press Flag, or press Flag these after a practice. Each flagged part comes back here as a question, with the words around it as the clue: what comes next, what came before, or what fits the gap.</p></div>`;
@@ -17407,6 +17436,20 @@ function drlRenderPage(root, phone){
     <div class="mblist drllist">${rows}</div></div>`;
 }
 
+function drlRenderRndPage(root, head){
+  const ps = mmAll().filter(p => drlSentences(p.id).length);
+  if (!ps.length){ root.innerHTML = `${head}<div class="mmempty drlempty"><h2>Practise whole sentences at random</h2><p>Add an essay in Projects first. This picks sentences from it at random and asks you for each one, with the text before it as the clue.</p></div>`; return; }
+  if (drl.rpid !== 'all' && !ps.some(p => p.id === drl.rpid)) drl.rpid = 'all';
+  const pool = drlSentences(drl.rpid), nP = new Set(pool.map(x => x.pid)).size;
+  const from = ps.length > 1 ? `<div class="drlopt"><span class="mmgl">From</span><div class="mmchips"><button class="mmchip" data-act="drl-rfrom" data-v="all" aria-pressed="${drl.rpid === 'all'}">All projects</button>${ps.map(p => `<button class="mmchip" data-act="drl-rfrom" data-v="${esc(p.id)}" aria-pressed="${drl.rpid === p.id}">${esc(p.t || 'Untitled')}</button>`).join('')}</div></div>` : '';
+  const many = `<div class="drlopt"><span class="mmgl">How many</span><div class="mmchips">${DRL_RN.map(n => `<button class="mmchip num" data-act="drl-rn" data-v="${n}" aria-pressed="${drl.rn === n}">${n}</button>`).join('')}</div></div>`;
+  const types = `<div class="drlopt"><span class="mmgl">Ask</span><div class="mmchips">${DRL_TYPES.map(([k, n]) => `<button class="mmchip" data-act="drl-type" data-v="${k}" aria-pressed="${drl.types.includes(k)}">${n}</button>`).join('')}</div></div>`;
+  root.innerHTML = `${head}<div class="mbw drlw">
+    <div class="drltop"><div class="drlsum"><b class="num">${pool.length.toLocaleString()}</b><span>sentences${nP > 1 ? ` in ${nP} projects` : ''}</span></div><span class="grow"></span><button class="btn primary drlgo" data-act="drl-start">Start</button></div>
+    ${from}${many}${types}
+    <p class="drlnote">Picks ${Math.min(drl.rn, pool.length)} whole sentences at random. For each one you only see the text before it, like writing it in the exam. Anything you miss comes back once more before the end, and you can flag the ones you missed for the drill.</p></div>`;
+}
+
 /* ---------- hooks into Memorise ---------- */
 { const o = mmRender0; mmRender0 = function(...a){
   if (!mm.run && (drl.run || mm.tab === 'drill')){
@@ -17421,7 +17464,7 @@ function drlRenderPage(root, phone){
   const R = drl.run;
   if (R && !mm.run){
     if (R.done) return { title: `<b>Memorise</b><span class="abmeta">Drill results</span>`, act: '' };
-    return { title: `<b>Weakness drill</b><span class="abmeta">${R.i + 1} of ${R.queue.length}</span>`, act: `<button class="btn" data-act="drl-exit">Stop<kbd>Esc</kbd></button>` };
+    return { title: `<b>${R.mode === 'rnd' ? 'Random sentences' : 'Weakness drill'}</b><span class="abmeta">${R.i + 1} of ${R.queue.length}</span>`, act: `<button class="btn" data-act="drl-exit">Stop<kbd>Esc</kbd></button>` };
   }
   return o.apply(this, a);
 }; }
@@ -17504,7 +17547,11 @@ document.addEventListener('click', e => {
     case 'drl-go': mmNav(); mm.tab = 'drill'; ls.set('mm-tab', 'drill'); drl.pid = a.dataset.id || 'all'; ls.set('drl-pid', drl.pid); mm.sheet = false; if (view.name !== 'memo') return go('memo'); render(); window.scrollTo(0, 0); return;
     case 'drl-from': drl.pid = a.dataset.v; ls.set('drl-pid', drl.pid); return render();
     case 'drl-type': { const k = a.dataset.v, on = drl.types.includes(k); if (on && drl.types.length === 1) return toast('Keep at least one kind of question'); drl.types = on ? drl.types.filter(x => x !== k) : DRL_TYPES.map(x => x[0]).filter(x => x === k || drl.types.includes(x)); ls.set('drl-types', drl.types); return render(); }
-    case 'drl-start': return drlStart();
+    case 'drl-start': return drl.src === 'rnd' ? drlStartRnd() : drlStart();
+    case 'drl-src': drl.src = a.dataset.v === 'rnd' ? 'rnd' : 'flags'; ls.set('drl-src', drl.src); return render();
+    case 'drl-rfrom': drl.rpid = a.dataset.v; ls.set('drl-rpid', drl.rpid); return render();
+    case 'drl-rn': drl.rn = +a.dataset.v || 10; ls.set('drl-rn', drl.rn); return render();
+    case 'drl-flagrnd': { const R = drl.run; if (!R?.shaky?.length) return; const by = {}; R.shaky.forEach(x => (by[x.pid] = by[x.pid] || []).push({ a: x.a, b: x.b })); let n = 0; for (const [pid, rs] of Object.entries(by)){ const p = mmGet(pid); if (!p) continue; const ok = rs.filter(r => r.b - r.a + 1 <= DRL_MAX); n += ok.length; if (ok.length) mmPut({ ...p, flags: drlAdd(p, ok) }, 'flag sentences'); } toast(n ? `Flagged ${n} ${n === 1 ? 'sentence' : 'sentences'} · ⌘Z to undo` : 'Those are too long to flag (80 words max)'); return render(); }
     case 'drl-whole': drl.whole = a.dataset.v === '1'; ls.set('drl-whole', drl.whole); return render();
     case 'drl-open': { const p = mmGet(a.dataset.pid), f = p && drlFlags(p).find(x => x.id === a.dataset.id); if (!f) return; mmNav(); mm.tab = 'projects'; ls.set('mm-tab', 'projects'); mmPick(p.id); mm.range = { a: f.a, b: f.b }; mm.sel.clear(); render(); requestAnimationFrame(() => $('#mmtext .mwsel')?.scrollIntoView({ block: 'center' })); return; }
     case 'drl-unflag': { const p = mmGet(a.dataset.pid); if (!p) return; mmPut({ ...p, flags: (p.flags || []).filter(f => f?.id !== a.dataset.id) }, 'unflag'); render(); return toast('Unflagged · ⌘Z to undo'); }
@@ -17516,7 +17563,7 @@ document.addEventListener('click', e => {
     case 'drl-right': return drlRight();
     case 'drl-next': return drlNext();
     case 'drl-home': drl.run = null; document.body.classList.remove('mmrun'); mm.tab = 'drill'; return render();
-    case 'drl-again': { const R = drl.run, only = a.dataset.v === 'miss' && R?.shaky?.length ? R.shaky : null; drl.run = null; return drlStart(only); }
+    case 'drl-again': { const R = drl.run, only = a.dataset.v === 'miss' && R?.shaky?.length ? R.shaky : null; drl.run = null; return R?.mode === 'rnd' ? drlStartRnd(only) : drlStart(only); }
   }
 });
 /* keys during a drill: Enter checks, then goes on; 1–4 pick; Esc stops. Nothing else leaves the page mid-drill. */
