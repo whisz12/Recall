@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261130204349 min-shell:1.27.0 -->
+<!-- recall-build:20261201181823 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -4821,6 +4821,9 @@ body.desktop .mmrtop [data-act="drl-exit"]{display:none}
 .drlhint i{font-style:normal;color:transparent;border-bottom:1px solid color-mix(in srgb, var(--fg-3) 55%, transparent)}
 .drlfv{box-shadow:inset 0 -2px 0 color-mix(in srgb, var(--accent) 55%, transparent)}
 .drlfoot{flex-direction:column;align-items:stretch}
+.drlrest{color:var(--fg-2);animation:drlrest .2s cubic-bezier(.2,.7,.2,1)}
+@keyframes drlrest{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){ .drlrest{animation:none} }
 .drllive{font-size:12px;color:var(--fg-3);padding-left:4px}
 .drlin{min-height:64px}
 .drlin[readonly]{color:var(--fg-2)}
@@ -17299,6 +17302,14 @@ function drlGapHtml(q, W){
       }
     }
     i = j + 1;
+  }
+  /* once it's answered: the rest of the flagged part and of its sentence, faded, so you can read on */
+  if (q.done){
+    const last = Math.max(end, q.b), stop = (() => { let x = last; while (x + 1 < W.length && W[x + 1].s === W[last].s) x++; return x; })();
+    if (stop > end){
+      let t = ''; for (let x = end + 1; x <= stop; x++){ if (x > end + 1) t += W[x].p !== W[x - 1].p ? '<br>' : ' '; t += x <= q.b && q.long ? `<span class="drlfv">${esc(W[x].t)}</span>` : esc(W[x].t); }
+      out.push(`${W[end + 1].p !== W[end].p ? '<br>' : ''}<span class="drlrest">${t}</span>`);
+    }
   }
   return out.join(' ');
 }
