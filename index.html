@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261202001833";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261203144848";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -4860,6 +4860,20 @@ body.sidebar-hidden .mmedw,.mmw.navh .mmedw{max-width:none}
 .mbrb{margin-top:8px;font:400 16px/1.75 var(--serif);color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere}
 .mbrb a{color:color-mix(in srgb,var(--accent) 70%,var(--fg))}
 @media (pointer:coarse){ .mbrbar .btn{min-height:36px} }
+/* ---- Memorise: completed projects (3 Dec 2026) ---- */
+.mmdoneh{display:flex;align-items:center;gap:6px;width:100%;margin-top:10px;padding:8px 12px;border:0;border-top:1px solid var(--border);background:none;color:var(--fg-3);font:500 12px var(--ui);text-align:left;cursor:pointer}
+.mmdoneh.only{border-top:0;margin-top:0}
+.mmdoneh:hover{color:var(--fg)}
+.mmdoneh svg{width:12px;height:12px;transition:transform .15s cubic-bezier(.2,.7,.2,1)}
+.mmdoneh[aria-expanded="true"] svg{transform:rotate(90deg)}
+.mmdoneh .num{color:var(--fg-3);font-weight:400}
+.mmdoneh.p{margin-top:16px;padding:8px 4px;border-top:0;font-size:13px}
+.mmplist.mmdonel{margin-top:4px}
+.mmdonel .nm{color:var(--fg-2)}
+.mmdonetag{color:var(--fg-2)}
+.mmmeta .link{display:inline;height:auto;min-height:0;padding:0;margin-left:6px;font-size:12px;vertical-align:baseline;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){ .mmdoneh svg{transition:none} }
+.mmpdone{margin:0 0 8px;font-size:12px}
 
 /* iPad / browser tweaks */
 html.hosted body.desktop .toolbar{padding-top:max(22px, var(--sat))}
@@ -15777,14 +15791,14 @@ const MM_IC = {
 };
 const mmIcon = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MM_IC[k] || ''}</svg>`;
 const mmMode = k => MM_MODES.find(m => m.k === k) || MM_MODES[3];
-const mm = { bank: ls.get('mm-bank', 'v'), bq: '', bf: 'all', navh: ls.get('mm-navh', false), hist: [], pid: ls.get('mm-pid', null), sel: new Set(), range: null, mode: ls.get('mm-mode', 'first'), diff: ls.get('mm-diff', 1), tab: ls.get('mm-tab', 'projects'), g: ls.get('mm-g', 'common'), screen: 'list', sheet: false, run: null, tool: 'h', selW: null, wasPhone: null };
+const mm = { showDone: ls.get('mm-showdone', false), bank: ls.get('mm-bank', 'v'), bq: '', bf: 'all', navh: ls.get('mm-navh', false), hist: [], pid: ls.get('mm-pid', null), sel: new Set(), range: null, mode: ls.get('mm-mode', 'first'), diff: ls.get('mm-diff', 1), tab: ls.get('mm-tab', 'projects'), g: ls.get('mm-g', 'common'), screen: 'list', sheet: false, run: null, tool: 'h', selW: null, wasPhone: null };
 const mmPhone = () => innerWidth <= 700 && !document.body.classList.contains('desktop');
 
 /* ---------- projects ---------- */
 const mmKey = id => 'mm_' + id;
 const mmAll = () => Object.keys(S.settings || {}).filter(k => k.startsWith('mm_') && S.settings[k]?.id).map(k => S.settings[k]).sort((a, b) => (b.used || b.at || 0) - (a.used || a.at || 0));
 const mmGet = id => (id && S.settings?.[mmKey(id)]) || null;
-function mmCur(){ let p = mmGet(mm.pid); if (!p){ p = mmAll()[0] || null; if (p && mm.pid !== p.id){ mm.pid = p.id; mm.sel.clear(); mm.range = null; } } return p; }
+function mmCur(){ let p = mmGet(mm.pid); if (!p){ p = mmLive()[0] || mmAll()[0] || null; if (p && mm.pid !== p.id){ mm.pid = p.id; mm.sel.clear(); mm.range = null; } } return p; }
 function mmPut(p, label, raw){
   if (!raw){ undoTx = null; undoLabel = label || 'memorise'; }
   S.settings = { ...S.settings, [mmKey(p.id)]: p };
@@ -15908,7 +15922,9 @@ function mmStats(p){
 }
 const mmLevel = pts => 1 + Math.floor(Math.sqrt((pts || 0) / 40));
 function mmDue(p){ const now = Date.now(), n = mmParsed(p).P.length; return Object.entries(p.secs || {}).filter(([i, s]) => +i < n && s?.due && s.due <= now).map(([i]) => +i).sort((a, b) => a - b); }
-const mmDueAll = () => mmAll().reduce((n, p) => n + mmDue(p).length, 0);
+/* completed projects (2 Dec 2026, p.done = when): kept, listed under Completed, left out of what's due and the drill */
+const mmLive = () => mmAll().filter(p => !p.done);
+const mmDueAll = () => mmLive().reduce((n, p) => n + mmDue(p).length, 0);
 function mmSched(sec, acc, m, d){
   const now = Date.now(), w = (MM_W[m] || [0, 0, 0])[d] || 0; let ivl = sec?.ivl || 0;
   if (acc >= 90) ivl = Math.max(1, Math.round((ivl || 1) * (acc >= 97 ? 3 : 2.2)));
@@ -16069,12 +16085,18 @@ function mmSubName(p){ return (p.sid && S.nodes[p.sid]?.name) || p.sub || ''; }
 function mmNavHtml(ps, p){
   const due = mmDueAll();
   return `<div class="mmnavh"><span>Projects</span>${due ? `<button class="link mmduebtn" data-act="mm-due">${due} due</button>` : ''}<button class="abi mmnavx" data-act="mm-navtog" aria-label="Hide the projects list" title="Hide the projects list"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`
-    + ps.map(x => { const st = mmStats(x), d = mmDue(x).length; return `<button class="mmproj" data-act="mm-pick" data-id="${esc(x.id)}" aria-current="${x.id === p?.id}"><span class="nm">${esc(x.t || 'Untitled')}</span><span class="mt"><i style="background:${mmSubCol(x)}"></i>${esc(mmSubName(x) || (x.kind === 'text' ? 'Text' : 'Essay'))}<span class="grow"></span>${d ? `<b>${d} due</b>` : ''}<span class="num">${st.memo}%</span></span></button>`; }).join('');
+    + (rowNav => ps.filter(x => !x.done).map(rowNav).join('') + mmDoneGroup(ps, rowNav, false))(x => { const st = mmStats(x), d = x.done ? 0 : mmDue(x).length; return `<button class="mmproj" data-act="mm-pick" data-id="${esc(x.id)}" aria-current="${x.id === p?.id}"><span class="nm">${esc(x.t || 'Untitled')}</span><span class="mt"><i style="background:${mmSubCol(x)}"></i>${esc(mmSubName(x) || (x.kind === 'text' ? 'Text' : 'Essay'))}<span class="grow"></span>${d ? `<b>${d} due</b>` : ''}<span class="num">${st.memo}%</span></span></button>`; });
+}
+function mmDoneGroup(ps, row, phone){
+  const d = ps.filter(x => x.done).sort((a, b) => b.done - a.done); if (!d.length) return '';
+  const open = !!mm.showDone, live = ps.some(x => !x.done);
+  return `<button class="mmdoneh${phone ? ' p' : ''}${live ? '' : ' only'}" data-act="mm-donetog" aria-expanded="${open}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Completed <span class="num">${d.length}</span></button>`
+    + (open ? (phone ? `<div class="mmplist mmdonel">${d.map(row).join('')}</div>` : `<div class="mmdonel">${d.map(row).join('')}</div>`) : '');
 }
 function mmProjectHead(p){
   const st = mmStats(p), wc = st.tot, sub = mmSubName(p), narrow = !document.body.classList.contains('desktop') || innerWidth < 1100 || mm.navh;
   return `<div class="mmhead"><div class="mmht">
-      <span class="mmmeta">${esc([sub, p.kind === 'text' ? 'Text' : 'Essay', wc.toLocaleString() + ' words'].filter(Boolean).join(' · '))}</span>
+      <span class="mmmeta">${esc([sub, p.kind === 'text' ? 'Text' : 'Essay', wc.toLocaleString() + ' words'].filter(Boolean).join(' · '))}${p.done ? ` · <span class="mmdonetag">Completed ${esc(new Date(p.done).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))}</span>` : ''}</span>
       <div class="mmtitle">${mm.navh && !(innerWidth < 1100) && document.body.classList.contains('desktop') ? `<button class="abi mmnavshow" data-act="mm-navtog" aria-label="Show the projects list" title="Show the projects list"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 3v10" stroke="currentColor" stroke-width="1.4"/></svg></button>` : ''}<h1>${esc(p.t || 'Untitled')}</h1>${narrow && mmAll().length > 1 ? `<button class="btn sm" data-act="mm-switch" aria-haspopup="true">Switch</button>` : ''}${narrow ? `<button class="btn sm" data-act="mm-new">New</button>` : ''}<button class="abi mmmore" data-act="mm-pmenu" data-id="${esc(p.id)}" aria-label="Project options" title="Edit, rename or delete">${'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2" fill="currentColor"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor"/></svg>'}</button></div></div>
     <div class="mmkpis"><div><b>${st.memo}%</b><span>memorised</span></div><div><b>${st.acc10 == null ? '–' : st.acc10 + '%'}</b><span>accuracy, last 10</span></div><div><b>Lv ${mmLevel(p.pts)}</b><span>${(p.pts || 0).toLocaleString()} points</span></div></div></div>`;
 }
@@ -16121,12 +16143,13 @@ function mmRenderPhoneList(root, ps){
   root.innerHTML = `<div class="mmp"><div class="mmtop"><h1>Memorise</h1><span class="grow"></span><button class="abi mmplus" data-act="mm-new" aria-label="New project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
     ${mmTabs()}
     ${due ? `<div class="mmpdue"><b class="num">${due}</b><span>${due === 1 ? 'paragraph' : 'paragraphs'} due</span></div><button class="btn primary mmbig" data-act="mm-due">Practise what’s due</button>` : ''}
-    <div class="mmplist">${ps.map(x => { const st = mmStats(x), d = mmDue(x).length; return `<button class="mmprow" data-act="mm-pick" data-id="${esc(x.id)}"><span class="mmprt"><span class="nm">${esc(x.t || 'Untitled')}</span><span class="mt"><i style="background:${mmSubCol(x)}"></i>${esc(mmSubName(x) || (x.kind === 'text' ? 'Text' : 'Essay'))} · ${st.memo}%</span></span>${d ? `<span class="mmd">${d} due</span>` : ''}<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`; }).join('')}</div></div>`;
+    ${(rowP => `<div class="mmplist">${ps.filter(x => !x.done).map(rowP).join('')}</div>${mmDoneGroup(ps, rowP, true)}`)(x => { const st = mmStats(x), d = x.done ? 0 : mmDue(x).length; return `<button class="mmprow" data-act="mm-pick" data-id="${esc(x.id)}"><span class="mmprt"><span class="nm">${esc(x.t || 'Untitled')}</span><span class="mt"><i style="background:${mmSubCol(x)}"></i>${esc(mmSubName(x) || (x.kind === 'text' ? 'Text' : 'Essay'))} · ${st.memo}%</span></span>${d ? `<span class="mmd">${d} due</span>` : ''}<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`; })}</div>`;
 }
 function mmRenderPhoneProject(root, p){
   const st = mmStats(p);
   root.innerHTML = `<div class="mmp mmpp"><div class="mmtop mmtopp"><button class="abi" data-act="mm-plist" aria-label="Back to projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>${esc(p.t || 'Untitled')}</h1><button class="abi" data-act="mm-pmenu" data-id="${esc(p.id)}" aria-label="Project options"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2" fill="currentColor"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor"/></svg></button></div>
     <div class="mmpk"><span><b>${st.memo}%</b> memorised</span><span><b>${st.acc10 == null ? '–' : st.acc10 + '%'}</b> accuracy</span><span><b>Lv ${mmLevel(p.pts)}</b></span></div>
+    ${p.done ? `<p class="mmmeta mmpdone"><span class="mmdonetag">Completed ${esc(new Date(p.done).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))}</span> <button class="link" data-act="mm-done" data-id="${esc(p.id)}">Mark as unfinished</button></p>` : ''}
     ${mmChips(p)}<div class="mmtext" id="mmtext">${mmReaderHtml(p)}</div>
     <div class="mmpbar"><button class="btn primary mmbig" data-act="mm-sheet">Practise ${esc(mmSelLabel(p) === 'Whole text' ? 'the whole text' : mmSelLabel(p))}</button></div></div>
     ${mm.sheet ? `<div class="mmscrim" data-act="mm-sheetx"></div><div class="mmsheet" role="dialog" aria-modal="true" aria-label="Practise"><span class="mmgrab" aria-hidden="true"></span>${mmPanelHtml(p, true)}</div>` : ''}`;
@@ -16876,6 +16899,8 @@ document.addEventListener('click', async e => {
     case 'mm-tab': mm.tab = a.dataset.v; ls.set('mm-tab', mm.tab); if (view.name !== 'memo') return go('memo'); render(); window.scrollTo(0, 0); return;
     case 'mm-new': closeMenu(); return mmDialog(null);
     case 'mm-pick': mmPick(a.dataset.id); return render();
+    case 'mm-donetog': mm.showDone = !mm.showDone; ls.set('mm-showdone', mm.showDone); return render();
+    case 'mm-done': { closeMenu(); const p = mmGet(a.dataset.id); if (!p) return; const np = { ...p }; if (p.done) delete np.done; else np.done = Date.now(); mmPut(np, p.done ? 'mark unfinished' : 'mark complete'); if (!p.done){ mm.showDone = true; ls.set('mm-showdone', true); } render(); return toast(p.done ? 'Back in your projects · ⌘Z to undo' : 'Moved to Completed · ⌘Z to undo'); }
     case 'mm-plist': mm.screen = 'list'; mm.sheet = false; return render();
     case 'mm-switch': { const rc = a.getBoundingClientRect(); return menuAt(mmAll().map(x => `<button data-act="mm-open" data-id="${esc(x.id)}">${esc(x.t || 'Untitled')}</button>`).join(''), { x: rc.left, y: rc.bottom + 4 }); }
     case 'mm-pmenu': { const rc = a.getBoundingClientRect(); return menuAt(mmMenuHtml(a.dataset.id, false), { x: Math.min(rc.left, innerWidth - 230), y: rc.bottom + 4 }); }
@@ -16905,7 +16930,7 @@ document.addEventListener('click', async e => {
     case 'mm-sheet': mm.sheet = true; return render();
     case 'mm-sheetx': mm.sheet = false; return render();
     case 'mm-due': {
-      const ps = mmAll().map(p => ({ p, d: mmDue(p) })).filter(x => x.d.length).sort((x, y) => y.d.length - x.d.length); if (!ps.length) return toast('Nothing due');
+      const ps = mmLive().map(p => ({ p, d: mmDue(p) })).filter(x => x.d.length).sort((x, y) => y.d.length - x.d.length); if (!ps.length) return toast('Nothing due');
       mmPick(ps[0].p.id); { const so = mmSecOf(ps[0].p); mm.sel = new Set(ps[0].d.map(i => so[i])); } mm.range = null; if (ps[0].p.last){ mm.mode = ps[0].p.last.m; mm.diff = ps[0].p.last.d; } mm.tab = 'projects'; if (mmPhone()) mm.sheet = true; if (view.name !== 'memo') return go('memo'); return render();
     }
     case 'mm-tool': mm.tool = a.dataset.v; a.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === a))); return;
@@ -16930,7 +16955,8 @@ document.addEventListener('click', async e => {
 });
 function mmMenuHtml(id, open){
   const i = esc(id);
-  return `${open ? `<button data-act="mm-open" data-id="${i}">Open</button>` : ''}<button data-act="mm-edit" data-id="${i}">Edit text and details…</button><button data-act="mm-secs" data-id="${i}">Edit sections…</button><button data-act="mm-clearfmt" data-id="${i}">Remove all formatting</button><button data-act="mm-resetp" data-id="${i}">Reset progress</button><hr><button class="danger" data-act="mm-delask" data-id="${i}">Delete project…</button>`;
+  const done = !!mmGet(id)?.done;
+  return `${open ? `<button data-act="mm-open" data-id="${i}">Open</button>` : ''}<button data-act="mm-done" data-id="${i}">${done ? 'Mark as unfinished' : 'Mark as complete'}</button><button data-act="mm-edit" data-id="${i}">Edit text and details…</button><button data-act="mm-secs" data-id="${i}">Edit sections…</button><button data-act="mm-clearfmt" data-id="${i}">Remove all formatting</button><button data-act="mm-resetp" data-id="${i}">Reset progress</button><hr><button class="danger" data-act="mm-delask" data-id="${i}">Delete project…</button>`;
 }
 /* right-click a project for its options; right-click the empty part of the list for a new one */
 document.addEventListener('contextmenu', e => {
@@ -17112,7 +17138,7 @@ function drlFlagSel(){
 /* every flagged part, weakest first: never drilled, then lowest last score, then longest since drilled */
 function drlItems(pid){
   const out = [];
-  for (const p of mmAll()) if (pid === 'all' || pid === p.id) for (const f of drlFlags(p)) out.push({ p, f });
+  for (const p of mmLive()) if (pid === 'all' || pid === p.id) for (const f of drlFlags(p)) out.push({ p, f });
   const key = x => { const l = drlLast(x.f); return l == null ? -1 : drlLong(x.p, x.f) && !drlSolid(x.f) ? Math.min(l, 99) : l; };
   return out.sort((x, y) => key(x) - key(y) || (x.f.d || 0) - (y.f.d || 0));
 }
@@ -17256,7 +17282,7 @@ const drlCount = L => !L || (!L.n && !L.partial) ? '' : L.all ? `${L.of} of ${L.
 const DRL_RN = [5, 10, 20];
 function drlSentences(pid){
   const out = [];
-  for (const p of mmAll()){
+  for (const p of mmLive()){
     if (pid !== 'all' && pid !== p.id) continue;
     const { W } = mmParsed(p); let a = 0;
     for (let i = 0; i < W.length; i++){
@@ -17446,7 +17472,7 @@ function drlRenderPage(root, phone){
   const srcSeg = `<div class="drlsrcw"><div class="seg drlseg" role="group" aria-label="What to drill"><button type="button" data-act="drl-src" data-v="flags" aria-pressed="${drl.src !== 'rnd'}">Flagged parts</button><button type="button" data-act="drl-src" data-v="rnd" aria-pressed="${drl.src === 'rnd'}">Random sentences</button></div></div>`;
   const head = head0 + srcSeg;
   if (drl.src === 'rnd') return drlRenderRndPage(root, head);
-  const ps = mmAll().filter(p => drlFlags(p).length);
+  const ps = mmLive().filter(p => drlFlags(p).length);
   if (!ps.length){
     root.innerHTML = `${head}<div class="mmempty drlempty"><h2>Drill the parts you keep forgetting</h2><p>In a project, select the words you keep getting wrong and press Flag, or press Flag these after a practice. Each flagged part comes back here as a question, with the words around it as the clue: what comes next, what came before, or what fits the gap.</p></div>`;
     return;
@@ -17469,7 +17495,7 @@ function drlRenderPage(root, phone){
 }
 
 function drlRenderRndPage(root, head){
-  const ps = mmAll().filter(p => drlSentences(p.id).length);
+  const ps = mmLive().filter(p => drlSentences(p.id).length);
   if (!ps.length){ root.innerHTML = `${head}<div class="mmempty drlempty"><h2>Practise whole sentences at random</h2><p>Add an essay in Projects first. This picks sentences from it at random and asks you for each one, with the text before it as the clue.</p></div>`; return; }
   if (drl.rpid !== 'all' && !ps.some(p => p.id === drl.rpid)) drl.rpid = 'all';
   const pool = drlSentences(drl.rpid), nP = new Set(pool.map(x => x.pid)).size;
