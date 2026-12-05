@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261203144848";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261205114123";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -10269,7 +10269,9 @@ function cdClock(){
   if (ms > 0){ const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60, p = n => String(n).padStart(2, '0'); return `${d ? d + 'd ' : ''}${p(h)}:${p(m)}:${p(sec)}`; }
   const now = (cd.exams || []).find(x => x.date === dayKey()); if (now) return `${now.name || 'Exam'} today`;
   const next = (cd.exams || []).filter(x => cdExamAt(x) > Date.now()).sort((a, b) => cdExamAt(a) - cdExamAt(b))[0];
-  return next ? `next: ${next.name || 'exam'} in ${cdDaysTo(cdExamAt(next))}d` : 'finished';
+  if (!next) return 'Finished';
+  const nd = cdDaysTo(cdExamAt(next)), nn = next.name || 'Next exam';
+  return nd <= 1 ? `${nn} tomorrow` : `${nn} in ${nd} days`;
 }
 function cdShort(cd){ const n = (cd.name || 'Exams').trim(); return n.length > 22 ? n.slice(0, 21) + '…' : n; }
 function cdPill(){
@@ -13223,13 +13225,14 @@ document.addEventListener('click', e => { if (rowDragEat && e.target.closest?.('
 /* ---------- exam countdown: each digit flips over to the next, like a split-flap clock ---------- */
 const cdReduce = matchMedia('(prefers-reduced-motion: reduce)');
 const cdDig = ch => /\d/.test(ch) ? `<span class="fd" data-v="${ch}"><span class="fdu"><i>${ch}</i></span><span class="fdl"><i>${ch}</i></span></span>` : `<span class="fsep${ch === ' ' ? ' sp' : /[a-z]/i.test(ch) ? ' u' : ''}">${ch === ' ' ? '' : esc(ch)}</span>`;
-const cdClockHtml = s => /\d/.test(s) && /:/.test(s) ? s.split('').map(cdDig).join('') : esc(s);
+const cdIsClock = s => /^(\d+d )?\d\d:\d\d:\d\d$/.test(s);
+const cdClockHtml = s => cdIsClock(s) ? s.split('').map(cdDig).join('') : esc(s);
 function cdTick(){
   const c = $('#cdclock'); if (!c) return;
   const s = cdClock();
   if (c.dataset.s === s) return;
   const old = c.dataset.s || '', fds = c.querySelectorAll('.fd, .fsep');
-  if (!old || old.length !== s.length || fds.length !== s.length || !/:/.test(s)){ c.innerHTML = cdClockHtml(s); c.dataset.s = s; return; }
+  if (!old || old.length !== s.length || fds.length !== s.length || !cdIsClock(s)){ c.innerHTML = cdClockHtml(s); c.dataset.s = s; return; }
   c.dataset.s = s;
   [...s].forEach((ch, i) => {
     const el = fds[i]; if (!el.classList.contains('fd') || el.dataset.v === ch) return;
