@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261205114123";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261205205206";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -4108,13 +4108,6 @@ body.desktop:not(.sidebar-hidden) .fpill{display:none}
 .ppsit{cursor:context-menu}
 .ppsit button,.ppsit label{cursor:pointer}
 /* Mistakes */
-.mkl{max-width:1180px;margin:0 auto;padding:8px 40px 56px}
-.mkl .dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:0 0 7px}
-.mklfind{margin:22px 0 22px;max-width:780px;font-size:20px;line-height:28px;color:var(--fg);letter-spacing:-.01em}
-.mklfind b{font-weight:600}
-.mklbar{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-top:18px}
-.mklbar .stabs.h7tabs{flex:1 1 auto;border-bottom:0;min-width:0;overflow-x:auto;scrollbar-width:none}
-.mklper{margin-bottom:8px}
 .grnudge{min-width:64px}
 .nudge{position:fixed;top:calc(16px + var(--sat,0px));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;padding:12px 12px 12px 16px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);animation:nudgein 260ms cubic-bezier(.2,.7,.2,1) both}
 .nudget{display:flex;flex-direction:column;min-width:0}
@@ -4134,7 +4127,6 @@ body.desktop:not(.sidebar-hidden) .fpill{display:none}
 .prssort button{height:26px;padding:0 10px;font-size:12px}
 @media (pointer:coarse){ .prssort button{height:36px} }
 .h7ppdate{margin-left:8px;font-size:12px}
-.mklsubed{margin-bottom:14px;font-size:13px;white-space:nowrap}
 .mklsubs{display:flex;flex-direction:column;gap:8px;margin:8px 0 0}
 .mklsg{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
 .mklsrow{padding:0 14px;min-height:40px;cursor:pointer;color:var(--fg)}
@@ -4146,46 +4138,6 @@ body.desktop:not(.sidebar-hidden) .fpill{display:none}
 .mklsn{flex:1 1 auto;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mklsc{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
 @media (pointer:coarse){ .mklsrow{min-height:44px} }
-.mklcols{display:flex;flex-wrap:wrap;gap:32px 40px;align-items:flex-start;margin-top:24px}
-.mklmain{flex:999 1 520px;min-width:0}
-.mklside{flex:1 1 300px;min-width:0}
-.mkladd{margin:0 0 6px}
-#mklnew{display:block;width:100%;box-sizing:border-box;resize:none;overflow:hidden;border:1px solid var(--border-2);background:var(--surface);color:var(--fg);border-radius:10px;padding:12px 16px;font:inherit;font-size:15px;line-height:22px;min-height:48px}
-#mklnew::placeholder{color:var(--fg-3)}
-#mklnew:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
-.mklhint{display:flex;justify-content:space-between;gap:12px;margin:8px 2px 0;font-size:12px;color:var(--fg-3)}
-.mklhint .link{font-size:12px}
-.mklg{margin:22px 0 8px;font-size:12px;font-weight:500;color:var(--fg-3)}
-.mkllist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.mkllist li+li{border-top:1px solid var(--border)}
-.mklr{display:grid;grid-template-columns:7px minmax(0,1fr) auto;gap:4px 14px;align-items:start;width:100%;box-sizing:border-box;padding:12px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.mklr:hover{background:var(--hover)}
-.mklr .dot{margin-top:7px}
-.mklm{min-width:0}
-.mklt{display:block;font-size:14px;line-height:21px;color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere}
-.mklmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px;font-size:12px;color:var(--fg-3)}
-.mklpill{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:4px;background:var(--surface-2);color:var(--fg-2)}
-.mklr2{display:flex;flex-direction:column;align-items:flex-end;gap:4px;white-space:nowrap}
-.mklmk{font-size:13px;color:var(--fg-2);font-variant-numeric:tabular-nums}
-.mkld{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
-.mklnone{margin:16px 0 0;font-size:13px;line-height:19px;color:var(--fg-3)}
-.mklmore,.mklfoot{margin:14px 0 0;font-size:13px}
-.mklfoot{margin-top:28px}
-.mklside h2{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--fg)}
-.mkle{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.mkle button{height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--border-2);background:none;color:var(--fg-2);font:inherit;font-size:12px;cursor:pointer}
-.mkle button span{color:var(--fg-3);margin-left:4px;font-variant-numeric:tabular-nums}
-.mkle button[aria-selected="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
-.mkle button[aria-selected="true"] span{color:inherit;opacity:.75}
-.mklrules{list-style:none;margin:0;padding:0 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
-.mklrules li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;padding:13px 0}
-.mklrules li+li{border-top:1px solid var(--border)}
-.mklck{width:16px;height:16px;margin:3px 0 0;accent-color:var(--accent)}
-.mkln{font-size:13px;color:var(--fg-3);font-variant-numeric:tabular-nums;line-height:21px}
-.mklrt{display:block;font-size:14px;line-height:21px;color:var(--fg)}
-.mklrules li:has(.mklck:checked) .mklrt{color:var(--fg-3)}
-.mklrm{display:block;margin-top:3px;font-size:12px;color:var(--fg-3)}
-.mklra{display:flex;gap:18px;margin:10px 2px 0;font-size:13px}
 .mklchips{display:flex;flex-wrap:wrap;gap:8px}
 .mklchip{height:30px;padding:0 11px;border-radius:6px;border:1px solid var(--border-2);background:var(--surface-2);color:var(--fg-2);font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .mklchip small{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
@@ -4214,7 +4166,112 @@ body.desktop:not(.sidebar-hidden) .fpill{display:none}
 .mkltoday li span,.mklexr li span{color:var(--fg-3);width:12px;font-variant-numeric:tabular-nums}
 .mklexr{margin:0 0 24px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:12px;max-width:620px}
 .mklexr h2{margin:0 0 6px;font-size:15px;font-weight:600}
-@media (max-width:760px){.mkl{padding:4px 18px 40px}.mklfind{font-size:17px;line-height:24px;margin:16px 0}.mklper{margin-bottom:10px}.mklrow2{grid-template-columns:minmax(0,1fr) 96px}}
+@media (max-width:760px){.mklrow2{grid-template-columns:minmax(0,1fr) 96px}}
+/* Mistakes as a doc (5 Dec 2026): document tabs on the left, one column like a doc, flags */
+.mklnone{margin:16px 0 0;font-size:13px;line-height:19px;color:var(--fg-3)}
+.mkx{display:flex;align-items:flex-start;gap:32px;max-width:1320px;margin:0 auto;padding:22px 24px 72px;box-sizing:border-box}
+.mkxtabs{position:sticky;top:16px;flex:0 0 196px;display:flex;flex-direction:column;gap:1px}
+.mkxtab{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--fg-2);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.mkxtab:hover{background:var(--hover);color:var(--fg)}
+.mkxtab[aria-selected="true"]{background:rgba(var(--ovr),.08);color:var(--fg);font-weight:500}
+.mkxtn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mkxtc{font-size:12px;font-weight:400;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.mkxti{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.mkxfi{width:13px;height:13px;flex:none;fill:var(--accent);stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.mkxdot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+.mkxtab .mkxdot{margin:0 3px}
+.mkxsep{height:14px;flex:none}
+.mkxsubs{margin:10px 10px 0;font-size:12px;align-self:flex-start}
+.mkxdoc{flex:1 1 auto;min-width:0;max-width:700px;margin:0 auto}
+.mkxbar{display:flex;align-items:center;gap:2px;height:38px;box-sizing:border-box;padding:0 5px;margin-bottom:34px;background:var(--surface);border:1px solid var(--border);border-radius:8px}
+.mkxb{height:28px;padding:0 9px;border:0;border-radius:5px;background:none;color:var(--fg-2);font:inherit;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.mkxb:hover{background:var(--hover);color:var(--fg)}
+.mkxb[aria-pressed="true"]{background:rgba(var(--ovr),.08);color:var(--fg)}
+.mkxb[aria-pressed="false"] .mkxfi,.mkxacts [aria-pressed="false"] .mkxfi,.mkxdflag[aria-pressed="false"] .mkxfi{fill:none}
+.mkxb.q{color:var(--fg-3)}
+.mkxb span{font-size:11px;color:var(--fg-3)}
+.mkxbs{width:1px;height:16px;background:var(--border-2);margin:0 5px}
+.mkxh1{margin:0;font:400 30px/38px var(--serif);letter-spacing:-.01em;color:var(--fg)}
+.mkxm{margin:6px 0 0;font-size:13px;line-height:19px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.mkxfind{margin:16px 0 0;font-size:15px;line-height:23px;color:var(--fg-2)}
+.mkxfind b{font-weight:600;color:var(--fg)}
+.mkxbefore{margin-top:28px}
+.mkxbefore h2{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--fg)}
+.mkxbefore ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mkxbefore label{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:22px;color:var(--fg);cursor:pointer}
+.mkxbefore .mklck{flex:none;width:15px;height:15px;margin:4px 0 0;accent-color:var(--accent)}
+.mkxbm{font-size:12px;color:var(--fg-3)}
+.mkxbefore li:has(.mklck:checked) .mkxbt{color:var(--fg-3);text-decoration:line-through}
+.mkxsec{margin-top:30px}
+.mkxg{display:flex;align-items:center;gap:8px;margin:0;padding-bottom:6px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;color:var(--fg-3)}
+.mkxe{position:relative;margin:14px -10px 0;padding:4px 10px 6px;border-radius:6px}
+.mkxe:hover,.mkxe:focus-within{background:var(--surface)}
+.mkxsub{display:flex;align-items:center;gap:6px;font-size:12px;line-height:18px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.mkxsub .mkxdot{width:6px;height:6px;flex-basis:6px}
+.mkxfl{position:absolute;left:-26px;top:31px;display:flex}
+.mkxt{display:block;width:100%;margin-top:3px;padding:0;border:0;background:none;color:var(--fg);font:400 16px/26px var(--serif);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
+.mkxhl{background:color-mix(in srgb,var(--accent) 18%,transparent);border-radius:3px;padding:1px 3px;margin:0 -3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mkxmeta{margin-top:3px;font-size:12px;line-height:18px;color:var(--fg-3)}
+.mkxe .mklims{margin-top:8px}
+.mkxacts{position:absolute;right:6px;top:-14px;z-index:2;display:none;gap:2px;padding:3px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:7px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.mkxe:hover .mkxacts,.mkxe:focus-within .mkxacts{display:flex}
+.mkxacts button{height:26px;padding:0 8px;border:0;border-radius:5px;background:none;color:var(--fg-2);font:inherit;font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.mkxacts button:hover{background:var(--hover);color:var(--fg)}
+.mkxacts .mkxfi{width:12px;height:12px}
+.mkxnew{position:relative;margin-top:14px}
+.mkx #mklnew{display:block;width:100%;min-height:26px;box-sizing:border-box;resize:none;overflow:hidden;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--fg);font:400 16px/26px var(--serif)}
+.mkx #mklnew::placeholder{color:var(--fg-3)}
+.mkx #mklnew:focus{outline:none;box-shadow:none}
+.mkxnh{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:4px;padding-bottom:8px;border-bottom:1px solid var(--border);font-size:12px;color:var(--fg-3)}
+.mkxnh .link{font-size:12px}
+.mkxnew:focus-within .mkxnh{border-bottom-color:var(--border-2)}
+.mkxsel{height:24px;padding:0 6px;border:1px solid var(--border-2);border-radius:5px;background:var(--surface);color:var(--fg-2);font:inherit;font-size:12px}
+.mkxchip{height:22px;padding:0 7px;border:0;border-radius:4px;background:var(--surface-2);color:var(--fg-2);font:inherit;font-size:12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.mkxchip.f{background:color-mix(in srgb,var(--accent) 18%,transparent);color:color-mix(in srgb,var(--accent) 70%,var(--fg))}
+.mkxchip .mkxfi{width:10px;height:10px}
+.mkxchip:not(.f) .mkxfi{fill:none}
+.mkxph{display:none}
+.mkxdd{position:absolute;left:0;top:30px;z-index:5;min-width:240px;max-width:100%;padding:4px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.mkxdd[hidden]{display:none}
+.mkxdd button{display:block;width:100%;padding:6px 8px;border:0;border-radius:5px;background:none;color:var(--fg-2);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.mkxdd button[aria-selected="true"],.mkxdd button:hover{background:rgba(var(--ovr),.08);color:var(--fg)}
+.mkxnone{margin:28px 0 0;max-width:560px;font-size:14px;line-height:21px;color:var(--fg-3)}
+.mkxfoot{display:flex;flex-wrap:wrap;gap:8px 20px;margin:32px 0 0;font-size:13px}
+.mkxeh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.mkxeh h2{margin:0;font-size:15px;font-weight:600;color:var(--fg)}
+.mkxeh h2 span{font-weight:400;color:var(--fg-3)}
+.mkxwhen{font-size:13px;color:var(--fg-3);white-space:nowrap}
+.mkxwhen.soon{color:color-mix(in srgb,var(--accent) 75%,var(--fg))}
+.mkxfe{padding-right:150px}
+.mkxfa{position:absolute;right:10px;top:6px;display:flex;gap:14px;font-size:13px}
+.mkxnext{margin:8px 0 0;font-size:14px;line-height:21px;color:var(--fg-2)}
+button.mkxnext.add{display:block;padding:0;border:0;background:none;font:inherit;font-size:14px;line-height:21px;color:var(--fg-3);text-align:left;cursor:pointer}
+button.mkxnext.add:hover{color:var(--fg)}
+.mkxrules{list-style:none;margin:0;padding:0}
+.mkxrules li{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 0}
+.mkxrules li+li{border-top:1px solid var(--border)}
+.mkxrt{font:400 16px/26px var(--serif);color:var(--fg)}
+.mkxrm{font-size:12px;color:var(--fg-3)}
+.mkldlg .mkxdflag{gap:6px}
+@media (max-width:900px){
+  .mkx{flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 56px}
+  .mkxtabs{position:static;flex:none;flex-direction:row;gap:8px;margin:0 -18px;padding:4px 18px 14px;overflow-x:auto;scrollbar-width:none}
+  .mkxtabs::-webkit-scrollbar{display:none}
+  .mkxtab{flex:none;padding:0 12px;border:1px solid var(--border-2)}
+  .mkxtab[aria-selected="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+  .mkxtab[aria-selected="true"] .mkxtc{color:inherit;opacity:.7}
+  .mkxtab .mkxti,.mkxsep{display:none}
+  .mkxsubs{flex:none;align-self:center;margin:0 4px}
+  .mkxdoc{width:100%;max-width:none}
+  .mkxbar,.mkxhint{display:none}
+  .mkxph{display:contents}
+  .mkxh1{font-size:24px;line-height:30px}
+  .mkxfl{position:static}
+  .mkxfe{padding-right:10px}
+  .mkxfa{position:static;margin-top:8px}
+}
+@media (pointer:coarse){ .mkxacts{display:none !important} .mkxtab{min-height:44px} .mkxchip{min-height:32px} .mkxnh .link{min-height:32px} }
+
 /* Progress › Tasks */
 .tskl li{grid-template-columns:10px auto minmax(0,1fr) auto}
 .tsks{color:var(--fg-3);font-size:12px;white-space:nowrap}
@@ -5462,7 +5519,7 @@ function renderAppbar(){
   else if (view.name === 'stats') title = '<b>Progress</b>';
   else if (view.name === 'exam') title = '<b>Exam timer</b>';
   else if (view.name === 'memo'){ const r = mmAppbar(); title = r.title; act = r.act; }
-  else if (view.name === 'mistakes'){ title = '<b>Mistakes</b><span class="abmeta">What keeps costing you marks</span>'; act = `<button class="btn primary" data-act="mkl-new">Log a mistake<kbd>L</kbd></button>`; }
+  else if (view.name === 'mistakes'){ title = `<b>Mistakes</b><span class="abmeta">${mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : 'What keeps costing you marks'}</span>`; act = `<button class="btn primary" data-act="mkl-new">Log a mistake<kbd>L</kbd></button>`; }
   else if (view.name === 'setup') title = '<b>Set up decks</b>';
   else if (view.name === 'group') title = '<b>Group study</b>';
   else if (view.name === 'hours' || view.name === 'tasks') title = '<b>Progress</b>';
@@ -8600,7 +8657,7 @@ function keysDialog(){
   openDialog(`<div class="dialog keysdlg" role="dialog" aria-modal="true" aria-labelledby="kyh" style="max-width:720px"><header><h2 id="kyh">Keyboard shortcuts</h2></header>
     <div class="body"><div class="kygrid"><div>${sec('Studying', [['Show the answer', 'Space'], ['Rate Again, Hard, Good, Easy', '1 2 3 4'], ['Rate Good', 'Space'], ['Back one step', 'Z or ⌫'], ['Edit this card', 'E'], ['Hint', 'H'], ['Flag this card', 'F'], ['Skip until tomorrow', 'S'], ['Delete this card', 'X'], ['Scratchpad', 'P'], ['Pause the timer', 'T'], ['Leave', 'Esc']])}</div>
       <div>${sec('Anywhere', [['Add a card', 'A'], ['Decks', 'D'], ['Browse', 'B'], ['To-do', 'T'], ['Calendar', 'C'], ['Go to or do anything', '⌘K'], ['Search', '⌘F'], ['Undo', '⌘Z'], ['Redo', '⇧⌘Z'], ['Back to the last page', 'Esc'], ['Back, forward', '⌘← ⌘→'], ['Also back, forward', '⌥← ⌥→  ⌘[ ⌘]'], ['Show or hide the sidebar', '⌘S'], ['This list', '?']])}
-      ${sec('On a deck', [['Study it', 'S'], ['See its cards in Browse', 'B']])}
+      ${sec('Mistakes', [['Log a mistake', 'L'], ['Flag the one you’re on', '⇧⌘F'], ['While writing: flag it, pick a habit', '! #']])}${sec('On a deck', [['Study it', 'S'], ['See its cards in Browse', 'B']])}
       ${sec('Browse', [['Move up and down', '↑ ↓'], ['Show the answer', 'Space'], ['Edit', 'Enter'], ['Select all', '⌘A']])}</div></div></div>
     <footer><span class="grow"></span><button class="btn primary" data-act="close">Done</button></footer></div>`, d => d.querySelector('.btn.primary').focus());
 }
@@ -10503,7 +10560,7 @@ document.addEventListener('click', async e => {
   if (act.startsWith('hrs-')) return hrsAction(act, a, e);
   if (act.startsWith('tsk-')) return tskAction(act, a, e);
   if (act.startsWith('prs-')) return prsAction(act, a, e);
-  if (act.startsWith('mkl-')) return mklAction(act, a, e);
+  if (act.startsWith('mkl-') || act.startsWith('mkx-')) return mklAction(act, a, e);
   if (act.startsWith('gb-')) return gbAction(act, a, e);
   if (act === 'sit-paper') return ppSit(a.dataset.k);
   switch (act){
@@ -12952,7 +13009,7 @@ document.addEventListener('click', e => {
 function sideRing(id){ const cs = cardsIn(id), n = cs.length, k = h7Known(cs); return `<span class="sbarw" aria-hidden="true"><i style="width:${n ? k / n * 100 : 0}%"></i></span>`; }
 function h7NavCounts(){
   const put2 = (sel, v) => { const b = document.querySelector(sel); if (!b) return; let s = b.querySelector('.navn'); if (!s){ s = document.createElement('span'); s.className = 'navn'; b.appendChild(s); } s.textContent = v || ''; };
-  if (!S.ready) return; put2('nav [data-nav="decks"]', toStudy(counts(null))); try { put2('nav [data-nav="todo"]', todoTasks(todoList(null, 'today')).length); } catch {} try { put2('nav [data-nav="memo"]', mmDueAll()); } catch {}
+  if (!S.ready) return; put2('nav [data-nav="decks"]', toStudy(counts(null))); try { put2('nav [data-nav="todo"]', todoTasks(todoList(null, 'today')).length); } catch {} try { put2('nav [data-nav="memo"]', mmDueAll()); } catch {} try { const k = mklFlagged().length; put2('nav [data-nav="mistakes"]', k ? k + ' flagged' : ''); } catch {}
 }
 /* ---------- a topic or subject page ---------- */
 function renderOverview(){
@@ -14488,52 +14545,209 @@ function mklRules(sid){
 }
 const mklDate = t => { const d = new Date(t); return d.toLocaleDateString(undefined, d.getFullYear() === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }); };
 function mklGroup(t){ const d0 = today0(), wd = (new Date().getDay() + 6) % 7, mon = d0 - wd * DAY; return t >= mon ? 'This week' : t >= mon - 7 * DAY ? 'Last week' : t >= new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime() ? 'Earlier this month' : 'Earlier'; }
-function mklRow(x){
-  const h = x.h && mhab(x.h), n = h ? mklEntries('all').filter(y => y.h === h.id).length : 0;
-  return `<li><button type="button" class="mklr" data-act="mkl-open" data-id="${esc(x.id)}" data-s="${esc(x.s)}">
-    <span class="dot" style="background:${scol(x.s)}" aria-hidden="true"></span>
-    <span class="mklm"><span class="mklt">${esc(x.t)}</span>${x.w || (h && (n > 1 || h.n !== x.t)) || mkl.subj === 'all' ? `<span class="mklmeta">${mkl.subj === 'all' ? `<span>${esc(nodeOf(x.s)?.name || '')}</span>` : ''}${x.w ? `<span>${esc(x.w)}</span>` : ''}${h && (n > 1 || h.n !== x.t) ? `<span class="mklpill">${esc(h.n)}${n > 1 ? ` · ${n}×` : ''}</span>` : ''}</span>` : ''}${mklThumbs(x)}</span>
-    <span class="mklr2">${+x.m ? `<span class="mklmk">−${+x.m} mark${+x.m === 1 ? '' : 's'}</span>` : ''}<span class="mkld">${esc(mklDate(x.at))}</span></span></button></li>`;
+/* ---------- Mistakes as a doc (5 Dec 2026): document tabs on the left (All mistakes, Flagged, Your rules, one per subject), one column
+   that reads like a doc, a toolbar for the line you're writing, and flags. A flag is entry.f = when you flagged it: "I can't afford to do
+   this again". Flagged mistakes are highlighted, grouped by the next exam on the Flagged tab, and come first in "Before you go in"
+   (here, on Today and in the exam timer). Quick line: type, then ! flags it, −2 records marks lost, # picks a habit. */
+mkl.tab = ls.get('md-mkl-tab', mkl.subj && mkl.subj !== 'all' ? mkl.subj : 'all');
+mkl.by = ls.get('md-mkl-by', 'week');
+const mkq = { f: false, h: null, newH: '', m: null, s: ls.get('md-mkl-last', null), dd: null, ddi: 0 };
+const MKX_TABS = ['all', 'flag', 'rules'];
+const MKX_FLAG = '<svg class="mkxfi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h12l-2.5 4.5L17 13H5"/></svg>';
+const mklFlagged = (sid = 'all') => mklEntries(sid).filter(x => x.f);
+function mklFlag(id, on){
+  const x = mklEntries('all').find(y => y.id === id); if (!x) return;
+  const v = on ?? !x.f;
+  mlogPut(x.s, mlogOf(x.s).map(y => y.id !== id ? y : v ? { ...y, f: y.f || Date.now() } : (({ f, ...z }) => z)(y)), v ? 'flag mistake' : 'unflag mistake');
+  if (view.name === 'mistakes') renderMistakes(); try { h7NavCounts(); } catch {}
+  toast(v ? 'Flagged. It comes first in Before you go in' : 'Unflagged · ⌘Z to undo');
 }
-function mklRulesHtml(){
-  const ex = mklExams().slice(0, 3);
-  let cur = ex.find(e => e.date + e.name === mkl.exam) || ex.find(e => mkl.subj !== 'all' && e.s === mkl.subj) || ex[0];
-  const sid = cur ? (cur.s || 'all') : mkl.subj, rules = mklRules(sid), sn = sid !== 'all' ? nodeOf(sid)?.name : '';
-  const tabs = ex.length ? `<div class="mkle" role="tablist" aria-label="Exams">${ex.map(e => { const d = mklDays(e.ts); return `<button role="tab" aria-selected="${e === cur}" data-act="mkl-exam" data-v="${esc(e.date + e.name)}">${esc(e.name)} <span>${d === 0 ? 'today' : d === 1 ? 'tomorrow' : d + ' days'}</span></button>`; }).join('')}</div>` : '';
-  const head = cur ? `${mklDays(cur.ts) <= 1 ? 'Before you go in' : `Your rules for ${esc(cur.s ? sn : cur.name)}`}` : `Your rules${sn ? ' for ' + esc(sn) : ''}`;
-  const tick = ls.get('md-mkl-tick', {}), tk = cur ? cur.date + cur.name : '', ticked = new Set(tick[tk] || []);
-  const body = rules.length ? `<ol class="mklrules">${rules.slice(0, 8).map((r, i) => `<li>${cur ? `<input type="checkbox" class="mklck" data-tk="${esc(tk)}" data-id="${r.id}" ${ticked.has(r.id) ? 'checked' : ''} aria-label="Read: ${esc(r.r || r.n)}">` : `<span class="mkln">${i + 1}</span>`}
-      <span><span class="mklrt">${r.r ? esc(r.r) : `<button class="link" data-act="mkl-habits" data-v="${esc(r.s)}">Write your fix for “${esc(r.n)}”</button>`}</span><span class="mklrm">${r.r ? `${esc(r.n)} · ` : ''}${r.k > 0 ? `${h7Plural(r.k, 'time')}` : 'not logged yet'}${r.m ? ` · cost ${h7Plural(r.m, 'mark')}` : ''}</span></span></li>`).join('')}</ol>
-      <div class="mklra"><button class="link" data-act="mkl-print" data-v="${esc(sid)}" data-x="${esc(cur ? cur.name : '')}">Print</button><button class="link" data-act="mkl-habits" data-v="${esc(sid)}">Edit rules</button></div>`
-    : `<p class="mklnone">${mhabAll().length ? `No rules ${sn ? 'for ' + esc(sn) + ' ' : ''}yet.` : 'When a mistake happens again, link it to a habit and write what you’ll do next time.'} Your rules show up here, and on Today the day before an exam.</p>`;
-  return `<aside class="mklside" aria-label="Rules">${tabs}<h2>${head}</h2>${body}</aside>`;
+/* what to read before an exam: flagged mistakes first (their rule, or the mistake itself), then your other rules, most costly first */
+function mklCheck(sid, n = 5){
+  const out = [], seen = new Set(), all = !sid || sid === 'all';
+  for (const x of mklFlagged(all ? 'all' : sid)){
+    const h = x.h && mhab(x.h);
+    if (h && !h.fx && h.r){ if (seen.has(h.id)) continue; seen.add(h.id); out.push({ id: h.id, t: h.r, from: x }); }
+    else out.push({ id: x.id, t: x.t, from: x });
+  }
+  for (const r of mklRules(all ? 'all' : sid)) if (r.r && !seen.has(r.id)){ seen.add(r.id); out.push({ id: r.id, t: r.r, r }); }
+  return out.slice(0, n);
+}
+const mklCheckMeta = c => c.from ? [c.from.w, mklDate(c.from.at)].filter(Boolean).join(', ') : `${c.r.n} · ${h7Plural(c.r.k, 'time')}`;
+const mklDay = t => new Date(t).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+function mklGroup2(t){
+  const g = mklGroup(t); if (g !== 'Earlier') return g;
+  const d = new Date(t); return d.toLocaleDateString(undefined, d.getFullYear() === new Date().getFullYear() ? { month: 'long' } : { month: 'long', year: 'numeric' });
+}
+function mklWhen(ts){ const d = mklDays(ts); return d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`; }
+/* the exam the checklist is for: this subject's next one, or (on All) the next one, within three weeks */
+function mklNextExam(sid){ const ex = mklExams().filter(e => mklDays(e.ts) <= 21); return sid && sid !== 'all' ? ex.find(e => e.s === sid) : ex[0]; }
+function mklBeforeHtml(sid){
+  const ex = mklNextExam(sid); if (!ex) return '';
+  const items = mklCheck(ex.s || sid, 5); if (!items.length) return '';
+  const d = mklDays(ex.ts), when = d === 0 ? 'today' : d === 1 ? 'tomorrow' : d < 7 ? 'on ' + new Date(ex.ts).toLocaleDateString(undefined, { weekday: 'long' }) : `in ${d} days`;
+  const tk = ex.date + ex.name, ticked = new Set(ls.get('md-mkl-tick', {})[tk] || []);
+  return `<section class="mkxbefore" aria-label="Before ${esc(ex.name)}"><h2>Before ${esc(ex.name)} ${when}</h2>
+    <ul>${items.map(c => `<li><label><input type="checkbox" class="mklck" data-tk="${esc(tk)}" data-id="${esc(c.id)}" ${ticked.has(c.id) ? 'checked' : ''}><span><span class="mkxbt">${esc(c.t)}</span> <span class="mkxbm">· ${esc(mklCheckMeta(c))}</span></span></label></li>`).join('')}</ul></section>`;
+}
+function mklTabsHtml(subs){
+  const t = (id, icon, name, n) => `<button type="button" class="mkxtab" role="tab" aria-selected="${mkl.tab === id}" data-act="mkl-tab" data-id="${esc(id)}">${icon}<span class="mkxtn">${esc(name)}</span>${n ? `<span class="mkxtc">${n}</span>` : ''}</button>`;
+  return `<nav class="mkxtabs" role="tablist" aria-label="Mistakes">
+    ${t('all', '<svg class="mkxti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/></svg>', 'All mistakes', mklEntries('all').length)}
+    ${t('flag', MKX_FLAG, 'Flagged', mklFlagged().length)}
+    ${t('rules', '<svg class="mkxti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>', 'Your rules', mklRules('all').length)}
+    <span class="mkxsep" aria-hidden="true"></span>
+    ${subs.map(s => t(s.id, `<span class="mkxdot" style="background:${scol(s.id)}" aria-hidden="true"></span>`, s.name, mklEntries(s.id).length)).join('')}
+    <button type="button" class="link mkxsubs" data-act="mkl-subs">Edit subjects</button></nav>`;
+}
+function mklEnt(x, showSubj){
+  const h = x.h && mhab(x.h), n = h ? mklEntries('all').filter(y => y.h === h.id).length : 0;
+  const meta = [x.w ? esc(x.w) : '', +x.m ? `−${h7Plural(+x.m, 'mark')}` : '', h ? `${esc(h.n)}${n > 1 ? ` · ${n}×` : ''}` : ''].filter(Boolean).join(' · ');
+  return `<div class="mkxe${x.f ? ' f' : ''}" data-id="${esc(x.id)}">
+    <div class="mkxsub">${x.f ? `<span class="mkxfl" role="img" aria-label="Flagged">${MKX_FLAG}</span>` : ''}<span class="mkxdot" style="background:${scol(x.s)}" aria-hidden="true"></span>${showSubj ? esc(nodeOf(x.s)?.name || '') + ' · ' : ''}${esc(mklDay(x.at))}</div>
+    <button type="button" class="mkxt" data-act="mkl-open" data-id="${esc(x.id)}"><span${x.f ? ' class="mkxhl"' : ''}>${esc(x.t)}</span></button>
+    ${meta ? `<div class="mkxmeta">${meta}</div>` : ''}${mklThumbs(x)}
+    <div class="mkxacts" role="toolbar" aria-label="Mistake">
+      <button type="button" data-act="mkl-flag" data-id="${esc(x.id)}" aria-pressed="${!!x.f}" title="${x.f ? 'Unflag' : 'Flag'} (⌘⇧F)">${MKX_FLAG}${x.f ? 'Unflag' : 'Flag'}</button>
+      <button type="button" data-act="mkl-open" data-id="${esc(x.id)}" data-f="h"># Habit</button>
+      ${x.c && S.cards[x.c] ? `<button type="button" data-act="edit" data-id="${esc(x.c)}">Card</button>` : `<button type="button" data-act="mkl-mkcard" data-id="${esc(x.id)}">Make a card</button>`}
+      <button type="button" data-act="mkl-open" data-id="${esc(x.id)}" aria-label="Edit" title="Edit">···</button></div></div>`;
+}
+function mklNewHtml(sid){
+  const subs = mklSubjects(), cur = sid !== 'all' ? sid : (subs.find(s => s.id === mkq.s) || subs[0])?.id;
+  const h = mkq.h && mhab(mkq.h), chips = [mkq.f ? `<button type="button" class="mkxchip f" data-act="mkx-flag" title="Take the flag off">${MKX_FLAG}Flagged</button>` : '',
+    mkq.m != null ? `<button type="button" class="mkxchip" data-act="mkx-unm" title="Remove">−${h7Plural(mkq.m, 'mark')}</button>` : '',
+    h || mkq.newH ? `<button type="button" class="mkxchip" data-act="mkx-unh" title="Remove">${esc(h ? h.n : mkq.newH)}${h ? '' : ' (new)'}</button>` : ''].join('');
+  return `<div class="mkxnew"><textarea id="mklnew" rows="1" placeholder="Write what went wrong…" aria-label="New mistake" autocomplete="off"></textarea>
+    <div class="mkxdd" id="mkxdd" role="listbox" aria-label="Habits" hidden></div>
+    <div class="mkxnh" id="mkxnh">${sid === 'all' ? `<select class="mkxsel" id="mkxs" aria-label="Subject">${subs.map(s => `<option value="${s.id}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>` : ''}${chips}<span class="mkxph">${mkq.f ? '' : `<button type="button" class="mkxchip" data-act="mkx-flag">${MKX_FLAG}Flag</button>`}${h || mkq.newH ? '' : '<button type="button" class="mkxchip" data-act="mkx-hab"># Habit</button>'}${mkq.m != null ? '' : '<button type="button" class="mkxchip" data-act="mkx-marks">− Marks</button>'}</span><span class="mkxhint">! flag · # habit · ↵ add</span><span class="grow"></span><button class="link" data-act="mkl-details">Add with details</button></div></div>`;
+}
+function mklBarHtml(sid){
+  return `<div class="mkxbar" role="toolbar" aria-label="Writing">${sid === 'all' ? `<button type="button" class="mkxb" data-act="mkl-by" title="Group by">${mkl.by === 'subject' ? 'By subject' : 'By week'}<span aria-hidden="true">▾</span></button><span class="mkxbs" aria-hidden="true"></span>` : ''}
+    <button type="button" class="mkxb" data-act="mkx-flag" aria-pressed="${mkq.f}">${MKX_FLAG}Flag</button><button type="button" class="mkxb" data-act="mkx-hab"># Habit</button><button type="button" class="mkxb" data-act="mkx-marks">− Marks</button>
+    <span class="grow"></span><button type="button" class="mkxb q" data-act="mkl-details">Add with details</button></div>`;
+}
+function mklLogDoc(sid){
+  const list = mklEntries(sid), since = mklSince('term'), term = list.filter(x => x.at >= since), marks = term.reduce((a, x) => a + (+x.m || 0), 0), fl = list.filter(x => x.f).length;
+  const sn = sid !== 'all' ? nodeOf(sid)?.name || '' : '', per = mkl.per; mkl.per = 'term'; const finding = mklFinding(term); mkl.per = per;
+  const meta = [term.length ? `This term: ${h7Plural(term.length, 'mistake')}` : list.length ? 'Nothing this term' : '', marks ? `${h7Plural(marks, 'mark')} lost` : '', fl ? `${fl} flagged` : ''].filter(Boolean).join(' · ');
+  const bySubj = sid === 'all' && mkl.by === 'subject', groups = [];
+  if (bySubj){ for (const s of mklSubjects()){ const xs = list.filter(x => x.s === s.id); if (xs.length) groups.push({ g: s.name, s: s.id, xs }); } }
+  else { for (const x of list){ const g = mklGroup2(x.at); if (!groups.length || groups[groups.length - 1].g !== g) groups.push({ g, xs: [] }); groups[groups.length - 1].xs.push(x); }
+    if (!groups.length || groups[0].g !== 'This week') groups.unshift({ g: 'This week', xs: [] }); }
+  const head = g => `<h2 class="mkxg">${g.s ? `<span class="mkxdot" style="background:${scol(g.s)}" aria-hidden="true"></span>` : ''}${esc(g.g)}</h2>`;
+  return `${mklBarHtml(sid)}
+    <h1 class="mkxh1">${sn ? esc(sn) : 'Mistakes'}</h1>${meta ? `<p class="mkxm">${meta}</p>` : ''}${finding && term.length > 2 ? `<p class="mkxfind">${finding}</p>` : ''}
+    ${mklBeforeHtml(sid)}
+    ${bySubj ? mklNewHtml(sid) : ''}
+    ${groups.map((g, i) => `<section class="mkxsec">${head(g)}${!bySubj && i === 0 ? mklNewHtml(sid) : ''}${g.xs.map(x => mklEnt(x, sid === 'all' && !bySubj)).join('')}</section>`).join('')}
+    ${!list.length ? `<p class="mkxnone">Write down what went wrong while it’s fresh: one line is enough. When the same thing happens again, link it to a habit and write what you’ll do next time.</p>` : `<p class="mkxfoot"><button class="link" data-act="mkl-export">Export as text</button></p>`}`;
+}
+function mklFlagDoc(){
+  const fl = mklFlagged('all'), ex = mklExams(), gs = new Map();
+  for (const x of fl){ const e = ex.find(y => y.s === x.s), k = e ? e.date + e.name : '~'; if (!gs.has(k)) gs.set(k, { e, xs: [] }); gs.get(k).xs.push(x); }
+  const groups = [...gs.values()].sort((a, b) => (a.e?.ts ?? Infinity) - (b.e?.ts ?? Infinity));
+  const item = x => { const h = x.h && mhab(x.h), n = h ? mklEntries('all').filter(y => y.h === h.id).length : 0, card = x.c && S.cards[x.c];
+    return `<div class="mkxe f mkxfe" data-id="${esc(x.id)}"><div class="mkxsub"><span class="mkxfl" role="img" aria-label="Flagged">${MKX_FLAG}</span><span class="mkxdot" style="background:${scol(x.s)}" aria-hidden="true"></span>${esc(nodeOf(x.s)?.name || '')} · ${esc([x.w, mklDate(x.at)].filter(Boolean).join(', '))}${+x.m ? ` · −${h7Plural(+x.m, 'mark')}` : ''}${n > 1 ? ` · happened ${n} times` : ''}</div>
+      <button type="button" class="mkxt" data-act="mkl-open" data-id="${esc(x.id)}"><span>${esc(x.t)}</span></button>
+      ${h?.r ? `<p class="mkxnext">Next time: ${esc(h.r)}</p>` : `<button type="button" class="mkxnext add" data-act="mkl-open" data-id="${esc(x.id)}" data-f="r">Add what you’ll do next time…</button>`}
+      <div class="mkxfa">${card ? `<button class="link" data-act="mkl-prac" data-id="${esc(x.id)}">Practise</button>` : ''}<button class="link" data-act="mkl-flag" data-id="${esc(x.id)}">Unflag</button></div></div>`; };
+  const cards = fl.map(x => x.c).filter(c => c && S.cards[c]), first = groups.find(g => g.e)?.e;
+  return `<h1 class="mkxh1">Flagged</h1><p class="mkxm">Mistakes you don’t want to make again. Unflag one after a paper where it didn’t happen.</p>
+    ${groups.map(g => `<section class="mkxsec"><div class="mkxeh"><h2>${g.e ? `${esc(g.e.name)} <span>· ${esc(new Date(g.e.ts).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }))}</span>` : 'No exam coming up'}</h2>${g.e ? `<span class="mkxwhen${mklDays(g.e.ts) <= 2 ? ' soon' : ''}">${mklWhen(g.e.ts)}</span>` : ''}</div>${g.xs.map(item).join('')}</section>`).join('')}
+    ${fl.length ? `<p class="mkxfoot">${first ? `<button class="link" data-act="mkl-print" data-v="${esc(first.s || 'all')}" data-x="${esc(first.name)}">Print for ${esc(first.name)}</button>` : ''}${cards.length ? `<button class="link" data-act="mkl-pracall">Practise ${cards.length > 1 ? 'all ' + cards.length : 'its card'}</button>` : ''}</p>`
+      : `<p class="mkxnone">Nothing flagged. Hover a mistake and press Flag, or type ! at the end of a new one. Flagged mistakes come first in your checklist the day before an exam.</p>`}`;
+}
+function mklRulesDoc(){
+  const subs = mklSubjects().map(s => ({ s, rs: mklRules(s.id) })).filter(x => x.rs.length);
+  return `<h1 class="mkxh1">Your rules</h1><p class="mkxm">What you’ll do next time, for each mistake that keeps happening. Most costly first.</p>
+    ${subs.map(({ s, rs }) => `<section class="mkxsec"><h2 class="mkxg"><span class="mkxdot" style="background:${scol(s.id)}" aria-hidden="true"></span>${esc(s.name)}</h2><ol class="mkxrules">${rs.map(r => `<li>${r.r ? `<span class="mkxrt">${esc(r.r)}</span>` : `<button class="link" data-act="mkl-habits" data-v="${esc(r.s)}">Write your fix for “${esc(r.n)}”</button>`}<span class="mkxrm">${esc(r.n)} · ${r.k ? h7Plural(r.k, 'time') : 'not logged yet'}${r.m ? ` · cost ${h7Plural(r.m, 'mark')}` : ''}</span></li>`).join('')}</ol></section>`).join('')
+      || `<p class="mkxnone">No rules yet. When a mistake happens again, link it to a habit (type # while writing) and write what you’ll do next time.</p>`}
+    <p class="mkxfoot"><button class="link" data-act="mkl-habits" data-v="all">Edit rules</button>${subs.length ? `<button class="link" data-act="mkl-print" data-v="all">Print</button>` : ''}</p>`;
 }
 function renderMistakes(){
   const subs = mklSubjects();
-  if (!subs.length){ $('#root').innerHTML = `<div class="mkl"><p class="mklnone" style="margin-top:48px">Add a subject first, then you can write down mistakes for it here. <button class="link" data-act="sy-open">Set up decks</button></p></div>`; return; }
-  if (!mklSubjOk(mkl.subj)) mkl.subj = 'all';
-  const since = mklSince(), list = mklEntries(mkl.subj, since), all = mklEntries(mkl.subj), sn = mkl.subj !== 'all' ? nodeOf(mkl.subj)?.name : '';
-  const tabs = [{ id: 'all', name: 'All' }, ...subs].map(x => { const n = mklEntries(x.id, since).length; return `<button class="stab" role="tab" aria-selected="${x.id === mkl.subj}" data-act="mkl-tab" data-id="${x.id}" ${x.id !== 'all' ? `style="--sc:${scol(x.id)}"` : ''}>${esc(x.name)}${n ? `<span class="stabn">${n}</span>` : ''}</button>`; }).join('');
-  const groups = []; for (const x of list){ const g = mklGroup(x.at); if (!groups.length || groups[groups.length - 1].g !== g) groups.push({ g, xs: [] }); groups[groups.length - 1].xs.push(x); }
-  const finding = mklFinding(list), older = all.length - list.length;
-  $('#root').innerHTML = `<div class="mkl">
-    ${finding ? `<p class="mklfind">${finding}</p>` : ''}
-    <div class="mklbar"><div class="stabs h7tabs" role="tablist" aria-label="Subjects">${tabs}<span class="stabind" id="stabind" aria-hidden="true"></span></div>
-      <button type="button" class="link mklsubed" data-act="mkl-subs">Edit subjects</button>
-      <div class="seg mklper" role="group" aria-label="Period">${MKL_PERIODS.map(([k, l]) => `<button type="button" aria-pressed="${mkl.per === k}" data-act="mkl-per" data-v="${k}">${l}</button>`).join('')}</div></div>
-    <div class="mklcols">
-      <section class="mklmain" aria-label="Mistakes">
-        <div class="mkladd"><textarea id="mklnew" rows="1" placeholder="Write down a mistake${sn ? ' in ' + esc(sn) : ''}" aria-label="New mistake${sn ? ' in ' + esc(sn) : ''}"></textarea>
-          <div class="mklhint"><span>Enter to add${mkl.subj === 'all' ? ' (then pick the subject)' : ''}</span><button class="link" data-act="mkl-details">Add with details</button></div></div>
-        ${groups.map(g => `<h3 class="mklg">${g.g}</h3><ol class="mkllist">${g.xs.map(mklRow).join('')}</ol>`).join('')}
-        ${!list.length && all.length ? `<p class="mklnone">Nothing ${mklPerWord()}. <button class="link" data-act="mkl-per" data-v="all">Show all ${all.length}</button></p>` : older > 0 && list.length ? `<p class="mklmore"><button class="link" data-act="mkl-per" data-v="all">${h7Plural(older, 'older mistake')}</button></p>` : ''}
-        ${mklEntries('all').length ? `<p class="mklfoot"><button class="link" data-act="mkl-export">Export as text</button></p>` : ''}
-      </section>
-      ${mklRulesHtml()}
-    </div>
-  </div>`;
-  placeTabInd(); const n = $('#mklnew'); if (n) mklFit(n);
+  if (!subs.length){ $('#root').innerHTML = `<div class="mkx"><p class="mkxnone">Add a subject first, then you can write down mistakes for it here. <button class="link" data-act="sy-open">Set up decks</button></p></div>`; return; }
+  if (!MKX_TABS.includes(mkl.tab) && !mklSubjOk(mkl.tab)) mkl.tab = 'all';
+  mkl.subj = MKX_TABS.includes(mkl.tab) ? 'all' : mkl.tab;
+  const keep = document.activeElement?.id === 'mklnew' ? $('#mklnew').value : null;
+  const body = mkl.tab === 'flag' ? mklFlagDoc() : mkl.tab === 'rules' ? mklRulesDoc() : mklLogDoc(mkl.subj);
+  $('#root').innerHTML = `<div class="mkx">${mklTabsHtml(subs)}<article class="mkxdoc">${body}</article></div>`;
+  const n = $('#mklnew'); if (n){ if (keep != null){ n.value = keep; n.focus(); } mklFit(n); }
+  try { renderAppbar(); } catch {}
 }
+/* the line you're writing: ! at the end flags it, −2 then a space records marks lost, # opens your habits */
+function mkxChipsDraw(){
+  const n = $('#mklnew'), nh = $('#mkxnh'); if (!n || !nh) return;
+  const t = document.createElement('div'); t.innerHTML = mklNewHtml(mkl.subj); const sel = $('#mkxs')?.value;
+  nh.innerHTML = t.querySelector('#mkxnh').innerHTML; if (sel && $('#mkxs')) $('#mkxs').value = sel;
+  $('.mkxbar [data-act="mkx-flag"]')?.setAttribute('aria-pressed', String(mkq.f));
+  if (document.activeElement !== n){ const at = n.value.length; n.focus(); try { n.setSelectionRange(at, at); } catch {} }
+  mklFit(n);
+}
+function mkxSubj(){ return mkl.subj !== 'all' ? mkl.subj : ($('#mkxs')?.value || mkq.s || mklSubjects()[0]?.id); }
+function mkxLive(el){
+  let v = el.value, ch = false;
+  if (/(^|\s)!$/.test(v)){ v = v.replace(/\s*!$/, ''); mkq.f = true; ch = true; }
+  const mm = v.match(/(^|\s)−(\d{1,2})\s$/); if (mm){ v = v.slice(0, mm.index) + (mm[1] ? ' ' : ''); mkq.m = Math.min(40, +mm[2]); ch = true; }
+  if (ch){ el.value = v; return mkxChipsDraw(); }
+  mkxDD(el);
+}
+function mkxDD(el){
+  const dd = $('#mkxdd'); if (!dd) return;
+  const pre = el.value.slice(0, el.selectionStart), m = pre.match(/(^|\s)#([^#\n]{0,40})$/);
+  if (!m){ dd.hidden = true; mkq.dd = null; return; }
+  const q = m[2].trim().toLowerCase(), sid = mkxSubj();
+  const hs = mhabAll().filter(h => h.s === sid && !h.fx && (!q || h.n.toLowerCase().includes(q))).slice(0, 6);
+  mkq.dd = { from: pre.length - m[2].length - 1, q: m[2].trim(), opts: [...hs.map(h => ({ h: h.id, n: h.n })), ...(q ? [{ newH: m[2].trim() }] : [])] };
+  if (!mkq.dd.opts.length){ dd.hidden = true; return; }
+  mkq.ddi = Math.min(mkq.ddi, mkq.dd.opts.length - 1);
+  dd.innerHTML = mkq.dd.opts.map((o, i) => `<button type="button" role="option" aria-selected="${i === mkq.ddi}" data-act="mkx-pick" data-i="${i}">${o.h ? esc(o.n) : `+ New habit “${esc(o.newH)}”`}</button>`).join('');
+  dd.hidden = false;
+}
+function mkxPick(i){
+  const el = $('#mklnew'), d = mkq.dd, o = d?.opts[i]; if (!el || !o) return;
+  el.value = (el.value.slice(0, d.from) + el.value.slice(el.selectionStart)).replace(/\s+$/, '') ; mkq.dd = null; mkq.ddi = 0; const dd = $('#mkxdd'); if (dd) dd.hidden = true;
+  if (o.h){ mkq.h = o.h; mkq.newH = ''; } else { mkq.h = null; mkq.newH = o.newH.slice(0, 60); }
+  mkxChipsDraw();
+}
+function mklQuick(){
+  const el = $('#mklnew'); let t = (el?.value || '').trim(); if (!t) return;
+  for (let k = 0; k < 4; k++){ const a = t.match(/\s+!$/), b = t.match(/(?:^|\s+)−(\d{1,2})$/); if (a){ mkq.f = true; t = t.slice(0, a.index).trim(); } else if (b){ mkq.m = Math.min(40, +b[1]); t = t.slice(0, b.index).trim(); } else break; }
+  if (!t) return;
+  const s = mkxSubj(); if (!s) return mklDialog({ t });
+  let habs = mhabAll(), h = mkq.h && mhab(mkq.h) ? mkq.h : null;
+  if (!h && mkq.newH){ h = uid('h'); habs = [...habs, { id: h, s, n: mkq.newH, r: '', at: Date.now() }]; }
+  const e = { id: uid('m'), t, at: Date.now() }; if (h) e.h = h; if (mkq.m != null) e.m = mkq.m; if (mkq.f) e.f = Date.now();
+  mklSet({ mlog: { ...mlogAll(), [s]: [e, ...mlogOf(s)] }, mhab: habs }, 'log mistake');
+  if (mkl.subj === 'all'){ mkq.s = s; ls.set('md-mkl-last', s); }
+  Object.assign(mkq, { f: false, h: null, newH: '', m: null, dd: null, ddi: 0 });
+  el.value = ''; renderMistakes(); $('#mklnew')?.focus(); try { h7NavCounts(); } catch {}
+  toast(`Logged to ${nodeOf(s)?.name || 'Mistakes'}${e.f ? ', flagged' : ''}`);
+}
+function mklMakeCard(id){ const x = mklEntries('all').find(y => y.id === id); if (!x) return; ls.set('md-draft', { q: '', m: x.t, s: '', l: x.w || '' }); editor(null, x.s); }
+function mklPrac(ids){ const cs = ids.filter(c => c && S.cards[c]); if (!cs.length) return toast('No card for that one yet'); startStudy(null, true, null, cs, null, null, 'Flagged mistakes'); }
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t.id === 'mklnew' && mkq.dd && !$('#mkxdd')?.hidden){
+    const n = mkq.dd.opts.length;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); e.stopImmediatePropagation(); mkq.ddi = (mkq.ddi + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; return mkxDD(t); }
+    if ((e.key === 'Enter' || e.key === 'Tab') && !e.shiftKey){ e.preventDefault(); e.stopImmediatePropagation(); return mkxPick(mkq.ddi); }
+    if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); $('#mkxdd').hidden = true; mkq.dd = null; return; }
+  }
+  if (t.id === 'mklnew' && e.key === 'Backspace' && !t.value && (mkq.f || mkq.h || mkq.newH || mkq.m != null)){ e.preventDefault(); if (mkq.h || mkq.newH){ mkq.h = null; mkq.newH = ''; } else if (mkq.m != null) mkq.m = null; else mkq.f = false; return mkxChipsDraw(); }
+  if (view.name === 'mistakes' && (e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'f' || e.key === 'F') && !dialogOpen()){
+    const row = document.activeElement?.closest?.('.mkxe') || [...document.querySelectorAll('.mkxe')].find(r => r.matches(':hover'));
+    if (row){ e.preventDefault(); e.stopPropagation(); return mklFlag(row.dataset.id); }
+    if (t.id === 'mklnew'){ e.preventDefault(); e.stopPropagation(); mkq.f = !mkq.f; return mkxChipsDraw(); }
+  }
+}, true);
+document.addEventListener('input', e => { if (e.target.id === 'mklnew') mkxLive(e.target); });
+/* clicking the toolbar, a chip or a habit keeps the caret in the line you're writing */
+document.addEventListener('mousedown', e => { if (e.target.closest?.('#mkxdd, .mkxbar .mkxb:not([data-act="mkl-by"]):not([data-act="mkl-details"]), .mkxchip') && $('#mklnew')) e.preventDefault(); });
+document.addEventListener('change', e => { if (e.target.id === 'mkxs'){ mkq.s = e.target.value; ls.set('md-mkl-last', mkq.s); if (mkq.h && mhab(mkq.h)?.s !== mkq.s){ mkq.h = null; mkxChipsDraw(); } } });
+document.addEventListener('focusout', e => { if (e.target.id === 'mklnew') setTimeout(() => { if (document.activeElement?.id !== 'mklnew' && !document.activeElement?.closest?.('#mkxdd')){ const dd = $('#mkxdd'); if (dd) dd.hidden = true; mkq.dd = null; } }, 150); });
+
 function mklFit(el){ el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
 /* pictures on a mistake (30 Nov 2026): an example, your working, the equation you mean. Stored like card pictures (storeImage) in
    the entry's img list; on the Mac they're files in ~/Recall/images that go up to the cloud with settings, on the web cloud files. */
@@ -14582,7 +14796,7 @@ function mklDialog(o = {}){
   // o: { id, s, t, w, m, pp, c, h }
   const ex = o.id ? mklEntries('all').find(x => x.id === o.id) : null, subs = mklSubjects();
   const okS = id => id && subs.some(s => s.id === id), sid = [ex?.s, o.s, mkl.subj !== 'all' ? mkl.subj : null, mklSubjFor(curSubj()?.id)].find(okS) || ex?.s || subs[0]?.id;
-  mkd = { id: ex?.id || null, s: sid, h: ex?.h ?? o.h ?? null, newH: false, pp: ex?.pp || o.pp || null, c: ex?.c || o.c || null, at: ex?.at || Date.now(), img: [...(ex?.img || o.img || [])], pend: 0 };
+  mkd = { id: ex?.id || null, s: sid, f: ex?.f || (o.f ? Date.now() : 0), h: ex?.h ?? o.h ?? null, newH: false, pp: ex?.pp || o.pp || null, c: ex?.c || o.c || null, at: ex?.at || Date.now(), img: [...(ex?.img || o.img || [])], pend: 0 };
   const t = ex?.t ?? o.t ?? '', w = ex?.w ?? o.w ?? '', m = ex?.m ?? o.m ?? '';
   openDialog(`<div class="dialog mkldlg" role="dialog" aria-modal="true" aria-labelledby="mklh" style="max-width:600px"><header><h2 id="mklh">${ex ? 'Mistake' : 'Log a mistake'}</h2></header>
     <div class="body">
@@ -14594,7 +14808,7 @@ function mklDialog(o = {}){
         <div class="field mklmf"><label for="mkdm">Marks lost</label><input class="in" id="mkdm" type="number" inputmode="numeric" min="0" max="40" value="${esc(String(m))}" placeholder="–"></div></div>
       <div class="field"><label for="mkdr">Next time I will…</label><input class="in" id="mkdr" maxlength="120" placeholder="e.g. Square-root both sides, write ± straight away"><span class="hint" id="mkdrh"></span></div>
     </div>
-    <footer>${ex ? `<button class="btn danger" data-act="mkl-del">Delete</button>` : ''}${!mkd.c ? `<button class="link" data-act="mkl-card">Also make a card from this</button>` : `<button class="link" data-act="edit" data-id="${esc(mkd.c)}">Open its card</button>`}<span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="mkl-save">Save<kbd>⌘↵</kbd></button></footer></div>`,
+    <footer>${ex ? `<button class="btn danger" data-act="mkl-del">Delete</button>` : ''}<button type="button" class="btn mkxdflag" data-act="mkl-dflag" aria-pressed="${!!mkd.f}">${MKX_FLAG}<span>${mkd.f ? 'Flagged' : 'Flag'}</span></button>${!mkd.c ? `<button class="link" data-act="mkl-card">Also make a card from this</button>` : `<button class="link" data-act="edit" data-id="${esc(mkd.c)}">Open its card</button>`}<span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="mkl-save">Save<kbd>⌘↵</kbd></button></footer></div>`,
     d => { mklChips(); mklImgsDraw(); const f = $('#mkdt'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); });
 }
 function mklChips(){
@@ -14614,11 +14828,11 @@ async function mklSave(andCard){
   let habs = mhabAll(), h = mkd.newH ? null : mkd.h;
   if (mkd.newH || (!h && r)){ const n = ($('#mkdhn')?.value || '').trim() || t.slice(0, 60); h = uid('h'); habs = [...habs, { id: h, s, n, r, at: Date.now() }]; }
   else if (h){ habs = habs.map(x => x.id === h ? { ...x, s: x.s || s, r } : x); }
-  const e = { id: mkd.id || uid('m'), t, at: mkd.at }; if (h) e.h = h; if (w) e.w = w; if (m !== undefined) e.m = m; if (mkd.pp) e.pp = mkd.pp; if (mkd.c) e.c = mkd.c; if (mkd.img?.length) e.img = mkd.img;
+  const e = { id: mkd.id || uid('m'), t, at: mkd.at }; if (h) e.h = h; if (w) e.w = w; if (m !== undefined) e.m = m; if (mkd.pp) e.pp = mkd.pp; if (mkd.c) e.c = mkd.c; if (mkd.img?.length) e.img = mkd.img; if (mkd.f) e.f = mkd.f;
   const log = { ...mlogAll() }; for (const k of Object.keys(log)) log[k] = log[k].filter(x => x.id !== e.id);
   log[s] = [e, ...(log[s] || [])].sort((a, b) => b.at - a.at);
   mklSet({ mlog: log, mhab: habs }, mkd.id ? 'edit mistake' : 'log mistake');
-  const sid = s; closeDialog(); if (view.name === 'mistakes') renderMistakes(); else if (view.name === 'ppmark') try { ppmSide(); } catch {}
+  const sid = s; closeDialog(); if (view.name === 'mistakes') renderMistakes(); else if (view.name === 'ppmark') try { ppmSide(); } catch {} try { h7NavCounts(); } catch {}
   toast(mkd.id ? 'Saved' : `Logged to Mistakes${h ? ': ' + (mhab(h)?.n || '') : ''}`);
   if (andCard){ ls.set('md-draft', { q: '', m: t, s: '', l: w }); editor(null, sid); }
   mkd = null;
@@ -14627,12 +14841,6 @@ function mklDelete(id, s){
   const ent = mklEntries('all').find(x => x.id === id); if (!ent) return;
   mlogPut(ent.s, mlogOf(ent.s).filter(x => x.id !== id), 'delete mistake');
   closeDialog(); if (view.name === 'mistakes') renderMistakes(); toast('Deleted · ⌘Z to undo');
-}
-function mklQuick(){
-  const el = $('#mklnew'), t = (el?.value || '').trim(); if (!t) return;
-  if (mkl.subj === 'all'){ el.value = ''; return mklDialog({ t }); }
-  mlogPut(mkl.subj, [{ id: uid('m'), t, at: Date.now() }, ...mlogOf(mkl.subj)], 'log mistake');
-  renderMistakes(); $('#mklnew')?.focus();
 }
 /* ---------- Edit subjects (22 Nov 2026): pick which decks are subjects here, e.g. Extension 2 inside Maths.
    Saved in S.settings.mklSubs (syncs). Unticking a subject hides its mistakes, it never deletes them. */
@@ -14689,9 +14897,9 @@ function mklHabitDelete(id){
 }
 /* print the rules as a one-page checklist */
 function mklPrint(sid, examName){
-  const rules = mklRules(sid), sn = sid && sid !== 'all' ? nodeOf(sid)?.name : '';
+  const rules = mklCheck(sid, 40), sn = sid && sid !== 'all' ? nodeOf(sid)?.name : '';
   const title = examName ? `Before ${examName}` : `My rules${sn ? ' · ' + sn : ''}`;
-  const doc = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:15px/1.5 -apple-system,'Segoe UI',system-ui,sans-serif;color:#111;margin:48px}h1{font-size:24px;margin:0 0 4px}p{color:#555;margin:0 0 24px}ol{list-style:none;padding:0;margin:0}li{display:flex;gap:14px;padding:14px 0;border-top:1px solid #ddd}li span{width:16px;height:16px;border:1.5px solid #333;border-radius:3px;flex:0 0 16px;margin-top:3px}b{font-weight:600;font-size:17px;display:block}small{color:#666}</style></head><body><h1>${esc(title)}</h1><p>${esc(sn || 'All subjects')} · ${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p><ol>${rules.map(r => `<li><span></span><div><b>${esc(r.r || r.n)}</b><small>${r.r ? esc(r.n) + ' · ' : ''}${h7Plural(r.k, 'time')}${r.m ? ', cost ' + h7Plural(r.m, 'mark') : ''}</small></div></li>`).join('')}</ol></body></html>`;
+  const doc = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:15px/1.5 -apple-system,'Segoe UI',system-ui,sans-serif;color:#111;margin:48px}h1{font-size:24px;margin:0 0 4px}p{color:#555;margin:0 0 24px}ol{list-style:none;padding:0;margin:0}li{display:flex;gap:14px;padding:14px 0;border-top:1px solid #ddd}li span{width:16px;height:16px;border:1.5px solid #333;border-radius:3px;flex:0 0 16px;margin-top:3px}b{font-weight:600;font-size:17px;display:block}small{color:#666}</style></head><body><h1>${esc(title)}</h1><p>${esc(sn || 'All subjects')} · ${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p><ol>${rules.map(c => `<li><span></span><div><b>${esc(c.t)}</b><small>${c.from ? 'Flagged · ' : ''}${esc(mklCheckMeta(c))}</small></div></li>`).join('')}</ol></body></html>`;
   const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
   f.contentDocument.open(); f.contentDocument.write(doc); f.contentDocument.close();
   setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch { toast('Couldn’t open printing'); } setTimeout(() => f.remove(), 60000); }, 150);
@@ -14709,14 +14917,25 @@ async function mklExport(){
 }
 function mklAction(act, a){
   switch (act){
-    case 'mkl-tab': { const on = $('.stab[aria-selected="true"]'), prev = on ? { x: on.offsetLeft, w: on.offsetWidth } : null; mkl.subj = a.dataset.id; ls.set('md-mkl-subj', mkl.subj); mkl.exam = null; renderMistakes(); placeTabInd(prev); return; }
+    case 'mkl-tab': { mkl.tab = a.dataset.id; ls.set('md-mkl-tab', mkl.tab); if (!MKX_TABS.includes(mkl.tab)) ls.set('md-mkl-subj', mkl.tab); renderMistakes(); scrollTo(0, 0); return; }
+    case 'mkl-by': mkl.by = mkl.by === 'subject' ? 'week' : 'subject'; ls.set('md-mkl-by', mkl.by); return renderMistakes();
+    case 'mkl-flag': return mklFlag(a.dataset.id);
+    case 'mkl-dflag': { if (!mkd) return; mkd.f = mkd.f ? 0 : Date.now(); a.setAttribute('aria-pressed', String(!!mkd.f)); a.querySelector('span').textContent = mkd.f ? 'Flagged' : 'Flag'; return; }
+    case 'mkl-mkcard': return mklMakeCard(a.dataset.id);
+    case 'mkl-prac': { const x = mklEntries('all').find(y => y.id === a.dataset.id); return mklPrac([x?.c]); }
+    case 'mkl-pracall': return mklPrac(mklFlagged().map(x => x.c));
+    case 'mkx-flag': mkq.f = !mkq.f; return mkxChipsDraw();
+    case 'mkx-unm': mkq.m = null; return mkxChipsDraw();
+    case 'mkx-unh': mkq.h = null; mkq.newH = ''; return mkxChipsDraw();
+    case 'mkx-pick': return mkxPick(+a.dataset.i);
+    case 'mkx-hab': case 'mkx-marks': { const n = $('#mklnew'); if (!n) return; const v = n.value.replace(/\s+$/, ''), add = act === 'mkx-hab' ? '#' : '−'; n.value = (v ? v + ' ' : '') + add; n.focus(); n.setSelectionRange(n.value.length, n.value.length); mklFit(n); return mkxDD(n); }
     case 'mkl-per': mkl.per = a.dataset.v; ls.set('md-mkl-per', mkl.per); return renderMistakes();
     case 'mkl-exam': mkl.exam = a.dataset.v; return renderMistakes();
-    case 'mkl-open': return mklDialog({ id: a.dataset.id });
+    case 'mkl-open': { mklDialog({ id: a.dataset.id }); const f = a.dataset.f; if (f) setTimeout(() => (f === 'r' ? $('#mkdr') : $('#mkdh .mklchip'))?.focus(), 60); return; }
     case 'mkl-img': return mklImgView(a);
     case 'mkl-imgx': { if (!mkd) return; mkd.img = mkd.img.filter((_, i) => i !== +a.dataset.i); return mklImgsDraw(); }
     case 'mkl-imgadd': return $('#mkdfile')?.click();
-    case 'mkl-details': { const t = ($('#mklnew')?.value || '').trim(); return mklDialog({ t }); }
+    case 'mkl-details': { const t = ($('#mklnew')?.value || '').trim(), o = { t, f: mkq.f, h: mkq.h, s: mkl.subj !== 'all' ? mkl.subj : $('#mkxs')?.value }; if (mkq.m != null) o.m = mkq.m; Object.assign(mkq, { f: false, h: null, newH: '', m: null }); return mklDialog(o); }
     case 'mkl-new': return mklDialog(a.dataset.s ? { s: a.dataset.s } : {});
     case 'mkl-h': { if (!mkd) return; const v = a.dataset.v; if (v === 'new'){ mkd.newH = !mkd.newH; if (mkd.newH){ mkd.h = null; const r = $('#mkdr'); if (r && !r.dataset.touched) r.value = ''; } } else { mkd.newH = false; mkd.h = mkd.h === v ? null : v; } mklChips(); if (mkd.newH) $('#mkdhn')?.focus(); return; }
     case 'mkl-save': return mklSave(false);
@@ -14732,12 +14951,12 @@ function mklAction(act, a){
     case 'mkl-subs-reset': { document.querySelectorAll('.mklsubs input[data-sid]').forEach(x => { x.checked = !S.nodes[x.dataset.sid]?.parentId; }); mklSubsNote(); return; }
     case 'mkl-from-card': return mklFromCard();
     case 'mkl-pp': return mklFromPaper(a.dataset.v);
-    case 'mkl-find': { const x = mklEntries('all').find(y => y.id === a.dataset.id); if (!x) return; mkl.subj = x.s; ls.set('md-mkl-subj', x.s); go('mistakes'); return mklDialog({ id: x.id }); }
+    case 'mkl-find': { const x = mklEntries('all').find(y => y.id === a.dataset.id); if (!x) return; mkl.subj = x.s; mkl.tab = x.s; ls.set('md-mkl-subj', x.s); ls.set('md-mkl-tab', x.s); go('mistakes'); return mklDialog({ id: x.id }); }
   }
 }
 document.addEventListener('keydown', e => {
   const t = e.target;
-  if (t.id === 'mklnew' && e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); return mklQuick(); }
+  if (t.id === 'mklnew' && e.key === 'Enter' && !e.shiftKey && !e.isComposing && !(mkq.dd && !$('#mkxdd')?.hidden)){ e.preventDefault(); return mklQuick(); }
   if (mkd && $('.mkldlg') && (e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); return mklSave(false); }
   if (mkd && t.id === 'mkdhn' && e.key === 'Enter'){ e.preventDefault(); $('#mkdr')?.focus(); }
 }, true);
@@ -14779,17 +14998,17 @@ function mklFromPaper(v){
   const ent = mklEntries('all').find(x => x.pp?.p === p.id && x.pp?.q === it.key);
   if (v === 'new') return mklDialog(ent ? { id: ent.id } : { s: sid, t: why, w: where, m: lost, pp: { p: p.id, q: it.key }, c: q.card || null });
   if (ent && ent.h === v){ mlogPut(ent.s, mlogOf(ent.s).filter(x => x.id !== ent.id), 'unlog mistake'); toast('Taken out of Mistakes'); return ppmSide(); }
-  const h = mhab(v), e = { id: ent?.id || uid('m'), t: why || h?.n || 'Mistake', at: ent?.at || Date.now(), h: v, w: where, m: lost, pp: { p: p.id, q: it.key } }; if (q.card) e.c = q.card;
+  const h = mhab(v), e = { id: ent?.id || uid('m'), t: why || h?.n || 'Mistake', at: ent?.at || Date.now(), h: v, w: where, m: lost, pp: { p: p.id, q: it.key } }; if (q.card) e.c = q.card; if (ent?.f) e.f = ent.f;
   const log = { ...mlogAll() }; for (const k of Object.keys(log)) log[k] = log[k].filter(x => x.id !== e.id);
   log[sid] = [e, ...(log[sid] || [])]; mklSet({ mlog: log }, 'log mistake'); toast(`Logged to Mistakes: ${h?.n || ''}`); ppmSide();
 }
 /* Today: the day before an exam (or on the day), your rules for it */
 function mklTodayCard(subjId){
   const ex = mklExams().find(e => mklDays(e.ts) <= 1 && (!e.s || e.s === subjId)); if (!ex) return '';
-  const rules = mklRules(ex.s || subjId).slice(0, 3); if (!rules.length) return '';
+  const rules = mklCheck(ex.s || subjId, 3); if (!rules.length) return '';
   const d = mklDays(ex.ts), when = d === 0 ? 'today' : 'tomorrow';
   return `<section class="mkltoday" aria-label="Before ${esc(ex.name)}"><div class="mkltoh"><h2>${esc(ex.name)} ${when}</h2><span class="grow"></span><button class="link" data-act="mkl-print" data-v="${esc(ex.s || subjId)}" data-x="${esc(ex.name)}">Print</button><button class="link" data-nav="mistakes">All mistakes</button></div>
-    <p class="mkltos">Before you go in</p><ol>${rules.map((r, i) => `<li><span>${i + 1}</span>${esc(r.r || r.n)}</li>`).join('')}</ol></section>`;
+    <p class="mkltos">Before you go in</p><ol>${rules.map((r, i) => `<li><span>${i + 1}</span>${esc(r.t)}</li>`).join('')}</ol></section>`;
 }
 { const rd = renderDecks; renderDecks = function(...a){ const r = rd.apply(this, a); try { const hero = $('#root .h7hero'), s = curSubj(); if (hero && s && !$('#root .mkltoday')){ const x = mklTodayCard(s.id); if (x) hero.insertAdjacentHTML('afterend', x); } } catch {} return r; }; }
 /* Exam timer: your rules before you start */
@@ -14797,8 +15016,8 @@ function mklGuessSubj(name){
   const n = String(name || '').toLowerCase(), subs = mklSubjects(), lv = /ext(ension)?\s*2|4u/.test(n) ? /extension 2|ext 2/i : /ext(ension)?\s*1|3u/.test(n) ? /extension 1|ext 1/i : /adv|2u/.test(n) ? /advanced/i : null;
   return [...subs].sort((a, b) => b.name.length - a.name.length).find(s => n.includes(s.name.toLowerCase()))?.id || (lv && subs.find(s => lv.test(s.name))?.id) || (/(ext|adv|math|standard|4u|3u|2u)/.test(n) ? subs.find(s => /math/i.test(s.name))?.id : null) || null;
 }
-{ const re = renderExam; renderExam = function(...a){ const r = re.apply(this, a); try { if (!exOn() && !$('#root .mklexr')){ const sid = mklGuessSubj(exSet?.name), rules = mklRules(sid || 'all').slice(0, 3), sub = $('#root .h7exsub');
-  if (rules.length && sub) sub.insertAdjacentHTML('afterend', `<section class="mklexr"><h2>Before you start${sid ? ' · ' + esc(nodeOf(sid)?.name || '') : ''}</h2><ol>${rules.map((x, i) => `<li><span>${i + 1}</span>${esc(x.r || x.n)}</li>`).join('')}</ol></section>`); } } catch {} return r; }; }
+{ const re = renderExam; renderExam = function(...a){ const r = re.apply(this, a); try { if (!exOn() && !$('#root .mklexr')){ const sid = mklGuessSubj(exSet?.name), rules = mklCheck(sid || 'all', 3), sub = $('#root .h7exsub');
+  if (rules.length && sub) sub.insertAdjacentHTML('afterend', `<section class="mklexr"><h2>Before you start${sid ? ' · ' + esc(nodeOf(sid)?.name || '') : ''}</h2><ol>${rules.map((x, i) => `<li><span>${i + 1}</span>${esc(x.t)}</li>`).join('')}</ol></section>`); } } catch {} return r; }; }
 
 document.addEventListener('keydown', e => {
   if (view.name !== 'mistakes' || dialogOpen() || isTyping(document.activeElement) || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -15177,6 +15396,7 @@ function ckActions(){
     fs !== 'idle' && { t: 'Stop the study timer', run: { act: 'gb-stop' } },
     { t: 'Start the exam timer', k: '', run: { nav: 'exam' } },
     { t: 'Rules for your next exam', run: { nav: 'mistakes' } },
+    { t: 'Flagged mistakes', run: { fn: () => { mkl.tab = 'flag'; ls.set('md-mkl-tab', 'flag'); go('mistakes'); } } },
     { t: 'New subject or topic', run: { act: 'new-deck' } },
     { t: 'Exam countdown', run: { act: 'cd-edit' } },
     { t: 'Import decks', run: { act: 'import' } },
