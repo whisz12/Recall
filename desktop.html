@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261205205206 min-shell:1.27.0 -->
+<!-- recall-build:20261206205747 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -4232,6 +4232,40 @@ body.desktop:not(.sidebar-hidden) .fpill{display:none}
 .mklexr{margin:0 0 24px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:12px;max-width:620px}
 .mklexr h2{margin:0 0 6px;font-size:15px;font-weight:600}
 @media (max-width:760px){.mklrow2{grid-template-columns:minmax(0,1fr) 96px}}
+/* pick up where you left off (6 Dec 2026) */
+.lfpop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:64;display:flex;align-items:center;gap:12px;width:min(400px,calc(100% - 36px));box-sizing:border-box;padding:12px 10px 12px 16px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.32);animation:lfin .22s cubic-bezier(.2,.7,.2,1)}
+.lfb{flex:1 1 auto;min-width:0}
+.lfh{font-size:12px;color:var(--fg-3)}
+.lfn{margin-top:2px;font-size:14px;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lfm{margin-top:1px;font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.lfx{flex:none}
+@keyframes lfin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lfpop{animation:none}}
+@media (max-width:700px){.lfpop{left:12px;right:12px;width:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+/* notifications in Settings */
+.ntfdlg section+section{margin-top:18px}
+.ntfdlg h3{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--fg)}
+.ntfdlg .grsw{font-size:14px;color:var(--fg)}
+.ntfhint{margin:4px 0 0;font-size:12px;line-height:18px;color:var(--fg-3)}
+/* print questions */
+.prdlg header{display:flex;align-items:baseline;gap:10px}
+.prwhere{font-size:13px;color:var(--fg-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.prbar{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.prbar .link{font-size:12px}
+.prlist{list-style:none;margin:0;padding:0;max-height:min(46vh,420px);overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.prlist li+li{border-top:1px solid var(--border)}
+.prlist label{display:flex;align-items:center;gap:12px;padding:8px 12px;cursor:pointer}
+.prlist label:hover{background:var(--hover)}
+.prlist input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.prth{flex:none;width:44px;height:32px;border-radius:4px;object-fit:cover;background:var(--surface-2)}
+.prtx{display:flex;flex-direction:column;min-width:0}
+.prq{font-size:13px;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prd{font-size:12px;color:var(--fg-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.propts{margin-top:14px}
+.propts .grsw{font-size:13px;color:var(--fg)}
+.prhint{font-size:12px;color:var(--fg-3)}
+@media (max-width:700px){.prhint{display:none}}
+@media (pointer:coarse){.prlist label{min-height:44px}}
 /* Mistakes as a doc (5 Dec 2026): document tabs on the left, one column like a doc, flags */
 .mklnone{margin:16px 0 0;font-size:13px;line-height:19px;color:var(--fg-3)}
 .mkx{display:flex;align-items:flex-start;gap:32px;max-width:1320px;margin:0 auto;padding:22px 24px 72px;box-sizing:border-box}
@@ -5316,10 +5350,12 @@ const dialogOpen = () => !!$('#layer .scrim');
 
 function go(name, node){
   if (name === 'cal') name = 'todo';
+  const prev = view.name;
   const changed = view.name !== name || view.node !== (node ?? null);
   if (changed && !navSkip && view.name !== 'study'){ navH.back.push({ ...view }); if (navH.back.length > 50) navH.back.shift(); navH.fwd = []; }
   view = { name, node: node ?? null }; closeMenu(); $('#tpop')?.remove(); render(); window.scrollTo(0,0);
   if (changed && name !== 'study'){ const r = $('#root'); r.classList.remove('pagein'); void r.offsetWidth; r.classList.add('pagein'); }
+  $('#lfpop')?.remove(); if (name === 'decks' && prev && prev !== 'decks' && prev !== 'study') setTimeout(lfShow, 350);
 }
 const relTime = t => { const d = Date.now() - t; return d < 60e3 ? 'just now' : d < HOUR ? Math.round(d / 60e3) + 'm ago' : d < DAY ? Math.round(d / HOUR) + 'h ago' : Math.round(d / DAY) + 'd ago'; };
 function noteRecent(id){ if (!id || !nodeOf(id)) return; const r = ls.get('md-recent', []).filter(x => x.id !== id); r.unshift({ id, t: Date.now() }); ls.set('md-recent', r.slice(0, 12)); }
@@ -5820,6 +5856,7 @@ function buildQueue(){
   const q = [...learn, ...rev, ...nw]; return (shuffleOn ? shuffled(q) : q).map(c => c.id);
 }
 function startStudy(node, practise=false, only=null, list=null, ex=null, keep=null, tag=null){
+  $('#lfpop')?.remove();
   if (node) noteRecent(node);
   /* started from Cards (Browse): leaving study goes back there, same filter and scroll, not to the subject page */
   const fromBr = view.name === 'browse' ? { st: $('#brrows')?.scrollTop || 0 } : view.name === 'study' ? study?.from || null : null;
@@ -5829,9 +5866,146 @@ function startStudy(node, practise=false, only=null, list=null, ex=null, keep=nu
   if (isPhone() && !ls.get('md-taphint', 0)){ ls.set('md-taphint', 1); setTimeout(() => toast('Tap the card to show the answer, tap again for Good', 3600), 400); }
 }
 function studyLeave(){
+  lfSave();
   const n = study?.node, fr = study?.from; study = null;
   if (fr){ go('browse'); const r = $('#brrows'); if (r) r.scrollTop = fr.st; return; }
   return n ? go('overview', n) : go('decks');
+}
+/* ---------- pick up where you left off (6 Dec 2026) ----------
+   Leaving a study session partway remembers it (md-leftoff: deck, practise or not, the cards still to go). Coming back to Today
+   from another page, or back to Recall after a few minutes away while on Today, shows a small popup to carry on. With no
+   unfinished session it offers the deck you were last in, if it has cards due. × hides it until there's something new. */
+function lfSave(){
+  if (!study) return;
+  const left = [study.cur, ...study.queue].filter(id => id && S.cards[id]);
+  if (!left.length) return ls.set('md-leftoff', null);
+  ls.set('md-leftoff', { node: study.node || null, pr: !!study.practise, ids: study.practise ? left : null, tag: study.tag || null, done: study.done || 0, at: Date.now() });
+}
+function lfItem(){
+  const s = ls.get('md-leftoff', null);
+  if (s && Date.now() - s.at < 3 * DAY && (!s.node || nodeOf(s.node))){
+    const name = s.tag || (s.node ? lfName(s.node) : 'Everything due'), subj = s.node && !s.tag ? lfSubj(s.node) : '';
+    if (s.pr){ const ids = (s.ids || []).filter(id => S.cards[id]); if (ids.length) return { k: 's' + s.at, s, ids, n: ids.length, name, subj }; }
+    else { const n = toStudy(counts(s.node)); if (n) return { k: 's' + s.at, s, n, name, subj }; }
+  }
+  const r = ls.get('md-recent', []).find(x => nodeOf(x.id));
+  if (r && Date.now() - r.t < 2 * DAY){ const n = toStudy(counts(r.id)); if (n) return { k: 'r' + r.id + r.t, deck: r.id, n, at: r.t, name: lfName(r.id), subj: lfSubj(r.id) }; }
+  return null;
+}
+const lfName = ref => { const p = pathOf(ref); return p[p.length - 1]?.name || ''; };
+const lfSubj = ref => { const p = pathOf(ref); return p.length > 1 ? p[0].name : ''; };
+function lfShow(){
+  $('#lfpop')?.remove();
+  if (view.name !== 'decks' || dialogOpen() || !S.ready) return;
+  const it = lfItem(); if (!it || ls.get('md-leftoff-x', '') === it.k) return;
+  const sub = (it.subj ? it.subj + ' · ' : '') + (it.s ? (it.s.pr ? `${h7Plural(it.n, 'card')} left` : `${it.n} still to study`) + (it.s.done ? ` · ${it.s.done} done` : '') + ` · ${relTime(it.s.at)}` : `${it.n} due · opened ${relTime(it.at)}`);
+  const el = document.createElement('div'); el.id = 'lfpop'; el.className = 'lfpop'; el.setAttribute('role', 'status');
+  el.innerHTML = `<div class="lfb"><div class="lfh">Pick up where you left off</div><div class="lfn">${esc(it.name)}</div><div class="lfm">${esc(sub)}</div></div><button class="btn" data-act="lf-go">Continue</button><button class="icon lfx" data-act="lf-x" aria-label="Hide" title="Hide">${I.x}</button>`;
+  document.body.appendChild(el);
+}
+function lfGo(){
+  const it = lfItem(); $('#lfpop')?.remove(); if (!it) return;
+  if (it.deck) return startStudy(it.deck);
+  return it.s.pr ? startStudy(it.s.node, true, null, it.ids, null, null, it.s.tag) : startStudy(it.s.node);
+}
+let lfHid = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden){ lfHid = Date.now(); return; }
+  if (lfHid && Date.now() - lfHid > 3 * 60e3 && view.name === 'decks') setTimeout(lfShow, 400);
+  lfHid = 0;
+});
+
+/* ---------- notifications in Settings (6 Dec 2026) ----------
+   The group switches ("someone starts studying", "a group session starts") are kept in S.settings.grNotif so they sync, and
+   every push subscription of yours is updated, so turning one off stops it on all your devices. The timer one stays per device. */
+function notifDialog(){
+  const p = grPrefs(), perm = window.Notification ? Notification.permission : 'unsupported', inGroup = grOn() && gr.groups?.length;
+  openDialog(`<div class="dialog ntfdlg" role="dialog" aria-modal="true" aria-labelledby="ntfh" style="max-width:460px"><header><h2 id="ntfh">Notifications</h2></header>
+    <div class="body">
+      <section><h3>Group study</h3>
+        <label class="grsw"><input type="checkbox" data-gpref="start" ${p.start ? 'checked' : ''}><span>When someone in my group starts studying</span></label>
+        <label class="grsw"><input type="checkbox" data-gpref="room" ${p.room ? 'checked' : ''}><span>When a group session starts</span></label>
+        <p class="ntfhint">These apply on all your devices.${inGroup ? '' : ' You’re not in a group yet, so there’s nothing to be told about for now.'}</p></section>
+      <section><h3>Study timer</h3>
+        <label class="grsw"><input type="checkbox" data-gpref="left" ${p.left ? 'checked' : ''}><span>When leaving Recall stops my timer</span></label>
+        <p class="ntfhint">On this device.</p></section>
+      ${perm === 'denied' ? `<p class="ntfhint">Notifications are blocked for Recall in ${window.desktop ? 'System Settings › Notifications' : 'your device’s settings'}, so none will show until you allow them there.</p>` : perm === 'default' && inGroup ? `<p class="ntfhint">Notifications aren’t on for this device yet. Turn them on from the Group page.</p>` : ''}
+    </div>
+    <footer><span class="grow"></span><button class="btn primary" data-act="close">Done</button></footer></div>`);
+}
+
+/* ---------- print questions (6 Dec 2026) ----------
+   Pick cards (from a deck's menu, or select some on Cards), then print or save as PDF: each question at the top of its own white
+   page with the rest left blank for working, optional deck and number line, optional answers at the back. Uses the system print
+   dialog (Save as PDF lives there), the same way the mistakes checklist prints. */
+let prList = [], prSel = new Set(), prTitle = '';
+const prLine = c => { const t = String(c.qText || '').replace(/[#>*_`|\[\]]/g, '').replace(/\s+/g, ' ').trim(); return t ? (t.length > 110 ? t.slice(0, 109) + '…' : t) : qImgsOf(c).length ? 'Picture question' + (c.label ? ' · ' + c.label : '') : (c.label || 'Untitled card'); };
+function printPick(ids, title){
+  prList = ids.map(id => S.cards[id]).filter(Boolean).map(c => c.id);
+  if (!prList.length) return toast('No cards to print');
+  prSel = new Set(prList); prTitle = title || 'Questions';
+  const o = { meta: true, ans: false, mix: false, ...ls.get('md-print', {}) };
+  openDialog(`<div class="dialog prdlg" role="dialog" aria-modal="true" aria-labelledby="prh" style="max-width:640px"><header><h2 id="prh">Print questions</h2><span class="prwhere">${esc(prTitle)}</span></header>
+    <div class="body">
+      <div class="prbar"><span id="prcount"></span><span class="grow"></span><button class="link" data-act="pr-all">Select all</button><button class="link" data-act="pr-none">Select none</button></div>
+      <ul class="prlist">${prList.map(id => { const c = S.cards[id], im = qImgsOf(c)[0]; return `<li><label><input type="checkbox" data-prc="${id}" checked>${im ? `<img class="prth" src="${esc(imgSrc(im))}" alt="" loading="lazy">` : '<span class="prth"></span>'}<span class="prtx"><span class="prq">${esc(prLine(c))}</span><span class="prd">${esc(refName(c.nodeId))}</span></span></label></li>`; }).join('')}</ul>
+      <div class="propts">
+        <label class="grsw"><input type="checkbox" data-pro="meta" ${o.meta ? 'checked' : ''}><span>Deck and question number at the top of each page</span></label>
+        <label class="grsw"><input type="checkbox" data-pro="ans" ${o.ans ? 'checked' : ''}><span>Answers at the back, one per page</span></label>
+        <label class="grsw"><input type="checkbox" data-pro="mix" ${o.mix ? 'checked' : ''}><span>Shuffle the order</span></label>
+      </div>
+    </div>
+    <footer><span class="prhint">Choose Save as PDF in the print window to keep a copy.</span><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="pr-go" id="prgo">Print or save as PDF</button></footer></div>`);
+  prCount();
+}
+function prCount(){ const n = prSel.size, el = $('#prcount'); if (el) el.textContent = `${n} of ${prList.length} chosen · ${h7Plural(n, 'page')}${$('[data-pro="ans"]')?.checked && n ? ` + ${n} for answers` : ''}`; const b = $('#prgo'); if (b) b.disabled = !n; }
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset?.prc){ if (t.checked) prSel.add(t.dataset.prc); else prSel.delete(t.dataset.prc); prCount(); }
+  else if (t.dataset?.pro) prCount();
+});
+const prImg = (im, alt) => `<img src="${esc(imgSrc(im))}" alt="${esc(alt)}">`;
+function prFront(c){
+  const ims = qImgsOf(c), occ = occOf(c);
+  return `${c.qText ? `<div class="rich">${rich(c.qText)}</div>` : ''}${ims.map((im, i) => i === 0 && occ
+    ? `<div class="occwrap">${prImg(im, 'Question')}${occ.map(b => `<span class="occ" style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%"></span>`).join('')}</div>`
+    : prImg(im, 'Question part ' + (i + 1))).join('')}`;
+}
+function prBack(c){
+  const imgs = c.solImgs || [], occ = occOf(c);
+  const body = `${occ && c.qImg ? prImg(c.qImg, 'Answer') : ''}${imgs.map((im, i) => prImg(im, 'Solution ' + (i + 1))).join('')}${c.solText ? `<div class="rich">${rich(c.solText)}</div>` : ''}`;
+  return body || '<p class="none">No answer saved for this card.</p>';
+}
+const PR_CSS = `@page{size:A4;margin:16mm}
+html,body{background:#fff;color:#111;margin:0}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}
+.pm{display:flex;gap:12px;align-items:baseline;font-size:11px;color:#666;padding-bottom:8px;margin-bottom:16px;border-bottom:1px solid #ddd}
+.pm b{font-size:13px;color:#111}.pm .gr{flex:1}
+.pq img{display:block;max-width:100%;max-height:150mm;height:auto;margin:10px 0;object-fit:contain}
+.rich p{margin:0 0 8px}.rich ul,.rich ol{margin:4px 0 8px;padding-left:22px}.rich blockquote{margin:6px 0;padding-left:10px;border-left:2px solid #ccc;color:#444}
+.rich code{font:13px ui-monospace,Menlo,monospace;background:#f2f2f2;padding:0 3px;border-radius:3px}.rich mark{background:#fff3b0}
+.occwrap{position:relative;display:inline-block;max-width:100%}.occwrap img{margin:0}
+.occ{position:absolute;background:#d9d9d9;border:1px solid #9a9a9a;border-radius:3px}
+.none{color:#777}`;
+function printGo(){
+  const o = { meta: !!$('[data-pro="meta"]')?.checked, ans: !!$('[data-pro="ans"]')?.checked, mix: !!$('[data-pro="mix"]')?.checked };
+  ls.set('md-print', o);
+  let cs = prList.filter(id => prSel.has(id)).map(id => S.cards[id]).filter(Boolean); if (!cs.length) return;
+  if (o.mix) cs = shuffled(cs);
+  const head = (c, i, what) => o.meta ? `<div class="pm"><b>${i + 1}</b><span class="gr">${esc(refName(c.nodeId))}${what ? ' · ' + what : ''}</span>${+c.marks ? `<span>${h7Plural(+c.marks, 'mark')}</span>` : ''}</div>` : '';
+  const pages = cs.map((c, i) => `<section class="pg">${head(c, i, '')}<div class="pq">${prFront(c)}</div></section>`).join('')
+    + (o.ans ? cs.map((c, i) => `<section class="pg">${head(c, i, 'Answer')}<div class="pq">${prBack(c)}</div></section>`).join('') : '');
+  const doc = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(prTitle)}</title><style>${PR_CSS}</style></head><body>${pages}</body></html>`;
+  closeDialog();
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(doc); f.contentDocument.close();
+  const imgs = [...f.contentDocument.images].map(im => im.complete ? null : new Promise(r => { im.onload = im.onerror = r; })).filter(Boolean);
+  toast(imgs.length ? 'Getting the pictures ready…' : 'Opening printing…');
+  Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 6000))]).then(() => setTimeout(() => {
+    try { f.contentWindow.focus(); f.contentWindow.print(); } catch { toast('Couldn’t open printing'); }
+    setTimeout(() => f.remove(), 60000);
+  }, 150));
 }
 /* phone: tap the card to show the answer, tap again to rate it Good and go on (double-tap a picture to zoom) */
 const isPhone = () => !document.body.classList.contains('desktop') && matchMedia('(max-width: 700px) and (pointer: coarse)').matches;
@@ -7263,7 +7437,7 @@ function brMultiPanel(){
   const ids = [...brMulti].filter(id => S.cards[id]), n = ids.length, shown = ids.slice(0, 5);
   return `<div class="bmpanel"><div class="bmstack" aria-hidden="true">${shown.map((id, i) => { const c = S.cards[id], im = qImgsOf(c)[0]; return `<span class="bmcard" style="--k:${i};--n:${shown.length}">${im ? `<img src="${esc(imgSrc(im))}" alt="">` : `<span>${esc((plainMd(c.qText) || c.label || 'Card').slice(0, 80))}</span>`}</span>`; }).join('')}</div>
     <h2>${n} card${n === 1 ? '' : 's'} selected</h2><p>⌘-click to add or remove one, Shift-click to select a run, ⌘A for all, Delete to delete.</p>
-    <div class="bmacts"><button class="btn" data-act="bm-practise" ${n ? '' : 'disabled'}>Practise ${n}</button><button class="btn" data-act="bm-link" ${n ? '' : 'disabled'}>Add to a deck…</button><button class="btn" data-act="bm-move" ${n ? '' : 'disabled'}>Move to…</button><button class="btn danger" data-act="bm-delete" ${n ? '' : 'disabled'}>Delete ${n}</button></div>
+    <div class="bmacts"><button class="btn" data-act="bm-practise" ${n ? '' : 'disabled'}>Practise ${n}</button><button class="btn" data-act="bm-link" ${n ? '' : 'disabled'}>Add to a deck…</button><button class="btn" data-act="bm-move" ${n ? '' : 'disabled'}>Move to…</button><button class="btn" data-act="bm-print" ${n ? '' : 'disabled'}>Print…</button><button class="btn danger" data-act="bm-delete" ${n ? '' : 'disabled'}>Delete ${n}</button></div>
     ${n ? `<div class="bmrate"><span>Set rating without practising</span>${rateRowHtml('bm-rate')}</div>` : ''}
     <button class="link sm" data-act="bm-done">Clear the selection</button></div>`;
 }
@@ -7559,7 +7733,7 @@ function renderThemes(){
   const mode = ts.mode || 'fixed', segM = `<div class="seg" role="group" aria-label="Light or dark">${[['system', 'Match system', 'Match your computer’s light or dark setting'], ['dark', 'Dark', 'Always dark'], ['light', 'Light', 'Always light']].map(([k, l, tt]) => `<button type="button" data-act="th-mode" data-m="${k}" title="${tt}" aria-pressed="${mode === k || (mode === 'fixed' && k === (lum(t.bg) < .3 ? 'dark' : 'light'))}">${l}</button>`).join('')}</div>`;
   $('#root').innerHTML = `<div class="h7set">
     <h1>Settings</h1>
-    <nav class="h7settabs" aria-label="Settings sections"><button type="button" aria-current="page">Appearance</button><button type="button" data-act="options">Studying</button><button type="button" data-act="import">Import</button><button type="button" data-act="export-all">Export</button><button type="button" data-act="keys">Keyboard shortcuts</button><button type="button" data-act="h7-upd">Updates</button></nav>
+    <nav class="h7settabs" aria-label="Settings sections"><button type="button" aria-current="page">Appearance</button><button type="button" data-act="options">Studying</button><button type="button" data-act="set-notif">Notifications</button><button type="button" data-act="import">Import</button><button type="button" data-act="export-all">Export</button><button type="button" data-act="keys">Keyboard shortcuts</button><button type="button" data-act="h7-upd">Updates</button></nav>
     <section class="h7ths" aria-label="Theme"><div class="h7sh"><h2>Theme</h2><button class="link" data-act="th-new">Make your own from three colours</button></div>
       <div class="h7thgrid">${Object.entries(THEMES).map(([id, th]) => h7ThTile(id, th, cur)).join('')}</div></section>
     <div class="thside">
@@ -8546,8 +8720,8 @@ function gearMenu(id, anchor){
   closeMenu(); const n = nodeOf(id); if (!n) return;
   const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
   const kidWord = n.parentId ? 'subtopics' : 'topics';
-  if (n.virtual) m.innerHTML = `<button data-act="customise" data-id="${id}">Rename or customise…</button><button data-act="move" data-id="${id}">Move to…</button><button data-act="link-deck" data-id="${id}">Also show its cards in…</button><button data-act="add-here" data-id="${id}">Add card here</button><button data-act="practise" data-id="${id}">Practise all cards</button><button data-act="browse-here" data-id="${id}">Browse cards</button><button data-act="reset-deck" data-id="${id}">Reset progress…</button><button data-act="export-deck" data-id="${id}">Export / share…</button><hr><button class="danger" data-act="del-type" data-id="${id}">Remove bubble…</button>`;
-  else m.innerHTML = `${kids(id).length ? `<button data-act="study-pick" data-id="${id}">Study only some ${kidWord}…</button><hr>` : ''}<button data-act="add-child" data-id="${id}">Add ${n.parentId ? 'subtopic' : 'topic'} inside…</button>${n.parentId ? `<button data-act="add-bubble" data-id="${id}">Add big bubble…</button><button data-act="manage" data-id="${id}">Edit subtopics &amp; bubbles…</button>` : kids(id).length ? `<button data-act="manage" data-id="${id}">Rename or delete topics…</button>` : ''}<button data-act="customise" data-id="${id}">Rename or customise…</button><button data-act="move" data-id="${id}">Move to…</button><button data-act="link-deck" data-id="${id}">Also show its cards in…</button><button data-act="add-here" data-id="${id}">Add card here</button><button data-act="practise" data-id="${id}">Practise all cards</button><button data-act="browse-here" data-id="${id}">Browse cards</button><button data-act="reset-deck" data-id="${id}">Reset progress…</button><button data-act="export-deck" data-id="${id}">Export / share…</button><button data-act="import-here" data-id="${id}">Import cards here…</button><hr><button class="danger" data-act="del-deck" data-id="${id}">Delete</button>`;
+  if (n.virtual) m.innerHTML = `<button data-act="customise" data-id="${id}">Rename or customise…</button><button data-act="move" data-id="${id}">Move to…</button><button data-act="link-deck" data-id="${id}">Also show its cards in…</button><button data-act="add-here" data-id="${id}">Add card here</button><button data-act="practise" data-id="${id}">Practise all cards</button><button data-act="print-deck" data-id="${id}">Print questions…</button><button data-act="browse-here" data-id="${id}">Browse cards</button><button data-act="reset-deck" data-id="${id}">Reset progress…</button><button data-act="export-deck" data-id="${id}">Export / share…</button><hr><button class="danger" data-act="del-type" data-id="${id}">Remove bubble…</button>`;
+  else m.innerHTML = `${kids(id).length ? `<button data-act="study-pick" data-id="${id}">Study only some ${kidWord}…</button><hr>` : ''}<button data-act="add-child" data-id="${id}">Add ${n.parentId ? 'subtopic' : 'topic'} inside…</button>${n.parentId ? `<button data-act="add-bubble" data-id="${id}">Add big bubble…</button><button data-act="manage" data-id="${id}">Edit subtopics &amp; bubbles…</button>` : kids(id).length ? `<button data-act="manage" data-id="${id}">Rename or delete topics…</button>` : ''}<button data-act="customise" data-id="${id}">Rename or customise…</button><button data-act="move" data-id="${id}">Move to…</button><button data-act="link-deck" data-id="${id}">Also show its cards in…</button><button data-act="add-here" data-id="${id}">Add card here</button><button data-act="practise" data-id="${id}">Practise all cards</button><button data-act="print-deck" data-id="${id}">Print questions…</button><button data-act="browse-here" data-id="${id}">Browse cards</button><button data-act="reset-deck" data-id="${id}">Reset progress…</button><button data-act="export-deck" data-id="${id}">Export / share…</button><button data-act="import-here" data-id="${id}">Import cards here…</button><hr><button class="danger" data-act="del-deck" data-id="${id}">Delete</button>`;
   document.body.appendChild(m);
   const r = anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: anchor.x, right: anchor.x + m.offsetWidth, top: anchor.y, bottom: anchor.y }; const w = m.offsetWidth, h = m.offsetHeight;
   m.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px';
@@ -10684,6 +10858,7 @@ document.addEventListener('click', async e => {
     case 'bm-done': return brMultiClear();
     case 'bm-all': { const ids = browse.ids || []; if (brMulti.size === ids.length) brMulti.clear(); else ids.forEach(x => brMulti.add(x)); brPick = true; return brMultiDraw(); }
     case 'bm-practise': return startStudy(brRef(), true, null, [...brMulti].filter(x => S.cards[x]));
+    case 'bm-print': return printPick([...brMulti].filter(x => S.cards[x]), h7Plural(brMulti.size, 'chosen card'));
     case 'bm-link': return linkDialog([...brMulti].filter(x => S.cards[x]), `Add these ${brMulti.size} cards to…`);
     case 'bm-move': return brMoveMany();
     case 'bm-delete': return brDeleteMany();
@@ -10865,6 +11040,12 @@ document.addEventListener('click', async e => {
     case 'do-del-deck': { $('#layer').innerHTML = ''; await deleteDeck(id); if (view.node && !nodeOf(view.node)) view = { name:'decks', node:null }; render(); return toast('Deleted'); }
     case 'do-del-keep': { $('#layer').innerHTML = ''; const parent = S.nodes[id]?.parentId; const moved = await deleteKeepCards(id); if (view.node && !nodeOf(view.node)) view = { name:'overview', node: parent }; if (browse.node && !nodeOf(browse.node)) browse.node = parent; render(); return toast(`Deleted, ${moved} card${moved===1?'':'s'} moved to ${S.nodes[parent]?.name || 'the topic'}`); }
     case 'options': return optionsDialog();
+    case 'set-notif': return notifDialog();
+    case 'lf-go': return lfGo();
+    case 'lf-x': { const it = lfItem(); if (it) ls.set('md-leftoff-x', it.k); $('#lfpop')?.remove(); return; }
+    case 'print-deck': closeMenu(); return printPick(cardsIn(id).sort((a, b) => (a.order || a.createdAt || 0) - (b.order || b.createdAt || 0)).map(c => c.id), refName(id));
+    case 'pr-all': case 'pr-none': { const on = act === 'pr-all'; document.querySelectorAll('[data-prc]').forEach(x => { x.checked = on; }); prSel = new Set(on ? prList : []); return prCount(); }
+    case 'pr-go': return printGo();
     case 'ltest': return ltDialog();
     case 'save-options': { const v = parseInt($('#npd').value, 10); S.settings.newPerDay = isNaN(v) ? 20 : Math.max(0, Math.min(999, v)); await saveSettings(); closeDialog(); return toast('Saved'); }
     case 'add-here': return editor(null, id);
@@ -13805,7 +13986,7 @@ async function syGo(){
    and your group sees that you left. */
 const GR_VAPID = 'BHyEy0bqZdCArv2t7TNewyloJdrY2JxIzZZkQQmhYhWHpmGtn8gMd-T4FPBlt17kncNohxpryHXissTJgt1j_cA';
 const gr = { groups: [], members: [], names: {}, status: {}, days: [], rooms: [], me: null, loaded: false, loading: null, err: '', chan: null, cur: ls.get('md-gr-cur', null), rank: 'today', poll: null, seen: {}, lastLoad: 0 };
-const grPrefs = () => ({ start: true, room: true, remind: -1, left: true, ...ls.get('md-gr-notif', {}) });
+const grPrefs = () => ({ start: true, room: true, remind: -1, left: true, ...ls.get('md-gr-notif', {}), ...(S.settings?.grNotif || {}) });
 const fDay = (t = Date.now()) => { const d = new Date(t - 4 * 3600e3);   /* a study day runs 4 am to 4 am */ return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 let focus = { state: 'idle', subj: '', since: 0, acc: 0, subjAcc: {}, day: fDay(), by: '', leftAt: 0, room: null, ack: true, ...ls.get('md-focus', {}) };
 const fSave = () => ls.set('md-focus', focus);
@@ -14240,6 +14421,10 @@ async function grSavePush(sub){
 document.addEventListener('change', e => {
   const k = e.target?.dataset?.gpref; if (!k) return;
   ls.set('md-gr-notif', { ...grPrefs(), [k]: k === 'remind' ? +e.target.value : e.target.checked });
+  if (k === 'start' || k === 'room'){   // synced, and every push subscription of yours follows it
+    S.settings = { ...S.settings, grNotif: { ...(S.settings.grNotif || {}), [k]: e.target.checked } }; saveSettings();
+    if (grOn()){ const p = grPrefs(); cloud.sb.from('push_subs').update({ on_start: p.start, on_room: p.room }).eq('user_id', grUid()).then(() => {}, () => {}); }
+  }
   if (ls.get('md-gr-push', null)) grSavePush().catch(() => {});
 });
 /* a tapped notification opens the group (the service worker passes it on, or the page opens with ?go=group) */
@@ -15475,6 +15660,8 @@ function ckActions(){
     fs !== 'idle' && { t: 'Stop the study timer', run: { act: 'gb-stop' } },
     { t: 'Start the exam timer', k: '', run: { nav: 'exam' } },
     { t: 'Rules for your next exam', run: { nav: 'mistakes' } },
+    s && { t: `Print ${s.name} questions…`, run: { fn: () => printPick(cardsIn(s.id).map(c => c.id), s.name) } },
+    { t: 'Notification settings', run: { fn: () => notifDialog() } },
     { t: 'Flagged mistakes', run: { fn: () => { mkl.tab = 'flag'; ls.set('md-mkl-tab', 'flag'); go('mistakes'); } } },
     { t: 'New subject or topic', run: { act: 'new-deck' } },
     { t: 'Exam countdown', run: { act: 'cd-edit' } },
