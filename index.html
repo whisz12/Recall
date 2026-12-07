@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261207201230";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261207211531";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -5096,8 +5096,8 @@ body.desktop .rsaddm{display:none}
 .rspcbar{display:block;height:3px;margin-top:6px;border-radius:2px;background:rgba(var(--ovr),.12);overflow:hidden}
 .rspcbar span{display:block;height:100%;background:var(--accent-btn)}
 .rsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 22px}
-.rscvb{display:flex;flex-direction:column;gap:8px;width:100%;padding:0;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
-.rscvi{position:relative;display:block;aspect-ratio:3 / 4;border-radius:4px;overflow:hidden;background:#fafafa;box-shadow:0 0 0 1px var(--border);transition:transform 180ms cubic-bezier(.2,.7,.2,1),box-shadow 180ms cubic-bezier(.2,.7,.2,1)}
+.rscvb{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;padding:0;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.rscvi{position:relative;display:block;width:100%;aspect-ratio:3 / 4;border-radius:4px;overflow:hidden;background:#fafafa;box-shadow:0 0 0 1px var(--border);transition:transform 180ms cubic-bezier(.2,.7,.2,1),box-shadow 180ms cubic-bezier(.2,.7,.2,1)}
 .rscvb:hover .rscvi{transform:translateY(-2px);box-shadow:0 0 0 1px var(--border-2),0 10px 22px rgba(0,0,0,.35)}
 .rscvph{display:flex;flex-direction:column;gap:7px;padding:18px 14px}
 .rscvph i{height:3px;background:#dcdcdc}
@@ -18552,25 +18552,34 @@ async function rsUp(id){
   catch (e){ console.warn('resource upload', e); rs.up.delete(id); }
 }
 /* page count, a picture of page 1 and the text of every page (for search), worked out once on each device */
-async function rsIndex(id, buf){
-  if (rs.idx.has(id)) return; rs.idx.add(id);
+/* one PDF at a time: first-page pictures for everything first, then the text for search */
+const rsQ = { th: [], tx: [], busy: false };
+function rsQueue(id, kind){ const q = rsQ[kind]; if (!q.includes(id)) q.push(id); rsPump(); }
+async function rsPump(){
+  if (rsQ.busy) return; const kind = rsQ.th.length ? 'th' : rsQ.tx.length ? 'tx' : null; if (!kind) return;
+  rsQ.busy = true; const id = rsQ[kind].shift();
+  try { if (rsAll()[id]) await rsIndex(id, null, kind); } catch {}
+  rsQ.busy = false; setTimeout(rsPump, 40);
+}
+async function rsIndex(id, buf, only){
+  const key = id + (only || ''); if (rs.idx.has(key)) return; rs.idx.add(key);
   try {
     if (!buf){ const g = await rsDbGet('r:' + id); buf = g?.buf; } if (!buf) return;
     const L = await pdfLib(), doc = await L.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
     if (rsAll()[id] && rsAll()[id].np !== doc.numPages) rsQuiet(id, { np: doc.numPages });
-    if (!rs.th.has(id) && !(await rsDbGet('r:' + id + ':th2'))){
+    if (only !== 'tx' && !(await rsDbGet('r:' + id + ':th2'))){
       const pg = await doc.getPage(1), v1 = pg.getViewport({ scale: 1 }), sc = 360 / v1.width, vp = pg.getViewport({ scale: sc }), cv = document.createElement('canvas');
       cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height); const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
       await pg.render({ canvasContext: cx, viewport: vp }).promise; const th = cv.toDataURL('image/jpeg', .8); cv.width = cv.height = 0;
       rs.th.set(id, th); rsDbPut('r:' + id + ':th2', th).catch(() => {}); rsPaintThumbs();
     }
-    if (!(await rsDbGet('r:' + id + ':t'))){
+    if (only !== 'th' && !(await rsDbGet('r:' + id + ':t'))){
       const pages = [];
       for (let n = 1; n <= Math.min(doc.numPages, 400); n++){ try { const tc = await (await doc.getPage(n)).getTextContent(); pages.push(tc.items.map(x => x.str).join(' ').replace(/\s+/g, ' ').trim()); } catch { pages.push(''); } }
       await rsDbPut('r:' + id + ':t', pages).catch(() => {}); if (rs.txt) rs.txt.set(id, pages);
     }
     doc.destroy?.();
-  } catch (e){ console.warn('resource index', e); rs.idx.delete(id); }
+  } catch (e){ console.warn('resource index', e); rs.idx.delete(key); }
 }
 async function rsLoadText(){
   if (rs.txt) return rs.txt; if (rs.txtP) return rs.txtP;
@@ -18580,12 +18589,15 @@ async function rsLoadText(){
 async function rsThumb(id){
   if (rs.th.has(id)) return rs.th.get(id);
   const t = await rsDbGet('r:' + id + ':th2'); if (t){ rs.th.set(id, t); return t; }
-  if (await rsHas(id)) rsIndex(id); return null;
+  /* not made yet on this device: show the older, smaller picture if there is one, and queue a sharp one */
+  const old = await rsDbGet('r:' + id + ':th');
+  if (await rsHas(id)){ rsQueue(id, 'th'); if (!(await rsDbGet('r:' + id + ':t'))) rsQueue(id, 'tx'); }
+  return old || null;
 }
 function rsPaintThumbs(){
   document.querySelectorAll('[data-th]').forEach(el => {
     const id = el.dataset.th, t = rs.th.get(id);
-    if (t){ if (!el.querySelector('img')) el.innerHTML = `<img src="${t}" alt="">`; return; }
+    if (t){ const im = el.querySelector('img'); if (!im) el.innerHTML = `<img src="${t}" alt="">`; else if (im.getAttribute('src') !== t) im.setAttribute('src', t); return; }
     if (el._asked) return; el._asked = true; rsThumb(id).then(x => { if (x && el.isConnected) el.innerHTML = `<img src="${x}" alt="">`; });
   });
 }
@@ -18618,7 +18630,7 @@ function rsChipsHtml(){
   const ex = rsScope('exam').length, none = rsScope('none').length, sort = RS_SORTS.find(x => x[0] === rs.sort) || RS_SORTS[0];
   return `<div class="rschips" role="tablist" aria-label="Show">${chip('all', 'All', rsItems().length)}
     ${rsSubjects().map(s2 => chip(s2.id, s2.name, rsScope(s2.id).length, scol(s2.id))).join('')}
-    ${none || rs.tab === 'none' ? chip('none', 'No subject', none) : ''}${ex || rs.tab === 'exam' ? chip('exam', 'For exams', ex) : ''}
+    ${none || rs.tab === 'none' ? chip('none', 'Miscellaneous', none) : ''}${ex || rs.tab === 'exam' ? chip('exam', 'For exams', ex) : ''}
     <span class="grow"></span>${rsSubjects().some(x => x.id === rs.tab) || rs.tab === 'none' ? `<button type="button" class="rslink" data-act="rs-newf">New folder</button>` : ''}
     <button type="button" class="rslink" data-act="rs-sort" aria-haspopup="true">${esc(sort[1])}<span aria-hidden="true"> ▾</span></button></div>`;
 }
@@ -18629,13 +18641,13 @@ function rsCover(it){
   return `<div class="rscv" data-id="${esc(it.id)}"><button type="button" class="rscvb" data-act="rs-open" data-id="${esc(it.id)}">
       <span class="rscvi" data-th="${esc(it.id)}">${rs.th.get(it.id) ? `<img src="${rs.th.get(it.id)}" alt="">` : `<span class="rscvph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`}${pct ? `<span class="rscvp" style="width:${pct}%" aria-hidden="true"></span>` : ''}${it.pin ? `<span class="rscvpin" role="img" aria-label="Pinned">${RS_PIN}</span>` : ''}</span>
       <span class="rscvn">${esc(it.n)}</span>
-      <span class="rscvm"><span class="rsdot" style="background:${sid ? scol(sid) : 'var(--fg-3)'}" aria-hidden="true"></span>${meta || (sid ? esc(S.nodes[sid].name) : 'No subject')}</span></button>
+      <span class="rscvm"><span class="rsdot" style="background:${sid ? scol(sid) : 'var(--fg-3)'}" aria-hidden="true"></span>${meta || (sid ? esc(S.nodes[sid].name) : 'Miscellaneous')}</span></button>
     <button type="button" class="rsmore rscvmore" data-act="rs-menu" data-id="${esc(it.id)}" aria-label="More for ${esc(it.n)}" aria-haspopup="true">${RS_MORE}</button></div>`;
 }
 /* a pinned PDF: a bigger card with its note and how far you've read */
 function rsPinCard(it){
   const sid = rsSubjOf(it), nc = rsCards(it.id).length, bm = (it.bm || []).length, pct = it.np && it.pg > 1 ? Math.round(it.pg / it.np * 100) : 0;
-  const meta = [sid ? `<span class="rsdot" style="background:${scol(sid)}" aria-hidden="true"></span>${esc(S.nodes[sid].name)}` : 'No subject', it.f ? esc(it.f) : '', it.np ? h7Plural(it.np, 'page') : ''].filter(Boolean).join('<i>·</i>');
+  const meta = [sid ? `<span class="rsdot" style="background:${scol(sid)}" aria-hidden="true"></span>${esc(S.nodes[sid].name)}` : 'Miscellaneous', it.f ? esc(it.f) : '', it.np ? h7Plural(it.np, 'page') : ''].filter(Boolean).join('<i>·</i>');
   const foot = pct ? `<span class="rspcf">Page ${it.pg} of ${it.np}</span><span class="rspcbar" aria-hidden="true"><span style="width:${pct}%"></span></span>`
     : [bm ? h7Plural(bm, 'bookmark') : '', nc ? h7Plural(nc, 'card') : '', (it.ex || []).map(x => x.n).join(', ')].filter(Boolean).length ? `<span class="rspcf">${[bm ? h7Plural(bm, 'bookmark') : '', nc ? h7Plural(nc, 'card') : '', esc((it.ex || []).map(x => x.n).join(', '))].filter(Boolean).join(' · ')}</span>` : '';
   return `<div class="rspc" data-id="${esc(it.id)}"><button type="button" class="rspcb" data-act="rs-open" data-id="${esc(it.id)}">
@@ -18731,7 +18743,7 @@ function rsPick(){
   inp.addEventListener('change', () => { const fs = [...inp.files]; inp.remove(); if (fs.length) rsAddFiles(fs); }); document.body.appendChild(inp); inp.click();
 }
 let rsAdding = null;
-function rsSubjSelect(id, cur, any){ return `<select id="${id}" class="rssel" aria-label="Subject"><option value="">No subject</option>${rsSubjects().map(s => `<option value="${esc(s.id)}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`; }
+function rsSubjSelect(id, cur, any){ return `<select id="${id}" class="rssel" aria-label="Subject"><option value="">Miscellaneous</option>${rsSubjects().map(s => `<option value="${esc(s.id)}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`; }
 function rsFolderList(){ const all = new Set(); Object.values(S.settings.resF || {}).flat().forEach(f => all.add(f)); rsItems().forEach(x => x.f && all.add(x.f)); return `<datalist id="rsfl">${[...all].sort().map(f => `<option value="${esc(f)}">`).join('')}</datalist>`; }
 function rsAddFiles(files){
   const pdfs = files.filter(isPdf), big = pdfs.filter(f => f.size > RS_MAX);
