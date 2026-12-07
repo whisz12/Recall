@@ -2,7 +2,9 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 25 November 2026 · app shell v1.29.0 · page build 20261125000335*
+*Last updated: 7 December 2026 · app shell v1.29.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+
+> **7 Dec 2026: this bundle was rebuilt from the live app.** The `recall-project.zip` on GitHub was still the 25 Nov one, so `src/mistake-deck.html` was recovered from the live `index.html` (build 20261206205747) by reversing `build_web.py` (strip the head, the injected `desktop` script and the iPad CSS block, put back `'__CLOUD_URL__'`/`'__CLOUD_KEY__'`). The recovered source rebuilds the live `index.html` byte for byte. `tools/todesk.py` also got the Hugging Face hosts in its Content-Security-Policy, which the live `desktop.html` already had. **Upload the new `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the kit there stays current.
 
 **Design rules live in `CLAUDE.md`** (what never to do, the design system, how to critique a screen). Read it before any UI change.
 
@@ -36,7 +38,7 @@ Every device syncs through **Supabase** (email + password account, "Turn on sync
 | Desktop app downloads | GitHub Releases, tag `v1.29.0`, assets `Recall-mac.zip` and `Recall-windows.zip` (the download page and README always link to the **latest** release) |
 | Supabase project | `https://gdpgwwzuyqqphjxbtrql.supabase.co`. The publishable key is in `tools/cloud.json`. **Never ask for or use the service_role/secret key or the database password.** |
 | Files to upload to GitHub | On the user's Mac: `~/Error Log/Recall iPad app/` (`/Users/jeremychen/Error Log/Recall iPad app/`) |
-| This project bundle | On the user's Mac: `~/Error Log/Recall project/` (`recall-project.zip` holds everything) |
+| This project bundle | On the user's Mac: `~/Error Log/Recall project/` (`recall-project.zip` holds everything). On his Windows PC: `Documents\Recall\Recall project\`, with upload files in `Documents\Recall\Recall iPad app\`. A copy also lives in the GitHub repo. |
 | Library on the Mac | `~/Recall/` (`data.json` + `images/`). Electron's userData folder is pinned to "Error Log" for history reasons. |
 
 ### Supabase schema
@@ -478,6 +480,15 @@ Notes:
 - **Study group:** starting a session starts the group study timer the same way card study does (`fStart`, only when in a group, not already studying, and `md-focus-auto` is on).
 - **No scroll jump:** `renderMemo` keeps the scroll of `.mmmain`, `.mmnav`, `.mmpanel` and the window when it re-renders the same screen, so highlighting/bolding no longer sends you to the top.
 - **Phone chrome (25 Nov, later):** on phones (non-desktop, ≤700px) the top bar (Recall + cloud) and the countdown strip (`#cdmob`) are hidden; the `.toolbar` stays only as a `var(--sat)` spacer holding the fixed bottom nav. Sync moved to the top of Settings on phones (`.setsync`, added from `mmRenderHook`). On the Memorise project screen the group timer pill docks to the left of the Practise button (time only), and it's hidden during a session (`body.mmrun`). `#root.pagein > .mmp` has no enter animation: its leftover transform trapped the fixed Practise bar. These rules are at the end of `tools/memorise/mm.css`.
+
+### Resources (7 Dec 2026)
+A sidebar page (`data-nav="resources"`, after Papers; also in More and ⌘K) for PDFs to keep and come back to. The user named it **Resources**.
+- **Data:** `S.settings.res = { [id]: { id, n, s, f, pin, note, at, op, fn, size, np, pg, bm: [{ p, t }], link: [deck ids], ex: [{ n, d }], file } }` and `S.settings.resF = { [subject id or '']: [folder names] }`. Synced like other settings (newest key wins); edits go through `rsPut`/`rsSet` so ⌘Z works; the page you're on, last opened, page count and cloud file go through `rsQuiet` (no undo entry).
+- **Bytes:** IndexedDB `recall-papers` (shared with Past papers): `r:<id>` the PDF, `r:<id>:t` text per page (search), `r:<id>:th` a JPEG of page 1. With sync on, `rsUp` uploads to the `images` bucket (`cloudUploadBlob`, max 50 MB) and `rsBytes` downloads on other devices the first time it's opened. `rsTidy` deletes copies of PDFs no longer in the list a minute after start. Up to 80 MB per PDF.
+- **List** (`rsListPage`): Mistakes doc layout (reuses `.mkx*`): tabs All resources / Pinned / For exams / each subject / No subject; search bar (names, notes, folders, file name and the text inside, with page snippets, `rsSearchHtml`); subject tabs group by folder with New folder and folder rename/delete (`rsFolderSet`). Rows: page-1 thumbnail, pages, page you're on, cards made, bookmarks, exams; ··· menu (Open, Details, Pin, Make cards from the whole PDF, Save a copy, Delete). Add PDFs = file picker or drop onto the page, then a dialog to name each and pick subject/folder (`rsAddFiles`/`rsAddGo`). Details dialog (`rsEdit`): name, subject, folder, note, decks it shows on, exams it's for.
+- **Viewer** (`go('resources', id)`, state `rsv`): pages down the window (pdf.js, lazy via IntersectionObserver, freed when far away), zoom (− / % / +, ctrl+wheel, `md-rs-z`), opens on the page you were on (`pg`), Go to page, bookmarks (auto-titled from the page text), side panel (note, bookmarks, cards from this PDF, where it shows). **Box a question**: drag round a question → Make a card from this (editor opens with the cut-out picture, label "<name>, p. N", `card.res = { id, p, x0, y0, x1, y1 }` as page fractions; after Add card it returns to the PDF still boxing) or Add as the answer to the last card (`card.resA`, picture goes to the worked solution). Boxes of cards made stay on the page (`.ppbox.rsdone`); click one → Practise / Edit / Box its answer. Phone: an in-page bar (`.rsvbar`, sticky at `max(0px, var(--tbh))` because `--tbh` goes negative once the header scrolls away) instead of the toolbar.
+- **Elsewhere:** Today's exam block shows "For this exam" buttons for PDFs whose `ex` date matches `h7Exam` (wrapper on `renderDecks`). A deck page's side column shows PDFs linked to it or its subtopics, plus a subject's pinned ones (wrapper on `renderOverview`).
+- Code: one block before `initStore()` at the end of the script (`rs*` functions, actions `rs-*` in `rsAction`); CSS at the end of the main `<style>`. Test: `tools/tests/rs_t.js W H tag` (blocks the service worker and serves pdf.js from `app/app/vendor`). Note `mkl_t.js` is stale since the 5 Dec Mistakes redesign.
 
 ## 8. Testing
 
