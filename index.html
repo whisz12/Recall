@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261207190809";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261207201230";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -5066,6 +5066,73 @@ body.desktop .rsaddm{display:none}
 #abr .btn[aria-pressed="true"],.rsvbar .btn[aria-pressed="true"]{background:rgba(var(--ovr),.08);color:var(--fg);border-color:var(--border-2)}
 .abt .rspgn{margin-left:10px;height:auto;padding:0;font-size:12px;color:var(--fg-3)}
 .abt .rspgn:hover{color:var(--fg)}
+/* list page, design A (7 Dec 2026): subject chips, pinned cards, a grid of first pages */
+.rsx{max-width:1520px;margin:0 auto;padding:0 32px 72px;box-sizing:border-box}
+.rschips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 -32px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.rschip{height:28px;padding:0 12px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border-2);border-radius:6px;background:none;color:var(--fg-2);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.rschip:hover{background:var(--hover);color:var(--fg)}
+.rschip[aria-selected="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg);font-weight:500}
+.rschn{color:var(--fg-3);font-variant-numeric:tabular-nums}
+.rschip[aria-selected="true"] .rschn{color:inherit;opacity:.7}
+.rsdot{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%}
+.rslink{height:28px;padding:0 8px;border:0;border-radius:6px;background:none;color:var(--fg-3);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.rslink:hover{background:var(--hover);color:var(--fg)}
+.rsbody{padding-top:26px}
+.rssec+.rssec{margin-top:36px}
+.rsh{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;font-weight:500;color:var(--fg-3)}
+.rshm{font-weight:400;color:var(--fg-3)}
+.rsh .rsfm{margin-left:2px}
+.rsnone{margin:24px 0 0;max-width:560px;font-size:14px;line-height:21px;color:var(--fg-3)}
+.rspins{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.rspc,.rscv{position:relative;min-width:0}
+.rspcb{display:flex;gap:18px;width:100%;height:100%;box-sizing:border-box;padding:14px;border:0;border-radius:10px;background:var(--surface);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.rspcb:hover{background:var(--surface-2)}
+.rspci{flex:0 0 96px;width:96px;height:128px;border-radius:4px;overflow:hidden;background:#fafafa;display:block}
+.rspci img,.rscvi img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.rspct{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px;padding:4px 34px 0 0}
+.rspct b{font-size:16px;font-weight:600;line-height:22px;overflow-wrap:anywhere}
+.rspcn{font-size:13px;line-height:19px;color:var(--fg-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rspcf{margin-top:auto;font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.rspcbar{display:block;height:3px;margin-top:6px;border-radius:2px;background:rgba(var(--ovr),.12);overflow:hidden}
+.rspcbar span{display:block;height:100%;background:var(--accent-btn)}
+.rsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 22px}
+.rscvb{display:flex;flex-direction:column;gap:8px;width:100%;padding:0;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.rscvi{position:relative;display:block;aspect-ratio:3 / 4;border-radius:4px;overflow:hidden;background:#fafafa;box-shadow:0 0 0 1px var(--border);transition:transform 180ms cubic-bezier(.2,.7,.2,1),box-shadow 180ms cubic-bezier(.2,.7,.2,1)}
+.rscvb:hover .rscvi{transform:translateY(-2px);box-shadow:0 0 0 1px var(--border-2),0 10px 22px rgba(0,0,0,.35)}
+.rscvph{display:flex;flex-direction:column;gap:7px;padding:18px 14px}
+.rscvph i{height:3px;background:#dcdcdc}
+.rscvph i:first-child{height:5px;width:60%;background:#b8b8b8}
+.rscvph i:last-child{width:75%}
+.rspci .rscvph{padding:14px 10px;gap:5px}
+.rscvp{position:absolute;left:0;bottom:0;height:3px;background:var(--accent-btn)}
+.rscvpin{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:5px;background:rgba(18,18,18,.78);color:#f2f2f2;display:flex;align-items:center;justify-content:center}
+.rscvpin .rspi{width:12px;height:12px}
+.rscvn{font-size:14px;font-weight:500;line-height:19px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rscvm{display:flex;align-items:center;gap:6px;margin-top:-4px;font-size:12px;line-height:17px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.rscvm .rsdot{width:6px;height:6px}
+.rscvmore{position:absolute;top:6px;right:6px;width:28px;height:28px;margin:0;background:rgba(18,18,18,.78);color:#f2f2f2}
+.rscvmore:hover{background:rgba(18,18,18,.92);color:#fff}
+.rspc .rscvmore{top:12px;right:12px;background:none;color:var(--fg-3)}
+.rspc .rscvmore:hover{background:var(--hover);color:var(--fg)}
+.rscv:hover .rscvmore,.rspc:hover .rscvmore,.rscvmore:focus-visible{opacity:1}
+.rsres .rsi{margin-left:0;margin-right:0}
+.rsqtop{flex:1 1 auto;max-width:460px;margin:0 auto;display:flex;align-items:center;gap:8px;height:30px;box-sizing:border-box;padding:0 10px;background:var(--surface);border:1px solid var(--border-2);border-radius:6px;-webkit-app-region:no-drag}
+#abmid.rsmid>:not(.rsqtop){display:none !important}
+.rsqtop input,.rsqrow input{flex:1 1 auto;min-width:0;height:28px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--fg);font:inherit;font-size:13px}
+.rsqtop input:focus,.rsqrow input:focus{outline:none;box-shadow:none}
+.rsqtop input::-webkit-search-cancel-button,.rsqrow input::-webkit-search-cancel-button{display:none}
+.rsqtop:focus-within,.rsqrow:focus-within{border-color:var(--accent)}
+.rsqrow{display:flex;align-items:center;gap:8px;margin:12px 0 0;height:42px;box-sizing:border-box;padding:0 6px 0 12px;background:var(--surface);border:1px solid var(--border-2);border-radius:8px}
+@media (max-width:900px){
+  .rsx{padding:0 16px 72px}
+  .rschips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:0 16px 12px}
+  .rschips::-webkit-scrollbar{display:none}
+  .rschip{flex:none}
+  .rsgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:20px 14px}
+  .rspins{grid-template-columns:minmax(0,1fr)}
+  .rspci{flex-basis:72px;width:72px;height:96px}
+}
+@media (pointer:coarse){ .rschip{min-height:36px} .rscvmore{width:36px;height:36px} }
 /* Today and deck pages */
 .rsex{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:14px;font-size:12px;color:var(--fg-3)}
 .rsex>span{margin-right:2px}
@@ -18445,7 +18512,7 @@ addEventListener('resize', () => mf.open && mfPlace());
    The PDF itself is kept on each device in IndexedDB (recall-papers, key "r:<id>"), with its text ("r:<id>:t", for search) and a
    picture of page 1 ("r:<id>:th"). With sync on, a copy goes to cloud storage and other devices fetch it the first time it's opened.
    A box drawn round a question makes a card: card.res = { id, p, x0, y0, x1, y1 } (fractions of the page); answer boxes are card.resA. */
-const rs = { tab: ls.get('md-rs-tab', 'all'), q: '', th: new Map(), txt: null, txtP: null, up: new Set(), idx: new Set() };
+const rs = { tab: ls.get('md-rs-tab', 'all') === 'pin' ? 'all' : ls.get('md-rs-tab', 'all'), q: '', th: new Map(), txt: null, txtP: null, up: new Set(), idx: new Set() };
 let rsv = null, rsWantP = null;
 const RS_MAX = 80 * 1024 * 1024, RS_CLOUD_MAX = 50 * 1024 * 1024;
 const rsAll = () => S.settings?.res || {};
@@ -18491,11 +18558,11 @@ async function rsIndex(id, buf){
     if (!buf){ const g = await rsDbGet('r:' + id); buf = g?.buf; } if (!buf) return;
     const L = await pdfLib(), doc = await L.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
     if (rsAll()[id] && rsAll()[id].np !== doc.numPages) rsQuiet(id, { np: doc.numPages });
-    if (!rs.th.has(id) && !(await rsDbGet('r:' + id + ':th'))){
-      const pg = await doc.getPage(1), v1 = pg.getViewport({ scale: 1 }), sc = 160 / v1.width, vp = pg.getViewport({ scale: sc }), cv = document.createElement('canvas');
+    if (!rs.th.has(id) && !(await rsDbGet('r:' + id + ':th2'))){
+      const pg = await doc.getPage(1), v1 = pg.getViewport({ scale: 1 }), sc = 360 / v1.width, vp = pg.getViewport({ scale: sc }), cv = document.createElement('canvas');
       cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height); const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
-      await pg.render({ canvasContext: cx, viewport: vp }).promise; const th = cv.toDataURL('image/jpeg', .72); cv.width = cv.height = 0;
-      rs.th.set(id, th); rsDbPut('r:' + id + ':th', th).catch(() => {}); rsPaintThumbs();
+      await pg.render({ canvasContext: cx, viewport: vp }).promise; const th = cv.toDataURL('image/jpeg', .8); cv.width = cv.height = 0;
+      rs.th.set(id, th); rsDbPut('r:' + id + ':th2', th).catch(() => {}); rsPaintThumbs();
     }
     if (!(await rsDbGet('r:' + id + ':t'))){
       const pages = [];
@@ -18512,11 +18579,11 @@ async function rsLoadText(){
 }
 async function rsThumb(id){
   if (rs.th.has(id)) return rs.th.get(id);
-  const t = await rsDbGet('r:' + id + ':th'); if (t){ rs.th.set(id, t); return t; }
+  const t = await rsDbGet('r:' + id + ':th2'); if (t){ rs.th.set(id, t); return t; }
   if (await rsHas(id)) rsIndex(id); return null;
 }
 function rsPaintThumbs(){
-  document.querySelectorAll('.rsth[data-th]').forEach(el => {
+  document.querySelectorAll('[data-th]').forEach(el => {
     const id = el.dataset.th, t = rs.th.get(id);
     if (t){ if (!el.querySelector('img')) el.innerHTML = `<img src="${t}" alt="">`; return; }
     if (el._asked) return; el._asked = true; rsThumb(id).then(x => { if (x && el.isConnected) el.innerHTML = `<img src="${x}" alt="">`; });
@@ -18533,7 +18600,7 @@ setTimeout(() => { if (!cloudConfigured?.() || cloud.lastSync) rsTidy().catch(()
 const rsSort = (a, b) => (b.op || b.at || 0) - (a.op || a.at || 0);
 function rsScope(tab = rs.tab){
   const xs = rsItems();
-  if (tab === 'all') return xs; if (tab === 'pin') return xs.filter(x => x.pin); if (tab === 'exam') return xs.filter(x => x.ex?.length);
+  if (tab === 'all') return xs; if (tab === 'exam') return xs.filter(x => x.ex?.length);
   if (tab === 'none') return xs.filter(x => !rsSubjOf(x)); return xs.filter(x => rsSubjOf(x) === tab);
 }
 function rsFolders(sid){ const set = new Set((S.settings.resF || {})[sid || ''] || []); rsItems().filter(x => (rsSubjOf(x) || '') === (sid || '') && x.f).forEach(x => set.add(x.f)); return [...set].sort((a, b) => a.localeCompare(b)); }
@@ -18543,17 +18610,40 @@ function rsExamsAll(){ const out = new Map(); mklExams().forEach(e => out.set(e.
 function rsDeckFor(it){ const l = (it.link || []).find(x => nodeOf(x)); return l || rsSubjOf(it) || (S.nodes[ls.get('md-last-node', null)] ? ls.get('md-last-node', null) : null); }
 function rsPretty(fn){ return String(fn || 'PDF').replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim() || 'PDF'; }
 
-function rsTabsHtml(){
-  const t = (id, icon, name, n) => `<button type="button" class="mkxtab" role="tab" aria-selected="${rs.tab === id}" data-act="rs-tab" data-id="${esc(id)}">${icon}<span class="mkxtn">${esc(name)}</span>${n ? `<span class="mkxtc">${n}</span>` : ''}</button>`;
-  const pins = rsScope('pin').length, ex = rsScope('exam').length, none = rsScope('none').length;
-  return `<nav class="mkxtabs" role="tablist" aria-label="Resources">
-    ${t('all', '<svg class="mkxti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/></svg>', 'All resources', rsItems().length)}
-    ${pins || rs.tab === 'pin' ? t('pin', '<svg class="mkxti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6l-.9 6 3.2 3.3v1.5H6.7v-1.5l3.2-3.3zM12 14.3v6"/></svg>', 'Pinned', pins) : ''}
-    ${ex || rs.tab === 'exam' ? t('exam', '<svg class="mkxti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.8 1.8M9.5 3h5"/></svg>', 'For exams', ex) : ''}
-    <span class="mkxsep" aria-hidden="true"></span>
-    ${rsSubjects().map(s => t(s.id, `<span class="mkxdot" style="background:${scol(s.id)}" aria-hidden="true"></span>`, s.name, rsScope(s.id).length)).join('')}
-    ${none || rs.tab === 'none' ? t('none', '<span class="mkxdot" style="background:var(--fg-3)" aria-hidden="true"></span>', 'No subject', none) : ''}</nav>`;
+const RS_SORTS = [['op', 'Recently opened'], ['at', 'Recently added'], ['n', 'Name']];
+rs.sort = ls.get('md-rs-sort', 'op');
+const rsSorter = () => rs.sort === 'n' ? (a, b) => a.n.localeCompare(b.n) : rs.sort === 'at' ? (a, b) => (b.at || 0) - (a.at || 0) : rsSort;
+function rsChipsHtml(){
+  const chip = (id, label, n, dot) => `<button type="button" class="rschip" role="tab" aria-selected="${rs.tab === id}" data-act="rs-tab" data-id="${esc(id)}">${dot ? `<span class="rsdot" style="background:${dot}" aria-hidden="true"></span>` : ''}${esc(label)}${n ? `<span class="rschn">${n}</span>` : ''}</button>`;
+  const ex = rsScope('exam').length, none = rsScope('none').length, sort = RS_SORTS.find(x => x[0] === rs.sort) || RS_SORTS[0];
+  return `<div class="rschips" role="tablist" aria-label="Show">${chip('all', 'All', rsItems().length)}
+    ${rsSubjects().map(s2 => chip(s2.id, s2.name, rsScope(s2.id).length, scol(s2.id))).join('')}
+    ${none || rs.tab === 'none' ? chip('none', 'No subject', none) : ''}${ex || rs.tab === 'exam' ? chip('exam', 'For exams', ex) : ''}
+    <span class="grow"></span>${rsSubjects().some(x => x.id === rs.tab) || rs.tab === 'none' ? `<button type="button" class="rslink" data-act="rs-newf">New folder</button>` : ''}
+    <button type="button" class="rslink" data-act="rs-sort" aria-haspopup="true">${esc(sort[1])}<span aria-hidden="true"> ▾</span></button></div>`;
 }
+/* a cover: page 1 of the PDF, its name, then subject and what's in it */
+function rsCover(it){
+  const sid = rsSubjOf(it), meta = [it.f ? esc(it.f) : '', it.np ? h7Plural(it.np, 'page') : ''].filter(Boolean).join(' · ');
+  const pct = it.np && it.pg > 1 ? Math.round(it.pg / it.np * 100) : 0;
+  return `<div class="rscv" data-id="${esc(it.id)}"><button type="button" class="rscvb" data-act="rs-open" data-id="${esc(it.id)}">
+      <span class="rscvi" data-th="${esc(it.id)}">${rs.th.get(it.id) ? `<img src="${rs.th.get(it.id)}" alt="">` : `<span class="rscvph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`}${pct ? `<span class="rscvp" style="width:${pct}%" aria-hidden="true"></span>` : ''}${it.pin ? `<span class="rscvpin" role="img" aria-label="Pinned">${RS_PIN}</span>` : ''}</span>
+      <span class="rscvn">${esc(it.n)}</span>
+      <span class="rscvm"><span class="rsdot" style="background:${sid ? scol(sid) : 'var(--fg-3)'}" aria-hidden="true"></span>${meta || (sid ? esc(S.nodes[sid].name) : 'No subject')}</span></button>
+    <button type="button" class="rsmore rscvmore" data-act="rs-menu" data-id="${esc(it.id)}" aria-label="More for ${esc(it.n)}" aria-haspopup="true">${RS_MORE}</button></div>`;
+}
+/* a pinned PDF: a bigger card with its note and how far you've read */
+function rsPinCard(it){
+  const sid = rsSubjOf(it), nc = rsCards(it.id).length, bm = (it.bm || []).length, pct = it.np && it.pg > 1 ? Math.round(it.pg / it.np * 100) : 0;
+  const meta = [sid ? `<span class="rsdot" style="background:${scol(sid)}" aria-hidden="true"></span>${esc(S.nodes[sid].name)}` : 'No subject', it.f ? esc(it.f) : '', it.np ? h7Plural(it.np, 'page') : ''].filter(Boolean).join('<i>·</i>');
+  const foot = pct ? `<span class="rspcf">Page ${it.pg} of ${it.np}</span><span class="rspcbar" aria-hidden="true"><span style="width:${pct}%"></span></span>`
+    : [bm ? h7Plural(bm, 'bookmark') : '', nc ? h7Plural(nc, 'card') : '', (it.ex || []).map(x => x.n).join(', ')].filter(Boolean).length ? `<span class="rspcf">${[bm ? h7Plural(bm, 'bookmark') : '', nc ? h7Plural(nc, 'card') : '', esc((it.ex || []).map(x => x.n).join(', '))].filter(Boolean).join(' · ')}</span>` : '';
+  return `<div class="rspc" data-id="${esc(it.id)}"><button type="button" class="rspcb" data-act="rs-open" data-id="${esc(it.id)}">
+      <span class="rspci" data-th="${esc(it.id)}">${rs.th.get(it.id) ? `<img src="${rs.th.get(it.id)}" alt="">` : `<span class="rscvph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`}</span>
+      <span class="rspct"><b>${esc(it.n)}</b><span class="rsm">${meta}</span>${it.note ? `<span class="rspcn">${esc(it.note)}</span>` : ''}${foot}</span></button>
+    <button type="button" class="rsmore rscvmore" data-act="rs-menu" data-id="${esc(it.id)}" aria-label="More for ${esc(it.n)}" aria-haspopup="true">${RS_MORE}</button></div>`;
+}
+const rsGrid = xs => `<div class="rsgrid">${xs.map(it => rsCover(it)).join('')}</div>`;
 function rsRow(it, o = {}){
   const sid = rsSubjOf(it), nc = rsCards(it.id).length, bm = (it.bm || []).length;
   const meta = [o.subj && sid ? `<span class="mkxdot" style="background:${scol(sid)}" aria-hidden="true"></span>${esc(S.nodes[sid].name)}` : '', o.folder && it.f ? esc(it.f) : '',
@@ -18570,7 +18660,7 @@ function rsSnip(t, q){
   return (a ? '…' : '') + esc(t.slice(a, i)) + '<mark class="rshl">' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length, b)) + (b < t.length ? '…' : '');
 }
 function rsSearchHtml(){
-  const q = rs.q.trim().toLowerCase(), xs = rsScope().sort(rsSort), out = [];
+  const q = rs.q.trim().toLowerCase(), xs = rsScope().sort(rsSorter()), out = [];
   for (const it of xs){
     const own = [it.n, it.note, it.f, it.fn, rsSubjOf(it) ? S.nodes[rsSubjOf(it)].name : ''].some(v => String(v || '').toLowerCase().includes(q));
     const pages = rs.txt?.get(it.id) || [], hits = [];
@@ -18578,52 +18668,53 @@ function rsSearchHtml(){
     const more = hits.length === 3 ? pages.slice(hits[2]).filter(p => p && p.toLowerCase().includes(q)).length : 0;
     if (!own && !hits.length) continue;
     const hh = hits.length ? `<div class="rshits">${hits.map(p => `<button type="button" class="rshit" data-act="rs-open" data-id="${esc(it.id)}" data-p="${p}"><b>Page ${p}</b>${rsSnip(pages[p - 1], q)}</button>`).join('')}${more ? `<span class="rsm">and ${h7Plural(more, 'more page')}</span>` : ''}</div>` : '';
-    out.push(rsRow(it, { subj: rs.tab === 'all' || rs.tab === 'pin' || rs.tab === 'exam', folder: true, hits: hh }));
+    out.push(rsRow(it, { subj: rs.tab === 'all' || rs.tab === 'exam', folder: true, hits: hh }));
   }
-  const busy = !rs.txt ? '<p class="mkxm">Reading the text inside your PDFs…</p>' : '';
-  return `${busy}${out.length ? `<section class="mkxsec">${out.join('')}</section>` : rs.txt ? `<p class="mkxnone">Nothing in ${rs.tab === 'all' ? 'your resources' : 'this list'} matches “${esc(rs.q.trim())}”. Search looks at names, notes, folders and the words inside each PDF on this device.</p>` : ''}`;
+  const busy = !rs.txt ? '<p class="rsnone">Reading the text inside your PDFs…</p>' : '';
+  return `${busy}${out.length ? `<section class="rssec rsres">${out.join('')}</section>` : rs.txt ? `<p class="rsnone">Nothing in ${rs.tab === 'all' ? 'your resources' : 'this list'} matches “${esc(rs.q.trim())}”. Search looks at names, notes, folders and the words inside each PDF on this device.</p>` : ''}`;
 }
 function rsBodyHtml(){
   if (rs.q.trim()) return rsSearchHtml();
-  const tab = rs.tab, xs = rsScope().sort(rsSort), subjTab = tab !== 'all' && tab !== 'pin' && tab !== 'exam';
-  if (!rsItems().length) return `<p class="mkxnone">Keep the PDFs you’ll want again here: formula sheets, marking guidelines, notes, worked solutions. Give each a name, sort it by subject and folder, and pin the ones that matter. Drop PDFs onto this page or press Add PDFs.</p>`;
-  if (!xs.length) return `<p class="mkxnone">${tab === 'pin' ? 'Nothing pinned. Pin a PDF from its ··· menu to keep it at the top.' : tab === 'exam' ? 'No PDFs are set for an exam yet. Open a PDF’s details and tick the exam it’s for, and it shows on Today beside the countdown.' : 'No PDFs here yet. Drop some onto this page, or press Add PDFs.'}</p>`;
+  const tab = rs.tab, xs = rsScope().sort(rsSorter()), subjTab = tab !== 'all' && tab !== 'exam';
+  if (!rsItems().length) return `<p class="rsnone">Keep the PDFs you’ll want again here: formula sheets, marking guidelines, notes, worked solutions. Name each one, sort it by subject and folder, and pin the ones that matter. Drop PDFs onto this page or press Add PDFs.</p>`;
+  if (!xs.length) return `<p class="rsnone">${tab === 'exam' ? 'No PDFs are set for an exam yet. Open a PDF’s details and tick the exam it’s for, and it shows on Today beside the countdown.' : 'No PDFs here yet. Drop some onto this page, or press Add PDFs.'}</p>`;
+  const sec = (h, body, extra = '') => `<section class="rssec"><h2 class="rsh">${h}${extra}</h2>${body}</section>`;
   if (tab === 'exam'){
     const ex = rsExamsAll(), groups = new Map(), past = [];
-    for (const it of xs) for (const e of it.ex || []){ const live = ex.find(y => y.d === e.d && y.n === e.n) || ex.find(y => y.d === e.d); const k = live ? live.d + '|' + live.n : null; if (!k){ if (!past.includes(it)) past.push(it); continue; } if (!groups.has(k)) groups.set(k, { e: live, xs: [] }); if (!groups.get(k).xs.includes(it)) groups.get(k).xs.push(it); }
-    const gs = [...groups.values()].sort((a, b) => a.e.ts - b.e.ts);
-    return gs.map(g => `<section class="mkxsec"><h2 class="mkxg">${esc(g.e.n)}<span class="rsgm">${esc(new Date(g.e.ts).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }))}, ${esc(mklWhen(g.e.ts))}</span></h2>${g.xs.map(it => rsRow(it, { subj: true, folder: true })).join('')}</section>`).join('')
-      + (past.length ? `<section class="mkxsec"><h2 class="mkxg">Exams that have passed</h2>${past.map(it => rsRow(it, { subj: true, folder: true })).join('')}</section>` : '');
+    for (const it of xs) for (const e of it.ex || []){ const live = ex.find(y => y.d === e.d && y.n === e.n) || ex.find(y => y.d === e.d); if (!live){ if (!past.includes(it)) past.push(it); continue; } const k = live.d + '|' + live.n; if (!groups.has(k)) groups.set(k, { e: live, xs: [] }); if (!groups.get(k).xs.includes(it)) groups.get(k).xs.push(it); }
+    return [...groups.values()].sort((a, b) => a.e.ts - b.e.ts).map(g => sec(`${esc(g.e.n)}<span class="rshm">${esc(new Date(g.e.ts).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }))}, ${esc(mklWhen(g.e.ts))}</span>`, rsGrid(g.xs))).join('')
+      + (past.length ? sec('Exams that have passed', rsGrid(past)) : '');
   }
-  const pinned = tab === 'pin' ? [] : xs.filter(x => x.pin), rest = tab === 'pin' ? xs : xs.filter(x => !x.pin);
-  let html = pinned.length ? `<section class="mkxsec"><h2 class="mkxg">Pinned</h2>${pinned.map(it => rsRow(it, { subj: !subjTab, folder: true })).join('')}</section>` : '';
+  const pinned = xs.filter(x => x.pin).sort((a, b) => (a.pin || 0) - (b.pin || 0)), rest = xs.filter(x => !x.pin);
+  let html = pinned.length ? sec('Pinned', `<div class="rspins">${pinned.map(rsPinCard).join('')}</div>`) : '';
   if (subjTab){
     const sid = tab === 'none' ? '' : tab, fs = rsFolders(sid), loose = rest.filter(x => !x.f);
-    if (loose.length) html += `<section class="mkxsec">${fs.length || pinned.length ? '<h2 class="mkxg">Not in a folder</h2>' : ''}${loose.map(it => rsRow(it)).join('')}</section>`;
+    if (loose.length) html += sec(fs.length ? 'Not in a folder' : pinned.length ? 'Everything else' : 'Everything', rsGrid(loose));
     for (const f of fs){ const ys = rest.filter(x => x.f === f);
-      html += `<section class="mkxsec"><h2 class="mkxg rsfh"><svg class="rsfi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5a1 1 0 0 1 1-1h3l1.5 1.6h4.5a1 1 0 0 1 1 1v6.4a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>${esc(f)}<span class="rsgm">${ys.length || ''}</span><button type="button" class="rsmore rsfm" data-act="rs-fmenu" data-v="${esc(f)}" aria-label="Folder ${esc(f)}" aria-haspopup="true">${RS_MORE}</button></h2>
-        ${ys.map(it => rsRow(it)).join('') || `<p class="rsempty">Empty. Move a PDF here from its details.</p>`}</section>`; }
+      html += sec(`<svg class="rsfi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5a1 1 0 0 1 1-1h3l1.5 1.6h4.5a1 1 0 0 1 1 1v6.4a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>${esc(f)}<span class="rshm">${ys.length || ''}</span>`,
+        ys.length ? rsGrid(ys) : `<p class="rsempty">Empty. Move a PDF here from its details.</p>`, `<button type="button" class="rsmore rsfm" data-act="rs-fmenu" data-v="${esc(f)}" aria-label="Folder ${esc(f)}" aria-haspopup="true">${RS_MORE}</button>`); }
     return html;
   }
-  return html + (rest.length ? `<section class="mkxsec">${pinned.length ? `<h2 class="mkxg">${tab === 'all' ? 'Everything else' : 'Others'}</h2>` : ''}${rest.map(it => rsRow(it, { subj: true, folder: true })).join('')}</section>` : '');
+  return html + (rest.length ? sec(pinned.length ? 'Everything' : 'Everything', rsGrid(rest)) : '');
+}
+function rsQHtml(){ return `<svg class="rsqi" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="rsq" type="search" placeholder="Search names, notes and the words inside" aria-label="Search resources" value="${esc(rs.q)}" autocomplete="off">`; }
+/* on the Mac/PC app and iPad the search sits in the toolbar, where the app-wide search usually is */
+function rsTopSearch(on){
+  const mid = $('#abmid'); if (!mid) return;
+  mid.classList.toggle('rsmid', !!on); const cur = mid.querySelector('.rsqtop');
+  if (on && !cur) mid.insertAdjacentHTML('beforeend', `<label class="rsqtop">${rsQHtml()}</label>`); else if (!on && cur) cur.remove();
 }
 function rsListPage(){
-  if (!['all', 'pin', 'exam', 'none'].includes(rs.tab) && !S.nodes[rs.tab]) rs.tab = 'all';
-  const tab = rs.tab, subjTab = tab !== 'all' && tab !== 'pin' && tab !== 'exam', sn = tab === 'none' ? 'No subject' : S.nodes[tab]?.name;
-  const xs = rsScope(), pins = xs.filter(x => x.pin).length, pages = xs.reduce((a, x) => a + (x.np || 0), 0);
-  const meta = xs.length ? [h7Plural(xs.length, 'PDF'), pages ? h7Plural(pages, 'page') : '', pins && tab !== 'pin' ? `${pins} pinned` : ''].filter(Boolean).join(' · ') : '';
-  const keep = document.activeElement?.id === 'rsq';
-  $('#root').innerHTML = `<div class="mkx rsx">${rsTabsHtml()}<article class="mkxdoc rsdoc">
-    <div class="rsbar" role="search"><svg class="rsqi" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <input id="rsq" type="search" placeholder="Search names, notes and the words inside" aria-label="Search resources" value="${esc(rs.q)}" autocomplete="off">
-      ${subjTab ? `<button type="button" class="mkxb" data-act="rs-newf">New folder</button>` : ''}<button type="button" class="mkxb rsaddm" data-act="rs-add">Add PDFs</button></div>
-    <h1 class="mkxh1">${subjTab ? esc(sn || '') : tab === 'pin' ? 'Pinned' : tab === 'exam' ? 'For exams' : 'Resources'}</h1>${meta ? `<p class="mkxm">${meta}</p>` : ''}
-    <div id="rsbody">${rsBodyHtml()}</div></article></div>`;
-  if (keep){ const q = $('#rsq'); q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch {} }
+  if (!['all', 'exam', 'none'].includes(rs.tab) && !S.nodes[rs.tab]) rs.tab = 'all';
+  const desk = document.body.classList.contains('desktop');
+  $('#root').innerHTML = `<div class="rsx">${desk ? '' : `<label class="rsqrow">${rsQHtml()}<button type="button" class="btn sm" data-act="rs-add">Add PDFs</button></label>`}
+    ${rsChipsHtml()}<div id="rsbody" class="rsbody">${rsBodyHtml()}</div></div>`;
+  rsTopSearch(desk);
   rsPaintThumbs();
   if (cloudOn()) rsItems().filter(x => !x.file).forEach(x => rsUp(x.id));
   if (rs.q.trim() && !rs.txt) rsLoadText().then(() => { if (view.name === 'resources' && !view.node) rsRefreshBody(); });
 }
+{ const o = renderAppbar; renderAppbar = function(...a){ const r = o.apply(this, a); try { rsTopSearch(view.name === 'resources' && !view.node && document.body.classList.contains('desktop')); } catch {} return r; }; }
 function rsRefreshBody(){ const b = $('#rsbody'); if (!b) return renderResources(); b.innerHTML = rsBodyHtml(); rsPaintThumbs(); }
 document.addEventListener('input', e => { if (e.target.id !== 'rsq') return; rs.q = e.target.value; if (rs.q.trim() && !rs.txt) rsLoadText().then(() => view.name === 'resources' && rsRefreshBody()); rsRefreshBody(); });
 document.addEventListener('keydown', e => { if (e.target.id === 'rsq' && e.key === 'Escape' && rs.q){ e.preventDefault(); e.stopImmediatePropagation(); rs.q = ''; e.target.value = ''; rsRefreshBody(); } }, true);
@@ -18964,8 +19055,10 @@ document.addEventListener('keydown', e => {
 async function rsAction(act, a, e){
   const id = a.dataset.id, at = () => { const r = a.getBoundingClientRect(); return { x: r.right - 220, y: r.bottom + 4 }; };
   switch (act){
-    case 'rs-tab': rs.tab = id; ls.set('md-rs-tab', id); rs.q = ''; if (view.name !== 'resources' || view.node) return go('resources'); renderResources(); return scrollTo(0, 0);
+    case 'rs-tab': rs.tab = id; ls.set('md-rs-tab', id); rs.q = ''; { const q = $('#rsq'); if (q) q.value = ''; } if (view.name !== 'resources' || view.node) return go('resources'); renderResources(); return scrollTo(0, 0);
     case 'rs-add': return rsPick();
+    case 'rs-sort': return menuAt(RS_SORTS.map(([k, n]) => `<button data-act="rs-sortset" data-v="${k}">${k === rs.sort ? '✓ ' : ''}${n}</button>`).join(''), at());
+    case 'rs-sortset': rs.sort = a.dataset.v; ls.set('md-rs-sort', rs.sort); return rsListPage();
     case 'rs-addgo': return rsAddGo();
     case 'rs-open': { const it = rsAll()[id]; if (!it) return; if (a.dataset.p && rsv?.id === id && rsv.doc && view.node === id && $('#rspages')) return rsvGo(+a.dataset.p); rsWantP = a.dataset.p ? +a.dataset.p : null; return go('resources', id); }
     case 'rs-menu': return rsMenu(id, at());
