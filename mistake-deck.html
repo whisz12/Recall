@@ -5149,7 +5149,9 @@ body.desktop .rsaddm{display:none}
   .rsvgo{min-height:40px}
 }
 /* find in a PDF */
-.rsfind{position:sticky;top:calc(var(--appbar, 52px) + 10px);z-index:5;display:flex;align-items:center;gap:4px;max-width:560px;height:40px;box-sizing:border-box;margin:0 auto 14px;padding:0 6px 0 12px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#rsvfindh{position:sticky;top:calc(var(--appbar, 52px) + 10px);z-index:5}
+#rsvfindh:empty{display:none}
+.rsfind{position:relative;display:flex;align-items:center;gap:4px;max-width:560px;height:40px;box-sizing:border-box;margin:0 auto 14px;padding:0 6px 0 12px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .rsfind:focus-within{border-color:var(--accent)}
 .rsfind input{flex:1 1 auto;min-width:0;height:30px;margin:0;padding:0 6px;border:0;background:none;box-shadow:none;color:var(--fg);font:inherit;font-size:14px}
 .rsfind input:focus{outline:none;box-shadow:none}
@@ -5163,7 +5165,7 @@ body.desktop .rsaddm{display:none}
 .rsfl i{position:absolute;border-radius:2px;background:rgba(255,200,40,.38);mix-blend-mode:multiply}
 .rsfl i.cur{background:rgba(255,140,0,.6);box-shadow:0 0 0 2px rgba(255,140,0,.9)}
 .abi.rsfindb svg,.rsvbar .rsfindb svg{width:16px;height:16px}
-@media (max-width:900px){ .rsfind{top:calc(max(0px, var(--tbh,0px)) + 58px);margin:0 0 10px} }
+@media (max-width:900px){ #rsvfindh{top:calc(max(0px, var(--tbh,0px)) + 58px)} .rsfind{margin:0 0 10px} }
 /* ---- Day notes (8 Dec 2026): a card of little reminders above Plan's calendar ---- */
 .dncard{display:flex;flex-direction:column;gap:10px;margin:0 0 26px;padding:14px 16px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 16%,var(--border))}
 .dnhead{display:flex;align-items:center;gap:4px}
