@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261208183552 min-shell:1.27.0 -->
+<!-- recall-build:20261208190610 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -5233,6 +5233,22 @@ body.desktop .rsaddm{display:none}
   .rshit{min-height:40px}
   .rsvgo{min-height:40px}
 }
+/* find in a PDF */
+.rsfind{position:sticky;top:calc(var(--appbar, 52px) + 10px);z-index:5;display:flex;align-items:center;gap:4px;max-width:560px;height:40px;box-sizing:border-box;margin:0 auto 14px;padding:0 6px 0 12px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.rsfind:focus-within{border-color:var(--accent)}
+.rsfind input{flex:1 1 auto;min-width:0;height:30px;margin:0;padding:0 6px;border:0;background:none;box-shadow:none;color:var(--fg);font:inherit;font-size:14px}
+.rsfind input:focus{outline:none;box-shadow:none}
+.rsfind input::-webkit-search-cancel-button{display:none}
+.rsfc{flex:none;font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums;padding:0 6px;white-space:nowrap}
+.rsfb{flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:none;color:var(--fg-2);cursor:pointer}
+.rsfb svg{width:15px;height:15px}
+.rsfb:hover:not(:disabled){background:var(--hover);color:var(--fg)}
+.rsfb:disabled{opacity:.4;cursor:default}
+.rsfl{position:absolute;inset:0;z-index:1;pointer-events:none}
+.rsfl i{position:absolute;border-radius:2px;background:rgba(255,200,40,.38);mix-blend-mode:multiply}
+.rsfl i.cur{background:rgba(255,140,0,.6);box-shadow:0 0 0 2px rgba(255,140,0,.9)}
+.abi.rsfindb svg,.rsvbar .rsfindb svg{width:16px;height:16px}
+@media (max-width:900px){ .rsfind{top:calc(max(0px, var(--tbh,0px)) + 58px);margin:0 0 10px} }
 /* ---- Day notes (8 Dec 2026): a card of little reminders above Plan's calendar ---- */
 .dncard{display:flex;flex-direction:column;gap:10px;margin:0 0 26px;padding:14px 16px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 16%,var(--border))}
 .dnhead{display:flex;align-items:center;gap:4px}
@@ -5257,6 +5273,13 @@ body.desktop .rsaddm{display:none}
 @media (pointer:coarse){ .dnx{opacity:1;width:36px;height:36px} .dnarr{width:40px;height:40px} }
 /* phones: dnPlaceCard moves the card above the to-do lists; the calendar stays below them */
 .h7pl>.dncard{margin:0 0 22px}
+/* ---- Sidebar peek (8 Dec 2026): the hidden sidebar floats in from the left edge ---- */
+body.desktop.sidebar-hidden.side-float .toolbar{top:8px;bottom:8px;left:8px;border-radius:12px;border:1px solid var(--border-2);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 60px rgba(0,0,0,.42),0 4px 14px rgba(0,0,0,.22);z-index:60;transform:translateX(calc(-100% - 24px));transition:transform 200ms cubic-bezier(.4,0,.7,.2)}
+body.desktop.sidebar-hidden.side-float.side-peek .toolbar{transform:none;transition:transform 260ms cubic-bezier(.2,.8,.2,1)}
+body.desktop.sidebar-hidden.side-float .toolbar::before{-webkit-app-region:no-drag}
+/* the sidebar button by the window controls stays on top of the floating panel, so a click keeps the sidebar open */
+body.desktop.sidebar-hidden.side-float .navcl{z-index:61}
+@media (prefers-reduced-motion:reduce){ body.desktop.sidebar-hidden.side-float .toolbar,body.desktop.sidebar-hidden.side-float.side-peek .toolbar{transition:none} }
 </style>
 
 <header class="toolbar"><button class="sidetoggle" data-act="toggle-sidebar" aria-label="Hide sidebar" title="Hide sidebar (⌘S)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg></button><div class="tin">
@@ -18965,7 +18988,7 @@ async function rsFolderSet(f, to){
 }
 
 /* ---- the viewer: every page down the screen, the page you were on, bookmarks, and boxes round questions that become cards ---- */
-function rsvClose(){ if (!rsv) return; try { rsv.obs?.disconnect(); rsv.doc?.destroy?.(); } catch {} rsvSavePage(true); rsv = null; }
+function rsvClose(){ if (!rsv) return; rsWantQ = rsWantQ || ''; try { rsv.obs?.disconnect(); rsv.doc?.destroy?.(); } catch {} rsvSavePage(true); rsv = null; }
 function rsvZ(){ return rsv?.z || 1; }
 function rsViewer(id){
   const it = rsAll()[id]; if (!it){ rsvClose(); view = { name: 'resources', node: null }; return rsListPage(); }
@@ -18974,7 +18997,7 @@ function rsViewer(id){
   if (!rsv) rsv = { id, z: ls.get('md-rs-z', 1), cur: it.pg || 1, draw: false, want: rsWantP || it.pg || 1 };
   else rsv.want = rsWantP || rsv.cur;
   rsWantP = null;
-  $('#root').innerHTML = `<div class="rsv${rsv.draw ? ' draw' : ''}" id="rsv"><div class="rsvbar" id="rsvbar"></div><div class="rsvmain"><div class="rsvscroll" id="rsvscroll"><div class="rspages" id="rspages" data-id="${esc(id)}" style="--rsz:${rsvZ()}"><p class="rsvmsg">Opening ${esc(it.n)}…</p></div></div></div><aside class="rsvside" id="rsvside"></aside></div>`;
+  $('#root').innerHTML = `<div class="rsv${rsv.draw ? ' draw' : ''}" id="rsv"><div class="rsvbar" id="rsvbar"></div><div class="rsvmain"><div id="rsvfindh"></div><div class="rsvscroll" id="rsvscroll"><div class="rspages" id="rspages" data-id="${esc(id)}" style="--rsz:${rsvZ()}"><p class="rsvmsg">Opening ${esc(it.n)}…</p></div></div></div><aside class="rsvside" id="rsvside"></aside></div>`;
   rsvBar(); rsvSide();
   if (rsv.doc) return rsvLayout();
   if (rsv.loading) return; rsv.loading = true; const me = rsv;
@@ -18998,7 +19021,8 @@ function rsvLayout(){
   m.obs?.disconnect();
   m.obs = new IntersectionObserver(es => es.forEach(en => { const el = en.target; el._near = en.isIntersecting; if (en.isIntersecting) rsvDraw(+el.dataset.p, el); else { const c = el.querySelector('canvas'); if (c){ c.width = c.height = 0; c.remove(); el._sc = 0; } } }), { rootMargin: '1400px 0px' });
   host.querySelectorAll('.rspage').forEach(el => m.obs.observe(el));
-  rsvBoxes(); rsvSide(); rsvBar();
+  rsvBoxes(); rsvSide(); rsvBar(); m.tc = {};
+  if (rsWantQ){ const q = rsWantQ; rsWantQ = ''; setTimeout(() => rsvFindOpen(q), 60); } else if (m.find) rsvFindDraw();
   const want = m.want; m.want = null;
   if (want > 1) requestAnimationFrame(() => rsvGo(want, true)); else window.scrollTo(0, 0);
 }
@@ -19048,6 +19072,7 @@ function rsvActs(phone){
   const m = rsv, it = m && rsAll()[m.id], bmd = it && (it.bm || []).some(b => b.p === m.cur);
   const zi = (v, lab, d) => `<button class="abi" data-act="rs-zoom" data-v="${v}" title="${lab}" aria-label="${lab}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
   return `${phone ? '' : zi(-1, 'Zoom out', 'M4 8h8') + `<button class="abi rszf" data-act="rs-zoom" data-v="0" title="Fit the width">${Math.round(rsvZ() * 100)}%</button>` + zi(1, 'Zoom in', 'M4 8h8M8 4v8') + '<span class="absep"></span>'}
+    <button class="abi rsfindb" data-act="rs-find" title="Find in this PDF (${navigator.platform.includes('Mac') ? '⌘' : 'Ctrl+'}F)" aria-label="Find in this PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     <button class="btn" data-act="rs-bm" aria-pressed="${!!bmd}" title="Bookmark this page">${bmd ? 'Bookmarked' : 'Bookmark'}</button>
     <button class="btn" data-act="rs-box" aria-pressed="${!!m?.draw}" title="Drag round a question to make it a card (Esc to stop)">${m?.draw ? 'Done boxing' : 'Box a question'}</button>`;
 }
@@ -19177,7 +19202,7 @@ async function rsAction(act, a, e){
     case 'rs-sort': return menuAt(RS_SORTS.map(([k, n]) => `<button data-act="rs-sortset" data-v="${k}">${k === rs.sort ? '✓ ' : ''}${n}</button>`).join(''), at());
     case 'rs-sortset': rs.sort = a.dataset.v; ls.set('md-rs-sort', rs.sort); return rsListPage();
     case 'rs-addgo': return rsAddGo();
-    case 'rs-open': { const it = rsAll()[id]; if (!it) return; if (a.dataset.p && rsv?.id === id && rsv.doc && view.node === id && $('#rspages')) return rsvGo(+a.dataset.p); rsWantP = a.dataset.p ? +a.dataset.p : null; return go('resources', id); }
+    case 'rs-open': { const it = rsAll()[id]; if (!it) return; if (a.dataset.p && rsv?.id === id && rsv.doc && view.node === id && $('#rspages')) return rsvGo(+a.dataset.p); rsWantP = a.dataset.p ? +a.dataset.p : null; rsWantQ = a.dataset.p && rs.q.trim() ? rs.q.trim() : ''; return go('resources', id); }
     case 'rs-menu': return rsMenu(id, at());
     case 'rs-edit': return rsEdit(id);
     case 'rs-editgo': return rsEditGo(id);
@@ -19210,6 +19235,10 @@ async function rsAction(act, a, e){
     case 'rs-bmedit': return rsvBmEdit(+a.dataset.p);
     case 'rs-bmsave': { const it = rsAll()[rsv?.id], p = +a.dataset.p; if (!it) return closeDialog(); await rsPut({ ...it, bm: (it.bm || []).map(b => b.p === p ? { ...b, t: ($('#rsbt').value || '').trim().slice(0, 80) } : b) }, 'rename bookmark'); return closeDialog(); }
     case 'rs-bmdel': { const it = rsAll()[rsv?.id], p = +a.dataset.p; if (!it) return closeDialog(); await rsPut({ ...it, bm: (it.bm || []).filter(b => b.p !== p) }, 'remove bookmark'); closeDialog(); return toast(`Removed the bookmark on page ${p} · ⌘Z to undo`); }
+    case 'rs-find': return rsv?.find ? ($('#rsfq')?.focus(), $('#rsfq')?.select()) : rsvFindOpen();
+    case 'rs-fnext': return rsvFindStep(1);
+    case 'rs-fprev': return rsvFindStep(-1);
+    case 'rs-fclose': return rsvFindClose();
     case 'rs-side': $('#rsv')?.classList.toggle('sideopen'); if ($('#rsv')?.classList.contains('sideopen')) $('#rsvside')?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); return;
   }
 }
@@ -19229,6 +19258,105 @@ function rsForExam(ex){ if (!ex?.date) return []; return rsItems().filter(it => 
   side.insertAdjacentHTML('afterbegin', `<section class="rsovs" aria-label="Resources"><div class="h7lh"><h2>Resources</h2><button class="link" data-act="rs-tab" data-id="${esc(pathOf(n.id)[0]?.id || 'all')}">See all</button></div>
     ${xs.slice(0, 6).map(it => `<button class="h7rr" data-act="rs-open" data-id="${esc(it.id)}"><span>${it.pin ? RS_PIN : ''}${esc(it.n)}</span><small>${it.np ? h7Plural(it.np, 'page') : ''}</small></button>`).join('')}</section>`);
 } catch (e){ console.warn(e); } return r; }; }
+
+/* ---- Find in a PDF (8 Dec 2026): ⌘F / Ctrl+F or the Find button in the viewer. Every match is marked on the pages (positions come from
+   pdf.js text items, as fractions of the page, so they hold at any zoom); Enter / Shift+Enter or the arrows move between them. ---- */
+let rsWantQ = '';
+async function rsvTC(n){
+  const m = rsv; if (!m?.pages) return null; m.tc = m.tc || {}; if (m.tc[n]) return m.tc[n];
+  const pg = m.pages[n - 1].pg, vp = pg.getViewport({ scale: 1 }); let tc;
+  try { tc = await pg.getTextContent(); } catch { return (m.tc[n] = { s: '', map: [] }); }
+  let s = '', prev = null; const map = [];
+  for (const it of tc.items){
+    if (!it.str) { if (it.hasEOL && s && !s.endsWith(' ')) s += ' '; continue; }
+    const [a, b, c, d, e, f] = it.transform, h = Math.hypot(c, d) || Math.hypot(a, b) || 10;
+    if (prev){ const sameLine = Math.abs(f - prev.f) < h * 0.5, gap = e - prev.x1; if (!(sameLine && gap < h * 0.18 && gap > -h * 0.5) && !s.endsWith(' ')) s += ' '; }
+    const r = vp.convertToViewportRectangle([e, f - h * 0.22, e + (it.width || 0), f + h * 0.82]);
+    const x0 = Math.min(r[0], r[2]) / vp.width, x1 = Math.max(r[0], r[2]) / vp.width, y0 = Math.min(r[1], r[3]) / vp.height, y1 = Math.max(r[1], r[3]) / vp.height;
+    map.push({ s: s.length, e: s.length + it.str.length, x0, x1, y0, y1, str: it.str, ff: tc.styles?.[it.fontName]?.fontFamily || 'sans-serif' }); s += it.str;
+    prev = { f, x1: e + (it.width || 0) }; if (it.hasEOL) { s += ' '; prev = null; }
+  }
+  return (m.tc[n] = { s: s.toLowerCase(), map });
+}
+function rsvFindBar(){
+  const f = rsv?.find; if (!f) return '';
+  const n = f.hits.length, msg = f.busy ? 'Searching…' : !f.q.trim() ? '' : n ? `${f.i + 1} of ${n}` : f.noText ? 'No text in this PDF' : 'No matches';
+  return `<div class="rsfind" id="rsfind" role="search"><svg class="rsqi" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <input id="rsfq" type="search" placeholder="Find in this PDF" aria-label="Find in this PDF" value="${esc(f.q)}" autocomplete="off">
+    <span class="rsfc" aria-live="polite">${msg}</span>
+    <button class="rsfb" data-act="rs-fprev" aria-label="Previous match" title="Previous (Shift+Enter)" ${n ? '' : 'disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="rsfb" data-act="rs-fnext" aria-label="Next match" title="Next (Enter)" ${n ? '' : 'disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="rsfb" data-act="rs-fclose" aria-label="Close find" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>`;
+}
+function rsvFindDraw(){
+  const host = $('#rsvfindh'); if (host){ const keep = document.activeElement?.id === 'rsfq', pos = keep ? $('#rsfq').selectionStart : 0; host.innerHTML = rsvFindBar(); if (keep){ const q = $('#rsfq'); q.focus(); try { q.setSelectionRange(pos, pos); } catch {} } }
+  rsvFindPaint();
+}
+function rsvFindPaint(){
+  document.querySelectorAll('.rsfl').forEach(x => x.remove());
+  const f = rsv?.find; if (!f?.hits.length) return;
+  const by = {}; f.hits.forEach((h, i) => (by[h.p] = by[h.p] || []).push([h, i]));
+  for (const p of Object.keys(by)){
+    const pg = document.querySelector(`.rspage[data-p="${p}"]`); if (!pg) continue;
+    const lay = document.createElement('div'); lay.className = 'rsfl'; lay.setAttribute('aria-hidden', 'true');
+    lay.innerHTML = by[p].map(([h, i]) => h.r.map(r => `<i class="${i === f.i ? 'cur' : ''}" style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${(r[2] - r[0]) * 100}%;height:${(r[3] - r[1]) * 100}%"></i>`).join('')).join('');
+    pg.appendChild(lay);
+  }
+}
+function rsvFindGo(){
+  const f = rsv?.find, h = f?.hits[f.i]; if (!h) return;
+  rsvFindPaint();
+  const pg = document.querySelector(`.rspage[data-p="${h.p}"]`); if (!pg) return;
+  const r = pg.getBoundingClientRect(), y = r.top + scrollY + h.r[0][1] * r.height - innerHeight * 0.35;
+  window.scrollTo({ top: Math.max(0, y), behavior: reducedMotion() ? 'auto' : 'smooth' });
+  const x = h.r[0][0] * r.width, sc = $('#rsvscroll'); if (sc && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = Math.max(0, x - sc.clientWidth / 2);
+}
+let rsvFindT = 0, rsvMeasure = null;
+/* how far along a text item character k sits, measured in the item's own font (character counts drift in proportional fonts) */
+function rsvFrac(it, k){
+  const n = it.str.length; if (!n) return 0; if (k <= 0) return 0; if (k >= n) return 1;
+  try { rsvMeasure = rsvMeasure || document.createElement('canvas').getContext('2d'); rsvMeasure.font = `40px ${it.ff}`;
+    const full = rsvMeasure.measureText(it.str).width; if (full > 0) return rsvMeasure.measureText(it.str.slice(0, k)).width / full; } catch {}
+  return k / n;
+}
+async function rsvFindRun(){
+  const m = rsv, f = m?.find; if (!f || !m.pages) return;
+  const q = f.q.trim().toLowerCase().replace(/\s+/g, ' '), run = (f.run || 0) + 1; f.run = run;
+  if (!q){ f.hits = []; f.i = 0; f.busy = false; return rsvFindDraw(); }
+  f.busy = true; rsvFindDraw();
+  const hits = []; let anyText = false;
+  for (let n = 1; n <= m.pages.length; n++){
+    const t = await rsvTC(n); if (rsv !== m || f.run !== run) return; if (!t) continue; if (t.s.trim()) anyText = true;
+    let at = t.s.indexOf(q);
+    while (at >= 0){
+      const end = at + q.length, rects = [];
+      for (const it of t.map){ if (it.e <= at || it.s >= end) continue; const a = rsvFrac(it, Math.max(at, it.s) - it.s), b = rsvFrac(it, Math.min(end, it.e) - it.s);
+        rects.push([it.x0 + (it.x1 - it.x0) * a, it.y0, it.x0 + (it.x1 - it.x0) * b, it.y1]); }
+      if (rects.length) hits.push({ p: n, r: rects });
+      at = t.s.indexOf(q, end);
+    }
+  }
+  f.busy = false; f.noText = !anyText; f.hits = hits;
+  /* start at the first match on or after the page you're on */
+  const from = hits.findIndex(h => h.p >= (m.cur || 1)); f.i = from >= 0 ? from : 0;
+  rsvFindDraw(); if (hits.length) rsvFindGo();
+}
+function rsvFindOpen(q){
+  if (!rsv?.doc) return; rsv.find = rsv.find || { q: '', hits: [], i: 0 };
+  if (typeof q === 'string' && q.trim()) rsv.find.q = q;
+  rsvFindDraw(); const i = $('#rsfq'); if (i){ i.focus(); i.select(); } if (rsv.find.q.trim()) rsvFindRun();
+}
+function rsvFindClose(){ if (!rsv) return; rsv.find = null; const h = $('#rsvfindh'); if (h) h.innerHTML = ''; rsvFindPaint(); }
+function rsvFindStep(d){ const f = rsv?.find; if (!f?.hits.length) return; f.i = (f.i + d + f.hits.length) % f.hits.length; rsvFindDraw(); rsvFindGo(); }
+document.addEventListener('input', e => { if (e.target.id !== 'rsfq' || !rsv?.find) return; rsv.find.q = e.target.value; clearTimeout(rsvFindT); rsvFindT = setTimeout(rsvFindRun, 220); });
+document.addEventListener('keydown', e => {
+  if (view.name !== 'resources' || !view.node || !rsv?.doc || dialogOpen()) return;
+  if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'f'){ e.preventDefault(); e.stopImmediatePropagation(); return rsvFindOpen(window.getSelection?.().toString().trim().slice(0, 80) || undefined); }
+  if (e.target.id === 'rsfq'){
+    if (e.key === 'Enter'){ e.preventDefault(); clearTimeout(rsvFindT); if (rsv.find && rsv.find.q.trim() && !rsv.find.hits.length && !rsv.find.busy) return rsvFindRun(); return rsvFindStep(e.shiftKey ? -1 : 1); }
+    if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); return rsvFindClose(); }
+  }
+}, true);
 
 /* ---------- Day notes (8 Dec 2026): little reminders for a day, in a card above Plan's calendar ----------
    Not to-dos (nothing to tick, nothing counted) and not calendar events. S.settings.dnotes = { 'YYYY-MM-DD': [{ id, t, at }] },
@@ -19300,6 +19428,54 @@ const dnNarrow = matchMedia('(max-width:900px)');
 function dnPlaceCard(){ const c = $('#root .dncard'); if (!c) return; const host = $(dnNarrow.matches ? '#root .h7pl' : '#root .h7pr'); if (host && c.parentElement !== host) host.prepend(c); }
 { const o = renderTodo; renderTodo = function(...a){ const r = o.apply(this, a); try { dnPlaceCard(); } catch {} return r; }; }
 dnNarrow.addEventListener?.('change', () => { if (view.name === 'todo') dnPlaceCard(); });
+
+/* ---------- Sidebar peek (8 Dec 2026): with the sidebar hidden, touching the left edge of the window brings it back as a floating
+   panel over the page, like Arc. It stays while the pointer is on it and slides away a moment after the pointer leaves.
+   ⌘S (Ctrl+S) or the sidebar button keeps it open for good. Desktop and iPad-with-mouse only (it listens for mousemove). ---------- */
+const sp = { x: -1, t: 0, out: 0, end: 0 };
+const spBody = () => document.body;
+const spOn = () => spBody().classList.contains('desktop') && spBody().classList.contains('sidebar-hidden');
+const spPeeking = () => spBody().classList.contains('side-peek');
+function spLabel(on){
+  const t = $('#navcl .ncb[data-act="toggle-sidebar"]') || $('.toolbar .sidetoggle'); if (!t) return;
+  if (on){ t.dataset.spOld = t.dataset.spOld || t.title; t.title = 'Keep the sidebar open'; t.setAttribute('aria-label', 'Keep the sidebar open'); }
+  else if (t.dataset.spOld){ t.title = t.dataset.spOld; t.setAttribute('aria-label', 'Show or hide the sidebar'); delete t.dataset.spOld; }
+}
+function spShow(){
+  if (!spOn() || spPeeking() || dialogOpen()) return;
+  const b = spBody(); clearTimeout(sp.out); sp.out = 0; clearTimeout(sp.end);
+  b.classList.add('side-float'); void $('.toolbar')?.offsetWidth;   /* start from just off the edge, then slide in */
+  b.classList.add('side-peek'); spLabel(true);
+}
+function spHide(){
+  const b = spBody(); if (!spPeeking()) return;
+  b.classList.remove('side-peek'); spLabel(false); clearTimeout(sp.end);
+  sp.end = setTimeout(() => { if (!spPeeking()) b.classList.remove('side-float'); }, 240);
+}
+const spRight = () => $('.toolbar')?.getBoundingClientRect().right || 0;
+const spBusy = () => !!$('#menu') || !!$('.toolbar')?.contains(document.activeElement) && document.activeElement?.matches('input, textarea, select');
+document.addEventListener('mousemove', e => {
+  sp.x = e.clientX;
+  if (!spOn()){ if (spPeeking()) spHide(); return; }
+  if (!spPeeking()){
+    /* a short dwell at the edge, so flicking past it doesn't open the sidebar */
+    if (e.clientX <= 6 && !sp.t) sp.t = setTimeout(() => { sp.t = 0; if (sp.x <= 6) spShow(); }, 60);
+    return;
+  }
+  if (e.clientX > spRight() + 24 && !spBusy()){ if (!sp.out) sp.out = setTimeout(() => { sp.out = 0; if (sp.x > spRight() + 24 && !spBusy()) spHide(); }, 260); }
+  else { clearTimeout(sp.out); sp.out = 0; }
+}, { passive: true });
+/* the pointer leaving the window to the right or top doesn't strand it open */
+document.addEventListener('mouseout', e => { if (!e.relatedTarget && spPeeking() && e.clientX > spRight()) spHide(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && spPeeking() && !dialogOpen() && !$('#menu')){ spHide(); } });
+/* opening something full-window from the sidebar (Add card, a dialog) puts the sidebar away */
+document.addEventListener('click', e => { if (spPeeking() && e.target.closest?.('.toolbar')) setTimeout(() => { if (dialogOpen()) spHide(); }, 30); });
+{ const o = toggleSidebar; toggleSidebar = function(...a){
+  const b = spBody(); b.classList.remove('side-peek', 'side-float'); clearTimeout(sp.end); spLabel(false);
+  const r = o.apply(this, a);
+  if (b.classList.contains('desktop') && b.classList.contains('sidebar-hidden') && !ls.get('md-sp-hint', false)){ ls.set('md-sp-hint', true); toast('Sidebar hidden. Touch the left edge of the window to bring it back', 3600); }
+  return r;
+}; }
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
 render();
