@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261207211531 min-shell:1.27.0 -->
+<!-- recall-build:20261208183552 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -5233,6 +5233,30 @@ body.desktop .rsaddm{display:none}
   .rshit{min-height:40px}
   .rsvgo{min-height:40px}
 }
+/* ---- Day notes (8 Dec 2026): a card of little reminders above Plan's calendar ---- */
+.dncard{display:flex;flex-direction:column;gap:10px;margin:0 0 26px;padding:14px 16px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 16%,var(--border))}
+.dnhead{display:flex;align-items:center;gap:4px}
+.dnarr{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:none;color:var(--fg-3);cursor:pointer}
+.dnarr svg{width:14px;height:14px}
+.dnarr:hover{background:var(--hover);color:var(--fg)}
+.dnt{flex:1 1 auto;min-width:0;border:0;background:none;color:var(--fg);font:600 14px var(--ui);text-align:center;cursor:pointer;padding:4px}
+.dnrow{position:relative;display:flex;align-items:flex-start;gap:6px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--accent) 14%,var(--border))}
+.dnhead+.dnrow{border-top:0;padding-top:2px}
+.dntx{flex:1 1 auto;min-width:0;padding:0;border:0;background:none;color:var(--fg);font:400 17px/24px var(--serif);text-align:left;overflow-wrap:anywhere;cursor:text}
+.dnx{flex:none;width:24px;height:24px;margin-top:0;border:0;border-radius:5px;background:none;color:var(--fg-3);font-size:16px;line-height:1;cursor:pointer;opacity:0}
+.dnrow:hover .dnx,.dnx:focus-visible{opacity:1}
+.dnx:hover{background:var(--hover);color:var(--fg)}
+.dnin{width:100%;box-sizing:border-box;margin:0;padding:10px 0 2px;border:0;border-top:1px solid color-mix(in srgb,var(--accent) 14%,var(--border));border-radius:0;background:none;box-shadow:none;color:var(--fg);font:400 14px var(--ui)}
+.dnhead+.dnin{border-top:0;padding-top:2px}
+.dnin:focus{outline:none;box-shadow:none}
+.dnin::placeholder{color:var(--fg-3)}
+.dnin.dned{padding:0;border:0;font:400 17px/24px var(--serif)}
+.dnfoot{margin:0;font-size:12px}
+.dnfoot .link{padding:0;height:auto;font-size:12px;color:var(--fg-3)}
+.dnfoot .link:hover{color:var(--fg)}
+@media (pointer:coarse){ .dnx{opacity:1;width:36px;height:36px} .dnarr{width:40px;height:40px} }
+/* phones: dnPlaceCard moves the card above the to-do lists; the calendar stays below them */
+.h7pl>.dncard{margin:0 0 22px}
 </style>
 
 <header class="toolbar"><button class="sidetoggle" data-act="toggle-sidebar" aria-label="Hide sidebar" title="Hide sidebar (⌘S)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg></button><div class="tin">
@@ -11025,6 +11049,7 @@ document.addEventListener('click', async e => {
   if (act.startsWith('prs-')) return prsAction(act, a, e);
   if (act.startsWith('mkl-') || act.startsWith('mkx-')) return mklAction(act, a, e);
   if (act.startsWith('rs-')) return rsAction(act, a, e);
+  if (act.startsWith('dn-')) return dnAction(act, a, e);
   if (act.startsWith('gb-')) return gbAction(act, a, e);
   if (act === 'sit-paper') return ppSit(a.dataset.k);
   switch (act){
@@ -13524,6 +13549,7 @@ function renderTodo(){
   $('#root').innerHTML = `<div class="h7plan">
     <div class="h7pl"><h1 class="h7pdate">${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</h1>${todoSection(null, true)}</div>
     <aside class="h7pr" aria-label="Calendar">
+      ${dnCard()}
       <div class="h7cal"><div class="h7calarr">${arrow(-1, 'Previous month', 'M10 3.5 5.5 8l4.5 4.5')}${arrow(1, 'Next month', 'M6 3.5 10.5 8 6 12.5')}</div><div id="calside">${calMini()}</div></div>
       <h3 class="h7pdh">${esc(pickName)}</h3>
       ${dayIt.length ? `<div class="call">${dayIt.map(calRow).join('')}</div>` : `<p class="h7none">Nothing on ${pick === tk ? 'today' : 'this day'}.</p>`}
@@ -19203,6 +19229,77 @@ function rsForExam(ex){ if (!ex?.date) return []; return rsItems().filter(it => 
   side.insertAdjacentHTML('afterbegin', `<section class="rsovs" aria-label="Resources"><div class="h7lh"><h2>Resources</h2><button class="link" data-act="rs-tab" data-id="${esc(pathOf(n.id)[0]?.id || 'all')}">See all</button></div>
     ${xs.slice(0, 6).map(it => `<button class="h7rr" data-act="rs-open" data-id="${esc(it.id)}"><span>${it.pin ? RS_PIN : ''}${esc(it.n)}</span><small>${it.np ? h7Plural(it.np, 'page') : ''}</small></button>`).join('')}</section>`);
 } catch (e){ console.warn(e); } return r; }; }
+
+/* ---------- Day notes (8 Dec 2026): little reminders for a day, in a card above Plan's calendar ----------
+   Not to-dos (nothing to tick, nothing counted) and not calendar events. S.settings.dnotes = { 'YYYY-MM-DD': [{ id, t, at }] },
+   synced like other settings (newest wins per key) and on ⌘Z. The card shows one day at a time: ‹ › move a day, the title goes back to today. */
+let dnDay = null, dnEditing = null;
+const dnAll = () => S.settings?.dnotes || {};
+const dnOn = k => (dnAll()[k] || []).filter(x => x && x.t);
+const dnShift = (k, n) => { const d = new Date(k + 'T00:00'); d.setDate(d.getDate() + n); return dayKey(d.getTime()); };
+function dnTitle(k){
+  const tk = dayKey(), diff = Math.round((new Date(k + 'T00:00') - new Date(tk + 'T00:00')) / 864e5);
+  if (diff === 0) return 'Today’s notes'; if (diff === 1) return 'Tomorrow’s notes'; if (diff === -1) return 'Yesterday’s notes';
+  return 'Notes for ' + new Date(k + 'T00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+}
+function dnPlace(k){ const tk = dayKey(); return k === tk ? 'today' : k === dnShift(tk, 1) ? 'tomorrow' : new Date(k + 'T00:00').toLocaleDateString(undefined, { weekday: 'long' }); }
+async function dnSave(k, xs, label){
+  const all = { ...dnAll() }; if (xs.length) all[k] = xs; else delete all[k];
+  /* keep the store small: drop days more than 60 days old */
+  const old = dnShift(dayKey(), -60); for (const d of Object.keys(all)) if (d < old) delete all[d];
+  undoTx = null; undoLabel = label || 'note'; S.settings = { ...S.settings, dnotes: all }; await saveSettings();
+}
+function dnCard(){
+  const tk = dayKey(), k = dnDay || tk, xs = dnOn(k), tom = dnShift(tk, 1), nTom = k === tk ? dnOn(tom).length : 0;
+  const foot = k !== tk ? `<button class="link" data-act="dn-day" data-v="0">Back to today</button>`
+    : nTom ? `<button class="link" data-act="dn-day" data-v="1">${h7Plural(nTom, 'note')} tomorrow</button>` : '';
+  return `<section class="dncard" aria-label="${esc(dnTitle(k))}">
+    <div class="dnhead"><button class="dnarr" data-act="dn-day" data-v="-1" aria-label="Day before" title="Day before"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="dnt" data-act="dn-day" data-v="0" title="${k === tk ? '' : 'Back to today'}">${esc(dnTitle(k))}</button>
+      <button class="dnarr" data-act="dn-day" data-v="1" aria-label="Day after" title="Day after"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    ${xs.map(x => dnEditing === x.id
+      ? `<div class="dnrow"><input class="dnin dned" id="dned" data-id="${esc(x.id)}" value="${esc(x.t)}" maxlength="240" aria-label="Edit note" autocomplete="off"></div>`
+      : `<div class="dnrow"><button class="dntx" data-act="dn-edit" data-id="${esc(x.id)}" title="Click to edit">${esc(x.t)}</button><button class="dnx" data-act="dn-del" data-id="${esc(x.id)}" aria-label="Remove note" title="Remove">×</button></div>`).join('')}
+    <input class="dnin" id="dnin" maxlength="240" placeholder="Add a note for ${esc(dnPlace(k))}…" aria-label="Add a note for ${esc(dnPlace(k))}" autocomplete="off">
+    ${foot ? `<p class="dnfoot">${foot}</p>` : ''}</section>`;
+}
+function dnRefresh(focusAdd){
+  const el = $('#root .dncard'); if (!el) return;
+  el.outerHTML = dnCard();
+  if (dnEditing){ const i = $('#dned'); if (i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+  else if (focusAdd) $('#dnin')?.focus();
+}
+async function dnAction(act, a){
+  const k = dnDay || dayKey();
+  switch (act){
+    case 'dn-day': { const v = +a.dataset.v; dnEditing = null; dnDay = v === 0 ? null : dnShift(k, v); if (dnDay === dayKey()) dnDay = null; return dnRefresh(); }
+    case 'dn-edit': dnEditing = a.dataset.id; return dnRefresh();
+    case 'dn-del': { const xs = dnOn(k), x = xs.find(y => y.id === a.dataset.id); if (!x) return; await dnSave(k, xs.filter(y => y.id !== x.id), 'remove note'); dnRefresh(); return toast('Removed the note · ⌘Z to undo'); }
+  }
+}
+document.addEventListener('keydown', async e => {
+  const t = e.target; if (!t || (t.id !== 'dnin' && t.id !== 'dned')) return;
+  const k = dnDay || dayKey();
+  if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); if (t.id === 'dned'){ dnEditing = null; dnRefresh(); } else { t.value = ''; t.blur(); } return; }
+  if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault();
+  const v = t.value.trim();
+  if (t.id === 'dnin'){ if (!v) return; await dnSave(k, [...dnOn(k), { id: uid('dn'), t: v.slice(0, 240), at: Date.now() }], 'add note'); return dnRefresh(true); }
+  const xs = dnOn(k), id = t.dataset.id; dnEditing = null;
+  await dnSave(k, v ? xs.map(x => x.id === id ? { ...x, t: v.slice(0, 240) } : x) : xs.filter(x => x.id !== id), v ? 'edit note' : 'remove note'); dnRefresh();
+}, true);
+/* clicking away from a note you're editing keeps what you typed */
+document.addEventListener('focusout', async e => {
+  const i = e.target; if (i?.id !== 'dned' || !dnEditing) return;
+  const k = dnDay || dayKey(), id = i.dataset.id, v = i.value.trim(), xs = dnOn(k), cur = xs.find(x => x.id === id);
+  dnEditing = null;
+  if (cur && v && v !== cur.t) await dnSave(k, xs.map(x => x.id === id ? { ...x, t: v.slice(0, 240) } : x), 'edit note');
+  setTimeout(() => dnRefresh(), 0);
+});
+/* on a phone the card sits above the to-do lists (the calendar column is below them there); on wider screens, above the calendar */
+const dnNarrow = matchMedia('(max-width:900px)');
+function dnPlaceCard(){ const c = $('#root .dncard'); if (!c) return; const host = $(dnNarrow.matches ? '#root .h7pl' : '#root .h7pr'); if (host && c.parentElement !== host) host.prepend(c); }
+{ const o = renderTodo; renderTodo = function(...a){ const r = o.apply(this, a); try { dnPlaceCard(); } catch {} return r; }; }
+dnNarrow.addEventListener?.('change', () => { if (view.name === 'todo') dnPlaceCard(); });
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
 render();
