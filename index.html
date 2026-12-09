@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261208192725";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261209213350";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -5218,6 +5218,115 @@ body.desktop.sidebar-hidden.side-float .toolbar::before{-webkit-app-region:no-dr
 body.desktop.sidebar-hidden.side-float .navcl{z-index:61}
 @media (prefers-reduced-motion:reduce){ body.desktop.sidebar-hidden.side-float .toolbar,body.desktop.sidebar-hidden.side-float.side-peek .toolbar{transition:none} }
 
+/* ===== motion and layout upgrade (9 Dec 2026) ===== */
+/* 1 · rating a card: the pressed button squeezes and pulses in its colour, the card blurs out, the next one comes in a piece at a time */
+html.lh .lhrate{transition:background var(--t-fast),border-color var(--t-fast),transform 90ms cubic-bezier(.2,.7,.2,1)}
+html.lh .lhrate:active,html.lh .lhrate.pressed{transform:scale(.94)}
+html.lh .lhrate.pressed::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;animation:mo-pulse .42s ease-out both}
+@keyframes mo-pulse{from{box-shadow:0 0 0 0 color-mix(in srgb, var(--rc) 55%, transparent)}to{box-shadow:0 0 0 9px color-mix(in srgb, var(--rc) 0%, transparent)}}
+html.lh .qa.leaving,html.lh #lhdock.leaving{animation:mo-leave .15s cubic-bezier(.4,0,1,1) both}
+@keyframes mo-leave{to{opacity:0;transform:translateY(-10px) scale(.985);filter:blur(3px)}}
+html.lh .lhstudy .qa.fadein{animation:none}
+html.lh .lhstudy .qa.fadein > *{animation:mo-rise .22s cubic-bezier(.2,.8,.2,1) backwards}
+html.lh .lhstudy .qa.fadein > :nth-child(2){animation-delay:.04s}
+html.lh .lhstudy .qa.fadein > :nth-child(n+3){animation-delay:.08s}
+html.lh .lhstudy .qa.fadein ~ #lhdock{animation:mo-rise .22s .1s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes mo-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 2 · showing the answer: the line draws across, then each section is uncovered from the top down */
+html.lh .qa hr.sweep{animation:mo-draw .24s cubic-bezier(.2,.8,.2,1) both;transform-origin:0 50%}
+@keyframes mo-draw{from{transform:scaleX(0)}to{transform:none}}
+html.lh .qa.justrev .answer{animation:none}
+html.lh .qa.justrev .answer .sect{animation:mo-wipe .28s .06s cubic-bezier(.2,.8,.2,1) backwards !important}
+html.lh .qa.justrev .answer .sect + .sect{animation-delay:.13s !important}
+html.lh .qa.justrev .answer .sect + .sect + .sect{animation-delay:.2s !important}
+@keyframes mo-wipe{from{clip-path:inset(0 0 100% 0);transform:translateY(-4px);opacity:.3}to{clip-path:inset(0 0 0 0);transform:none;opacity:1}}
+/* 3 · menus grow out of where you clicked and shrink back if you click away; dialogs grow from the button */
+.menu.mo-t{animation:none !important;opacity:0;transform:scale(.92);transition:opacity .1s ease-in,transform .14s cubic-bezier(.4,0,1,1)}
+.menu.mo-t.on{opacity:1;transform:none;transition:opacity .11s ease-out,transform .18s cubic-bezier(.2,.9,.25,1.1)}
+.menu.mo-out{pointer-events:none}
+.dialog.mo-dg{animation:mo-dg .2s cubic-bezier(.2,.9,.25,1.05) both}
+@keyframes mo-dg{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.menu kbd{float:right;margin-left:18px;padding:0;border:0;background:none;font:500 11px var(--ui);color:var(--fg-3)}
+/* 4 · icon swaps: the new icon pops in from a blur, the button gives a small squeeze */
+.mo-sw{animation:mo-sq .2s cubic-bezier(.2,.7,.2,1)}
+.mo-sw svg{animation:mo-icin .24s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes mo-sq{40%{transform:scale(.9)}}
+@keyframes mo-icin{from{opacity:0;transform:scale(.5);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* 5 · opening a PDF: the cover grows into the first page; the page shape is there at once with a shimmer */
+.rspage.rsskel{aspect-ratio:1 / 1.414;view-transition-name:rsopen;overflow:hidden;padding-top:9%;box-sizing:border-box}
+.rsskel i{display:block;height:9px;margin:0 9% 14px;border-radius:5px;background:linear-gradient(90deg,#e4e4e7 0%,#f2f2f4 40%,#e4e4e7 80%);background-size:200% 100%;animation:mo-sh .9s linear infinite}
+.rsskel i:nth-child(1){height:15px;width:42%;margin-bottom:22px}
+.rsskel i:nth-child(3){width:64%}.rsskel i:nth-child(5){width:74%}
+@keyframes mo-sh{from{background-position:100% 0}to{background-position:-100% 0}}
+::view-transition-group(rsopen){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+/* 6 · boxing a question: everything outside the box dims while you drag and while you choose */
+.rsov:has(> .ppbox.drawing),.ppov:has(> .ppbox.drawing){overflow:hidden}
+.ppbox.drawing{box-shadow:0 0 0 200vmax rgba(10,10,12,.42)}
+/* 7 · finishing a session */
+.done.sdone{padding:36px 40px}
+.sdbig{display:flex;align-items:baseline;gap:12px}
+.sdn{font:300 64px/1 var(--ui);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--fg)}
+.sdl{font:500 15px var(--ui);color:var(--fg-2)}
+.sdbar{display:flex;gap:3px;height:6px;width:100%;max-width:440px;margin:24px auto 10px}
+.sdbar i{display:block;height:100%;min-width:6px;border-radius:3px;transform-origin:0 50%;animation:mo-grow .36s cubic-bezier(.2,.8,.2,1) backwards}
+.sdbar i:nth-child(2){animation-delay:.08s}.sdbar i:nth-child(3){animation-delay:.16s}.sdbar i:nth-child(4){animation-delay:.24s}
+@keyframes mo-grow{from{transform:scaleX(0)}to{transform:none}}
+.sdleg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font:500 12px var(--ui);color:var(--fg-3)}
+.sdleg span{display:flex;align-items:center;gap:6px}
+.sdleg span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.sdmeta{margin:18px 0 0;font:400 13px/1.6 var(--ui);color:var(--fg-3);animation:mo-rise .3s .4s cubic-bezier(.2,.8,.2,1) backwards}
+.sdone .ovactions{margin-top:22px !important;animation:mo-rise .3s .48s cubic-bezier(.2,.8,.2,1) backwards}
+/* 8 · phone study: a slim top row, the ratings big and down where your thumb is */
+.mohead{display:none}
+body:not(.desktop) .mohead{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.mohead button{width:36px;height:36px;flex:none;border:0;border-radius:18px;background:var(--surface);color:var(--fg-2);display:grid;place-items:center;padding:0}
+.mohead button svg{width:15px;height:15px}
+.mohead .mop{flex:1;height:3px;border-radius:2px;background:var(--border);overflow:hidden}
+.mohead .mop i{display:block;height:100%;background:var(--accent);transition:width .3s var(--ease)}
+.mohead .moc{font:500 11px var(--ui);color:var(--fg-3);font-variant-numeric:tabular-nums}
+body:not(.desktop) .lhstudy .lhpills > :not(.tpill.on){display:none}
+body:not(.desktop) .lhstudy .lhhead .sbar{display:none}
+body:not(.desktop) #answerbar.mo-thumb{padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body:not(.desktop) #answerbar.mo-thumb .inner{display:block;max-width:640px}
+body:not(.desktop) #answerbar.mo-thumb .lhstat{position:relative;height:0;display:block}
+body:not(.desktop) #answerbar.mo-thumb #lhdock .dock{margin:0}
+body:not(.desktop) #answerbar.mo-thumb .lhrates{gap:6px}
+body:not(.desktop) #answerbar.mo-thumb .lhrate{height:58px;border-radius:12px}
+body:not(.desktop) #answerbar.mo-thumb .lhrate.r3{border-color:color-mix(in srgb, var(--good) 40%, var(--border-2));background:color-mix(in srgb, var(--good) 10%, var(--surface))}
+body:not(.desktop) #answerbar.mo-thumb .lhrate kbd,body:not(.desktop) #answerbar.mo-thumb .dhint,body:not(.desktop) #answerbar.mo-thumb .hintm,body:not(.desktop) #answerbar.mo-thumb .dock kbd{display:none}
+body:not(.desktop) #answerbar.mo-thumb .dock-show{gap:8px;justify-content:stretch}
+body:not(.desktop) #answerbar.mo-thumb .dock-show .btn{height:52px;border-radius:12px}
+body:not(.desktop) #answerbar.mo-thumb .dock-show .btn.primary{flex:1;font-size:15px}
+body:not(.desktop):has(#answerbar.mo-thumb) #root.reviewer{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+/* 9 · phone Today: one big Start, the rest behind "Other ways to study" and a ⋯ */
+.mo-ways,.mo-tmore{display:none}
+body:not(.desktop) .h7home .h7go{gap:10px 16px}
+body:not(.desktop) .h7home .h7go > .btn.primary{flex:1 1 100%;height:52px;border-radius:12px;font-size:15px;justify-content:center}
+body:not(.desktop) .h7home .h7go > .link:not(.mo-ways){display:none}
+body:not(.desktop) .h7home .h7go.open > .link:not(.mo-ways){display:inline-flex}
+body:not(.desktop) .h7home .h7go .mo-ways{display:inline-flex;align-items:center;gap:5px;margin:0 auto}
+body:not(.desktop) .h7home .h7go.open .mo-ways{flex:1 1 100%;justify-content:center;order:9}
+.mo-ways svg{width:10px;height:10px;transition:transform .2s var(--ease)}
+.h7go.open .mo-ways svg{transform:rotate(180deg)}
+body:not(.desktop) .h7home .h7sech{align-items:center}
+body:not(.desktop) .h7home .h7sech > span{display:none}
+body:not(.desktop) .h7home .h7sech .mo-tmore{display:inline-flex;margin-left:auto}
+body:not(.desktop) .h7home .h7foot{display:none}
+body:not(.desktop) .h7home .h7noex span{display:none}
+/* 10 · desktop study toolbar: progress, the two tools you reach for mid-question, the rest in ⋯ */
+.abqprog{width:90px;height:3px;border-radius:2px;background:var(--border-2);overflow:hidden}
+.abqprog i{display:block;height:100%;background:var(--accent);transition:width .3s var(--ease)}
+.abpill{height:28px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--fg-2);font:500 12px var(--ui);font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+.abpill svg{width:14px;height:14px}
+.abpill:hover{color:var(--fg);background:rgba(var(--ovr),.06)}
+.abpill.on{color:var(--fg);border-color:color-mix(in srgb, var(--accent) 45%, var(--border))}
+@media (prefers-reduced-motion:reduce){
+  html.lh .lhrate.pressed::after,html.lh .lhstudy .qa.fadein > *,html.lh .lhstudy .qa.fadein ~ #lhdock,html.lh .qa hr.sweep,html.lh .qa.justrev .answer .sect,html.lh .qa.leaving,html.lh #lhdock.leaving,.mo-sw,.mo-sw svg,.sdbar i,.sdmeta,.sdone .ovactions,.dialog.mo-dg,.rsskel i{animation:none !important}
+  .menu.mo-t{transition:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}
+}
+
 /* iPad / browser tweaks */
 html.hosted body.desktop .toolbar{padding-top:max(22px, var(--sat))}
 html.hosted body.desktop::after{display:none}
@@ -5826,12 +5935,11 @@ function renderAppbar(){
     const c = study.cur ? S.cards[study.cur] : null, ps = c ? pathOf(c.nodeId) : (study.node ? pathOf(study.node) : []);
     title = `<button class="abi abback" data-act="study-exit" title="Back (Esc)" aria-label="Back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` + (study.tag ? `<button class="abcr" data-act="pp-back">${esc(study.tag)}</button><i>›</i>` : '') + (ps.length ? ps.map((n, i) => i < ps.length - 1 ? `<button class="abcr" data-act="open" data-id="${esc(n.id)}">${esc(n.name)}</button><i>›</i>` : `<b>${esc(n.name)}</b>`).join('') : '<b>All cards</b>');
     const q = queueCounts(), total = study.done + q.nw + q.lr + q.rv, pos = Math.min(study.done + 1, total), st = tmrGet();
-    act = `<span id="rflash" aria-live="polite"></span>${c ? `<button class="abi" data-act="back-card" ${study.hist?.length || study.shown ? '' : 'disabled'} title="Back one step (Z)" aria-label="Back one step">${IC.undo}</button><button class="abi" data-act="edit" data-id="${c.id}" title="Edit this card (E)" aria-label="Edit this card">${IC.edit}</button><button class="abi sflag" data-act="study-flag" aria-pressed="${!!c.flag}" title="Flag this card to come back to it (F)" aria-label="Flag this card">${IC.flag}</button><button class="abi" data-act="study-skip" title="${study.practise ? 'Skip this card for now (S)' : 'Not today: skip until tomorrow (S)'}" aria-label="Skip this card">${IC.skip}</button><button class="abi" data-act="study-del" data-id="${c.id}" title="Delete this card (X)" aria-label="Delete this card">${IC.trash}</button><span class="absep"></span>` : ''}
-      <button class="abi abtimer ${st.mode !== 'off' ? 'on' : ''}" data-act="timer-menu" title="Timer (T pauses)" aria-label="Timer settings" aria-haspopup="true">${IC.clock}<span>${st.mode === 'off' ? '' : st.mode === 'watch' ? 'Stopwatch' : c ? fmtSec(limitOf(c, st)) : 'Limit'}</span></button>
-      <button class="abi ${padOpen ? 'on' : ''}" data-act="pad-toggle" title="Scratchpad (P)" aria-label="Scratchpad" aria-pressed="${padOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12.5c1.6-2.6 3-3.6 4-3 1 .6-.4 2.6.6 3s2.4-1.6 3.6-1.4c.8.1.8 1 1.8 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m9.6 2.6 2.3 2.3-4.3 4.3-2.6.4.4-2.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button>
-      ${study.queue.length > 1 ? `<button class="abi" data-act="reshuffle" title="Shuffle the cards left" aria-label="Shuffle the cards left">${IC.shuffle}</button>` : ''}
-      ${c ? `<span class="absep"></span><span class="abcount">${pos} <span>of ${total}</span></span>` : ''}`;
-    prog = `<span class="abprog" style="transform:scaleX(${total ? study.done / total : 1})"></span>`;
+    act = `<span id="rflash" aria-live="polite"></span>${c ? `<span class="abqprog" aria-hidden="true"><i style="width:${total ? study.done / total * 100 : 0}%"></i></span><span class="abcount">${pos} <span>of ${total}</span></span><span class="absep"></span>` : ''}
+      ${c ? `<button class="abpill abtimer ${st.mode !== 'off' ? 'on' : ''}" data-act="timer-menu" title="Timer (T pauses)" aria-haspopup="true">${IC.clock}<span>${st.mode === 'off' ? 'Timer' : st.mode === 'watch' ? 'Stopwatch' : c ? fmtSec(limitOf(c, st)) : 'Limit'}</span></button>
+      <button class="abpill ${padOpen ? 'on' : ''}" data-act="pad-toggle" title="Scratchpad (P)" aria-pressed="${padOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12.5c1.6-2.6 3-3.6 4-3 1 .6-.4 2.6.6 3s2.4-1.6 3.6-1.4c.8.1.8 1 1.8 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m9.6 2.6 2.3 2.3-4.3 4.3-2.6.4.4-2.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Scratchpad</span></button>` : ''}
+      ${c ? `<button class="abi" data-act="mo-more" title="Back, edit, flag, skip, shuffle, delete" aria-label="More: back, edit, flag, skip, shuffle, delete" aria-haspopup="true">${MO_DOTS}</button>` : ''}`;
+    prog = '';
   }
   if (document.documentElement.classList.contains('stripe')){ const ss = kids(null).map(x => ({ c: scol(x.id), d: toStudy(counts(x.id)) })), tot2 = ss.reduce((a, b) => a + b.d, 0); let acc = 0; const parts = ss.filter(x => tot2 ? x.d : 1).map(x => { const w = (tot2 ? x.d / tot2 : 1 / ss.length) * 100, s0 = acc; acc += w; return `${x.c} ${s0.toFixed(2)}% ${acc.toFixed(2)}%`; }); document.documentElement.style.setProperty('--stripe', parts.length ? `linear-gradient(90deg, ${parts.join(', ')})` : 'var(--border)'); const pg = $('.page'); if (pg) document.documentElement.style.setProperty('--pgx', -(parseFloat(getComputedStyle(pg).paddingLeft) || 0) + 'px'); }
   el.dataset.v = view.name;
@@ -6949,7 +7057,7 @@ async function rate(r){
   const flash = [RATES[r]?.[0] || '', fmtIvl(srs.due - Date.now())];
   if (isLH() && !reducedMotion()){
     study.busy = true; $(`.lhrate.r${r}`)?.classList.add('pressed'); $('#qa')?.classList.add('leaving'); $('#lhdock')?.classList.add('leaving');
-    await new Promise(res => setTimeout(res, 130)); study.busy = false;
+    await new Promise(res => setTimeout(res, 150)); study.busy = false;
   }
   nextCard(); renderStudy(); typeset($('#root')); window.scrollTo(0,0); rateFlash(r, flash);
 }
@@ -10995,6 +11103,7 @@ document.addEventListener('click', async e => {
   if (act.startsWith('prs-')) return prsAction(act, a, e);
   if (act.startsWith('mkl-') || act.startsWith('mkx-')) return mklAction(act, a, e);
   if (act.startsWith('rs-')) return rsAction(act, a, e);
+  if (act.startsWith('mo-')) return moAction(act, a, e);
   if (act.startsWith('dn-')) return dnAction(act, a, e);
   if (act.startsWith('gb-')) return gbAction(act, a, e);
   if (act === 'sit-paper') return ppSit(a.dataset.k);
@@ -18920,7 +19029,7 @@ function rsViewer(id){
   if (!rsv) rsv = { id, z: ls.get('md-rs-z', 1), cur: it.pg || 1, draw: false, want: rsWantP || it.pg || 1 };
   else rsv.want = rsWantP || rsv.cur;
   rsWantP = null;
-  $('#root').innerHTML = `<div class="rsv${rsv.draw ? ' draw' : ''}" id="rsv"><div class="rsvbar" id="rsvbar"></div><div class="rsvmain"><div id="rsvfindh"></div><div class="rsvscroll" id="rsvscroll"><div class="rspages" id="rspages" data-id="${esc(id)}" style="--rsz:${rsvZ()}"><p class="rsvmsg">Opening ${esc(it.n)}…</p></div></div></div><aside class="rsvside" id="rsvside"></aside></div>`;
+  $('#root').innerHTML = `<div class="rsv${rsv.draw ? ' draw' : ''}" id="rsv"><div class="rsvbar" id="rsvbar"></div><div class="rsvmain"><div id="rsvfindh"></div><div class="rsvscroll" id="rsvscroll"><div class="rspages" id="rspages" data-id="${esc(id)}" style="--rsz:${rsvZ()}"><div class="rspage rsskel" role="img" aria-label="Opening ${esc(it.n)}"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div><aside class="rsvside" id="rsvside"></aside></div>`;
   rsvBar(); rsvSide();
   if (rsv.doc) return rsvLayout();
   if (rsv.loading) return; rsv.loading = true; const me = rsv;
@@ -18997,7 +19106,7 @@ function rsvActs(phone){
   return `${phone ? '' : zi(-1, 'Zoom out', 'M4 8h8') + `<button class="abi rszf" data-act="rs-zoom" data-v="0" title="Fit the width">${Math.round(rsvZ() * 100)}%</button>` + zi(1, 'Zoom in', 'M4 8h8M8 4v8') + '<span class="absep"></span>'}
     <button class="abi rsfindb" data-act="rs-find" title="Find in this PDF (${navigator.platform.includes('Mac') ? '⌘' : 'Ctrl+'}F)" aria-label="Find in this PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     <button class="btn" data-act="rs-bm" aria-pressed="${!!bmd}" title="Bookmark this page">${bmd ? 'Bookmarked' : 'Bookmark'}</button>
-    <button class="btn" data-act="rs-box" aria-pressed="${!!m?.draw}" title="Drag round a question to make it a card (Esc to stop)">${m?.draw ? 'Done boxing' : 'Box a question'}</button>`;
+    <button class="btn" data-act="rs-box" aria-pressed="${!!m?.draw}" title="Drag round a question to make it a card (B, Esc to stop)">${m?.draw ? 'Done boxing' : 'Box a question'}${document.body.classList.contains('desktop') ? '<kbd>B</kbd>' : ''}</button>`;
 }
 function rsvBar(){
   const m = rsv, it = m && rsAll()[m.id], b = $('#rsvbar'); if (!b || !it) return;
@@ -19114,8 +19223,17 @@ async function rsvBmToggle(){
 document.addEventListener('keydown', e => {
   if (view.name !== 'resources' || !rsv || dialogOpen()) return;
   if (e.key === 'Escape' && (rsv.draw || rsv.pend)){ e.preventDefault(); e.stopImmediatePropagation(); closeMenu(); rsv.pend = null; rsv.draw = false; rsvBoxes(); rsvBar(); }
+  /* B boxes a question, like in Papers (and stops the app-wide B → Cards from firing here) */
+  if ((e.key === 'b' || e.key === 'B') && view.node && !e.metaKey && !e.ctrlKey && !e.altKey && !isTyping(document.activeElement) && !$('#menu')){ e.preventDefault(); e.stopImmediatePropagation(); if (rsv.doc){ const b = document.querySelector('[data-act="rs-box"]'); if (b) rsAction('rs-box', b, e); } }
 }, true);
 
+/* opening from a cover: the cover grows into the first page (View Transitions where the browser has them) */
+function rsOpenVT(a, fn){
+  const im = a.querySelector?.('.rscvi');
+  if (!im || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return fn();
+  im.style.viewTransitionName = 'rsopen';
+  try { document.startViewTransition(() => { im.style.viewTransitionName = ''; fn(); }); } catch { im.style.viewTransitionName = ''; fn(); }
+}
 /* ---- actions ---- */
 async function rsAction(act, a, e){
   const id = a.dataset.id, at = () => { const r = a.getBoundingClientRect(); return { x: r.right - 220, y: r.bottom + 4 }; };
@@ -19125,7 +19243,7 @@ async function rsAction(act, a, e){
     case 'rs-sort': return menuAt(RS_SORTS.map(([k, n]) => `<button data-act="rs-sortset" data-v="${k}">${k === rs.sort ? '✓ ' : ''}${n}</button>`).join(''), at());
     case 'rs-sortset': rs.sort = a.dataset.v; ls.set('md-rs-sort', rs.sort); return rsListPage();
     case 'rs-addgo': return rsAddGo();
-    case 'rs-open': { const it = rsAll()[id]; if (!it) return; if (a.dataset.p && rsv?.id === id && rsv.doc && view.node === id && $('#rspages')) return rsvGo(+a.dataset.p); rsWantP = a.dataset.p ? +a.dataset.p : null; rsWantQ = a.dataset.p && rs.q.trim() ? rs.q.trim() : ''; return go('resources', id); }
+    case 'rs-open': { const it = rsAll()[id]; if (!it) return; if (a.dataset.p && rsv?.id === id && rsv.doc && view.node === id && $('#rspages')) return rsvGo(+a.dataset.p); rsWantP = a.dataset.p ? +a.dataset.p : null; rsWantQ = a.dataset.p && rs.q.trim() ? rs.q.trim() : ''; return rsOpenVT(a, () => go('resources', id)); }
     case 'rs-menu': return rsMenu(id, at());
     case 'rs-edit': return rsEdit(id);
     case 'rs-editgo': return rsEditGo(id);
@@ -19399,6 +19517,133 @@ document.addEventListener('click', e => { if (spPeeking() && e.target.closest?.(
   if (b.classList.contains('desktop') && b.classList.contains('sidebar-hidden') && !ls.get('md-sp-hint', false)){ ls.set('md-sp-hint', true); toast('Sidebar hidden. Touch the left edge of the window to bring it back', 3600); }
   return r;
 }; }
+
+/* ===== motion and layout upgrade (9 Dec 2026): see HANDOVER "Motion and layout" ===== */
+const moRM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const moDesk = () => document.body.classList.contains('desktop');
+let moPt = { x: 0, y: 0, t: 0 };
+document.addEventListener('pointerdown', e => { moPt = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
+document.addEventListener('keydown', e => { if (!e.repeat) moPt.t = 0; }, true);
+const MO_DOTS = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12.5" cy="8" r="1.3" fill="currentColor"/></svg>';
+
+/* 3 · menus grow out of the click (or their own corner when opened by key) and shrink back when closed */
+function moMenuIn(m){
+  if (!m || m.classList.contains('mo-t') || moRM()) return;
+  const r = m.getBoundingClientRect(), fresh = Date.now() - moPt.t < 800;
+  const ox = fresh ? Math.max(0, Math.min(r.width, moPt.x - r.left)) : 0, oy = fresh ? Math.max(0, Math.min(r.height, moPt.y - r.top)) : 0;
+  m.style.transformOrigin = `${Math.round(ox)}px ${Math.round(oy)}px`; m.classList.add('mo-t'); void m.offsetWidth; m.classList.add('on');
+}
+new MutationObserver(ms => { for (const mu of ms) for (const n of mu.addedNodes) if (n.nodeType === 1 && n.id === 'menu') moMenuIn(n); }).observe(document.body, { childList: true });
+const moCloseMenu0 = closeMenu;
+closeMenu = function(){
+  const m = $('#menu');
+  if (m && m.classList.contains('on') && !moRM()){ m.removeAttribute('id'); m.classList.remove('on'); m.classList.add('mo-out'); setTimeout(() => m.remove(), 170); return; }
+  return moCloseMenu0.apply(this, arguments);
+};
+const moOpenDialog0 = openDialog;
+openDialog = function(){
+  const r = moOpenDialog0.apply(this, arguments), d = $('#layer .dialog');
+  if (d && !moRM()){ if (Date.now() - moPt.t < 800){ const b = d.getBoundingClientRect(); d.style.transformOrigin = `${Math.round(moPt.x - b.left)}px ${Math.round(moPt.y - b.top)}px`; } d.classList.add('mo-dg'); }
+  return r;
+};
+
+/* 4 · icon swaps: after a toggle, the button's icon pops in from a blur */
+function moSwap(sel, id){
+  if (moRM()) return;
+  document.querySelectorAll(sel).forEach(x => { if (id && x.dataset.id && x.dataset.id !== id) return; x.classList.remove('mo-sw'); void x.offsetWidth; x.classList.add('mo-sw'); clearTimeout(x._mosw); x._mosw = setTimeout(() => x.classList.remove('mo-sw'), 320); });
+}
+const MO_SW = new Set(['card-flag', 'mkl-flag', 'mkl-dflag', 'mkx-flag', 'mm-flag', 'drl-flag', 'rs-pin', 'rs-bm', 'pp-tm-pause', 'pp-tm-start', 'gr-pause', 'gb-pause', 'fb-pause', 'toggle-sidebar', 'pad-toggle']);
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-act]'); if (!b || !MO_SW.has(b.dataset.act) || b.closest('#menu')) return;
+  const sel = `[data-act="${b.dataset.act}"]`, id = b.dataset.id || '';
+  requestAnimationFrame(() => requestAnimationFrame(() => moSwap(sel, id)));
+  setTimeout(() => moSwap(`${sel}:not(.mo-sw)`, id), 140);
+}, true);
+const moStudyFlag0 = studyFlag;
+studyFlag = async function(){ const r = await moStudyFlag0.apply(this, arguments); moSwap('.sflag'); return r; };
+
+/* the session clock for the finish screen */
+const moStartStudy0 = startStudy;
+startStudy = function(){ const r = moStartStudy0.apply(this, arguments); if (study && !study.tStart) study.tStart = Date.now(); return r; };
+
+/* 7 · finishing a session: the count runs up, a bar shows how it went, then what's next */
+function moFinish(){
+  const box = $('#root .done'); if (!box || !study?.done) return;
+  const acts = box.querySelector('.ovactions')?.outerHTML || '', t = [0, 0, 0, 0, 0], t0 = study.tStart || 0;
+  [...new Set((study.hist || []).map(h => h.id))].forEach(id => (S.cards[id]?.revs || []).forEach(v => { if (t0 && v.t >= t0 && v.r >= 1 && v.r <= 4) t[v.r]++; }));
+  const K = ['', 'again', 'hard', 'good', 'easy'], on = [1, 2, 3, 4].filter(i => t[i]), n = study.done;
+  const mins = t0 ? Math.max(1, Math.round((Date.now() - t0) / 60000)) : 0;
+  let nextN = 0; try { const a = today0() + DAY; nextN = cardsIn(study.node).filter(c => c.srs?.due >= a && c.srs.due < a + DAY).length; } catch {}
+  box.className = 'narrow done sdone';
+  box.innerHTML = `<div class="sdbig"><span class="sdn" id="sdn">${n}</span><span class="sdl">card${n === 1 ? '' : 's'} reviewed</span></div>
+    ${on.length ? `<div class="sdbar" aria-hidden="true">${on.map(i => `<i style="flex:${t[i]} 1 0;background:var(--${K[i]})"></i>`).join('')}</div><div class="sdleg">${on.map(i => `<span style="--c:var(--${K[i]})">${t[i]} ${K[i]}</span>`).join('')}</div>` : ''}
+    <p class="sdmeta">${[mins ? `${mins} min` : '', nextN ? `Next: ${h7Plural(nextN, 'card')} tomorrow` : 'Nothing due tomorrow'].filter(Boolean).join(' · ')}</p>
+    ${acts}`;
+  if (moRM()) return;
+  const el = $('#sdn'), s0 = performance.now(), dur = 650; el.textContent = '0';
+  const step = now => { if (!el.isConnected) return; const p = Math.min(1, (now - s0) / dur); el.textContent = String(Math.round(n * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* 8 · phone study: slim top row (leave · progress · count · ⋯), the dock moves into the bottom bar */
+function moHead(){
+  const st = $('.lhstudy'); if (!st || st.querySelector('.mohead')) return;
+  const q = queueCounts(), total = study.done + q.nw + q.lr + q.rv, pos = Math.min(study.done + 1, total);
+  st.insertAdjacentHTML('afterbegin', `<div class="mohead"><button type="button" data-act="study-exit" aria-label="Leave this session"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><span class="mop" aria-hidden="true"><i style="width:${total ? study.done / total * 100 : 0}%"></i></span><span class="moc">${pos}/${total}</span><button type="button" data-act="mo-smore" aria-label="More: back, edit, flag, skip, scratchpad, delete" aria-haspopup="true">${MO_DOTS}</button></div>`);
+}
+const moBar0 = bar;
+bar = function(c){
+  const d0 = $('#answerbar #lhdock'); if (d0) d0.remove();
+  const r = moBar0.apply(this, arguments);
+  try {
+    const el = $('#answerbar'), phone = !moDesk() && isLH() && !$('#padwrap');
+    if (el) el.classList.toggle('mo-thumb', phone);
+    const dock = $('#lhdock') || d0;
+    if (!phone){ if (dock && !dock.isConnected) $('.lhstudy')?.appendChild(dock); return r; }
+    if (el && dock){ el.innerHTML = '<div class="inner"><div class="mid lhstat"><span id="rflash" aria-live="polite"></span></div></div>'; el.querySelector('.inner').appendChild(dock); }
+    moHead();
+  } catch (e){ console.error(e); }
+  return r;
+};
+const moRenderStudy0 = renderStudy;
+renderStudy = function(){
+  const r = moRenderStudy0.apply(this, arguments);
+  try { if (study && !(study.cur && S.cards[study.cur])) moFinish(); } catch (e){ console.error(e); }
+  return r;
+};
+function moStudyMenu(at, keys){
+  const c = S.cards[study?.cur]; if (!c) return;
+  const k = x => keys ? `<kbd>${x}</kbd>` : '';
+  menuAt(`${study.hist?.length || study.shown ? `<button data-act="back-card">Go back a card${k('Z')}</button>` : ''}<button data-act="edit" data-id="${esc(c.id)}">Edit card${k('E')}</button><button data-act="study-flag">${c.flag ? 'Remove flag' : 'Flag'}${k('F')}</button><button data-act="study-skip">${study.practise ? 'Skip for now' : 'Skip until tomorrow'}${k('S')}</button>${keys ? '' : '<button data-act="pad-toggle">Scratchpad</button>'}${study.queue.length > 1 ? '<button data-act="reshuffle">Shuffle the rest</button>' : ''}${c.kind !== 'learn' ? `<button data-act="mkl-from-card">Log as a mistake${k('M')}</button>` : ''}<hr><button class="danger" data-act="study-del" data-id="${esc(c.id)}">Delete card${k('X')}</button>`, at);
+}
+
+/* 9 · phone Today: "Other ways to study" and a ⋯ for the topic, subject and setup links */
+const moRenderDecks0 = renderDecks;
+renderDecks = function(){
+  const r = moRenderDecks0.apply(this, arguments);
+  try {
+    const go = $('.h7home .h7due .h7go');
+    if (go && go.querySelector('.link') && !go.querySelector('.mo-ways')) go.insertAdjacentHTML('beforeend', '<button type="button" class="link mo-ways" data-act="mo-ways" aria-expanded="false">Other ways to study<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>');
+    const sh = $('.h7home .h7sech');
+    if (sh && !sh.querySelector('.mo-tmore')) sh.insertAdjacentHTML('beforeend', `<button type="button" class="abi mo-tmore" data-act="mo-tmore" aria-label="Topic, subject and setup options" aria-haspopup="true">${MO_DOTS}</button>`);
+  } catch (e){ console.error(e); }
+  return r;
+};
+
+function moAction(act, a, e){
+  const r = a.getBoundingClientRect(), below = { x: r.right - 230, y: r.bottom + 6 };
+  switch (act){
+    case 'mo-more': return moStudyMenu(below, true);
+    case 'mo-smore': return moStudyMenu(below, false);
+    case 'mo-ways': { const g = a.closest('.h7go'); if (!g) return; const on = g.classList.toggle('open'); a.setAttribute('aria-expanded', String(on)); return; }
+    case 'mo-tmore': {
+      const seen = new Set(), top = [...document.querySelectorAll('.h7home .h7sech > span > button')], foot = [...document.querySelectorAll('.h7home .h7foot > button:not(.hfkeys)')];
+      const item = b => { const k = b.dataset.act + '|' + (b.dataset.id || ''); if (seen.has(k)) return ''; seen.add(k); return `<button data-act="${esc(b.dataset.act)}"${b.dataset.id ? ` data-id="${esc(b.dataset.id)}"` : ''}>${esc(b.textContent.trim())}</button>`; };
+      const h1 = top.map(item).join(''), h2 = foot.map(item).join('');
+      return menuAt(h1 + (h1 && h2 ? '<hr>' : '') + h2, below);
+    }
+  }
+}
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
 render();
