@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261213195223";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261215141916";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -5028,7 +5028,12 @@ body.desktop .rsaddm{display:none}
 .rsv{display:flex;align-items:flex-start;gap:28px;max-width:1360px;margin:0 auto;padding:16px 24px 80px;box-sizing:border-box}
 .rsvbar{display:none}
 .rsvmain{flex:1 1 auto;min-width:0}
-.rsvscroll{overflow-x:auto;overflow-y:visible}
+.rsvscroll{overflow-x:auto;overflow-y:visible;touch-action:pan-x pan-y}
+/* zoom slider (15 Dec 2026): opens from the % button */
+.menu .rszpop{display:flex;flex-direction:column;gap:4px;width:260px;padding:6px 4px 2px;box-sizing:border-box}
+.rszrow{display:flex;align-items:center;gap:12px;padding:4px 8px}
+.rszrow input[type=range]{flex:1;min-width:0;margin:0;accent-color:var(--accent-btn)}
+.rszrow span{flex:none;width:44px;text-align:right;font-size:13px;color:var(--fg-2);font-variant-numeric:tabular-nums}
 .rspages{display:flex;flex-direction:column;gap:16px;width:calc(100% * var(--rsz,1));max-width:calc(880px * var(--rsz,1));margin:0 auto}
 .rspage{position:relative;width:100%;flex:none;background:#fff;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.18)}
 .rspage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:2px}
@@ -19567,10 +19572,12 @@ function rsvLayout(){
   const want = m.want; m.want = null;
   if (want > 1) requestAnimationFrame(() => rsvGo(want, true)); else window.scrollTo(0, 0);
 }
-function rsvWantSc(el, pg){ const sc = (el.clientWidth || 760) * (window.devicePixelRatio || 1) / pg.w; return Math.max(.5, Math.min(sc, 4, Math.sqrt(9e6 / (pg.w * pg.h)))); }
+/* bigger canvases on the Mac/PC so 300–400% stays sharp; phones and iPads keep the smaller cap (memory) */
+function rsvWantSc(el, pg){ const big = !matchMedia('(pointer:coarse)').matches, sc = (el.clientWidth || 760) * (window.devicePixelRatio || 1) / pg.w; return Math.max(.5, Math.min(sc, big ? 7 : 4, Math.sqrt((big ? 2.4e7 : 9e6) / (pg.w * pg.h)))); }
 async function rsvDraw(n, el){
   const m = rsv, pg = m?.pages?.[n - 1]; if (!pg || !el) return;
-  const want = rsvWantSc(el, pg); if (el._sc && Math.abs(el._sc - want) / want < .15) return;
+  if (m.zooming) return;   // drawn once the zooming stops (rsvZoomBusy)
+  const want = rsvWantSc(el, pg); if (el._sc && Math.abs(el._sc - want) / want < .08) return;
   if (el._busy){ el._again = true; return; } el._busy = true;
   try {
     const vp = pg.pg.getViewport({ scale: want }), cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
@@ -19600,19 +19607,111 @@ addEventListener('scroll', () => {
   if (view.name !== 'resources' || !rsv?.doc) return; const c = rsvCurPage(); if (c === rsv.cur) return;
   rsv.cur = c; document.querySelectorAll('.rspgn').forEach(el => el.textContent = `Page ${c} of ${rsv.pages.length}`); rsvSide(true); rsvSavePage();
 }, { passive: true });
-function rsvZoom(v){
-  const m = rsv; if (!m) return; const cur = rsvCurPage(), el = document.querySelector(`.rspage[data-p="${cur}"]`), off = el ? (innerHeight * .35 - el.getBoundingClientRect().top) / el.getBoundingClientRect().height : 0;
-  m.z = v === 0 ? 1 : Math.max(.6, Math.min(3, +(m.z * (v > 0 ? 1.25 : .8)).toFixed(3))); ls.set('md-rs-z', m.z);
-  $('#rspages')?.style.setProperty('--rsz', m.z);
-  if (el){ const r = el.getBoundingClientRect(); window.scrollTo(0, scrollY + r.top + off * r.height - innerHeight * .35); }
-  clearTimeout(m.zt); m.zt = setTimeout(() => document.querySelectorAll('.rspage').forEach(p => { if (p._near) rsvDraw(+p.dataset.p, p); }), 200);
-  rsvBar();
+/* ---- smooth zoom (15 Dec 2026): any level, not steps. A trackpad pinch (ctrl + wheel in Chrome/Electron, gesture events in Safari),
+   two fingers on a touch screen, ⌘/Ctrl + scroll, the slider and the buttons all end in rsvSetZ: at most one layout change per frame,
+   and the point under the pointer (or between the fingers) stays where it is. Pages aren't re-rendered while zooming (pdf.js drawing
+   mid-gesture is what made it jump); they're redrawn sharp 160 ms after it stops, stretched until then. ---- */
+const RSV_ZMIN = .5, RSV_ZMAX = 4;
+const rsvClampZ = z => Math.max(RSV_ZMIN, Math.min(RSV_ZMAX, z));
+/* the page under (ax, ay) and where on it that point is, as fractions; x/y = where that point should stay on screen */
+function rsvAnchor(ax, ay){
+  const host = $('#rspages'); if (!host) return null;
+  if (ax == null || !isFinite(ax)){ const s = $('#rsvscroll')?.getBoundingClientRect(); ax = s ? s.left + s.width / 2 : innerWidth / 2; ay = innerHeight * .45; }
+  let el = null, best = Infinity;
+  for (const p of host.querySelectorAll(':scope > .rspage')){
+    const r = p.getBoundingClientRect(), d = ay < r.top ? r.top - ay : ay > r.bottom ? ay - r.bottom : 0;
+    if (d < best){ best = d; el = p; } if (!d || r.top > ay) break;
+  }
+  if (!el) return null; const r = el.getBoundingClientRect();
+  return { el, fx: (ax - r.left) / r.width, fy: (ay - r.top) / r.height, x: ax, y: ay };
 }
-document.addEventListener('wheel', e => { if (!e.ctrlKey || view.name !== 'resources' || !rsv?.doc || !e.target.closest?.('#rspages')) return; e.preventDefault(); if (Math.abs(e.deltaY) < 2) return; rsvZoom(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+function rsvSetZ(z, a){
+  const m = rsv, host = $('#rspages'); if (!m || !host) return;
+  z = rsvClampZ(z); m.z = z; host.style.setProperty('--rsz', z);
+  if (a?.el?.isConnected){
+    const r = a.el.getBoundingClientRect(), dx = r.left + a.fx * r.width - a.x, dy = r.top + a.fy * r.height - a.y, sc = $('#rsvscroll');
+    if (sc && Math.abs(dx) > .25) sc.scrollLeft += dx;
+    if (Math.abs(dy) > .25) window.scrollTo({ top: scrollY + dy, behavior: 'instant' });
+  }
+  rsvZoomLabel(); rsvZoomBusy();
+}
+function rsvZoomLabel(){
+  const m = rsv; if (!m) return; const pct = Math.round(m.z * 100) + '%';
+  document.querySelectorAll('.rszf').forEach(b => { b.textContent = pct; });
+  const v = $('#rszv'); if (v) v.textContent = pct;
+  const sl = $('#rszsl'); if (sl && !sl.matches(':active') && document.activeElement !== sl) sl.value = rsvZPos(m.z);
+  document.querySelectorAll('[data-act="rs-zoom"][data-v="-1"]').forEach(b => { b.disabled = m.z <= RSV_ZMIN + .001; });
+  document.querySelectorAll('[data-act="rs-zoom"][data-v="1"]').forEach(b => { b.disabled = m.z >= RSV_ZMAX - .001; });
+}
+function rsvZoomBusy(){
+  const m = rsv; if (!m) return; m.zooming = true; clearTimeout(m.zt);
+  m.zt = setTimeout(() => { if (rsv !== m) return; m.zooming = false; ls.set('md-rs-z', +m.z.toFixed(3)); document.querySelectorAll('.rspage').forEach(p => { if (p._near) rsvDraw(+p.dataset.p, p); }); }, 160);
+}
+/* gestures: the newest value wins, applied on the next frame */
+let rsvZQ = null;
+function rsvZoomQ(z, a){
+  const m = rsv; if (!m) return; if (m.zraf){ cancelAnimationFrame(m.zraf); m.zraf = 0; m.zanim = null; }
+  const first = !rsvZQ; rsvZQ = { z: rsvClampZ(z), a };
+  if (first) requestAnimationFrame(() => { const q = rsvZQ; rsvZQ = null; if (q && rsv === m) rsvSetZ(q.z, q.a); });
+}
+/* buttons, a mouse wheel's clicks, Fit width: glide there (180 ms) */
+function rsvZoomAnim(z, ax, ay, ms = 180){
+  const m = rsv; if (!m) return; z = rsvClampZ(z); rsvZQ = null;
+  const a = rsvAnchor(ax, ay);
+  if (reducedMotion()) return rsvSetZ(z, a);
+  if (m.zraf) cancelAnimationFrame(m.zraf);
+  const from = m.z, t0 = performance.now(); m.zanim = z;
+  const step = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); rsvSetZ(from * Math.pow(z / from, e), a); if (k < 1 && rsv === m) m.zraf = requestAnimationFrame(step); else { m.zraf = 0; m.zanim = null; } };
+  m.zraf = requestAnimationFrame(step);
+}
+function rsvZoom(v){
+  const m = rsv; if (!m) return;
+  if (!v) return rsvZoomAnim(1);
+  rsvZoomAnim((m.zanim || m.z) * (v > 0 ? 1.25 : .8));
+}
+/* the slider: log scale, so 50–100% gets as much room as 200–400% */
+const rsvZPos = z => Math.round(Math.log(z / RSV_ZMIN) / Math.log(RSV_ZMAX / RSV_ZMIN) * 1000);
+const rsvZOfPos = p => RSV_ZMIN * Math.pow(RSV_ZMAX / RSV_ZMIN, p / 1000);
+function rsvZPop(btn){
+  const m = rsv; if (!m) return; if ($('#menu .rszpop')) return closeMenu();
+  const r = btn.getBoundingClientRect();
+  menuAt(`<div class="rszpop"><div class="rszrow"><input type="range" id="rszsl" min="0" max="1000" step="1" value="${rsvZPos(m.z)}" aria-label="Zoom"><span id="rszv">${Math.round(m.z * 100)}%</span></div><button data-act="rs-zoom" data-v="0">Fit the width</button></div>`, { x: r.left + r.width / 2 - 130, y: r.bottom + 6 });
+  m.sa = rsvAnchor(); $('#rszsl')?.focus({ preventScroll: true });
+}
+document.addEventListener('pointerdown', e => { if (e.target.id === 'rszsl' && rsv) rsv.sa = rsvAnchor(); }, true);
+document.addEventListener('input', e => { if (e.target.id !== 'rszsl' || !rsv) return; const a = rsv.sa?.el?.isConnected ? rsv.sa : (rsv.sa = rsvAnchor()); rsvZoomQ(rsvZOfPos(+e.target.value), a); const v = $('#rszv'); if (v) v.textContent = Math.round(rsvClampZ(rsvZOfPos(+e.target.value)) * 100) + '%'; });
+const rsvInView = e => view.name === 'resources' && rsv?.doc && e.target.closest?.('#rsvscroll') && !dialogOpen();
+/* ⌘/Ctrl + scroll and the Mac trackpad pinch (which Chrome and Electron send as ctrl + wheel). A mouse wheel's clicks
+   (big deltas) glide 20% at a time; a pinch follows the fingers exactly (Chrome's pinch delta is −100·ln(scale)). */
+document.addEventListener('wheel', e => {
+  if (!(e.ctrlKey || e.metaKey) || !rsvInView(e)) return;
+  e.preventDefault(); const m = rsv;
+  const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1); if (!d) return;
+  if (Math.abs(d) >= 50) return rsvZoomAnim((m.zanim || m.z) * (d < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY);
+  const now = performance.now(), w = m.wa;
+  const a = w && w.a.el.isConnected && now - w.t < 250 && Math.abs(w.a.x - e.clientX) < 3 && Math.abs(w.a.y - e.clientY) < 3 ? w.a : rsvAnchor(e.clientX, e.clientY);
+  m.wa = { a, t: now };
+  rsvZoomQ((rsvZQ ? rsvZQ.z : m.zanim || m.z) * Math.exp(-Math.max(-50, Math.min(50, d)) * .01), a);
+}, { passive: false });
+/* two fingers on a touch screen: zoom and move together, the point you started between stays under your fingers */
+let rsvPinch = null, rsvGest = null;
+const rsvMid = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1 });
+document.addEventListener('touchstart', e => {
+  if (e.touches.length !== 2 || !rsvInView(e)) return;
+  e.preventDefault(); if (rsvDrag){ rsvDrag = null; rsv.box = null; rsvBoxes(); }
+  const t = rsvMid(e.touches); rsvPinch = { z0: rsv.z, d0: t.d, a: rsvAnchor(t.x, t.y) };
+}, { passive: false });
+document.addEventListener('touchmove', e => { if (!rsvPinch || e.touches.length !== 2) return; e.preventDefault(); const t = rsvMid(e.touches); if (rsvPinch.a) rsvZoomQ(rsvPinch.z0 * t.d / rsvPinch.d0, { ...rsvPinch.a, x: t.x, y: t.y }); }, { passive: false });
+document.addEventListener('touchend', e => { if (rsvPinch && e.touches.length < 2) rsvPinch = null; });
+document.addEventListener('touchcancel', () => { rsvPinch = null; });
+/* Safari's own pinch events (Mac trackpad in Safari; on iPad the touch handler above wins) */
+document.addEventListener('gesturestart', e => { if (!rsvInView(e)) return; e.preventDefault(); rsvGest = rsvPinch ? null : { z0: rsv.z, a: rsvAnchor(e.clientX, e.clientY) }; }, { passive: false });
+document.addEventListener('gesturechange', e => { if (view.name !== 'resources' || !(rsvGest || rsvPinch)) return; e.preventDefault(); if (rsvGest?.a) rsvZoomQ(rsvGest.z0 * e.scale, { ...rsvGest.a, x: isFinite(e.clientX) ? e.clientX : rsvGest.a.x, y: isFinite(e.clientY) ? e.clientY : rsvGest.a.y }); }, { passive: false });
+document.addEventListener('gestureend', () => { rsvGest = null; });
 function rsvActs(phone){
   const m = rsv, it = m && rsAll()[m.id], bmd = it && (it.bm || []).some(b => b.p === m.cur);
   const zi = (v, lab, d) => `<button class="abi" data-act="rs-zoom" data-v="${v}" title="${lab}" aria-label="${lab}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
-  return `${phone ? '' : zi(-1, 'Zoom out', 'M4 8h8') + `<button class="abi rszf" data-act="rs-zoom" data-v="0" title="Fit the width">${Math.round(rsvZ() * 100)}%</button>` + zi(1, 'Zoom in', 'M4 8h8M8 4v8') + '<span class="absep"></span>'}
+  return `${phone ? '' : zi(-1, 'Zoom out', 'M4 8h8') + `<button class="abi rszf" data-act="rs-zpop" title="Zoom" aria-haspopup="true">${Math.round(rsvZ() * 100)}%</button>` + zi(1, 'Zoom in', 'M4 8h8M8 4v8') + '<span class="absep"></span>'}
     <button class="abi rsfindb" data-act="rs-find" title="Find in this PDF (${navigator.platform.includes('Mac') ? '⌘' : 'Ctrl+'}F)" aria-label="Find in this PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     <button class="btn" data-act="rs-bm" aria-pressed="${!!bmd}" title="Bookmark this page">${bmd ? 'Bookmarked' : 'Bookmark'}</button>
     <button class="btn" data-act="rs-box" aria-pressed="${!!m?.draw}" title="Drag round a question to make it a card (B, Esc to stop)">${m?.draw ? 'Done boxing' : 'Box a question'}${document.body.classList.contains('desktop') ? '<kbd>B</kbd>' : ''}</button>`;
@@ -19769,6 +19868,7 @@ async function rsAction(act, a, e){
     case 'rs-fdel': return rsFolderSet(a.dataset.v, '');
     case 'rs-back': rsvClose(); return go('resources');
     case 'rs-zoom': return rsvZoom(+a.dataset.v);
+    case 'rs-zpop': e.stopPropagation(); return rsvZPop(a);
     case 'rs-box': if (!rsv?.doc) return; rsv.draw = !rsv.draw; rsv.pend = null; closeMenu(); rsvBoxes(); rsvBar(); if (rsv.draw) toast(`Drag round a question on the page. ${document.body.classList.contains('desktop') ? 'Esc' : 'Tap Done boxing'} when you’re done`, 3200); return;
     case 'rs-mkcard': return rsvMakeCard();
     case 'rs-mkans': return rsvMakeAns();

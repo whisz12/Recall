@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 12 December 2026 · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 15 December 2026 · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -784,3 +784,13 @@ Jeremy picked design A from the drafts canvas (claude.ai artifact "Recall Mistak
 - **Under 760 px** (`mkaNarrow`, `.mka.one`): one column. Tabs become chips; tapping a row opens it full screen with a back button (`mkl-aback`); a resize across 760 px redraws.
 - The select-words toolbar now also works on the open mistake's title (`.mkad[data-id]`).
 - Tests: `mkx_t.js` rewritten for A (32 checks wide, 30 phone: tabs, exam strip → checklist, pick, flag on the page, quick line ! # −, new one picked, ↓, group by subject from ⋯, delete + ⌘Z, Flagged list and unflag + ⌘Z, rules, subject tab, dialog flag, Today card). `mi3_t.js` selects words in `.mkad .mkadt`. `sweepwin.js` opens a menu group before clicking (as `sweep.js` already did).
+
+## Smooth zoom in the Resources viewer (15 Dec 2026)
+
+Jeremy found the PDF zoom in Resources choppy: ⌘/Ctrl + scroll and the trackpad pinch jumped 25% per wheel event (a pinch sends dozens), the zoom centred on a point 35% down the screen instead of the pointer, and pdf.js redrew pages in the middle of the gesture. He wanted it like Google Drive: any level (a slider, not steps), zooming where the mouse is.
+- **One path:** everything ends in `rsvSetZ(z, anchor)`, which sets `--rsz` and scrolls (`#rsvscroll` sideways, the window up/down) so the anchored point stays put. `rsvAnchor(x, y)` = the page under the point and the fractions across/down it. Range `RSV_ZMIN` .5 to `RSV_ZMAX` 4 (was .6 to 3).
+- **Gestures** go through `rsvZoomQ` (newest value applied once per animation frame): the trackpad pinch (ctrl + wheel, `z·e^(−0.01·deltaY)`, which follows the fingers exactly in Chrome/Electron; the anchor is reused while the pointer doesn't move so rounding doesn't drift), two fingers on a touch screen (`rsvPinch`: zoom and pan together, the point you started between stays under your fingers; cancels a half-drawn box), Safari's gesture events (`rsvGest`, Mac Safari; on iPad the touch handler wins). `.rsvscroll` has `touch-action:pan-x pan-y` so the page itself never zooms. ⌘ + scroll works as well as Ctrl.
+- **Glides** (`rsvZoomAnim`, 180 ms, ease-out, off with Reduce Motion): the − / + buttons (×0.8 / ×1.25), a mouse wheel's clicks with Ctrl (|delta| ≥ 50, ×1.2 per click), Fit the width.
+- **Slider:** the % button now opens a small menu (`rsvZPop`, `.rszpop`): a log-scale range (`rsvZPos` / `rsvZOfPos`, 0–1000) with the live %, and Fit the width. (Before, the % button reset to fit.)
+- **Drawing:** `rsvDraw` does nothing while `rsv.zooming`; `rsvZoomBusy` redraws the near pages 160 ms after the last change and saves `md-rs-z` then. Canvases are stretched meanwhile. Redraw threshold 8% (was 15%). Mac/PC canvases may be bigger (up to 24 MP, scale 7) so 300–400% stays sharp; touch devices keep 9 MP / 4.
+- Test: `tools/tests/rsz_t.js W H tag [touch]` (makes `/tmp/rt/big.pdf` with reportlab first; `rs_t.js` / `rsf_t.js` need `/tmp/rt/formula.pdf` and `guide.pdf`). Checks: pinch has many levels and keeps the point under the cursor within 1 px, no redraw mid-pinch then sharp, 50% floor, wheel-click glide, buttons, slider, Fit the width, zoom remembered; touch: fingers followed, pan with two fingers, page not zoomed.
