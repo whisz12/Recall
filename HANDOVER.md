@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 15 December 2026 · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 17 December 2026 · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -794,3 +794,13 @@ Jeremy found the PDF zoom in Resources choppy: ⌘/Ctrl + scroll and the trackpa
 - **Slider:** the % button now opens a small menu (`rsvZPop`, `.rszpop`): a log-scale range (`rsvZPos` / `rsvZOfPos`, 0–1000) with the live %, and Fit the width. (Before, the % button reset to fit.)
 - **Drawing:** `rsvDraw` does nothing while `rsv.zooming`; `rsvZoomBusy` redraws the near pages 160 ms after the last change and saves `md-rs-z` then. Canvases are stretched meanwhile. Redraw threshold 8% (was 15%). Mac/PC canvases may be bigger (up to 24 MP, scale 7) so 300–400% stays sharp; touch devices keep 9 MP / 4.
 - Test: `tools/tests/rsz_t.js W H tag [touch]` (makes `/tmp/rt/big.pdf` with reportlab first; `rs_t.js` / `rsf_t.js` need `/tmp/rt/formula.pdf` and `guide.pdf`). Checks: pinch has many levels and keeps the point under the cursor within 1 px, no redraw mid-pinch then sharp, 50% floor, wheel-click glide, buttons, slider, Fit the width, zoom remembered; touch: fingers followed, pan with two fingers, page not zoomed.
+
+## Subject icons in the sidebar (17 Dec 2026)
+
+- The coloured dot before each subject in the sidebar is now a line icon in the nav-icon style (20×20 viewBox, 1.6 stroke, round caps), from a screenshot he sent (maths `+ − × =`, physics atom, English closed book).
+- **Users can pick the icon.** `SUBJ_ICON_GROUPS` holds 44 icons in four groups (Maths and science, English and humanities, Creative and practical, General). The pick is stored on the subject as `node.icon` (a key), so it syncs with the node. **Never rename a key.**
+- With no pick, `subjAutoIcon(name)` guesses from the name (English first so "English Extension" gets the book, then maths, physics, economics, business, legal, chemistry, biology, geography, history, computing, music, art, PDHPE, languages…), falling back to `stack`.
+- Where to pick: right-click a subject → Edit → **Change icon…** (or Rename or customise…), and the **New subject** form (an Icon button that opens the grid; hidden for topics). In Customise, subjects get the icon grid in place of the old emoji row; topics and main decks keep the emoji row, since emoji still show on topic rows.
+- `subjIconGrid()` / `subjIconGridSync()` draw the picker; "Auto" shows what the name would give. Selection is a neutral fill, not the attention colour. 44px targets on touch.
+- `.recall` share/export and import carry `icon` for subjects.
+- Sidebar colours: icons `--fg-3`, `--fg-2` on hover, the current subject's icon in its subject colour (`--sc`). CSS sits right after the old `.sidesub::before` dot rule, which is hidden with `:has(.sic)`.

@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261215141916";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261217102848";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -4032,6 +4032,29 @@ html.lh body.desktop .toolbar .sidesub{display:flex;align-items:center;padding:0
 html.lh body.desktop .toolbar .sidesub .sbarw,html.lh body.desktop .toolbar .sidesub .sring{display:none}
 html.lh body.desktop .toolbar .sidesub .nm{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.lh body.desktop .toolbar .sidesub::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sc);flex:0 0 7px;margin:0 8px 0 2px}
+/* subject icons replace the dots (17 Dec 2026): same line style as the nav icons; the current subject's icon takes its subject colour */
+html.lh body.desktop .toolbar .sidesub:has(.sic)::before{display:none}
+html.lh body.desktop .toolbar .sidesub:has(.sic){gap:12px}
+.sic{display:none}
+html.lh body.desktop .toolbar .sidesub .sic{display:block;width:16px;height:16px;flex:0 0 16px;color:var(--fg-3);transition:color .12s}
+html.lh body.desktop .toolbar .sidesub:hover .sic{color:var(--fg-2)}
+html.lh body.desktop .toolbar .sidesub[aria-current="true"] .sic{color:var(--sc)}
+/* icon picker (Customise and New subject); selection is a neutral fill, never the attention colour */
+.sicgrid{display:flex;flex-direction:column;gap:4px}
+.sicgh{font-size:12px;color:var(--fg-3);margin-top:8px}
+.sicrow{display:flex;flex-wrap:wrap;gap:4px}
+.sicopt{width:36px;height:36px;border-radius:6px;border:1px solid transparent;background:none;color:var(--fg-2);display:grid;place-items:center;padding:0;cursor:pointer;transition:background .12s,color .12s}
+.sicopt .sic{display:block;width:18px;height:18px}
+.sicopt:hover{background:rgba(var(--ovr),.06);color:var(--fg)}
+.sicopt[aria-checked="true"]{background:rgba(var(--ovr),.1);border-color:var(--border-2);color:var(--fg)}
+.sicopt:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sicopt.auto{width:auto;display:inline-flex;align-items:center;gap:8px;padding:0 12px 0 10px;font-size:13px}
+.cprev .cg .sic{display:block;width:22px;height:22px}
+.tdicbtn{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 10px;border:1px solid var(--border-2);border-radius:6px;background:none;color:var(--fg-2);font-size:13px;cursor:pointer;align-self:flex-start}
+.tdicbtn .sic{display:block;width:16px;height:16px;color:var(--fg)}
+.tdicbtn:hover{background:rgba(var(--ovr),.06);color:var(--fg)}
+#tdicgrid{margin-top:8px}
+@media (pointer:coarse){.sicopt{width:44px;height:44px}}
 #gbar{display:none}
 html.lh body.desktop #gbar{order:30;margin-top:auto;display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:8px 12px;box-sizing:border-box;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--fg-2);font:400 13px var(--ui);text-align:left;cursor:pointer;-webkit-app-region:no-drag}
 html.lh body.desktop #gbar:hover,html.lh body.desktop #gbar[aria-expanded="true"]{background:var(--surface-2);border-color:var(--border-2)}
@@ -5959,12 +5982,110 @@ function go(name, node){
 }
 const relTime = t => { const d = Date.now() - t; return d < 60e3 ? 'just now' : d < HOUR ? Math.round(d / 60e3) + 'm ago' : d < DAY ? Math.round(d / HOUR) + 'h ago' : Math.round(d / DAY) + 'd ago'; };
 function noteRecent(id){ if (!id || !nodeOf(id)) return; const r = ls.get('md-recent', []).filter(x => x.id !== id); r.unshift({ id, t: Date.now() }); ls.set('md-recent', r.slice(0, 12)); }
+/* subject icons (17 Dec 2026): a library of line icons in the nav-icon style (20×20, 1.6 stroke). A subject keeps the one picked in
+   Customise or New subject (node.icon); with none picked, subjAutoIcon() guesses from its name. Keys are stored, so never rename one. */
+const SUBJ_ICON_GROUPS = [
+  ['Maths and science', [
+    ['maths', 'Maths', '<path d="M5.5 3.2v4.6M3.2 5.5h4.6M12.2 5.5h4.6M3.9 12.9l3.2 3.2M7.1 12.9l-3.2 3.2M12.2 13h4.6M12.2 16h4.6"/>'],
+    ['sigma', 'Sum', '<path d="M14.5 4h-9l5 6-5 6h9"/>'],
+    ['integral', 'Calculus', '<path d="M13 4.6c0-1-.6-1.6-1.6-1.6-1.3 0-1.8 1-2 2.5l-1 9c-.2 1.5-.7 2.5-2 2.5-1 0-1.6-.6-1.6-1.6"/>'],
+    ['geometry', 'Geometry', '<path d="M4 16.5h12L4 4.5zM4 12.5h4v4"/>'],
+    ['graph', 'Graph', '<path d="M3.5 3v13.5H17"/><path d="M5.5 14c3 0 4-8 6.5-8s2.5 4 4.5 4"/>'],
+    ['atom', 'Physics', '<ellipse cx="10" cy="10" rx="8" ry="3.1"/><ellipse cx="10" cy="10" rx="8" ry="3.1" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="8" ry="3.1" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="1.1" fill="currentColor" stroke="none"/>'],
+    ['magnet', 'Magnet', '<path d="M5 3.5V10a5 5 0 0 0 10 0V3.5h-3.5V10a1.5 1.5 0 0 1-3 0V3.5zM5 7h3.5M11.5 7H15"/>'],
+    ['bolt', 'Electricity', '<path d="M11 2.5 4.5 11.5H10l-1 6 6.5-9H10z"/>'],
+    ['planet', 'Space', '<circle cx="10" cy="10" r="4.5"/><ellipse cx="10" cy="10" rx="8.2" ry="2.6" transform="rotate(-20 10 10)"/>'],
+    ['flask', 'Chemistry', '<path d="M7.5 3h5M8.5 3v5l-4.1 7.4A1.1 1.1 0 0 0 5.4 17h9.2a1.1 1.1 0 0 0 1-1.6L11.5 8V3M6.3 12.5h7.4"/>'],
+    ['leaf', 'Biology', '<path d="M4 16c0-7 4.5-12 12-12 0 7.5-5 12-12 12zM4 16l7-7"/>'],
+    ['dna', 'Genetics', '<path d="M7 3c0 4.5 6 9.5 6 14M13 3c0 4.5-6 9.5-6 14M8 5.5h4M8 14.5h4"/>'],
+    ['search', 'Investigating', '<circle cx="8.5" cy="8.5" r="5"/><path d="m12.3 12.3 4.2 4.2"/>'],
+    ['globe', 'Geography', '<circle cx="10" cy="10" r="7"/><ellipse cx="10" cy="10" rx="3" ry="7"/><path d="M3 10h14"/>'],
+    ['mountain', 'Earth and environment', '<path d="M2.5 16.5 8 7.5l3.5 5.5 2-3 4 6.5z"/>']
+  ]],
+  ['English and humanities', [
+    ['book', 'English', '<path d="M5 15.5V4.6A1.6 1.6 0 0 1 6.6 3H15v11H6.6A1.6 1.6 0 0 0 5 15.5zm0 0A1.6 1.6 0 0 0 6.6 17H15v-3"/>'],
+    ['bookopen', 'Reading', '<path d="M10 5.5C8.5 4 6 3.5 3 3.5v11c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2v-11c-3 0-5.5.5-7 2zM10 5.5v11"/>'],
+    ['pencil', 'Writing', '<path d="m13.5 3.5 3 3L7 16H4v-3zM11.5 5.5l3 3"/>'],
+    ['speech', 'Languages', '<path d="M4 4h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-6l-4 3v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/>'],
+    ['column', 'Ancient history', '<path d="M3 6.5h14L10 3zM3.5 16.5h13M5.5 8.5v6M10 8.5v6M14.5 8.5v6"/>'],
+    ['hourglass', 'Modern history', '<path d="M5.5 3h9M5.5 17h9M6.5 3v2.5L10 10l3.5-4.5V3M6.5 17v-2.5L10 10l3.5 4.5V17"/>'],
+    ['people', 'Society and culture', '<circle cx="7.5" cy="7" r="2.5"/><path d="M2.5 16.5a5 5 0 0 1 10 0"/><circle cx="13.5" cy="7.5" r="2"/><path d="M13 12.2a4 4 0 0 1 4.5 4.3"/>'],
+    ['scales', 'Legal studies', '<path d="M10 3.5v13M6.5 16.5h7M4 6h12M4 6l-2.2 5a2.2 2.2 0 0 0 4.4 0zM16 6l-2.2 5a2.2 2.2 0 0 0 4.4 0z"/>'],
+    ['supply', 'Economics', '<path d="M3.5 3v13.5H17"/><path d="M6.5 5.5l9 8.5M6.5 14l9-8.5"/>'],
+    ['trend', 'Growth', '<path d="m3 15 4.5-4.5 3 3L17 7M12.5 7H17v4.5"/>'],
+    ['coin', 'Money', '<circle cx="10" cy="10" r="7"/><path d="M10 5.8v8.4M12.2 7.6H9.2a1.4 1.4 0 0 0 0 2.8h1.6a1.4 1.4 0 0 1 0 2.8H7.8"/>'],
+    ['briefcase', 'Business', '<rect x="3" y="6.5" width="14" height="10" rx="1.6"/><path d="M7.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 12.5 5v1.5M3 11h14"/>'],
+    ['flag', 'Flag', '<path d="M4.5 17V3.5M4.5 4h10l-2 3.5 2 3.5h-10"/>']
+  ]],
+  ['Creative and practical', [
+    ['palette', 'Visual arts', '<path d="M10 3a7 7 0 0 0 0 14c1 0 1.5-.7 1.5-1.5 0-1.3 1-2 2-2H15a2 2 0 0 0 2-2C17 6 14 3 10 3z"/><circle cx="6.5" cy="9.5" r=".9" fill="currentColor" stroke="none"/><circle cx="8.5" cy="6.3" r=".9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="6.3" r=".9" fill="currentColor" stroke="none"/>'],
+    ['music', 'Music', '<path d="M8 15V4.5l8-1.5v10.5"/><circle cx="6" cy="15" r="2"/><circle cx="14" cy="13.5" r="2"/>'],
+    ['camera', 'Media', '<rect x="2.5" y="6" width="15" height="10.5" rx="1.6"/><path d="m7 6 1.2-2h3.6L13 6"/><circle cx="10" cy="11" r="3"/>'],
+    ['ruler', 'Design', '<path d="M3 13.5 13.5 3 17 6.5 6.5 17zM6 11l1.5 1.5M8.5 8.5 10 10M11 6l1.5 1.5"/>'],
+    ['code', 'Computing', '<path d="m7 6-4 4 4 4M13 6l4 4-4 4M11 4.5l-2 11"/>'],
+    ['wrench', 'Engineering', '<path d="M14.5 3.2a3.8 3.8 0 0 0-4.8 4.9l-6.2 6.2a1.6 1.6 0 0 0 2.2 2.2l6.2-6.2a3.8 3.8 0 0 0 4.9-4.8l-2.3 2.3-2-.4-.4-2z"/>'],
+    ['heart', 'Health', '<path d="M10 16.5S3 12.5 3 7.5A3.5 3.5 0 0 1 10 6a3.5 3.5 0 0 1 7 1.5c0 5-7 9-7 9z"/>'],
+    ['pulse', 'Sport', '<path d="M2.5 10H6l2-4.5 3 9 2-4.5h4.5"/>'],
+    ['cutlery', 'Food', '<path d="M6 3v14M4 3v4a2 2 0 0 0 4 0V3M14 17V3c-2 1.5-2.5 4-2.5 7H14"/>'],
+    ['sprout', 'Agriculture', '<path d="M10 17v-7M10 10c0-3.5-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5zM10 12.5c0-3 2-5 5.5-5 0 3-2 5-5.5 5z"/>']
+  ]],
+  ['General', [
+    ['bulb', 'Idea', '<path d="M7.5 14h5M8 17h4M10 3a5 5 0 0 0-3 9c.4.4.5.9.5 1.4v.6h5v-.6c0-.5.1-1 .5-1.4A5 5 0 0 0 10 3z"/>'],
+    ['target', 'Target', '<circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3.8"/><circle cx="10" cy="10" r="1" fill="currentColor" stroke="none"/>'],
+    ['star', 'Star', '<path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5L10 14.2l-4.5 2.4.9-5-3.6-3.5 5-.7z"/>'],
+    ['clock', 'Clock', '<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/>'],
+    ['folder', 'Folder', '<path d="M3 5.5a1 1 0 0 1 1-1h4l1.5 2H16a1 1 0 0 1 1 1V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>'],
+    ['stack', 'General', '<rect x="3.5" y="6" width="13" height="10.5" rx="1.6"/><path d="M6 3.5h8"/>']
+  ]]
+];
+const SUBJ_ICONS = Object.fromEntries(SUBJ_ICON_GROUPS.flatMap(([, list]) => list.map(([k, label, d]) => [k, { label, d }])));
+function subjAutoIcon(name){
+  const nm = (name || '').toLowerCase();
+  return /engl|literat|essay|poetry/.test(nm) ? 'book'
+    : /math|calc|algebra|geometr|statist|trig/.test(nm) ? 'maths'
+    : /phys|mechan/.test(nm) ? 'atom'
+    : /econ/.test(nm) ? 'supply'
+    : /business|commerce|accounting|financ/.test(nm) ? 'briefcase'
+    : /legal|\blaw\b/.test(nm) ? 'scales'
+    : /chem/.test(nm) ? 'flask'
+    : /genetic/.test(nm) ? 'dna'
+    : /bio/.test(nm) ? 'leaf'
+    : /earth|environ/.test(nm) ? 'mountain'
+    : /geog/.test(nm) ? 'globe'
+    : /ancient/.test(nm) ? 'column'
+    : /hist/.test(nm) ? 'hourglass'
+    : /society|culture/.test(nm) ? 'people'
+    : /software|comput|coding|program|enterprise/.test(nm) ? 'code'
+    : /engineer/.test(nm) ? 'wrench'
+    : /design|tech/.test(nm) ? 'ruler'
+    : /music/.test(nm) ? 'music'
+    : /\barts?\b|visual/.test(nm) ? 'palette'
+    : /drama|media|film|photo/.test(nm) ? 'camera'
+    : /pdhpe|health|sport|movement/.test(nm) ? 'heart'
+    : /food|hospitality/.test(nm) ? 'cutlery'
+    : /agri|primary ind/.test(nm) ? 'sprout'
+    : /french|chinese|japanese|german|spanish|latin|korean|italian|indonesian|language|hindi|arabic|greek/.test(nm) ? 'speech'
+    : /investigat|science/.test(nm) ? 'search'
+    : 'stack';
+}
+const subjIconKey = n => SUBJ_ICONS[n?.icon] ? n.icon : subjAutoIcon(n?.name);
+const subjIconSvg = (k, cls = 'sic') => `<svg class="${cls}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(SUBJ_ICONS[k] || SUBJ_ICONS.stack).d}</svg>`;
+function subjIcon(n){ return subjIconSvg(subjIconKey(n)); }
+/* the picker: "Auto" (guess from the name) plus every icon, grouped. sel '' = Auto. Used by Customise and New subject. */
+function subjIconGrid(sel, name){
+  return `<div class="sicgrid" role="radiogroup" aria-label="Icon"><div class="sicrow"><button type="button" class="sicopt auto" role="radio" data-sicon="" aria-checked="${!sel}" title="Pick from the name">${subjIconSvg(subjAutoIcon(name))}<span>Auto</span></button></div>`
+    + SUBJ_ICON_GROUPS.map(([g, list]) => `<div class="sicgh">${g}</div><div class="sicrow">${list.map(([k, label]) => `<button type="button" class="sicopt" role="radio" data-sicon="${k}" aria-checked="${sel === k}" title="${label}" aria-label="${label}">${subjIconSvg(k)}</button>`).join('')}</div>`).join('') + '</div>';
+}
+function subjIconGridSync(root, sel, name){
+  root.querySelectorAll('.sicopt').forEach(b => b.setAttribute('aria-checked', String(b.dataset.sicon === (sel || ''))));
+  const au = root.querySelector('.sicopt.auto'); if (au) au.firstElementChild.outerHTML = subjIconSvg(subjAutoIcon(name));
+}
 function renderSideSubjects(){
   const el = $('#sidesubs'); if (!el || !document.body.classList.contains('desktop') || !S.ready) return;
   const cur = view.node ? pathOf(view.node)[0]?.id : (view.name === 'study' && study?.node ? pathOf(study.node)[0]?.id : view.name === 'decks' ? curSubj()?.id : null);
   const subs = kids(null);
   const recent = [];
-  el.innerHTML = (subs.length ? `<div class="sidelabel">Subjects</div>` + subs.map(n => { return `<button class="sidesub" style="--sc:${scol(n.id)}" data-act="side-subj" data-id="${n.id}" data-drop="${n.id}" aria-current="${cur === n.id}">${n.emoji ? `<span class="semoji">${esc(n.emoji)}</span>` : sideRing(n.id)}<span class="nm">${esc(n.name)}</span><span class="ct">${toStudy(counts(n.id)) || ''}</span></button>`; }).join('') : '')
+  el.innerHTML = (subs.length ? `<div class="sidelabel">Subjects</div>` + subs.map(n => { return `<button class="sidesub" style="--sc:${scol(n.id)}" data-act="side-subj" data-id="${n.id}" data-drop="${n.id}" aria-current="${cur === n.id}">${subjIcon(n)}${n.emoji ? `<span class="semoji">${esc(n.emoji)}</span>` : sideRing(n.id)}<span class="nm">${esc(n.name)}</span><span class="ct">${toStudy(counts(n.id)) || ''}</span></button>`; }).join('') : '')
     + (recent.length ? `<div class="sidelabel sidelabrow" style="margin-top:16px"><span>Recent</span><button class="sideclr" data-act="recent-clear" title="Clear recent">Clear</button></div>` + recent.map(x => { const n = nodeOf(x.id), ps = pathOf(x.id), d = toStudy(counts(x.id)); return `<div class="recrow"><button class="siderec" data-act="open" data-id="${esc(x.id)}" aria-current="${(view.node || study?.node) === x.id}" title="${esc(ps.map(p => p.name).join(' › '))}"><span class="nm">${esc(n.name)}</span><span class="meta">${d ? `<b>${d} due</b> · ` : ''}${esc(ps.length > 1 ? ps[ps.length - 2].name + ' · ' : '')}${relTime(x.t)}</span></button><button class="recx" data-act="recent-rm" data-id="${esc(x.id)}" aria-label="Remove ${esc(n.name)} from recent" title="Remove from recent">${I.x}</button></div>`; }).join('') : '');
   renderSideToday();
 }
@@ -6334,13 +6455,14 @@ function timerRefresh(){ const p = $('#tpop'); if (view.name === 'study') { rend
 let td = null;
 function topicDialog(parentId){
   const pid = parentId && S.nodes[parentId] ? parentId : '';
-  td = { parent: pid, types: new Set(), custom: [], subs: [], touched: false };
+  td = { parent: pid, types: new Set(), custom: [], subs: [], touched: false, icon: '' };
   const opts = [['', 'Nothing, make it a subject'], ...flatTree().filter(({ d }) => d < 2).map(({ n, d }) => [n.id, ' '.repeat(d) + n.name])];
   openDialog(`<div class="dialog tdialog" role="dialog" aria-modal="true" aria-labelledby="tdh" style="max-width:560px">
     <header><h2 id="tdh"></h2></header>
     <div class="body">
       <div class="field"><label for="tdname">Name</label><input class="in" id="tdname" autocomplete="off" placeholder="Module 7 – The Nature of Light"></div>
       <div class="field"><label for="tdin">Inside</label><select class="in" id="tdin">${opts.map(([v, l]) => `<option value="${esc(v)}" ${v === pid ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+      <div class="field" id="tdiconf" hidden><span class="lbl">Icon</span><button type="button" class="tdicbtn" id="tdicbtn" aria-expanded="false"></button><div id="tdicgrid" hidden></div></div>
       <div class="field" id="tdtypesf"><span class="lbl">Question types</span><span class="hint">Main decks that sort cards by how they're asked. You can add more later.</span><div class="tdtypes" id="tdtypes"></div></div>
       <div class="field"><label for="tdsubin" id="tdsublbl">Subtopics <span>· optional, press Enter after each</span></label><div class="tdchips in" id="tdchips"><input id="tdsubin" autocomplete="off" placeholder="Type a name…"></div></div>
       <div class="tdprevw"><div class="tplbl">How it will look</div><div class="tdprev" id="tdprev"></div></div>
@@ -6355,6 +6477,8 @@ function topicDialog(parentId){
       sub.addEventListener('blur', () => { if (sub.value.trim()) addSub(); });
       $('#tdchips').addEventListener('click', e => { const x = e.target.closest('[data-rmsub]'); if (x){ td.subs.splice(+x.dataset.rmsub, 1); tdDraw(); } else sub.focus(); });
       nm.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); $('#tdgo').click(); } });
+      $('#tdicbtn').addEventListener('click', () => { const g = $('#tdicgrid'), open = g.hidden; if (open && !g.firstChild) g.innerHTML = subjIconGrid(td.icon, nm.value); g.hidden = !open; $('#tdicbtn').setAttribute('aria-expanded', String(open)); tdDraw(); });
+      $('#tdicgrid').addEventListener('click', e => { const b = e.target.closest('[data-sicon]'); if (!b) return; td.icon = b.dataset.sicon; tdDraw(); });
       tdDraw(); nm.focus();
     });
 }
@@ -6364,6 +6488,8 @@ function tdDraw(){
   $('#tdh').textContent = 'New ' + kind; $('#tdgo').textContent = 'Create ' + kind;
   $('#tdsublbl').firstChild.textContent = (kind === 'subject' ? 'Topics' : 'Subtopics') + ' ';
   const showTypes = kind === 'topic'; $('#tdtypesf').hidden = !showTypes;
+  $('#tdiconf').hidden = kind !== 'subject';
+  if (kind === 'subject'){ const nmv = $('#tdname').value, k = td.icon || subjAutoIcon(nmv), g = $('#tdicgrid'); $('#tdicbtn').innerHTML = `${subjIconSvg(k)}<span>${td.icon ? esc(SUBJ_ICONS[k].label) : 'Auto'}</span><span style="color:var(--fg-3)">${g.hidden ? 'Change' : 'Done'}</span>`; if (!g.hidden) subjIconGridSync(g, td.icon, nmv); }
   const all = [...Object.entries(QTYPES), ...td.custom.map(x => ['c:' + x, x])];
   $('#tdtypes').innerHTML = all.map(([k, l]) => `<button type="button" class="tdtype" data-act="td-type" data-k="${esc(k)}" aria-pressed="${td.types.has(k)}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(l)}</button>`).join('') + `<span class="tdcust" id="tdcust"><button type="button" class="tdtype add" data-act="td-custom">+ Custom</button></span>`;
   const chips = $('#tdchips'), inp = $('#tdsubin'); chips.querySelectorAll('.tdchip').forEach(x => x.remove());
@@ -6377,6 +6503,7 @@ async function tdCreate(){
   const pid = td.parent || null, sibs = kids(pid);
   if (sibs.some(k => k.name.toLowerCase() === name.toLowerCase())){ toast('There is already one called “' + name + '” there.'); return $('#tdname').focus(); }
   const depth = pid ? pathOf(pid).length : 0, n = { id: uid('n'), name, parentId: pid, order: sibs.length ? Math.max(...sibs.map(k => k.order ?? 0)) + 1 : 0, createdAt: Date.now() };
+  if (depth === 0 && SUBJ_ICONS[td.icon]) n.icon = td.icon;
   if (depth === 1 && td.types.size){ const types = []; [...td.types].forEach(k => { if (k.startsWith('c:')){ const nm2 = k.slice(2); types.push({ k: typeKey(nm2, types.map(t => t.k)), name: nm2 }); } else types.push({ k, name: QTYPES[k] }); }); n.types = types; }
   if (await put('nodes', n) === false) return;
   for (const [i, s] of td.subs.entries()) await put('nodes', { id: uid('n'), name: s, parentId: n.id, order: i, createdAt: Date.now() });
@@ -9163,7 +9290,7 @@ async function runImport(){
   else {
     const name = ($('#imname')?.value || d.name).replace(/::/g, ' ').trim() || 'Imported';
     const n = { id: uid('n'), name, parentId: null, order: kids(null).length ? Math.max(...kids(null).map(k => k.order ?? 0)) + 1 : 0, createdAt: now };
-    const rm = tops.length === 1 ? d.meta?.[tops[0]] : null; if (rm?.emoji) n.emoji = rm.emoji; if (rm?.color) n.color = rm.color; if (rm?.types) n.types = rm.types;
+    const rm = tops.length === 1 ? d.meta?.[tops[0]] : null; if (rm?.emoji) n.emoji = rm.emoji; if (SUBJ_ICONS[rm?.icon]) n.icon = rm.icon; if (rm?.color) n.color = rm.color; if (rm?.types) n.types = rm.types;
     await put('nodes', n); rootId = n.id;
     strip = tops.length === 1 && tops[0] ? 1 : 0;
   }
@@ -9178,7 +9305,7 @@ async function runImport(){
       if (!ex){
         const m = d.meta?.[key];
         ex = { id: uid('n'), name, parentId: parent, order: kids(parent).length ? Math.max(...kids(parent).map(k => k.order ?? 0)) + 1 : 0, createdAt: now };
-        if (m?.emoji) ex.emoji = m.emoji; if (m?.color) ex.color = m.color; if (m?.types) ex.types = m.types;
+        if (m?.emoji) ex.emoji = m.emoji; if (!parent && SUBJ_ICONS[m?.icon]) ex.icon = m.icon; if (m?.color) ex.color = m.color; if (m?.types) ex.types = m.types;
         await put('nodes', ex);
       }
       nodeFor.set(key, ex.id); parent = ex.id;
@@ -9239,7 +9366,7 @@ async function buildRecall(id, withProgress){
   const rootIds = id ? [String(id).split('::')[0]] : kids(null).map(n => n.id);
   const virt = id && String(id).includes('::') ? nodeOf(id) : null;
   const nodes = [], local = new Map();
-  const addNode = (n, parent) => { const lid = 'n' + (nodes.length + 1); local.set(n.id, lid); const o = { id: lid, name: n.name, parent }; if (n.emoji) o.emoji = n.emoji; if (n.color) o.color = n.color; if (n.types?.length) o.types = n.types; nodes.push(o); kids(n.id).forEach(k => addNode(k, lid)); };
+  const addNode = (n, parent) => { const lid = 'n' + (nodes.length + 1); local.set(n.id, lid); const o = { id: lid, name: n.name, parent }; if (n.emoji) o.emoji = n.emoji; if (n.icon) o.icon = n.icon; if (n.color) o.color = n.color; if (n.types?.length) o.types = n.types; nodes.push(o); kids(n.id).forEach(k => addNode(k, lid)); };
   let rootLocal = null;
   if (!id){ rootLocal = 'n0'; nodes.push({ id: 'n0', name: 'Recall decks', parent: null }); rootIds.forEach(r => addNode(S.nodes[r], 'n0')); }
   else if (virt){ rootLocal = 'n1'; nodes.push({ id: 'n1', name: virt.name, parent: null }); local.set(virt.id, 'n1'); }
@@ -9377,7 +9504,7 @@ function gearMenu(id, anchor){
      about half as long and every action is still in it. Grouping is in menuGroup(); the submenu behaviour is in menuSubs(). */
   const B = (act, label, cls = '') => `<button data-act="${act}" data-id="${id}"${cls ? ` class="${cls}"` : ''}>${label}</button>`;
   const top = B('add-here', 'Add card here') + B('practise', 'Practise all cards') + (!n.virtual && kids(id).length ? B('study-pick', `Study only some ${kidWord}…`) : '') + B('browse-here', 'Browse cards');
-  const edit = B('customise', 'Rename or customise…') + (!n.virtual && n.parentId ? B('manage', 'Edit subtopics &amp; main decks…') : !n.virtual && kids(id).length ? B('manage', `Rename or delete ${kidWord}…`) : '') + B('move', 'Move to…') + B('link-deck', 'Also show its cards in…');
+  const edit = B('customise', 'Rename or customise…') + (!n.virtual && !n.parentId ? B('subj-icon', 'Change icon…') : '') + (!n.virtual && n.parentId ? B('manage', 'Edit subtopics &amp; main decks…') : !n.virtual && kids(id).length ? B('manage', `Rename or delete ${kidWord}…`) : '') + B('move', 'Move to…') + B('link-deck', 'Also show its cards in…');
   const add = n.virtual ? '' : B('add-child', `${n.parentId ? 'Subtopic' : 'Topic'} inside…`) + (n.parentId ? B('add-bubble', 'Main deck…') : '') + B('import-here', 'Import cards…');
   const more = B('print-deck', 'Print questions…') + B('export-deck', 'Export / share…') + B('reset-deck', 'Reset progress…');
   m.innerHTML = top + '<hr>' + (add ? menuGroup('Add', add) : '') + menuGroup('Edit', edit) + menuGroup('More', more) + '<hr>'
@@ -9425,25 +9552,28 @@ async function ensurePath(path){
 }
 const SWATCHES = ['#ff5a67','#ff8a3d','#ffb648','#e8d44d','#3ddc84','#2ec4b6','#45c3f5','#6b8cff','#b18cff','#ff7ac6','#a3aab8'];
 const ICONS = ['📐','∑','∫','📈','⚡','🧲','🚀','🌍','💰','🏦','🧪','📝','✏️','🎯','🔥','⭐','🧠','📊'];
-function customiseDialog(id){
-  const n = nodeOf(id), inherited = n.color ? null : scol(n.parentId);
+function customiseDialog(id, focusIcon){
+  const n = nodeOf(id), inherited = n.color ? null : scol(n.parentId), isSubj = !n.parentId && !n.virtual;
   openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="cd" style="max-width:520px"><header><h2 id="cd">${n.virtual ? 'Customise main deck' : 'Customise deck'}</h2></header>
     <div class="body">
-      <div class="cprev" id="cprev" style="--tc:${scol(id)}"><span class="cg" id="cpg">${glyph(n)}</span><span id="cpn">${esc(n.name)}</span></div>
+      <div class="cprev" id="cprev" style="--tc:${scol(id)}"><span class="cg" id="cpg">${isSubj ? subjIcon(n) : glyph(n)}</span><span id="cpn">${esc(n.name)}</span></div>
       <div class="field"><label for="cname">Name</label><input class="in" id="cname" value="${esc(n.name)}"></div>
-      <div class="field"><span class="lbl">Icon</span><div class="iconrow">${ICONS.map(ic => `<button type="button" class="icopt" data-icon="${ic}" aria-pressed="${n.emoji === ic}">${ic}</button>`).join('')}<input class="in icin" id="cicon" maxlength="4" value="${esc(n.emoji || '')}" placeholder="Any" aria-label="Custom icon"><button type="button" class="link" data-icon="">None</button></div></div>
+      ${isSubj ? `<div class="field"><span class="lbl">Icon</span>${subjIconGrid(SUBJ_ICONS[n.icon] ? n.icon : '', n.name)}</div>` : `<div class="field"><span class="lbl">Icon</span><div class="iconrow">${ICONS.map(ic => `<button type="button" class="icopt" data-icon="${ic}" aria-pressed="${n.emoji === ic}">${ic}</button>`).join('')}<input class="in icin" id="cicon" maxlength="4" value="${esc(n.emoji || '')}" placeholder="Any" aria-label="Custom icon"><button type="button" class="link" data-icon="">None</button></div></div>`}
       <div class="field"><span class="lbl">Colour</span><div class="swrow"><button type="button" class="sw auto" data-color="" aria-pressed="${!n.color}" title="${n.parentId ? 'Same as parent' : 'Default'}" style="--c:${inherited || PALETTE[0]}">Auto</button>${SWATCHES.map(c => `<button type="button" class="sw" data-color="${c}" aria-pressed="${n.color === c}" style="--c:${c}" aria-label="Colour ${c}"></button>`).join('')}<label class="sw wheel" title="Any colour" aria-pressed="${!!n.color && !SWATCHES.includes(n.color)}" style="--c:${n.color || '#ffffff'}"><input type="color" id="cwheel" value="${isHex(n.color) ? n.color : isHex(scol(id)) ? scol(id) : '#9aa6ff'}" aria-label="Pick any colour"><b></b></label></div></div>
     </div>
     <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="save-custom" data-id="${id}">Save</button></footer></div>`, d => {
       let color = n.color || '';
-      const upd = () => { const em = $('#cicon').value.trim(); $('#cpg').textContent = em || ($('#cname').value.trim()[0] || '?').toUpperCase(); $('#cpn').textContent = $('#cname').value; $('#cprev').style.setProperty('--tc', color || inherited || scol(id)); d.querySelectorAll('.icopt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.icon === em))); };
+      let sicon = SUBJ_ICONS[n.icon] ? n.icon : ''; d.dataset.sicon = sicon;
+      const upd = () => { if (isSubj){ subjIconGridSync(d, sicon, $('#cname').value); $('#cpg').innerHTML = subjIconSvg(sicon || subjAutoIcon($('#cname').value)); $('#cpn').textContent = $('#cname').value; $('#cprev').style.setProperty('--tc', color || inherited || scol(id)); return; }
+        const em = $('#cicon').value.trim(); $('#cpg').textContent = em || ($('#cname').value.trim()[0] || '?').toUpperCase(); $('#cpn').textContent = $('#cname').value; $('#cprev').style.setProperty('--tc', color || inherited || scol(id)); d.querySelectorAll('.icopt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.icon === em))); };
       d.addEventListener('click', e => {
+        const si = e.target.closest('[data-sicon]'); if (si){ sicon = si.dataset.sicon; d.dataset.sicon = sicon; upd(); }
         const ic = e.target.closest('[data-icon]'); if (ic){ $('#cicon').value = ic.dataset.icon; upd(); }
         const sw = e.target.closest('[data-color]'); if (sw){ color = sw.dataset.color; d.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', String(b === sw))); d.dataset.color = color; upd(); }
       });
-      $('#cname').addEventListener('input', upd); $('#cicon').addEventListener('input', upd);
+      $('#cname').addEventListener('input', upd); $('#cicon')?.addEventListener('input', upd);
       $('#cwheel').addEventListener('input', e => { color = e.target.value; const w = e.target.closest('.sw'); w.style.setProperty('--c', color); d.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', String(b === w))); d.dataset.color = color; upd(); });
-      d.dataset.color = color; $('#cname').select();
+      d.dataset.color = color; if (focusIcon) (d.querySelector('.sicopt[aria-checked="true"]') || d.querySelector('.sicopt'))?.focus(); else $('#cname').select();
     });
 }
 function manageDialog(id){
@@ -11639,6 +11769,7 @@ document.addEventListener('click', async e => {
       if (want.length && S.nodes[r.id]){ const have = typesOf(r.id); const add = want.filter(k => !have.some(t => t.k === k)).map(k => ({ k, name: QTYPES[k] })); if (add.length) await put('nodes', { ...S.nodes[r.id], types: [...have, ...add] }); }
       for (const nm of ($('#dtother')?.value || '').split(',').map(cleanName).filter(Boolean)) if (S.nodes[r.id] && !typesOf(r.id).some(t => t.name.toLowerCase() === nm.toLowerCase())) await addType(r.id, nm); closeDialog(); collapsed.delete(S.nodes[r.id]?.parentId); toast(r.made ? 'Deck created' : 'That deck already exists'); return; }
     case 'customise': return customiseDialog(id);
+    case 'subj-icon': return customiseDialog(id, true);
     case 'manage': return manageDialog(id);
     case 'msub-del': { if (a.dataset.confirm !== '1'){ a.dataset.confirm = '1'; a.textContent = 'Confirm'; return; } const parent0 = S.nodes[id]?.parentId; await saveManageNames(parent0); const parent = S.nodes[id]?.parentId; const moved = await deleteKeepCards(id); if (view.node && !nodeOf(view.node)) view = { name:'overview', node: parent }; if (browse.node && !nodeOf(browse.node)) browse.node = parent; manageDialog(parent); return toast(moved ? `Deleted, ${moved} card${moved===1?'':'s'} moved up` : 'Deleted'); }
     case 'msub-add': { const v = $('#mnew').value.replace(/::/g, ' ').trim(); if (!v) return $('#mnew').focus(); await saveManageNames(id); const sibs = kids(id); await put('nodes', { id: uid('n'), name: v, parentId: id, order: sibs.length ? Math.max(...sibs.map(k => k.order ?? 0)) + 1 : 0, createdAt: Date.now() }); manageDialog(id); $('#mnew').focus(); return; }
@@ -11690,9 +11821,11 @@ document.addEventListener('click', async e => {
     case 'do-del-type': { const tn = nodeOf(id); $('#layer').innerHTML = ''; await removeType(tn.parentId, tn.qtype); if (view.node === id) view = { name:'overview', node: tn.parentId }; if (browse.node === id) browse.node = tn.parentId; render(); return toast('Main deck removed'); }
     case 'collapse-all': undoRecordUi(); kids(null).forEach(n => { collapsed.add(n.id); kids(n.id).forEach(t => collapsed.add(t.id)); }); ls.set('md-collapsed', [...collapsed]); return render();
     case 'expand-all': undoRecordUi(); kids(null).forEach(n => { collapsed.delete(n.id); kids(n.id).forEach(t => collapsed.delete(t.id)); }); ls.set('md-collapsed', [...collapsed]); return render();
-    case 'save-custom': { const v = $('#cname').value.replace(/::/g, ' ').trim(); if (!v) return toast('Type a name.'); const dlg = $('#layer .dialog'); const em = $('#cicon').value.trim(), col = dlg.dataset.color || ''; const tn = nodeOf(id);
+    case 'save-custom': { const v = $('#cname').value.replace(/::/g, ' ').trim(); if (!v) return toast('Type a name.'); const dlg = $('#layer .dialog'); const em = $('#cicon') ? $('#cicon').value.trim() : (S.nodes[id]?.emoji || ''), col = dlg.dataset.color || ''; const tn = nodeOf(id);
       if (tn?.virtual){ const host = S.nodes[tn.parentId]; const types = typesOf(host.id).map(t => { if (t.k !== tn.qtype) return t; const u = { ...t, name: v, emoji: em, color: col }; if (!em) delete u.emoji; if (!col) delete u.color; return u; }); await put('nodes', { ...host, types }); closeDialog(); return toast('Saved'); }
-      const nn = { ...S.nodes[id], name: v, emoji: em, color: col }; if (!nn.emoji) delete nn.emoji; if (!nn.color) delete nn.color; await put('nodes', nn); closeDialog(); return toast('Saved'); }
+      const nn = { ...S.nodes[id], name: v, emoji: em, color: col }; if (!nn.emoji) delete nn.emoji; if (!nn.color) delete nn.color;
+      if (!nn.parentId && 'sicon' in dlg.dataset){ if (SUBJ_ICONS[dlg.dataset.sicon]) nn.icon = dlg.dataset.sicon; else delete nn.icon; }
+      await put('nodes', nn); closeDialog(); renderSideSubjects?.(); return toast('Saved'); }
     case 'del-deck': return confirmDelete(id);
     case 'do-del-deck': { $('#layer').innerHTML = ''; await deleteDeck(id); if (view.node && !nodeOf(view.node)) view = { name:'decks', node:null }; render(); return toast('Deleted'); }
     case 'do-del-keep': { $('#layer').innerHTML = ''; const parent = S.nodes[id]?.parentId; const moved = await deleteKeepCards(id); if (view.node && !nodeOf(view.node)) view = { name:'overview', node: parent }; if (browse.node && !nodeOf(browse.node)) browse.node = parent; render(); return toast(`Deleted, ${moved} card${moved===1?'':'s'} moved to ${S.nodes[parent]?.name || 'the topic'}`); }
