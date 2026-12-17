@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261218000738";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261218001746";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -3138,7 +3138,7 @@ html:root body .toolbar nav .navmore{display:none}
   html:root body:not(.desktop) .toolbar nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:48px;padding:0;font:500 11px var(--ui);color:var(--fg-3);background:none;box-shadow:none;border-radius:6px}
   html:root body:not(.desktop) .toolbar nav button[aria-current="true"]{color:var(--fg);background:none}
   html:root body:not(.desktop) .toolbar nav button .ni{display:block;width:22px;height:22px}
-  html:root body:not(.desktop) .toolbar nav [data-nav="browse"],html:root body:not(.desktop) .toolbar nav [data-nav="papers"],html:root body:not(.desktop) .toolbar nav [data-nav="mistakes"],html:root body:not(.desktop) .toolbar nav [data-nav="stats"],html:root body:not(.desktop) .toolbar nav [data-nav="exam"],html:root body:not(.desktop) .toolbar nav [data-nav="themes"]{display:none}
+  html:root body:not(.desktop) .toolbar nav [data-nav="browse"],html:root body:not(.desktop) .toolbar nav [data-nav="papers"],html:root body:not(.desktop) .toolbar nav [data-nav="questions"],html:root body:not(.desktop) .toolbar nav [data-nav="mistakes"],html:root body:not(.desktop) .toolbar nav [data-nav="stats"],html:root body:not(.desktop) .toolbar nav [data-nav="exam"],html:root body:not(.desktop) .toolbar nav [data-nav="themes"]{display:none}
   html:root body:not(.desktop):has(#root.v-study, #root.v-ppmark) .toolbar nav{display:none}
   html:root body:not(.desktop) .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   html:root body:not(.desktop):has(#root.v-study) .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -3726,7 +3726,7 @@ html.examon,html.examon body{overflow:hidden !important;overscroll-behavior:none
   html:root body:not(.desktop) .toolbar nav{display:flex;flex-wrap:nowrap;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
   html:root body:not(.desktop) .toolbar nav::-webkit-scrollbar{display:none}
   html:root body:not(.desktop) .toolbar nav button{flex:0 0 auto;min-width:74px;padding:0 8px;scroll-snap-align:start}
-  html:root body:not(.desktop) .toolbar nav [data-nav="browse"],html:root body:not(.desktop) .toolbar nav [data-nav="papers"],html:root body:not(.desktop) .toolbar nav [data-nav="mistakes"],html:root body:not(.desktop) .toolbar nav [data-nav="stats"],html:root body:not(.desktop) .toolbar nav [data-nav="exam"],html:root body:not(.desktop) .toolbar nav [data-nav="themes"]{display:flex}
+  html:root body:not(.desktop) .toolbar nav [data-nav="browse"],html:root body:not(.desktop) .toolbar nav [data-nav="papers"],html:root body:not(.desktop) .toolbar nav [data-nav="questions"],html:root body:not(.desktop) .toolbar nav [data-nav="mistakes"],html:root body:not(.desktop) .toolbar nav [data-nav="stats"],html:root body:not(.desktop) .toolbar nav [data-nav="exam"],html:root body:not(.desktop) .toolbar nav [data-nav="themes"]{display:flex}
   html:root body:not(.desktop) .toolbar nav .navmore{display:none}
   html:root body:not(.desktop) .toolbar nav button .ni{width:24px;height:24px;flex:none}
   html:root body:not(.desktop) .toolbar nav button{position:relative}
@@ -5722,6 +5722,268 @@ html.gxhc .mi-sk{opacity:1}
   html.gxiout :is(#root,.toolbar,#appbar,#navcl){animation:none}
   .gxmode :is(.gxm-core,.gxm-bite,.gxm-rays){transition:none}
 }
+/* ===== Questions (17 Dec 2026): the HSC question bank, set out like Tim's site ===== */
+@font-face{font-family:'STIX Two Text';font-style:normal;font-weight:400;font-display:swap;src:url(https://whisz12.github.io/Recall/qbank/fonts/stix-two-text-regular.woff2) format('woff2')}
+@font-face{font-family:'STIX Two Text';font-style:italic;font-weight:400;font-display:swap;src:url(https://whisz12.github.io/Recall/qbank/fonts/stix-two-text-italic.woff2) format('woff2')}
+@font-face{font-family:'STIX Two Text';font-style:normal;font-weight:700;font-display:swap;src:url(https://whisz12.github.io/Recall/qbank/fonts/stix-two-text-bold.woff2) format('woff2')}
+.hq{max-width:1120px;margin:0 auto;padding:8px 0 64px}
+.hq .grow{flex:1}
+.hq-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.hq-h1{display:none;margin:0;font:600 22px var(--ui);letter-spacing:-.01em;width:100%}
+.hq-subj button{font-size:15px}
+.hq-show{min-width:340px}
+.hq-show small{margin-left:2px}
+/* chips: courses or modules, then where the questions come from */
+.hq-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hq-chipg{display:flex;gap:8px;flex-wrap:wrap}
+.hq-csep{width:1px;height:20px;background:var(--border-2);margin:0 4px}
+.hq-chip{height:28px;padding:0 12px;display:inline-flex;align-items:center;border:1px solid var(--border-2);border-radius:6px;background:none;color:var(--fg-3);font:400 13px var(--ui);white-space:nowrap;cursor:pointer}
+.hq-chip:hover{background:var(--hover);color:var(--fg)}
+.hq-chip[aria-pressed="true"]{background:color-mix(in srgb, var(--fg) 10%, transparent);border-color:transparent;color:var(--fg);font-weight:500}
+.hq-chip.alone{border-style:dashed}
+.hq-chip.alone[aria-pressed="true"]{border-style:solid;border-color:var(--fg-3)}
+.hq-chip.hq-quiet{background:none;border-color:transparent;color:var(--fg-3);padding:0 8px}
+.hq-chip.hq-quiet::before{content:"";width:12px;height:12px;margin-right:8px;border-radius:3px;border:1.5px solid currentColor;box-sizing:border-box}
+.hq-chip.hq-quiet[aria-pressed="true"]{background:none;color:var(--fg);font-weight:400}
+.hq-chip.hq-quiet[aria-pressed="true"]::before{background:var(--fg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat;border-color:var(--fg)}
+html.dk .hq-chip.hq-quiet[aria-pressed="true"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* how much of the selection is ticked off */
+.hq-prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.hq-bar{width:200px;height:4px;border-radius:4px;background:color-mix(in srgb, var(--fg) 10%, transparent);overflow:hidden}
+.hq-bar span{display:block;height:100%;background:var(--accent-btn);transform-origin:0 50%;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.hq-progl{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+/* the three dropdowns */
+.hq-picks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hq-dd{position:relative}
+.hq-ddb{height:36px;padding:0 12px 0 14px;display:inline-flex;align-items:center;gap:8px;max-width:340px;border:1px solid var(--border-in, var(--border-2));border-radius:8px;background:var(--surface);color:var(--fg);font:400 14px var(--ui);cursor:pointer}
+.hq-ddb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hq-ddb svg{width:12px;height:12px;flex:none;fill:none;stroke:var(--fg-3);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.hq-ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.hq-ddb:hover{background:var(--hover)}
+.hq-ddb.set{border-color:var(--fg-3)}
+.hq-ddb[aria-expanded="true"]{border-color:var(--fg)}
+.hq-ddb:disabled{opacity:.45;cursor:default}
+.hq-pop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:340px;max-width:calc(100vw - 32px);display:flex;flex-direction:column;max-height:min(520px, 70vh);border-radius:12px;background:var(--surface);box-shadow:0 0 0 1px var(--border-2),0 16px 40px rgba(0,0,0,.22);animation:hq-pop .16s cubic-bezier(.2,.7,.2,1);transform-origin:20% 0}
+.hq-popt{width:420px}
+@keyframes hq-pop{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.hq-poph{padding:12px 16px 4px;font:600 13px var(--ui);color:var(--fg)}
+.hq-popb{overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 8px;flex:1}
+.hq-popf{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 16px;border-top:1px solid var(--border)}
+.hq-link{border:0;background:none;padding:4px 0;color:var(--fg-2);font:500 13px var(--ui);cursor:pointer}
+.hq-link:hover{color:var(--fg)}.hq-link:disabled{opacity:.4;cursor:default}
+.hq-ch{padding:12px 8px 4px;font:500 12px var(--ui);color:var(--fg-3)}
+.hq-note{margin:4px 8px 8px;font-size:12px;color:var(--fg-3)}
+.hq-opt{display:flex;align-items:center;gap:12px;min-height:36px;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:14px;color:var(--fg);flex:1;min-width:0}
+.hq-opt:hover{background:var(--hover)}
+.hq-opt input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--fg)}
+.hq-optl{flex:1;min-width:0;line-height:1.35}
+.hq-n{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hq-opt.hq-sub{padding-left:36px;font-size:13px;color:var(--fg-2)}
+.hq-desc{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:var(--fg-3)}
+.hq-opt:has(.hq-desc){align-items:flex-start;padding-top:8px;padding-bottom:8px}.hq-opt:has(.hq-desc) input{margin-top:2px}
+.hq-trow{display:flex;align-items:center}
+.hq-exp{width:28px;height:28px;flex:none;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--fg-3);cursor:pointer}
+button.hq-exp:hover{background:var(--hover);color:var(--fg)}
+.hq-exp svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.hq-exp[aria-expanded="false"] svg{transform:rotate(-90deg)}
+.hq-search{padding:4px 0 8px;position:sticky;top:-4px;background:var(--surface);z-index:1}
+.hq-search input{width:100%;height:34px;padding:0 12px;border:1px solid var(--border-in, var(--border-2));border-radius:8px;background:var(--bg);color:var(--fg);font:400 14px var(--ui)}
+.hq-search input:focus{outline:none;border-color:var(--fg)}
+/* Generate: stays at the top while you scroll the questions */
+.hq-gen{position:sticky;top:60px;z-index:30;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px;margin:0 -8px 24px;border-radius:12px;background:var(--surface);box-shadow:0 0 0 1px var(--border),0 6px 20px rgba(0,0,0,.08)}
+html.dk .hq-gen{background:var(--surface-2);box-shadow:0 0 0 1px var(--border),0 8px 24px rgba(0,0,0,.35)}
+.hq-step{display:flex;align-items:center;height:34px;border:1px solid var(--border-in, var(--border-2));border-radius:8px;background:var(--bg)}
+.hq-pm{width:34px;height:100%;border:0;background:none;color:var(--fg-2);font:400 17px var(--ui);cursor:pointer;border-radius:8px}
+.hq-pm:hover{color:var(--fg);background:var(--hover)}.hq-pm:disabled{opacity:.35;cursor:default;background:none}
+.hq-step output{min-width:24px;text-align:center;font:500 14px var(--ui);font-variant-numeric:tabular-nums}
+.hq-gen .btn.primary{height:34px;padding:0 20px}
+.hq-left{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-3)}
+.hq-left b{font-weight:500;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.hq-infow{position:relative;display:inline-flex}
+.hq-info{width:18px;height:18px;border-radius:50%;border:1px solid var(--border-2);background:none;color:var(--fg-3);font:italic 600 11px Georgia,serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.hq-info:hover,.hq-info[aria-expanded="true"]{color:var(--fg);border-color:var(--fg-3)}
+.hq-tip{position:absolute;left:-8px;top:calc(100% + 8px);width:280px;padding:12px;border-radius:10px;background:var(--surface);box-shadow:0 0 0 1px var(--border-2),0 12px 32px rgba(0,0,0,.2);font-size:12px;line-height:1.45;color:var(--fg-2);z-index:5}
+.hq-keys{margin-left:auto;font-size:12px;color:var(--fg-3);display:flex;align-items:center;gap:16px;padding-right:8px}
+.hq-keys span{display:inline-flex;align-items:center;gap:4px}
+.hq-keys kbd+kbd{margin-left:-2px}
+.hq-keysi{white-space:nowrap}
+@media (hover:none){.hq-keysi{display:none}}
+.hq-more{max-width:760px;margin:8px auto 0;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hq-wait{display:flex;flex-direction:column;gap:12px;padding-top:24px}.hq-wait .mi-sk{height:14px;border-radius:6px}
+.hq-b img.hq-imgx{display:inline-block;min-width:120px;min-height:40px;border:1px solid var(--border-2);border-radius:6px;font:12px var(--ui);color:var(--fg-3)}
+.hq-hello{margin:48px auto;max-width:760px;text-align:center;color:var(--fg-3);font-size:14px}
+.hq-empty{margin:48px auto;max-width:760px;text-align:center;color:var(--fg-3);font-size:14px}
+.hq-err,.hq-loading{max-width:760px;margin:40px auto;display:flex;flex-direction:column;gap:12px;align-items:flex-start;color:var(--fg-2);font-size:14px}
+.hq-loading .mi-sk{height:14px;border-radius:6px}
+.hq-loading p,.hq-err p{margin:0 0 8px}
+/* the questions */
+.hq-groupbar{display:flex;align-items:center;gap:16px;max-width:760px;margin:0 auto 24px;font-size:12px;color:var(--fg-3)}
+.hq-groupbar .h7pptabs button{font-size:13px}
+.hq-list{max-width:760px;margin:0 auto}
+.hq-grph{display:flex;align-items:baseline;gap:8px;margin:32px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--border);font:600 15px var(--ui);color:var(--fg)}
+.hq-grph span{font-weight:400;font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hq-q{position:relative;padding:24px 0 32px;scroll-margin-top:124px;outline:none}
+.hq-q+.hq-q{border-top:1px solid var(--border)}
+.hq-grph+.hq-q{padding-top:16px}
+.hq-q.hq-cur::before{content:"";position:absolute;left:-20px;top:28px;width:3px;height:20px;border-radius:2px;background:var(--accent-btn)}
+.hq-qh{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.hq-qh h3{margin:0;font:600 14px var(--ui);color:var(--fg)}
+.hq-mk{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hq-oos{height:20px;padding:0 8px;display:inline-flex;align-items:center;border-radius:4px;font:500 11px var(--ui);color:color-mix(in srgb, var(--again) 75%, var(--fg));background:color-mix(in srgb, var(--again) 12%, transparent)}
+.hq-try{height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:6px;background:color-mix(in srgb, var(--fg) 6%, transparent);color:var(--fg-2);font:500 13px var(--ui);cursor:pointer}
+.hq-try:hover{background:var(--hover);color:var(--fg)}
+.hq-try svg,.hq-ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hq-try.inked::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--fg-3)}
+.hq-ic{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--fg-3);cursor:pointer}
+.hq-ic:hover{background:var(--hover);color:var(--fg)}
+.hq-done[aria-pressed="true"]{color:var(--fg);background:color-mix(in srgb, var(--fg) 10%, transparent)}
+.hq-flag[aria-pressed="true"]{color:var(--fg)}
+.hq-flag[aria-pressed="true"] .flf{fill:currentColor}
+.hq-q.done .hq-b{opacity:.55}
+.hq-src{margin:16px 0 0;font:italic 400 13px/1.4 var(--ui);color:var(--fg-3)}
+.hq-cat{margin:4px 0 0;font-size:12px;line-height:1.4;color:var(--fg-3)}
+.hq.hq-nosrc .hq-src{display:none}
+.hq-sol{margin:16px 0 0;border-radius:10px;background:color-mix(in srgb, var(--fg) 4%, transparent)}
+.hq-sol>summary{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;font:500 13px var(--ui);color:var(--fg-2);cursor:pointer;list-style:none}
+.hq-sol>summary::-webkit-details-marker{display:none}
+.hq-sol>summary::before{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .18s}
+.hq-sol[open]>summary::before{transform:rotate(45deg)}
+.hq-sol>summary:hover{color:var(--fg)}
+.hq-sol>.hq-b{padding:4px 16px 16px;font-size:17px}
+/* the question text, set like a printed paper (STIX Two Text, KaTeX at 1.07x so the x-heights match) */
+.hq-b{font-family:'STIX Two Text','Iowan Old Style','Charter','Bitstream Charter',ui-serif,'Sitka Text',Georgia,serif;font-size:18px;line-height:1.62;letter-spacing:.005em;color:var(--fg);overflow-wrap:anywhere;min-width:0;max-width:100%;user-select:text;-webkit-user-select:text}
+.hq-b .katex{font-size:1.07em;color:inherit;white-space:nowrap}
+.hq-b .katex-display{margin:.8em 0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.hq-b .katex-display>.katex{white-space:nowrap}
+.hq-b p{margin:0 0 .6em}
+.hq-b .mq-pb{display:block;content:"";margin-top:.6em}
+.hq-b ol{list-style:none;padding:0;margin:.6em 0}
+.hq-b ol>li{position:relative;padding-left:2.4em;margin:.9em 0;min-width:0}
+.hq-b ol>li::before{position:absolute;left:0;width:2.1em}
+.hq-b .mq-parts{counter-reset:pa}.hq-b .mq-parts>li{counter-increment:pa}.hq-b .mq-parts>li::before{content:"(" counter(pa,lower-alpha) ")"}
+.hq-b .mq-sub{counter-reset:pr}.hq-b .mq-sub>li{counter-increment:pr;padding-left:2.6em}.hq-b .mq-sub>li::before{content:"(" counter(pr,lower-roman) ")";width:2.3em}
+.hq-b .mq-choices{counter-reset:pc}.hq-b .mq-choices>li{counter-increment:pc}.hq-b .mq-choices>li::before{content:"(" counter(pc,upper-alpha) ")"}
+.hq-b .mq-bullets>li::before{content:"•"}
+.hq-b ol>li.mq-l::before{content:attr(data-l)}
+.hq-b .mq-c{text-align:center;margin:.6em 0}
+.hq-b .mq-h{margin:.6em 0 .2em;font:600 1em inherit}
+.hq-b .mq-img{text-align:center;margin:.9em 0}
+.hq-b .mq-img img{max-width:100%;height:auto;mix-blend-mode:multiply}
+html.dk .hq-b .mq-img img{filter:invert(1) hue-rotate(180deg) brightness(.92);mix-blend-mode:screen}
+.hq-b .mq-fig{font-style:italic;color:var(--fg-3);text-align:center}
+.hq-b .mq-tab,.hq-b table{border-collapse:collapse;margin:.6em auto;max-width:100%}
+.hq-b .mq-tab td,.hq-b td{border:1px solid var(--border-2);padding:3px 10px}
+.hq-b blockquote{margin:.6em 0;padding-left:1em;border-left:2px solid var(--border-2)}
+.hq-b .hq-fitw{display:block;overflow:hidden;max-width:100%;margin:.3em 0}
+.hq-b .katex-display>.hq-fitw,.hq-b .mq-c>.hq-fitw{margin:0 auto}
+.hq-b .katex-html>.hq-fitw{display:inline-block;margin:0;vertical-align:middle}
+.hq-b .hq-fit{display:inline-block;transform-origin:0 0;white-space:nowrap;margin:0;max-width:none!important}
+.hq-b .katex.hq-wrap{white-space:normal}.hq-b .katex.hq-own{display:inline-block}
+.hq-b .katex-display>.katex.hq-fit{display:block;text-align:left}
+.hq-b .hq-brk{white-space:normal;display:block;margin:.8em 0;max-width:100%}.hq-b .hq-brk .katex{white-space:normal}
+.hq-b svg,.hq-b img{max-width:100%;height:auto}
+/* motion */
+@keyframes hq-in{from{opacity:0;transform:translateY(8px)}}
+.hq-q.hq-in{animation:hq-in .26s cubic-bezier(.2,.7,.2,1) both}
+.hq-q.hq-out{opacity:0;transform:translateY(-6px) scale(.985);transition:opacity .2s ease-out,transform .2s ease-out}
+/* Try: the pad (always a white page, so the ink reads in every theme) */
+body.hq-padding{overflow:hidden}
+.hq-pad{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#f4f4f2;color:#1b1c1f;animation:hq-padin .2s cubic-bezier(.2,.7,.2,1);-webkit-app-region:no-drag}
+.hq-pad *{-webkit-app-region:no-drag}
+.hq-pad.out{opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s}
+@keyframes hq-padin{from{opacity:0;transform:translateY(12px)}}
+.hq-padbar{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;border-bottom:1px solid #dcdcd8;background:#fbfbfa;flex:none;--fg:#1b1c1f;--fg-2:#43454b;--fg-3:#6b6e75;--surface:#fff;--surface-2:#eeeeec;--hover:#e8e8e5;--border-2:#cfcfca;--bg:#fbfbfa}
+body.desktop .hq-padbar{padding-left:96px}
+html.fs body.desktop .hq-padbar,html.hosted body.desktop .hq-padbar{padding-left:16px}
+.hq-padbar .btn{background:#eeeeec;border-color:transparent;color:#1b1c1f}
+.hq-padbar .btn:hover{background:#e4e4e1}
+.hq-padbar .btn.primary{background:var(--accent-btn);color:var(--btn-fg)}
+.hq-padt{font:italic 13px var(--ui);color:#6b6e75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hq-padtool{min-width:150px}
+.hq-padq{position:relative;flex:none;max-height:42vh;overflow-y:auto;background:#fff;border-bottom:1px solid #dcdcd8;padding:20px max(24px, calc(50% - 400px))}
+.hq-padq .hq-b{color:#1b1c1f}
+.hq-padq .hq-b .mq-img img{filter:none!important;mix-blend-mode:multiply!important}
+.hq-padcv{position:absolute;left:0;top:0;width:100%;touch-action:none}
+.hq-pad.pen .hq-padcv{touch-action:pan-y}
+.hq-padpage{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.hq-padsheet{position:relative;max-width:900px;margin:24px auto;background:#fff;border-radius:8px;box-shadow:0 0 0 1px #e0e0dc,0 2px 8px rgba(0,0,0,.05);background-image:repeating-linear-gradient(to bottom,transparent 0 35px,#eef0f3 35px 36px)}
+.hq-padsheet .hq-padcv{height:100%}
+@media (prefers-reduced-motion:reduce){ .hq-pop,.hq-pad,.hq-q.hq-in{animation:none} .hq-q.hq-out,.hq-pad.out,.hq-bar span{transition:none} }
+/* iPad portrait and phones */
+@media (max-width:900px){ .hq-keys{display:none} .hq-show{min-width:0;width:100%} }
+body:not(.desktop) .hq-h1{display:block}
+body:not(.desktop) .hq-gen{top:max(0px, var(--tbh, 0px))}
+@media (max-width:700px){
+  .hq{padding:0 0 48px}
+  .hq-top{gap:12px}
+  .hq-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}
+  .hq-chips::-webkit-scrollbar{display:none}
+  .hq-chipg{flex-wrap:nowrap}.hq-chip{flex:none}
+  .hq-bar{width:120px}
+  .hq-picks .hq-dd{flex:1 1 auto;min-width:0}.hq-ddb{width:100%;max-width:none;justify-content:space-between}
+  .hq-gen{margin:0 0 16px;border-radius:10px}
+  .hq-gen .btn.primary{flex:1}
+  .hq-left{width:100%;justify-content:center}
+  body.hq-sheet .hq-pop{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:75vh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);animation:hq-sheet .22s cubic-bezier(.2,.7,.2,1)}
+  body.hq-sheet::after{content:"";position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.32)}
+  .hq-opt{min-height:44px}
+  .hq-b{font-size:17px}
+  .hq-q{padding:20px 0 28px}
+  .hq-q.hq-cur::before{display:none}
+  .hq-try{padding:0 10px}
+  .hq-ic,.hq-try{height:36px}.hq-ic{width:36px}
+  .hq-padbar{padding:0 8px;gap:4px}.hq-padt{display:none}.hq-padtool{min-width:120px}
+  .hq-padq{padding:16px}
+  .hq-padsheet{margin:12px}
+}
+@keyframes hq-sheet{from{transform:translateY(24px);opacity:0}}
+
+/* ===== Sidebar C hubs and the Today side panel (17 Dec 2026) ===== */
+html:root body .toolbar nav button.navspoke{display:none}
+@media (max-width:700px){ html:root body:not(.desktop) .toolbar nav button.navspoke{display:flex} html:root body:not(.desktop) .toolbar nav button.navhub{display:none} }
+.hubtabs{display:flex;align-items:center;gap:4px;min-width:0}
+#abt:has(.hubtabs){flex:0 0 auto;overflow:visible}
+.hubtabs button{height:30px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--fg-3);font:500 14px var(--ui);white-space:nowrap;cursor:pointer}
+.hubtabs button:hover{background:var(--hover);color:var(--fg)}
+.hubtabs button[aria-selected="true"]{background:rgba(var(--ovr),.08);color:var(--fg);font-weight:600}
+#hubin{display:flex;margin:0 0 16px}
+#hubin .hubtabs button{height:36px;font-size:15px}
+@media (max-width:700px){ #hubin{display:none} }
+.h7cdhide{margin-top:12px;font-size:13px;color:var(--fg-3);align-self:flex-start}
+.h7cdhide:hover{color:var(--fg)}
+.h7side{display:flex;flex-direction:column;min-height:170px}
+.h7side .h7big{align-items:center}
+.h7sideh2{margin:0;font:400 22px var(--ui);letter-spacing:-.01em;color:var(--fg)}
+.h7sh{display:flex;align-items:center;gap:16px;padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.h7sh h2{margin:0;font:500 17px var(--ui);color:var(--fg);white-space:nowrap}
+.h7sh .link{white-space:nowrap}
+.h7sh .grow{flex:1}
+.h7arr{display:inline-flex;align-items:center;gap:2px;margin-left:auto}
+.h7side .h7big .h7arr{align-self:flex-start;margin-left:auto}
+.h7arr .abi{width:28px;height:28px}
+.h7arr .abi svg{width:14px;height:14px}
+.h7dots{display:inline-flex;gap:4px;padding:0 2px}
+.h7dots i{width:5px;height:5px;border-radius:50%;background:var(--border-2)}
+.h7dots i.on{background:var(--fg-2)}
+.h7wk{display:flex;align-items:flex-end;gap:10px;height:76px;margin-top:16px}
+.h7wk span{display:flex;flex-direction:column;align-items:center;gap:6px;width:28px}
+.h7wk i{display:block;width:100%;border-radius:3px;background:color-mix(in srgb, var(--fg) 16%, transparent)}
+.h7wk span.today i{background:var(--accent-btn)}
+.h7wk span.future i{background:color-mix(in srgb, var(--fg) 7%, transparent)}
+.h7wk b{font:400 11px var(--ui);color:var(--fg-3)}
+.h7wk span.today b{color:var(--fg);font-weight:600}
+.h7dn{margin:8px 0 4px;padding:8px 12px;border-radius:8px;background:rgba(var(--ovr),.05);font-size:13px;color:var(--fg-2)}
+.h7td{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:4px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--fg);font:400 14px var(--ui);text-align:left;cursor:pointer}
+.h7td:hover .h7ck{border-color:var(--fg-2)}
+.h7ck{width:16px;height:16px;flex:none;border-radius:4px;border:1.5px solid var(--border-2);box-sizing:border-box;transition:background .18s,border-color .18s}
+.h7td.done .h7ck{background:var(--accent-btn);border-color:var(--accent-btn)}
+.h7td.done span:last-child{text-decoration:line-through;color:var(--fg-3);transition:color .2s}
+.h7tdmore{margin-top:8px;font-size:13px}
+.h7side.inr{animation:h7sidein .22s cubic-bezier(.2,.7,.2,1)}
+.h7side.inl{animation:h7sideinl .22s cubic-bezier(.2,.7,.2,1)}
+@keyframes h7sidein{from{opacity:0;transform:translateX(12px)}}
+@keyframes h7sideinl{from{opacity:0;transform:translateX(-12px)}}
+@media (prefers-reduced-motion:reduce){ .h7side.inr,.h7side.inl{animation:none} .h7ck{transition:none} }
 
 /* iPad / browser tweaks */
 html.hosted body.desktop .toolbar{padding-top:max(22px, var(--sat))}
@@ -5796,11 +6058,14 @@ run(el, false);
     <button data-nav="todo"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.2 4 7.2 7.6 3.2M2 13.2 4 15.2 7.6 11.2M10 5.6h8M10 13.6h8"/></svg><span>Plan</span></button>
     <button data-nav="group"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.4" cy="6.6" r="2.9"/><path d="M1.9 17c.4-3.2 2.6-5.2 5.5-5.2s5.1 2 5.5 5.2"/><path d="M12.9 3.9a2.9 2.9 0 0 1 0 5.4M14.6 12.1c2 .6 3.2 2.4 3.5 4.9"/></svg><span>Group</span></button>
     <button data-nav="add" class="navadd"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 6.8v6.4M6.8 10h6.4"/></svg><span>Add</span></button>
-    <button data-nav="browse"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.6" cy="5" r=".9" fill="currentColor"/><circle cx="3.6" cy="10" r=".9" fill="currentColor"/><circle cx="3.6" cy="15" r=".9" fill="currentColor"/></svg><span>Cards</span></button>
-    <button data-nav="papers"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2.8h6.6L15.5 6.7V17.2H5z"/><path d="M11.4 2.8v4h4M7.8 10.5h4.8M7.8 13.6h4.8"/></svg><span>Papers</span></button>
-    <button data-nav="resources"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 5.4a1.6 1.6 0 0 1 1.6-1.6h3.4l1.8 2h6a1.6 1.6 0 0 1 1.6 1.6v7.2a1.6 1.6 0 0 1-1.6 1.6H4.4a1.6 1.6 0 0 1-1.6-1.6z"/></svg><span>Resources</span></button>
-    <button data-nav="mistakes"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 3.2h8.3l2.7 2.7v10.9H4.5z"/><path d="M7.6 8.4l4.8 4.8M12.4 8.4l-4.8 4.8"/></svg><span>Mistakes</span></button>
-    <button data-nav="memo"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h7.5"/><path d="M15 12.5l1.6 1.6L19 11.4"/></svg><span>Memorise</span></button>
+    <button data-nav="library" class="navhub"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.6" cy="5" r=".9" fill="currentColor"/><circle cx="3.6" cy="10" r=".9" fill="currentColor"/><circle cx="3.6" cy="15" r=".9" fill="currentColor"/></svg><span>Library</span></button>
+    <button data-nav="practice" class="navhub"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2.8h6.6L15.5 6.7V17.2H5z"/><path d="M11.4 2.8v4h4M7.8 10.5h4.8M7.8 13.6h4.8"/></svg><span>Practice</span></button>
+    <button data-nav="browse" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.6" cy="5" r=".9" fill="currentColor"/><circle cx="3.6" cy="10" r=".9" fill="currentColor"/><circle cx="3.6" cy="15" r=".9" fill="currentColor"/></svg><span>Cards</span></button>
+    <button data-nav="papers" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2.8h6.6L15.5 6.7V17.2H5z"/><path d="M11.4 2.8v4h4M7.8 10.5h4.8M7.8 13.6h4.8"/></svg><span>Papers</span></button>
+    <button data-nav="questions" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 3h11.6a1.2 1.2 0 0 1 1.2 1.2v11.6a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 15.8V4.2A1.2 1.2 0 0 1 4.2 3z"/><path d="M7.9 7.7a2.1 2.1 0 1 1 3 1.9c-.6.3-.9.8-.9 1.4v.3"/><circle cx="10" cy="13.9" r=".55" fill="currentColor" stroke="none"/></svg><span>Questions</span></button>
+    <button data-nav="resources" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 5.4a1.6 1.6 0 0 1 1.6-1.6h3.4l1.8 2h6a1.6 1.6 0 0 1 1.6 1.6v7.2a1.6 1.6 0 0 1-1.6 1.6H4.4a1.6 1.6 0 0 1-1.6-1.6z"/></svg><span>Resources</span></button>
+    <button data-nav="mistakes" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 3.2h8.3l2.7 2.7v10.9H4.5z"/><path d="M7.6 8.4l4.8 4.8M12.4 8.4l-4.8 4.8"/></svg><span>Mistakes</span></button>
+    <button data-nav="memo" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h7.5"/><path d="M15 12.5l1.6 1.6L19 11.4"/></svg><span>Memorise</span></button>
     <button data-nav="exam"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="11" r="6.5"/><path d="M10 7.5V11l2.5 1.6M8 2.5h4M15.2 5.4l1.2-1.2"/></svg><span>Exam timer</span></button>
     <button data-nav="stats"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 16V10M8.7 16V5M13.3 16v-4M18 16V7.5M2.5 16.5h16"/></svg><span>Progress</span></button>
     <button data-nav="themes"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8a7.2 7.2 0 1 0 0 14.4c1.1 0 1.6-.8 1.3-1.7-.4-1.2.3-2.3 1.6-2.3h1.6a2.7 2.7 0 0 0 2.7-2.7C17.2 6.2 14 2.8 10 2.8Z"/><circle cx="6.3" cy="9.3" r="1" fill="currentColor"/><circle cx="8.6" cy="6" r="1" fill="currentColor"/><circle cx="12.4" cy="6.1" r="1" fill="currentColor"/></svg><span>Settings</span></button>
@@ -6104,6 +6369,7 @@ function pageInDone(r){
 }
 function go(name, node){
   if (name === 'cal') name = 'todo';
+  if (HUBS[name]) name = hubOpen(name);
   const prev = view.name;
   const changed = view.name !== name || view.node !== (node ?? null);
   if (changed && !navSkip && view.name !== 'study'){ navH.back.push({ ...view }); if (navH.back.length > 50) navH.back.shift(); navH.fwd = []; }
@@ -6248,9 +6514,10 @@ document.addEventListener('keydown', e => {
 function render(){
   if (ppFull && view.name !== 'ppmark') ppFullSet(false, true);
   renderSideSubjects(); h7NavCounts(); try { mmRenderHook(); } catch {}
-  $('.navmore')?.setAttribute('aria-current', String(['browse', 'papers', 'ppmark', 'resources', 'mistakes', 'memo', 'stats', 'exam', 'themes'].includes(view.name)));
+  $('.navmore')?.setAttribute('aria-current', String(['browse', 'papers', 'ppmark', 'questions', 'resources', 'mistakes', 'memo', 'stats', 'exam', 'themes'].includes(view.name)));
   document.querySelector('.sideset')?.setAttribute('aria-current', String(view.name === 'themes'));
-  document.querySelectorAll('nav [data-nav]').forEach(b => b.setAttribute('aria-current', String(b.dataset.nav === view.name || (b.dataset.nav === 'stats' && (view.name === 'hours' || view.name === 'tasks' || view.name === 'ppres')) || (b.dataset.nav === 'papers' && (view.name === 'ppmark' || (view.name === 'study' && study?.tag === 'Paper mistakes'))) || (b.dataset.nav === 'decks' && (view.name === 'overview' || (view.name === 'study' && study?.tag !== 'Paper mistakes'))))));
+  { const h = hubOf(view.name); if (h && hubTop()) ls.set('md-hub-' + h, view.name); }
+  document.querySelectorAll('nav [data-nav]').forEach(b => b.setAttribute('aria-current', String(b.dataset.nav === view.name || (b.dataset.nav === 'library' && hubOf(view.name) === 'library') || (b.dataset.nav === 'practice' && (hubOf(view.name) === 'practice' || view.name === 'ppmark' || view.name === 'exam')) || (b.dataset.nav === 'stats' && (view.name === 'hours' || view.name === 'tasks' || view.name === 'ppres')) || (b.dataset.nav === 'papers' && (view.name === 'ppmark' || (view.name === 'study' && study?.tag === 'Paper mistakes'))) || (b.dataset.nav === 'decks' && (view.name === 'overview' || (view.name === 'study' && study?.tag !== 'Paper mistakes'))))));
   applyTheme();
   const root = $('#root');
   if (!S.ready){ root.innerHTML = '<div class="loading mi-skhome" role="status" aria-label="Loading your collection"><div class="mi-skrow"><i class="mi-sk" style="width:84px"></i><i class="mi-sk" style="width:72px"></i><i class="mi-sk" style="width:88px"></i></div><div class="mi-skhero"><i class="mi-sk mi-skbig"></i><div class="mi-skcol"><i class="mi-sk" style="width:160px;height:18px"></i><i class="mi-sk" style="width:220px"></i></div></div><i class="mi-sk" style="width:128px;height:34px;border-radius:8px"></i><div class="mi-sklist"><i class="mi-sk"></i><i class="mi-sk"></i><i class="mi-sk"></i></div></div>'; return; }
@@ -6263,6 +6530,7 @@ function render(){
   else if (view.name === 'exam') renderExam();
   else if (view.name === 'mistakes') renderMistakes();
   else if (view.name === 'resources') renderResources();
+  else if (view.name === 'questions') renderQuestions();
   else if (view.name === 'memo') renderMemo();
   else if (view.name === 'setup') renderSetup();
   else if (view.name === 'group') renderGroup();
@@ -6481,14 +6749,14 @@ const IC = {
 function renderAppbar(){
   const el = $('#appbar'); if (!el) return;
   const nb = $('#navcl'); if (nb){ const b = nb.querySelector('[data-act="hist-back"]'), f = nb.querySelector('[data-act="hist-fwd"]'); if (b) b.disabled = !(navH.back.length || (view.name === 'memo' && mmCanBack()) || view.name === 'study' || view.name === 'overview'); if (f) f.disabled = !navH.fwd.length; }
-  if (!document.body.classList.contains('desktop')) return cdMobile();
+  if (!document.body.classList.contains('desktop')){ cdMobile(); return hubIn(); }
   if (!$('#abt')){ el.innerHTML = '<div class="abt" id="abt"></div><div class="abmid" id="abmid"></div><div class="abr" id="abr"></div><span class="abprog" id="abprog" hidden></span><span class="abline" aria-hidden="true"></span>'; const ss = $('.sidesearch'), sr = $('#sidesres'); if (ss) $('#abmid').append(ss); if (sr) $('#abmid').append(sr); const q = $('#sidesq'); if (q) q.placeholder = 'Search cards, decks, mistakes'; }
   if (!S.ready){ $('#abt').innerHTML = ''; $('#abr').innerHTML = ''; return; }
   const crumbsB = id => pathOf(id).map((n, i, a) => i < a.length - 1 ? `<button class="abcr" data-act="open" data-id="${esc(n.id)}">${esc(n.name)}</button><i>›</i>` : `<b>${esc(n.name)}</b>`).join('');
   let title = '', act = '', prog = '';
   if (view.name === 'decks'){ title = `<b>Today</b><span class="abmeta">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</span>`; }
   else if (view.name === 'overview' && nodeOf(view.node)){ title = crumbsB(view.node); }
-  else if (view.name === 'browse') title = '<b>Cards</b>';
+  else if (view.name === 'browse') title = '<b>Library</b>';
   else if (view.name === 'papers' || view.name === 'ppmark'){ const r = ppAppbar(); title = r.title; act = r.act; }
   else if (view.name === 'stats') title = '<b>Progress</b>';
   else if (view.name === 'exam') title = '<b>Exam timer</b>';
@@ -6498,6 +6766,7 @@ function renderAppbar(){
     if (it){ title = `<button class="abi abback" data-act="rs-back" title="Back to Resources" aria-label="Back to Resources"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>${esc(it.n)}</b>${rsv?.pages ? `<button class="link rspgn" data-act="rs-goto" title="Go to a page">Page ${rsv.cur} of ${rsv.pages.length}</button>` : ''}`; act = rsvActs(false); }
     else { title = `<b>Resources</b><span class="abmeta">PDFs to keep and come back to</span>`; act = `<button class="btn primary" data-act="rs-add">Add PDFs</button>`; }
   }
+  else if (view.name === 'questions') title = '<b>Questions</b><span class="abmeta">HSC, trials and textbooks</span>';
   else if (view.name === 'mistakes'){ title = `<b>Mistakes</b><span class="abmeta">${mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : 'What keeps costing you marks'}</span>`; act = `<button class="btn primary" data-act="mkl-new">Log a mistake<kbd>L</kbd></button>`; }
   else if (view.name === 'setup') title = '<b>Set up decks</b>';
   else if (view.name === 'group') title = '<b>Group study</b>';
@@ -6517,6 +6786,7 @@ function renderAppbar(){
     prog = '';
   }
   if (document.documentElement.classList.contains('stripe')){ const ss = kids(null).map(x => ({ c: scol(x.id), d: toStudy(counts(x.id)) })), tot2 = ss.reduce((a, b) => a + b.d, 0); let acc = 0; const parts = ss.filter(x => tot2 ? x.d : 1).map(x => { const w = (tot2 ? x.d / tot2 : 1 / ss.length) * 100, s0 = acc; acc += w; return `${x.c} ${s0.toFixed(2)}% ${acc.toFixed(2)}%`; }); document.documentElement.style.setProperty('--stripe', parts.length ? `linear-gradient(90deg, ${parts.join(', ')})` : 'var(--border)'); const pg = $('.page'); if (pg) document.documentElement.style.setProperty('--pgx', -(parseFloat(getComputedStyle(pg).paddingLeft) || 0) + 'px'); }
+  { const h = hubOf(view.name); if (h && hubTop()) title = hubTabs(h); }
   el.dataset.v = view.name;
   $('#abt').innerHTML = title; $('#abr').innerHTML = cdPill() + act;
   const pg = $('#abprog'); pg.hidden = !prog; if (prog) pg.style.transform = (prog.match(/scaleX\([^)]*\)/) || [''])[0];
@@ -11486,7 +11756,7 @@ const cdDay = d => new Date(d + 'T00:00');
 function cdTarget(cd = cdGet()){ if (!cd) return null; const t = new Date(cd.start || ''); if (!isNaN(t)) return t; const ex = (cd.exams || []).filter(x => x.date).map(x => cdExamAt(x)).sort((a, b) => a - b); return ex[0] || null; }
 const cdExamAt = x => new Date(x.date + 'T' + (x.time || '09:00'));
 const cdEnd = cd => { const ds = [cd.end, ...(cd.exams || []).map(x => x.date)].filter(Boolean).sort(); return ds.length ? new Date(ds[ds.length - 1] + 'T23:59') : null; };
-function cdOn(){ const cd = cdGet(); if (!cd || !cdTarget(cd)) return false; const end = cdEnd(cd) || cdTarget(cd); return Date.now() < end.getTime() + DAY; }
+function cdOn(){ if (S.settings?.cdHide) return false; const cd = cdGet(); if (!cd || !cdTarget(cd)) return false; const end = cdEnd(cd) || cdTarget(cd); return Date.now() < end.getTime() + DAY; }
 const cdDaysTo = d => Math.round((new Date(d).setHours(0, 0, 0, 0) - today0()) / DAY);
 function cdClock(){
   const cd = cdGet(), t = cdTarget(cd); if (!t) return '';
@@ -11925,7 +12195,7 @@ document.addEventListener('click', async e => {
     case 'why-on': { const w = $('#ewhy'); if (w){ w.classList.remove('whyoff'); $('#em')?.focus(); edPreviewSoon(); } return; }
     case 'card-flag': { const c = S.cards[id]; if (!c) return; const y = { ...c }; if (c.flag) delete y.flag; else y.flag = true; undoTx = null; undoLabel = c.flag ? 'unflag card' : 'flag card'; await put('cards', y); return render(); }
     case 'keys': closeMenu(); return keysDialog();
-    case 'nav-more': { e.stopPropagation(); if ($('#menu')) return closeMenu(); const r = a.getBoundingClientRect(); menuAt(`<button data-nav="browse">Cards</button><button data-nav="papers">Papers</button><button data-nav="resources">Resources</button><button data-nav="mistakes">Mistakes</button><button data-nav="memo">Memorise</button><button data-nav="stats">Progress</button><button data-nav="exam">Exam timer</button><button data-nav="themes">Settings</button>`, { x: r.right - 170, y: r.top - 234 }); return; }
+    case 'nav-more': { e.stopPropagation(); if ($('#menu')) return closeMenu(); const r = a.getBoundingClientRect(); menuAt(`<button data-nav="browse">Cards</button><button data-nav="papers">Papers</button><button data-nav="questions">Questions</button><button data-nav="resources">Resources</button><button data-nav="mistakes">Mistakes</button><button data-nav="memo">Memorise</button><button data-nav="stats">Progress</button><button data-nav="exam">Exam timer</button><button data-nav="themes">Settings</button>`, { x: r.right - 170, y: r.top - 264 }); return; }
     case 'todo-tabshift': closeMenu(); return todoTabShift(a.dataset.v, +a.dataset.d);
     case 'study-del': return confirmCardDelete(id || study?.cur);
     case 'do-del-card': { $('#layer').innerHTML = ''; await del('cards', id);
@@ -14130,6 +14400,14 @@ function h7Topic(t, maxN){
   </div>`;
 }
 const h7Thumb = c => c.qImg ? `<span class="h7th"><img src="${esc(imgSrc(c.qImg))}" alt="" data-col="${esc(c.qImg.col || '')}"></span>` : `<span class="h7th txt">${esc(plainMd(c.qText || '').slice(0, 90))}</span>`;
+/* the countdown half of Today (moved out of renderDecks so it can be swapped for the side panel) */
+function h7ExamHtml(ex){
+  return `<section class="h7exam" aria-label="Next exam">
+        ${ex ? `<button class="h7big h7exb" data-act="cd-edit" title="Change the exam countdown"><span class="h7n acc">${ex.days}</span><span class="h7bl"><span class="h7exn">${ex.days === 0 ? 'Today: ' + esc(ex.name) : `day${ex.days === 1 ? '' : 's'} to ${esc(ex.name)}`}</span><small>${esc(new Date(ex.date + 'T00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }))}</small></span></button>${h7Strip(ex)}`
+          : `<div class="h7noex"><p>No exam coming up</p><button class="link" data-act="cd-edit">Add your next exam</button><span>It counts down here, with your plan on the days in between.</span></div>`}
+        <button class="link h7cdhide" data-act="cd-hide">Hide countdown</button>
+      </section>`;
+}
 function h7CardRow(c, meta){
   const ps = pathOf(c.nodeId);
   return `<button class="h7cr" data-act="study-one" data-id="${c.id}">${h7Thumb(c)}<span class="h7crt"><span><b>${esc(c.label || 'Card')}</b> ${esc(ps.slice(-1)[0]?.name || '')}</span><small>${meta}</small></span></button>`;
@@ -14137,7 +14415,7 @@ function h7CardRow(c, meta){
 function renderDecks(){
   const subjects = kids(null);
   const banner = S.mode === 'local' && !cloudOn() ? (cloudConfigured() ? '<div class="banner">Sign in to bring in your cards from your Mac and keep both in sync. <button class="link" data-act="cloud">Sign in</button></div>' : '<div class="banner">Cards are saved in this browser only. Open this page from claude.ai while signed in to keep them across devices.</div>') : '';
-  const foot = `<div class="hfoot h7foot"><button class="link" data-act="sy-open">Set up decks</button><button class="link" data-act="new-deck">New subject</button><button class="link" data-act="pdf-import">Cards from a PDF</button><button class="link" data-act="cd-edit">${cdManual() && cdOn() && !cdGet()?.auto ? 'Edit the exam countdown' : 'Exam countdown'}</button><button class="link" data-act="import">Import</button><button class="link" data-act="export-all">Export all</button><button class="link" data-act="options">Options</button><button class="link hfkeys" data-act="keys">Keyboard shortcuts</button></div>`;
+  const foot = `<div class="hfoot h7foot"><button class="link" data-act="sy-open">Set up decks</button><button class="link" data-act="new-deck">New subject</button><button class="link" data-act="pdf-import">Cards from a PDF</button>${S.settings.cdHide ? '<button class="link h7cdshow" data-act="cd-show">Show exam countdown</button>' : `<button class="link" data-act="cd-edit">${cdManual() && cdOn() && !cdGet()?.auto ? 'Edit the exam countdown' : 'Exam countdown'}</button>`}<button class="link" data-act="import">Import</button><button class="link" data-act="export-all">Export all</button><button class="link" data-act="options">Options</button><button class="link hfkeys" data-act="keys">Keyboard shortcuts</button></div>`;
   if (!subjects.length){
     $('#root').innerHTML = `<div class="h7home">${banner}<div class="h7empty"><h1>Start with your subjects</h1><p>Tick the subjects you take for the HSC and Recall makes a deck for each, with its NESA syllabus topics inside. Then add the mistakes you want to stop making.</p><div class="h7go"><button class="btn primary big" data-act="sy-open">Set up decks</button><button class="link" data-act="new-deck">Make my own subject</button><button class="link" data-act="import">Import from Anki</button></div></div>${foot}</div>`;
     return;
@@ -14150,7 +14428,7 @@ function renderDecks(){
   const topics = kids(subj.id), withCards = topics.filter(t => cardsIn(t.id).length), noCards = topics.filter(t => !cardsIn(t.id).length);
   const maxN = Math.max(1, ...withCards.map(t => cardsIn(t.id).length));
   const t0 = today0(), wrongToday = cs.filter(x => (x.revs || []).some(r => r.r === 1 && r.t >= t0)).sort((a, b) => lastMissed(b) - lastMissed(a));
-  const forgot = forgotIn(subj.id).filter(x => !wrongToday.includes(x)).slice(0, 4);
+  const forgot = S.settings.cdHide && h7SideKind(subj).k === 'slip' ? [] : forgotIn(subj.id).filter(x => !wrongToday.includes(x)).slice(0, 4);
   const recent = ls.get('md-recent', []).filter(r => nodeOf(r.id) && pathOf(r.id)[0]?.id === subj.id && r.id !== subj.id).slice(0, 3);
   const atTime = x => { const r = [...(x.revs || [])].reverse().find(v => v.r === 1); return r ? 'Again at ' + new Date(r.t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (x.srs?.due > Date.now() ? ', back in ' + fmtIvl(x.srs.due - Date.now()) : ', due now') : ''; };
   $('#root').innerHTML = `<div class="h7home">${banner}
@@ -14164,10 +14442,7 @@ function renderDecks(){
           ${kids(null).filter(s => cardsIn(s.id).length).length > 1 ? `<button class="link" data-act="study-mix">Mix subjects</button>` : ''}
           ${n > 1 ? `<button class="link" data-act="study-shuffle" data-id="${subj.id}" title="Start studying in a new random order">Shuffle</button>` : ''}</div>
       </section>
-      <section class="h7exam" aria-label="Next exam">
-        ${ex ? `<button class="h7big h7exb" data-act="cd-edit" title="Change the exam countdown"><span class="h7n acc">${ex.days}</span><span class="h7bl"><span class="h7exn">${ex.days === 0 ? 'Today: ' + esc(ex.name) : `day${ex.days === 1 ? '' : 's'} to ${esc(ex.name)}`}</span><small>${esc(new Date(ex.date + 'T00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }))}</small></span></button>${h7Strip(ex)}`
-          : `<div class="h7noex"><p>No exam coming up</p><button class="link" data-act="cd-edit">Add your next exam</button><span>It counts down here, with your plan on the days in between.</span></div>`}
-      </section>
+      ${S.settings.cdHide ? h7SideHtml(subj) : h7ExamHtml(ex)}
     </div>
     <div class="h7sech"><h2>Topics</h2><span><button class="link" data-act="add-child" data-id="${subj.id}">New topic</button>${kids(subj.id).length ? `<button class="link" data-act="manage" data-id="${subj.id}">Rename or delete topics</button>` : ''}<button class="link" data-act="pdf-import">Cards from a PDF</button><button class="link" data-act="gear" data-id="${subj.id}">${esc(subj.name)} options</button></span></div>
     <div class="h7topics">${topics.map(t => h7Topic(t, maxN)).join('') || `<p class="h7none">No topics yet. <button class="link" data-act="add-child" data-id="${subj.id}">Make the first one</button></p>`}</div>
@@ -16707,7 +16982,7 @@ function ppSit(k){
 
 /* ---------- ⌘K: go anywhere or do anything ---------- */
 let ck = null;
-const CK_PAGES = [['Today', 'decks'], ['Plan', 'todo'], ['Cards', 'browse'], ['Papers', 'papers'], ['Resources', 'resources'], ['Mistakes', 'mistakes'], ['Progress', 'stats'], ['Study time', 'hours'], ['Tasks done', 'tasks'], ['Paper results', 'ppres'], ['Group study', 'group'], ['Exam timer', 'exam'], ['Settings', 'themes']];
+const CK_PAGES = [['Today', 'decks'], ['Plan', 'todo'], ['Cards', 'browse'], ['Papers', 'papers'], ['Questions', 'questions'], ['Resources', 'resources'], ['Mistakes', 'mistakes'], ['Progress', 'stats'], ['Study time', 'hours'], ['Tasks done', 'tasks'], ['Paper results', 'ppres'], ['Group study', 'group'], ['Exam timer', 'exam'], ['Settings', 'themes']];
 function ckActions(){
   const s = curSubj(), fs = focus.state, mac = /Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl ';
   return [
@@ -21239,7 +21514,7 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 let gxPill = null, gxPillAt = null, gxPillAnim = null;
 function gxPillPlace(animate){
   const nav = $('.toolbar nav'); if (!gxPill || !nav) return;
-  const cur = nav.querySelector(':scope > button[aria-current="true"]');
+  const cur = [...nav.querySelectorAll(':scope > button[aria-current="true"]')].find(b => b.offsetWidth);
   if (!cur || !cur.offsetWidth){ gxPill.style.opacity = '0'; gxPillAt = null; return; }
   const to = { x: cur.offsetLeft, y: cur.offsetTop, w: cur.offsetWidth, h: cur.offsetHeight };
   gxPill.style.opacity = '1'; gxPill.style.width = to.w + 'px'; gxPill.style.height = to.h + 'px'; gxPill.style.transform = `translate(${to.x}px,${to.y}px)`;
@@ -21301,6 +21576,664 @@ function gxRise(){
 }; }
 
 gxClasses();
+
+/* ===== Questions (17 Dec 2026): an HSC question bank, set out like Tim's HSC Question Bank (timliniscool.github.io/hsc)
+   Maths (Advanced, Extension 1, Extension 2, H3; not the Integration Bee) and Physics (Modules 1-8, Working Scientifically,
+   former syllabus). Choose courses or modules, topics and subtopics, levels, and where the questions come from (HSC papers,
+   trials and tasks, textbooks and more), each with counts, then Generate a random set (a balanced mix of multiple choice,
+   short, multi-part and long). Each question can be ticked off (never drawn again) or flagged (kept under Flagged); ticks
+   and flags are S.settings.hqm = { question id: [bits, time] } (1 ticked, 2 flagged) and sync like other settings. Try opens
+   a handwriting pad; its ink is kept on this device (ls md-hq-ink.<id>).
+   Data: Recall's own copy, packed by tools/build_qbank.py from Tim's repo into web/qbank/ and served from Recall's
+   GitHub Pages (raw.githubusercontent.com as a fallback). A device downloads only the subject's index (~150 KB gzipped:
+   topic, level, source kind and shape of every question) to filter, count and draw a set; each shown question's text
+   and its diagrams are then fetched by byte range (a few KB each) and kept in IndexedDB recall-qbank, so they work
+   offline afterwards. A new pack (index "v") clears that subject's kept copies. Maths is typeset with KaTeX 0.16.11 from
+   jsDelivr (the banks are written for it), in STIX Two Text (qbank/fonts) like the site. The selection rules are a port
+   of the site's js/maths/select.js. */
+const HQ_BASE = ['https://whisz12.github.io/Recall/qbank/', 'https://raw.githubusercontent.com/whisz12/Recall/main/qbank/'];
+const HQ_KX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+const HQ_MACROS = {'\\ut':'\\underset{\\sim}{#1}','\\vect':'\\underset{\\sim}{#1}','\\undertilde':'\\underset{\\sim}{#1}','\\ihat':'\\underset{\\sim}{i}','\\jhat':'\\underset{\\sim}{j}','\\khat':'\\underset{\\sim}{k}',
+  '\\cis':'\\operatorname{cis}','\\Arg':'\\operatorname{Arg}','\\Re':'\\operatorname{Re}','\\Im':'\\operatorname{Im}','\\nCr':'\\binom{#1}{#2}','\\abs':'\\left|#1\\right|',
+  '\\vecc':'\\overrightarrow{#1}','\\vectwo':'\\begin{pmatrix}#1\\\\#2\\end{pmatrix}','\\vecthree':'\\begin{pmatrix}#1\\\\#2\\\\#3\\end{pmatrix}',
+  '\\R':'\\mathbb{R}','\\Q':'\\mathbb{Q}','\\SI':'#1\\,\\mathrm{#2}','\\si':'\\mathrm{#1}','\\num':'#1','\\degree':'^\\circ','\\ang':'#1^\\circ'};
+const HQ_Y11 = ['m1','m2','m3','m4'], HQ_Y12 = ['m5','m6','m7','m8'];
+const HQ_SUBJ = {
+  maths: { name: 'Maths', order: ['adv','mx1','mx2'], alone: ['h3'], levels: true,
+    course: { adv: 'Advanced', mx1: 'Extension 1', mx2: 'Extension 2', h3: 'H3' }, short: { adv: 'Adv', mx1: 'Ext 1', mx2: 'Ext 2', h3: 'H3' },
+    courseTitle: 'Course', all: 'All HSC courses' },
+  physics: { name: 'Physics', order: ['m1','m2','m3','m4','m5','m6','m7','m8','ws','old'], alone: [], cog: true, defaultC: HQ_Y12,
+    course: { m1: 'Module 1: Kinematics', m2: 'Module 2: Dynamics', m3: 'Module 3: Waves and Thermodynamics', m4: 'Module 4: Electricity and Magnetism', m5: 'Module 5: Advanced Mechanics', m6: 'Module 6: Electromagnetism', m7: 'Module 7: The Nature of Light', m8: 'Module 8: From the Universe to the Atom', ws: 'Working Scientifically', old: 'Former syllabus' },
+    short: { m1: 'Mod 1', m2: 'Mod 2', m3: 'Mod 3', m4: 'Mod 4', m5: 'Mod 5', m6: 'Mod 6', m7: 'Mod 7', m8: 'Mod 8', ws: 'WS', old: 'Former syllabus' },
+    groups: [['Year 11', HQ_Y11], ['Year 12', HQ_Y12], ['Also', ['ws','old']]],
+    chips: [{ k: 'y11', l: 'Year 11', c: HQ_Y11 }, { k: 'y12', l: 'Year 12', c: HQ_Y12 }, { k: 'ws', l: 'Working Scientifically', c: ['ws'] }, { k: 'old', l: 'Former syllabus', c: ['old'] }],
+    courseTitle: 'Modules',
+    label: c => { const has = a => a.every(x => c.includes(x)), mods = c.filter(x => /^m\d$/.test(x));
+      if (has(HQ_Y11) && has(HQ_Y12) && c.includes('ws') && c.includes('old')) return 'All modules';
+      const m = has(HQ_Y11) && has(HQ_Y12) ? ['Modules 1 to 8'] : has(HQ_Y11) && mods.length === 4 ? ['Year 11'] : has(HQ_Y12) && mods.length === 4 ? ['Year 12'] : mods.length ? [(mods.length > 1 ? 'Modules ' : 'Module ') + mods.map(x => x[1]).join(', ')] : [];
+      return m.concat(c.includes('ws') ? ['WS'] : [], c.includes('old') ? ['Former syllabus'] : []).join(' + ') || 'No modules'; } }
+};
+const HQ_KINDS = [['hsc', 'HSC papers'], ['trial', 'Trials and tasks'], ['book', 'Textbooks and more']];
+/* where a question comes from (worked out when the bank is packed): an HSC paper, a school's trial or task, or a textbook, workbook or course */
+const hqKind = q => q.kind;
+const hq = { R: new Map(), lim: 40, subj: ls.get('md-hq-subj', 'maths'), tab: 'pick', D: {}, P: {}, set: {}, open: null, query: '', exp: new Set(), tip: false, enter: false, cur: -1, err: {},
+  group: ls.get('md-hq-group', 'none'), src: ls.get('md-hq-src', true), noCog: ls.get('md-hq-nocog', false) };
+if (!HQ_SUBJ[hq.subj]) hq.subj = 'maths';
+
+/* ---------- the selection (a port of the site's select.js; alone = courses never mixed with the others, like H3) ---------- */
+const hqTK = q => q.course + '|' + q.topic, hqSK = q => q.course + '|' + q.topic + '|' + (q.subtopic || ''), hqPar = sk => sk.split('|').slice(0, 2).join('|');
+const hqAlone = (s, p) => p.c.length === 1 && HQ_SUBJ[s].alone.includes(p.c[0]) ? p.c[0] : null;
+function hqPasses(s, q, p, skip, done){
+  skip = skip || '';
+  if (done && done(q.dup || q.id)) return false;
+  if (HQ_SUBJ[s].cog && hq.noCog && q.cog) return false;
+  if (q.inv && !skip.includes('t') && !(p.s || []).includes(hqSK(q))) return false;
+  if (!skip.includes('k') && p.k.length && !p.k.includes(hqKind(q))) return false;
+  const a = hqAlone(s, p);
+  if (a) return q.course === a && (skip.includes('l') || !p.l.length || p.l.includes(q.level));
+  if (HQ_SUBJ[s].alone.includes(q.course)) return false;
+  if (!skip.includes('c') && p.c.length && !p.c.includes(q.course)) return false;
+  if (!skip.includes('t') && p.t){
+    const tk = hqTK(q); if (!p.t.includes(tk)) return false;
+    const mine = p.s.filter(k => hqPar(k) === tk); if (mine.length && !mine.includes(hqSK(q))) return false;
+  }
+  if (!skip.includes('l') && p.l.length && !p.l.includes(q.level)) return false;
+  return true;
+}
+const hqWeight = (q, p) => q.oos && !p.t ? .5 : 1;
+function hqDrawN(pool, p, n){ return pool.map(q => ({ q, k: Math.pow(Math.random(), 1 / hqWeight(q, p)) })).sort((a, b) => b.k - a.k).slice(0, n).map(x => x.q); }
+const HQ_SHARES = { mc: .25, short: .35, multi: .25, long: .15 };
+function hqWeights(n){ if (n > 3) return HQ_SHARES; const w = { ...HQ_SHARES }, cut = w.mc * .25, to = w.short + w.multi; w.mc -= cut; w.short += cut * HQ_SHARES.short / to; w.multi += cut * HQ_SHARES.multi / to; return w; }
+function hqSlots(n, have){
+  const W = hqWeights(n), keys = Object.keys(HQ_SHARES), out = {}; keys.forEach(k => out[k] = 0);
+  let left = Math.min(n, keys.reduce((s, k) => s + (have[k] || 0), 0));
+  while (left > 0){
+    const open = keys.filter(k => out[k] < (have[k] || 0)); if (!open.length) break;
+    const tot = open.reduce((s, k) => s + W[k], 0), want = open.map(k => ({ k, x: left * W[k] / tot }));
+    let given = 0;
+    for (const w of want){ const g = Math.min(Math.floor(w.x), (have[w.k] || 0) - out[w.k]); out[w.k] += g; given += g; w.r = w.x - Math.floor(w.x); }
+    let pool = want.filter(w => w.r > 1e-9 && out[w.k] < (have[w.k] || 0));
+    while (given < left && pool.length){ const t2 = pool.reduce((s, w) => s + w.r, 0); let x = Math.random() * t2, i = 0; while (i < pool.length - 1 && (x -= pool[i].r) > 0) i++; out[pool[i].k]++; given++; pool.splice(i, 1); }
+    if (!given) break; left -= given;
+  }
+  return out;
+}
+const hqShape = q => HQ_SHARES[q.shape] != null ? q.shape : 'multi';
+function hqMix(pool, p, n){
+  const by = {}; for (const q of pool) (by[hqShape(q)] = by[hqShape(q)] || []).push(q);
+  const have = {}; for (const k in by) have[k] = by[k].length;
+  const sl = hqSlots(n, have), out = [];
+  for (const k in sl) if (sl[k]) out.push(...hqDrawN(by[k], p, sl[k]));
+  for (let i = out.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
+}
+function hqTree(s, Q, p){ const m = new Map(), A = HQ_SUBJ[s].alone; for (const q of Q){ if (p.c.length && !p.c.includes(q.course)) continue; if (!hqAlone(s, p) && A.includes(q.course)) continue; const tk = hqTK(q); if (!m.has(tk)) m.set(tk, new Set()); if (q.subtopic) m.get(tk).add(hqSK(q)); } return m; }
+function hqTopicState(p, tk, subs){ if (!p.t) return 'all'; if (!p.t.includes(tk)) return 'none'; const mine = p.s.filter(k => hqPar(k) === tk); return mine.length && subs && mine.length < subs.size ? 'some' : 'all'; }
+function hqSubOn(p, sk){ const tk = hqPar(sk); if (/\|Investigations$/.test(sk)) return (p.s || []).includes(sk); if (!p.t) return true; if (!p.t.includes(tk)) return false; const mine = p.s.filter(k => hqPar(k) === tk); return !mine.length || mine.includes(sk); }
+function hqTidy(p, T){ if (p.t && T.size && [...T.keys()].every(k => p.t.includes(k) && !p.s.some(x => hqPar(x) === k))) p.t = null; if (!p.t) p.s = []; return p; }
+const hqExplicit = (p, T) => p.t ? p.t.slice() : [...T.keys()];
+function hqToggleTopic(p, T, tk){ const st = hqTopicState(p, tk, T.get(tk)); p.t = hqExplicit(p, T); p.s = p.s.filter(k => hqPar(k) !== tk); if (st === 'all') p.t = p.t.filter(k => k !== tk); else if (!p.t.includes(tk)) p.t.push(tk); return hqTidy(p, T); }
+function hqToggleSub(p, T, sk){
+  const tk = hqPar(sk), subs = [...(T.get(tk) || [])]; let on = subs.filter(k => hqSubOn(p, k)); on = on.includes(sk) ? on.filter(k => k !== sk) : on.concat(sk);
+  p.t = hqExplicit(p, T); p.s = p.s.filter(k => hqPar(k) !== tk);
+  if (!on.length) p.t = p.t.filter(k => k !== tk); else { if (!p.t.includes(tk)) p.t.push(tk); if (on.length < subs.length) p.s.push(...on); }
+  return hqTidy(p, T);
+}
+function hqSetCourses(s, p, c){
+  const was = hqAlone(s, p); p.c = c;
+  if (hqAlone(s, p) || was){ if (hqAlone(s, p) !== was){ p.t = null; p.s = []; p.l = []; } return p; }
+  if (p.t && c.length){ p.t = p.t.filter(k => c.includes(k.split('|')[0])); p.s = p.s.filter(k => p.t.includes(hqPar(k))); if (!p.t.length) p.t = null; }
+  return p;
+}
+function hqTopicSummary(p, T){ if (!p.t) return 'All topics'; if (!p.t.length) return 'No topics'; const some = p.t.filter(k => hqTopicState(p, k, T.get(k)) === 'some').length; if (p.t.length === 1) return p.t[0].split('|')[1] + (some ? ' (part)' : ''); return p.t.length + ' topics' + (some ? `, ${some} partly` : ''); }
+function hqPick(s){
+  if (hq.P[s]) return hq.P[s];
+  const v = ls.get('md-hq-pick-' + s, null), ok = v && typeof v === 'object', arr = (x, f) => Array.isArray(x) ? x.filter(f) : [];
+  const t = ok && Array.isArray(v.t) && v.t.length ? v.t.filter(x => typeof x === 'string') : null;
+  let c = arr(ok && v.c, x => typeof x === 'string'); const a = c.find(x => HQ_SUBJ[s].alone.includes(x)); if (a) c = [a];
+  if (!ok && HQ_SUBJ[s].defaultC) c = HQ_SUBJ[s].defaultC.slice();
+  return hq.P[s] = { c, t, s: t ? arr(v.s, x => typeof x === 'string') : [], l: arr(ok && v.l, x => Number.isInteger(x)), k: arr(ok && v.k, x => HQ_KINDS.some(k => k[0] === x)), n: ok && Number.isInteger(v.n) && v.n > 0 && v.n <= 50 ? v.n : 1 };
+}
+const hqSavePick = () => ls.set('md-hq-pick-' + hq.subj, hqPick(hq.subj));
+function hqToggleIn(list, all, v){ const cur = list.length ? list.slice() : all.slice(), i = cur.indexOf(v); if (i >= 0) cur.splice(i, 1); else cur.push(v); return !cur.length ? list : cur.length === all.length ? [] : cur; }
+
+/* ---------- ticks and flags ---------- */
+const hqM = () => S.settings.hqm || {};
+const hqMark = id => (hqM()[id] || [0])[0];
+const hqDone = id => !!(hqMark(id) & 1), hqFlagged = id => !!(hqMark(id) & 2);
+function hqSetMark(id, bit, v){
+  const m = { ...hqM() }, x = v ? hqMark(id) | bit : hqMark(id) & ~bit;
+  if (x) m[id] = [x, Date.now()]; else delete m[id];
+  undoTx = null; undoLabel = bit === 1 ? (v ? 'tick' : 'untick') : (v ? 'flag' : 'unflag'); S.settings = { ...S.settings, hqm: m }; saveSettings();
+}
+
+/* ---------- loading: Recall's own packed copy (index once, then each question and picture by byte range) ---------- */
+let hqDbP = null;
+function hqDb(){ return hqDbP || (hqDbP = new Promise((res, rej) => { const r = indexedDB.open('recall-qbank', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => { hqDbP = null; rej(r.error); }; })); }
+async function hqGet(k){ try { const db = await hqDb(); return await new Promise(res => { const r = db.transaction('kv').objectStore('kv').get(k); r.onsuccess = () => res(r.result ?? null); r.onerror = () => res(null); }); } catch { return null; } }
+async function hqPut(k, v){ try { const db = await hqDb(); db.transaction('kv', 'readwrite').objectStore('kv').put(v, k); } catch {} }
+async function hqClear(s){ try { const db = await hqDb(); db.transaction('kv', 'readwrite').objectStore('kv').delete(IDBKeyRange.bound(s + '|', s + '|\uffff')); } catch {} }
+async function hqFetch(file, range){
+  let last;
+  for (const b of HQ_BASE){
+    try {
+      const r = await fetch(b + file, range ? { headers: { Range: `bytes=${range[0]}-${range[1] - 1}` } } : { cache: 'no-cache' });
+      if (!r.ok) { last = new Error('HTTP ' + r.status); continue; }
+      if (!range) return await r.text();
+      const buf = new Uint8Array(await r.arrayBuffer());
+      return r.status === 206 ? buf : buf.subarray(range[0], range[1]);   // a server that ignored the range sent the whole file
+    } catch (e){ last = e; }
+  }
+  throw last || new Error('offline');
+}
+const HQ_KIND = { h: 'hsc', t: 'trial', b: 'book' };
+function hqUse(s, ix){
+  const T = ix.T, Q = [], byId = new Map();
+  for (const r of ix.Q){ const [id, course, t, st, level, marks, shape, k, f, dup, title, o, n] = r;
+    const q = { id, course, topic: T[t], subtopic: T[st] || '', level, marks, shape, kind: HQ_KIND[k] || 'book', oos: !!(f & 1), cog: !!(f & 2), inv: !!(f & 4), dup: dup || '', title: title || '', o, n };
+    Q.push(q); byId.set(id, q); }
+  hq.D[s] = { Q, byId, levels: ix.levels || {}, v: ix.v, text: ix.text, packs: ix.packs || [] };
+}
+function hqData(s){
+  if (hq.D[s]) return Promise.resolve(hq.D[s]);
+  return hq['L' + s] || (hq['L' + s] = (async () => {
+    ppDelPdf('hq:' + s);   // the whole bank kept by the first version of this page (up to 11 MB)
+    const fresh = async () => { const ix = JSON.parse(await hqFetch(s + '.json')); ix.at = Date.now(); const old = await hqGet('ix|' + s); if (!old || old.v !== ix.v) await hqClear(s); hqPut('ix|' + s, ix); return ix; };
+    const got = await hqGet('ix|' + s);
+    if (got?.Q){ hqUse(s, got);
+      if (Date.now() - (got.at || 0) > DAY) fresh().then(ix => { if (ix.v === got.v) return; hq.R.clear(); hqUse(s, ix); hq.set[s] = []; if (view.name === 'questions' && hq.subj === s && !hq.open) hqDraw(); }).catch(() => {});
+      return hq.D[s]; }
+    hqUse(s, await fresh()); return hq.D[s];
+  })().catch(e => { hq['L' + s] = null; throw e; }));
+}
+/* a question's words: memory, then IndexedDB, then neighbouring records fetched together in one range */
+const hqR = q => hq.R.get(q.id) || {};
+async function hqRecs(s, list){
+  const d = hq.D[s], need = [];
+  for (const q of list){ if (hq.R.has(q.id)) continue; const r = await hqGet(`${s}|${d.v}|q|${q.id}`); if (r) hq.R.set(q.id, r); else need.push(q); }
+  if (!need.length) return;
+  need.sort((a, b) => a.o - b.o);
+  const runs = []; for (const q of need){ const r = runs[runs.length - 1]; if (r && q.o - r.e < 16384 && q.o + q.n - r.s < 400000){ r.qs.push(q); r.e = Math.max(r.e, q.o + q.n); } else runs.push({ s: q.o, e: q.o + q.n, qs: [q] }); }
+  const dec = new TextDecoder();
+  await Promise.all(runs.map(async r => { const buf = await hqFetch(d.text, [r.s, r.e]);
+    for (const q of r.qs){ const rec = JSON.parse(dec.decode(buf.subarray(q.o - r.s, q.o - r.s + q.n))); if (rec.id !== q.id) throw new Error('stale'); hq.R.set(q.id, rec); hqPut(`${s}|${d.v}|q|${q.id}`, rec); } }));
+}
+/* a picture: <img data-hqf="pack,offset,length,mime"> gets a blob: URL, kept as bytes in IndexedDB */
+const hqImgP = new Map();
+function hqImgUrl(s, loc){
+  const d = hq.D[s], key = `${s}|${d.v}|f|${loc}`;
+  if (!hqImgP.has(key)) hqImgP.set(key, (async () => { const [p, o, n, mime] = loc.split(','); let b = await hqGet(key);
+    if (!b){ b = (await hqFetch(d.packs[+p], [+o, +o + +n])).slice(); hqPut(key, b); }
+    return URL.createObjectURL(new Blob([b], { type: mime })); })().catch(e => { hqImgP.delete(key); throw e; }));
+  return hqImgP.get(key);
+}
+function hqImgs(el){ const s = hq.subj; return Promise.all([...el.querySelectorAll('img[data-hqf]:not([src])')].map(img => hqImgUrl(s, img.dataset.hqf).then(u => { img.src = u; }, () => { img.alt = 'Picture not loaded'; img.classList.add('hq-imgx'); }))); }
+let hqKxP = null;
+function hqKatex(){
+  if (window.renderMathInElement) return Promise.resolve();
+  return hqKxP || (hqKxP = new Promise((res, rej) => {
+    if (!document.querySelector('link[data-hqkx]')){ const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = HQ_KX + 'katex.min.css'; l.dataset.hqkx = '1'; document.head.appendChild(l); }
+    const add = src => new Promise((r2, j2) => { const sc = document.createElement('script'); sc.src = src; sc.onload = r2; sc.onerror = j2; document.head.appendChild(sc); });
+    add(HQ_KX + 'katex.min.js').then(() => add(HQ_KX + 'contrib/auto-render.min.js')).then(res, e => { hqKxP = null; rej(e); });
+  }));
+}
+
+/* ---------- the page ---------- */
+const HQ_IC = { pen: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16l-4 1 1-4z"/></svg>', tick: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>', flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="flf" d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5"/></svg>', down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>' };
+const hqD = () => hq.D[hq.subj], hqC = () => HQ_SUBJ[hq.subj];
+const hqPool = () => { const d = hqD(), p = hqPick(hq.subj); return d.Q.filter(q => hqPasses(hq.subj, q, p, '', hqDone)); };
+function hqCounts(skip, keyOf){ const m = new Map(), p = hqPick(hq.subj); for (const q of hqD().Q){ if (!hqPasses(hq.subj, q, p, skip, hqDone)) continue; const k = keyOf(q); if (k != null) m.set(k, (m.get(k) || 0) + 1); } return m; }
+const hqAll = () => hqC().order.filter(c => hqD().Q.some(q => q.course === c));
+const hqAloneAll = () => hqC().alone.filter(c => hqD().Q.some(q => q.course === c));
+function hqCourseLabel(){ const C = hqC(), p = hqPick(hq.subj), a = hqAlone(hq.subj, p); if (a) return C.course[a]; if (C.label) return C.label(p.c.length ? p.c : hqAll()); if (!p.c.length) return C.all; if (p.c.length === 1) return C.course[p.c[0]] || p.c[0]; return p.c.map(c => C.short[c] || c).join(' + '); }
+function hqLevelLabel(){ const l = hqPick(hq.subj).l.slice().sort(); return !l.length ? 'All levels' : (l.length === 1 ? 'Level ' : 'Levels ') + l.join(', '); }
+function hqLevelText(){ const p = hqPick(hq.subj), L = hqD().levels, a = hqAlone(hq.subj, p); return (a ? L[a] : L[p.c[0]] || L.adv || L.mx1 || L.mx2) || {}; }
+const hqRow = (attr, v, label, n, on, sub) => `<label class="hq-opt${sub ? ' hq-sub' : ''}"><input type="checkbox" ${attr}="${esc(v)}"${on ? ' checked' : ''}><span class="hq-optl">${label}</span><span class="hq-n">${n}</span></label>`;
+const hqPopHtml = (k, title, body, foot) => `<div class="hq-pop${k === 't' ? ' hq-popt' : ''}" id="hqpop" role="dialog" aria-label="${esc(title)}"><div class="hq-poph">${esc(title)}</div><div class="hq-popb">${body}</div><div class="hq-popf">${foot || ''}<span class="grow"></span><button type="button" class="btn sm" data-hq="done">Done</button></div></div>`;
+function hqCoursePop(){
+  const C = hqC(), p = hqPick(hq.subj), n = hqCounts('ct', q => q.course), a = hqAlone(hq.subj, p), al = hqAloneAll();
+  const own = c => hqD().Q.filter(q => q.course === c && !hqDone(q.id) && hqPasses(hq.subj, q, { c: [c], t: null, s: [], l: [], k: p.k }, 'l')).length;
+  const rw = c => hqRow('data-hqc', c, esc(C.course[c]), a ? '' : n.get(c) || 0, !a && (!p.c.length || p.c.includes(c)));
+  if (C.groups) return hqPopHtml('c', C.courseTitle, C.groups.map(([h, cs]) => { const xs = cs.filter(c => hqAll().includes(c)); return xs.length ? `<div class="hq-ch">${esc(h)}</div>` + xs.map(rw).join('') : ''; }).join(''));
+  return hqPopHtml('c', C.courseTitle, hqAll().map(rw).join('') + (al.length ? '<div class="hq-ch">On its own</div>' + al.map(c => hqRow('data-hqx', c, esc(C.course[c]), own(c), a === c)).join('') + '<p class="hq-note">Not mixed with the HSC courses.</p>' : ''));
+}
+function hqLevelPop(){
+  const n = hqCounts('l', q => q.level), L = hqLevelText(), p = hqPick(hq.subj);
+  return hqPopHtml('l', 'Level', [1,2,3,4,5,6].map(l => hqRow('data-hql', l, `Level ${l}${L[l] ? `<span class="hq-desc">${esc(L[l])}</span>` : ''}`, n.get(l) || 0, !p.l.length || p.l.includes(l))).join(''),
+    `<button type="button" class="hq-link" data-hq="lall"${p.l.length ? '' : ' disabled'}>All levels</button>`);
+}
+function hqTopicTree(){
+  const C = hqC(), p = hqPick(hq.subj), Q = hqD().Q, T = hqTree(hq.subj, Q, p), n = hqCounts('t', hqTK), ns = hqCounts('t', hqSK), names = new Map();
+  for (const q of Q) if (T.has(hqTK(q))){ names.set(hqTK(q), q.topic); if (q.subtopic) names.set(hqSK(q), q.subtopic); }
+  const byC = new Map(); for (const tk of T.keys()){ const c = tk.split('|')[0]; if (!byC.has(c)) byC.set(c, []); byC.get(c).push(tk); }
+  const ql = hq.query.trim().toLowerCase(), hit = s => !ql || String(s).toLowerCase().includes(ql);
+  let body = '<div class="hq-tree" role="group" aria-label="Topics">', any = false;
+  for (const c of Object.keys(C.course)){
+    const tks = byC.get(c); if (!tks) continue; let part = '';
+    for (const tk of tks){
+      const subs = [...T.get(tk)], tHit = hit(names.get(tk)), sHits = subs.filter(x => hit(names.get(x)));
+      if (!tHit && !sHits.length) continue;
+      const st = hqTopicState(p, tk, T.get(tk)), show = ql ? (tHit ? subs : sHits) : hq.exp.has(tk) ? subs : [];
+      part += `<div class="hq-trow"><label class="hq-opt"><input type="checkbox" data-hqt="${esc(tk)}"${st === 'all' ? ' checked' : ''}${st === 'some' ? ' data-mixed="1"' : ''}><span class="hq-optl">${esc(names.get(tk))}</span><span class="hq-n">${n.get(tk) || 0}</span></label>` +
+        (subs.length ? `<button type="button" class="hq-exp" data-hq="exp" data-k="${esc(tk)}" aria-expanded="${!!show.length}" aria-label="Subtopics of ${esc(names.get(tk))}">${HQ_IC.down}</button>` : '<span class="hq-exp"></span>') + '</div>';
+      for (const x of show) part += hqRow('data-hqs', x, esc(names.get(x)), ns.get(x) || 0, hqSubOn(p, x), true);
+      any = true;
+    }
+    if (part) body += (byC.size > 1 ? `<div class="hq-ch">${esc(C.course[c])}</div>` : '') + part;
+  }
+  return body + (any ? '' : '<p class="hq-note">No topics match.</p>') + '</div>';
+}
+function hqTopicPop(){
+  return hqPopHtml('t', 'Topics', `<div class="hq-search"><input type="search" id="hqsearch" placeholder="Search topics" aria-label="Search topics" value="${esc(hq.query)}" autocomplete="off" spellcheck="false"></div>` + hqTopicTree(),
+    '<button type="button" class="hq-link" data-hq="tall">Select all</button><button type="button" class="hq-link" data-hq="tclr">Clear</button>');
+}
+function hqPickHtml(){
+  const s = hq.subj, p = hqPick(s), Q = hqD().Q, T = hqTree(s, Q, p), n = hqPool().length, a = hqAlone(s, p);
+  const lv = hqC().levels && Q.some(q => q.level), off = { t: !!a, l: a && !Q.some(q => q.course === a && q.level) };
+  const set = { c: !!p.c.length && !(hqC().defaultC && !a && hqC().defaultC.join() === p.c.join()), t: !!p.t, l: !!p.l.length };
+  const dd = (k, label) => `<div class="hq-dd"><button type="button" class="hq-ddb${!off[k] && set[k] ? ' set' : ''}" data-hq="dd" data-k="${k}" id="hqb${k}" aria-haspopup="dialog" aria-expanded="${hq.open === k}"${off[k] ? ' disabled' : ''}><span>${esc(label)}</span>${HQ_IC.down}</button>` +
+    (hq.open === k ? (k === 'c' ? hqCoursePop() : k === 't' ? hqTopicPop() : hqLevelPop()) : '') + '</div>';
+  return '<div class="hq-picks">' + ((hqAll().length + hqAloneAll().length) > 1 ? dd('c', hqCourseLabel()) : '') + dd('t', off.t ? 'No topics' : hqTopicSummary(p, T)) + (lv ? dd('l', off.l ? 'No levels' : hqLevelLabel()) : '') + '</div>' +
+    `<div class="hq-gen"><div class="hq-step" role="group" aria-label="How many questions"><button type="button" class="hq-pm" data-hq="minus" aria-label="Fewer"${p.n <= 1 ? ' disabled' : ''}>−</button><output id="hqn" aria-live="polite">${p.n}</output><button type="button" class="hq-pm" data-hq="plus" aria-label="More"${p.n >= 50 ? ' disabled' : ''}>+</button></div>` +
+    `<button type="button" class="btn primary" data-hq="go" id="hqgo"${n ? '' : ' disabled'}>Generate</button><span class="hq-left" role="status"><b>${n.toLocaleString()}</b> available` +
+    (p.t || a || !Q.some(q => q.oos) ? '' : `<span class="hq-infow"><button type="button" class="hq-info" data-hq="tip" aria-expanded="${hq.tip}" aria-label="About out-of-syllabus questions">i</button><span class="hq-tip" role="note"${hq.tip ? '' : ' hidden'}>With all topics, out-of-syllabus questions come up at half the usual chance. Choose their topic to get them every time.</span></span>`) + '</span>' +
+    '<span class="hq-keys" aria-hidden="true"><span><kbd>G</kbd> generate</span><span><kbd>J</kbd><kbd>K</kbd> move</span><span><kbd>T</kbd> tick off</span><span><kbd>F</kbd> flag</span></span></div>';
+}
+function hqChipsHtml(){
+  const s = hq.subj, C = hqC(), p = hqPick(s), a = hqAlone(s, p), hsc = hqAll(), al = hqAloneAll(), eff = p.c.length ? p.c : hsc;
+  const on = c => a ? a === c : !C.alone.includes(c) && (!p.c.length || p.c.includes(c));
+  const course = C.chips ? C.chips.filter(g => g.c.some(c => hsc.includes(c))).map(g => `<button type="button" class="hq-chip" data-hq="grp" data-k="${g.k}" aria-pressed="${!a && g.c.every(c => eff.includes(c))}">${esc(g.l)}</button>`).join('')
+    : (hsc.length + al.length > 1 ? hsc.concat(al).map(c => `<button type="button" class="hq-chip${C.alone.includes(c) ? ' alone' : ''}" data-hq="chip" data-k="${c}" aria-pressed="${on(c)}">${esc(C.short[c] || C.course[c])}</button>`).join('') : '');
+  const kinds = HQ_KINDS.map(([k, l]) => `<button type="button" class="hq-chip" data-hq="kind" data-k="${k}" aria-pressed="${!p.k.length || p.k.includes(k)}">${l}</button>`).join('');
+  return `<div class="hq-chips"><div class="hq-chipg" role="group" aria-label="${esc(C.courseTitle)}">${course}</div><span class="hq-csep" aria-hidden="true"></span><div class="hq-chipg" role="group" aria-label="Where questions come from">${kinds}</div><span class="grow"></span>` +
+    (C.cog ? `<button type="button" class="hq-chip hq-quiet" data-hq="cog" aria-pressed="${!!hq.noCog}" title="For students who’ve done Cognito’s questions">Hide Cognito</button>` : '') +
+    `<button type="button" class="hq-chip hq-quiet" data-hq="src" aria-pressed="${!!hq.src}">Show source</button></div>`;
+}
+function hqProgHtml(){
+  const s = hq.subj, p = hqPick(s); let all = 0, done = 0;
+  for (const q of hqD().Q) if (hqPasses(s, q, p, '', null)){ all++; if (hqDone(q.dup || q.id)) done++; }
+  return `<div class="hq-prog"><div class="hq-bar" role="progressbar" aria-label="Ticked off in this selection" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${done}"><span style="transform:scaleX(${(all ? done / all : 0).toFixed(4)})"></span></div><span class="hq-progl">${done.toLocaleString()} of ${all.toLocaleString()} ticked off</span></div>`;
+}
+function hqSrcLine(q){ q = hqR(q); const s = q.source ? (q.source === 'HSC' ? 'HSC ' + (q.ref || '') : q.source + (q.ref ? ', ' + q.ref : '')) : ''; return s ? esc(s.replace(/\\(?=[#&%_$])/g, '')) : ''; }
+const hqCatLine = q => { const C = HQ_SUBJ[hq.subj]; return [...new Set([C.course[q.course] || String(q.course).toUpperCase(), q.topic, q.subtopic, q.level ? 'Level ' + q.level : ''].filter(Boolean))].map(esc).join(' · '); };
+const hqInked = id => !!localStorage.getItem('md-hq-ink.' + id);
+function hqQHtml(q, i){
+  const id = q.dup || q.id, r = hqR(q);
+  return `<article class="hq-q${hqDone(id) ? ' done' : ''}${hqFlagged(id) ? ' flag' : ''}" data-id="${esc(id)}"><header class="hq-qh"><h3>${esc(q.title || 'Question')} ${i + 1}</h3>${q.marks ? `<span class="hq-mk">${q.marks} mark${q.marks > 1 ? 's' : ''}</span>` : ''}${q.oos ? '<span class="hq-oos">Out of syllabus</span>' : ''}<span class="grow"></span>` +
+    `<button type="button" class="hq-try${hqInked(id) ? ' inked' : ''}" data-hq="try" title="Work it out by hand">${HQ_IC.pen}Try</button>` +
+    `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${hqDone(id)}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button>` +
+    `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${hqFlagged(id)}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button></header>` +
+    `<div class="hq-b">${r.body || ''}</div>${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
+    `${hqSrcLine(q) ? `<p class="hq-src">${hqSrcLine(q)}</p>` : ''}<p class="hq-cat">${hqCatLine(q)}</p></article>`;
+}
+const hqTopicKey = (q, many) => (many ? (HQ_SUBJ[hq.subj].course[q.course] || q.course) + ' · ' : '') + (q.topic || 'Other');
+function hqGroupBar(list){
+  const many = new Set(list.map(q => q.course)).size > 1, nt = new Set(list.map(q => hqTopicKey(q, many))).size, nl = new Set(list.map(q => q.level)).size;
+  if (list.length < 3 || (nt < 2 && nl < 2)) return '';
+  const b = (k, l, off) => off ? '' : `<button type="button" data-hq="group" data-k="${k}" aria-pressed="${hq.group === k}">${l}</button>`;
+  return `<div class="hq-groupbar"><span>Group</span><div class="h7pptabs" role="group" aria-label="Group questions">${b('none', 'As drawn')}${b('topic', 'By topic', nt < 2)}${b('level', 'By difficulty', nl < 2)}</div></div>`;
+}
+function hqListHtml(list, empty){
+  if (!list.length) return `<p class="hq-empty">${empty}</p>`;
+  const many = new Set(list.map(q => q.course)).size > 1, gb = hqGroupBar(list);
+  const key = hq.group === 'topic' ? q => hqTopicKey(q, many) : hq.group === 'level' ? q => !q.level ? 'Unrated' : 'Level ' + q.level : null;
+  if (!key || !gb.includes(`data-k="${hq.group}"`)) return gb + '<div class="hq-list">' + list.map(hqQHtml).join('') + '</div>';
+  const order = [], by = new Map(); for (const q of list){ const k = key(q); if (!by.has(k)){ by.set(k, []); order.push(k); } by.get(k).push(q); }
+  if (hq.group === 'level') order.sort((a, b) => (parseInt(a.slice(6)) || 9) - (parseInt(b.slice(6)) || 9)); else order.sort((a, b) => a.localeCompare(b));
+  let i = 0;
+  return gb + '<div class="hq-list">' + order.map(k => `<section class="hq-grp"><h3 class="hq-grph">${esc(k)}<span>${by.get(k).length}</span></h3>` + by.get(k).map(q => hqQHtml(q, i++)).join('') + '</section>').join('') + '</div>';
+}
+function hqHeadHtml(){
+  const subj = Object.entries(HQ_SUBJ).map(([k, c]) => `<button type="button" data-hq="subj" data-k="${k}" aria-pressed="${hq.subj === k}">${c.name}</button>`).join('');
+  const d = hqD(), fl = d ? d.Q.filter(q => hqFlagged(q.id)).length : 0, dn = d ? d.Q.filter(q => hqDone(q.id)).length : 0;
+  const tabs = d ? `<div class="h7ppshow hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn]].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
+  return `<div class="hq-top"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div><span class="grow"></span>${tabs}</div>`;
+}
+function renderQuestions(){
+  const root = $('#root'), s = hq.subj;
+  if (hq.D[s]) return hqDraw();
+  root.innerHTML = `<div class="hq tex2jax_ignore mathjax_ignore">${hqHeadHtml()}` + (hq.err[s] ? `<div class="hq-err"><p>Couldn’t load the ${esc(HQ_SUBJ[s].name)} questions. Each question needs the internet the first time you see it, then works offline.</p><button class="btn" data-hq="retry">Try again</button></div>`
+    : `<div class="hq-loading" role="status"><p>Getting the ${esc(HQ_SUBJ[s].name)} questions…</p><i class="mi-sk" style="width:62%"></i><i class="mi-sk" style="width:44%"></i><i class="mi-sk" style="width:100%;height:120px"></i><i class="mi-sk" style="width:80%"></i></div>`) + '</div>';
+  if (hq.err[s]) return;
+  Promise.all([hqData(s), hqKatex().catch(() => {})]).then(() => { if (view.name === 'questions' && hq.subj === s) hqDraw(); })
+    .catch(() => { hq.err[s] = 1; if (view.name === 'questions' && hq.subj === s) renderQuestions(); });
+}
+function hqDraw(){
+  const root = $('#root'); if (view.name !== 'questions' || !hqD()) return;
+  const s = hq.subj, d = hqD(), set = (hq.set[s] || []).filter(q => d.byId.has(q.id) && !hqDone(q.dup || q.id));
+  const fl = d.Q.filter(q => hqFlagged(q.id)), dn = d.Q.filter(q => hqDone(q.id));
+  hq.cur = -1;
+  const shown = hq.tab === 'pick' ? set : (hq.tab === 'flag' ? fl : dn).slice(0, hq.lim), miss = shown.filter(q => !hq.R.has(q.id));
+  if (miss.length && !hq.recErr){ const want = hq.tab + s; hqRecs(s, miss).then(() => { if (view.name === 'questions' && hq.tab + hq.subj === want) hqRedraw(); }, () => { hq.recErr = 1; if (view.name === 'questions') hqRedraw(); }); }
+  const wait = miss.length ? (hq.recErr ? '<div class="hq-err"><p>Couldn’t load these questions. Check your connection.</p><button class="btn" data-hq="reretry">Try again</button></div>' : '<div class="hq-list hq-wait" role="status" aria-label="Loading questions"><i class="mi-sk" style="width:30%"></i><i class="mi-sk" style="width:100%;height:96px"></i><i class="mi-sk" style="width:60%"></i></div>') : null;
+  const more = n => n > hq.lim ? `<div class="hq-more"><button class="btn" data-hq="more">Show more</button><span>${hq.lim} of ${n.toLocaleString()}</span></div>` : '';
+  let pane = '';
+  if (hq.tab === 'pick') pane = hqChipsHtml() + hqProgHtml() + hqPickHtml() + (wait && set.length ? wait : set.length ? hqListHtml(set, '') : `<p class="hq-hello">Choose ${HQ_SUBJ[s].courseTitle === 'Modules' ? 'modules and dot points' : 'a course, topics and levels'}, then Generate.<span class="hq-keysi"> Or press <kbd>G</kbd>.</span></p>`);
+  else if (hq.tab === 'flag') pane = wait || hqListHtml(fl.slice(0, hq.lim), 'Nothing flagged. Flag a question to keep it here.') + more(fl.length);
+  else pane = wait || hqListHtml(dn.slice(0, hq.lim), 'Nothing ticked off.') + more(dn.length);
+  root.innerHTML = `<div class="hq tex2jax_ignore mathjax_ignore${hq.src ? '' : ' hq-nosrc'}">${hqHeadHtml()}<div class="hq-pane">${pane}</div></div>`;
+  root.querySelectorAll('input[data-mixed]').forEach(i => { i.indeterminate = true; });
+  document.body.classList.toggle('hq-sheet', !!hq.open);
+  const list = root.querySelector('.hq-list:not(.hq-wait)'); if (list){ hqTypeset(list); hqImgs(list); hqFigures(list); hqWide(list); }
+  if (hq.enter){ hq.enter = false; hqFadeIn(); }
+  hubIn();
+}
+function hqRedraw(){
+  hqSavePick();
+  const a = document.activeElement, root = $('#root');
+  const sel = a && a.closest && root.contains(a) ? (a.id ? '#' + CSS.escape(a.id) : ['data-hqc', 'data-hqx', 'data-hql', 'data-hqt', 'data-hqs'].filter(k => a.hasAttribute(k)).map(k => `[${k}="${CSS.escape(a.getAttribute(k))}"]`)[0] || (a.dataset.hq ? `[data-hq="${a.dataset.hq}"]` + (a.dataset.k ? `[data-k="${CSS.escape(a.dataset.k)}"]` : '') : null)) : null;
+  const pb = root.querySelector('.hq-popb'), st = pb ? pb.scrollTop : 0, y = scrollY;
+  hqDraw();
+  const pb2 = root.querySelector('.hq-popb'); if (pb2) pb2.scrollTop = st; scrollTo(0, y);
+  const f = sel && root.querySelector(sel); if (f) f.focus({ preventScroll: true });
+}
+function hqTypeset(el){
+  if (!window.renderMathInElement){ hqKatex().then(() => { if (el.isConnected){ hqTypeset(el); hqWide(el); } }).catch(() => {}); return; }
+  try { renderMathInElement(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '$', right: '$', display: false }], macros: { ...HQ_MACROS }, throwOnError: false, strict: 'ignore' }); } catch {}
+}
+/* figures at their printed size against the 18px text (cut-outs are 200 dpi, SVGs are in points) */
+function hqFigures(el){
+  el.querySelectorAll('.mq-img img, img[data-hqf]').forEach(img => {
+    img.referrerPolicy = 'no-referrer';
+    const fit = () => { if (!img.naturalWidth) return; const w = /webp/.test(img.dataset.hqf || img.src) ? img.naturalWidth * 96 / 200 : img.naturalWidth; img.style.width = Math.round(w * 18 / 14.7) + 'px'; };
+    if (img.complete) fit(); else img.addEventListener('load', fit, { once: true });
+  });
+}
+/* maths never scrolls sideways: a formula wider than its column is scaled (to 0.7 at least), or re-set so it can break
+   at its relations and the pieces scaled (the site's wideMaths) */
+function hqCw(el){ const s = getComputedStyle(el); return el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); }
+function hqScale(k, c){
+  const kh = k.querySelector && k.querySelector('.katex-html'), w = Math.max(k.scrollWidth, k.getBoundingClientRect().width, kh ? kh.scrollWidth : 0, kh ? kh.getBoundingClientRect().width : 0); if (w <= c + 1) return true;
+  const h = k.getBoundingClientRect().height, wr = document.createElement('span'); wr.className = 'hq-fitw'; k.before(wr); wr.appendChild(k);
+  const body = wr.closest('.hq-b') || wr.parentElement, br = body.getBoundingClientRect(), bs = getComputedStyle(body);
+  const avail = Math.min(c, br.right - parseFloat(bs.paddingRight) - wr.getBoundingClientRect().left), sc = Math.max(.3, avail / w);
+  wr.style.width = (w * sc) + 'px'; wr.style.height = (h * sc) + 'px'; k.classList.add('hq-fit'); k.style.width = w + 'px'; k.style.transform = 'scale(' + sc + ')';
+  return sc >= .7;
+}
+function hqUnfit(k){ const wr = k.parentElement; k.classList.remove('hq-fit'); k.style.width = k.style.transform = ''; if (wr && wr.classList.contains('hq-fitw')) wr.replaceWith(k); }
+function hqWide(el){
+  if (!window.katex) return;
+  el.querySelectorAll('.hq-b .hq-fit').forEach(hqUnfit);
+  el.querySelectorAll('.hq-b .hq-wrap, .hq-b .hq-own').forEach(k => k.classList.remove('hq-wrap', 'hq-own'));
+  el.querySelectorAll('.hq-b .hq-brk').forEach(b => { if (b._orig) b.replaceWith(b._orig); });
+  el.querySelectorAll('.hq-b table').forEach(tb => { const box = tb.parentElement; if (!box || !box.clientWidth) return; tb.style.maxWidth = 'none'; if (tb.getBoundingClientRect().width > hqCw(box) + 1) hqScale(tb, hqCw(box)); else tb.style.maxWidth = ''; });
+  el.querySelectorAll('.hq-b .katex').forEach(k => {
+    if (k.closest('.hq-brk, table, details:not([open])')) return;
+    const disp = k.closest('.katex-display'), box = disp || k.closest('li, p, td, .hq-b'); if (!box) return;
+    const c = hqCw(box); if (!c) return;
+    if (!disp){ const br = box.getBoundingClientRect(), kr = k.getBoundingClientRect(); if (kr.right <= br.right + 1) return;
+      k.classList.add('hq-wrap'); if (k.getBoundingClientRect().right <= br.right + 1) return;
+      k.classList.remove('hq-wrap'); k.classList.add('hq-own'); hqScale(k, c); return; }
+    const w = k.scrollWidth; if (w <= c + 1) return;
+    if (w * .7 <= c){ hqScale(k, c); return; }
+    const a = k.querySelector('annotation[encoding="application/x-tex"]'), tex = a && a.textContent; if (!tex){ hqScale(k, c); return; }
+    const b = document.createElement('div'); b.className = 'hq-brk'; b._orig = disp;
+    try { katex.render(tex, b, { displayMode: false, macros: { ...HQ_MACROS }, throwOnError: false, strict: 'ignore' }); } catch { hqScale(k, c); return; }
+    disp.replaceWith(b); b.querySelectorAll('.katex-html>.base').forEach(pc => { if (pc.getBoundingClientRect().width > hqCw(b) + 1) hqScale(pc, hqCw(b)); });
+  });
+}
+let hqRT = 0, hqLW = innerWidth;
+addEventListener('resize', () => { if (innerWidth === hqLW) return; hqLW = innerWidth; clearTimeout(hqRT); hqRT = setTimeout(() => { const l = view.name === 'questions' && $('#root .hq-list'); if (l) hqWide(l); }, 150); }, { passive: true });
+document.fonts?.addEventListener?.('loadingdone', () => { const l = view.name === 'questions' && $('#root .hq-list'); if (l) requestAnimationFrame(() => hqWide(l)); });
+document.addEventListener('toggle', e => { const d = e.target; if (d.classList?.contains('hq-sol') && d.open){ hqImgs(d); hqFigures(d); hqWide(d); } }, true);
+
+/* ---------- motion (transform and opacity only; none with Reduce Motion) ---------- */
+const hqStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hqFadeIn(){ if (hqStill()) return; $('#root').querySelectorAll('.hq-list .hq-q').forEach((q, i) => { if (i > 11) return; q.style.animationDelay = i * 50 + 'ms'; q.classList.add('hq-in'); q.addEventListener('animationend', () => { q.classList.remove('hq-in'); q.style.animationDelay = ''; }, { once: true }); }); }
+function hqLeave(card){
+  const go = () => { const below = []; let n = card.nextElementSibling; while (n){ below.push([n, n.getBoundingClientRect().top]); n = n.nextElementSibling; }
+    const list = card.parentNode; card.remove();
+    if (!$('#root .hq-list .hq-q')){ const l = $('#root .hq-list'); if (l){ l.previousElementSibling?.classList.contains('hq-groupbar') && l.previousElementSibling.remove(); l.outerHTML = '<p class="hq-empty">All done. Generate another set.</p>'; } return; }
+    if (list.classList.contains('hq-grp') && !list.querySelector('.hq-q')) list.remove();
+    if (hqStill()) return; for (const [el, top] of below){ const dy = top - el.getBoundingClientRect().top; if (!dy) continue; el.style.transform = `translateY(${dy}px)`; el.style.transition = 'none';
+      requestAnimationFrame(() => { el.style.transition = 'transform 260ms cubic-bezier(.2,.7,.2,1)'; el.style.transform = ''; el.addEventListener('transitionend', () => { el.style.transition = ''; }, { once: true }); }); } };
+  if (hqStill()) return go(); card.classList.add('hq-out'); setTimeout(go, 220);
+}
+function hqRefreshCounts(){
+  const d = hqD(), root = $('#root'); if (!d || !root) return;
+  const n = { flag: d.Q.filter(q => hqFlagged(q.id)).length, done: d.Q.filter(q => hqDone(q.id)).length };
+  root.querySelectorAll('.hq-show button').forEach(b => { const sm = b.querySelector('small'); if (sm && n[b.dataset.k] != null) sm.textContent = n[b.dataset.k]; });
+  const pr = root.querySelector('.hq-prog'); if (pr){ const t = document.createElement('div'); t.innerHTML = hqProgHtml(); const nw = t.firstChild; pr.querySelector('.hq-progl').textContent = nw.querySelector('.hq-progl').textContent; pr.querySelector('.hq-bar span').style.transform = nw.querySelector('.hq-bar span').style.transform; }
+  const left = root.querySelector('.hq-left b'); if (left) left.textContent = hqPool().length.toLocaleString();
+}
+/* a new set: its words first (a few KB each), then on computers its pictures during a short pause (at most 2.5 s) */
+async function hqPreload(s, list){
+  $('#hqgo')?.classList.add('mi-busy');
+  try { await hqRecs(s, list); } catch { hq.recErr = 1; return; }
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const locs = [...new Set(list.flatMap(q => [...(hqR(q).body || '').matchAll(/data-hqf="([^"]+)"/g)].map(m => m[1])))];
+  await Promise.race([Promise.all(locs.map(l => hqImgUrl(s, l).catch(() => {}))), new Promise(r => setTimeout(r, 2500))]);
+}
+
+/* ---------- clicks, checkboxes, the topic search, keys ---------- */
+document.addEventListener('click', e => {
+  if (view.name !== 'questions') return;
+  const t = e.target.closest('#root .hq [data-hq]'); if (!t || t.disabled) return;
+  const a = t.dataset.hq, k = t.dataset.k, s = hq.subj, p = hq.D[s] ? hqPick(s) : null;
+  if (a === 'subj'){ if (k === s) return; hq.subj = k; ls.set('md-hq-subj', k); hq.open = null; hq.query = ''; hq.tab = 'pick'; return renderQuestions(); }
+  if (a === 'retry'){ hq.err[s] = 0; return renderQuestions(); }
+  if (a === 'reretry'){ hq.recErr = 0; return hqRedraw(); }
+  if (a === 'more'){ hq.lim += 40; return hqRedraw(); }
+  if (!p) return;
+  if (a === 'tab'){ hq.tab = k; hq.lim = 40; hq.recErr = 0; hq.open = null; hq.tip = false; hqDraw(); return scrollTo(0, 0); }
+  if (a === 'chip'){ const C = hqC(); if (C.alone.includes(k)) hqSetCourses(s, p, hqAlone(s, p) === k ? [] : [k]); else hqSetCourses(s, p, hqAlone(s, p) ? [k] : hqToggleIn(p.c, hqAll(), k)); return hqRedraw(); }
+  if (a === 'grp'){ const g = hqC().chips.find(x => x.k === k), all = hqAll(), eff = p.c.length && !hqAlone(s, p) ? p.c.slice() : all.slice(), on = g.c.every(c => eff.includes(c));
+    let nc = on ? eff.filter(c => !g.c.includes(c)) : [...new Set(eff.concat(g.c))]; if (!nc.length) return; nc = all.filter(c => nc.includes(c)); hqSetCourses(s, p, nc.length === all.length ? [] : nc); return hqRedraw(); }
+  if (a === 'kind'){ p.k = hqToggleIn(p.k, HQ_KINDS.map(x => x[0]), k); return hqRedraw(); }
+  if (a === 'cog'){ hq.noCog = !hq.noCog; ls.set('md-hq-nocog', hq.noCog); return hqRedraw(); }
+  if (a === 'src'){ hq.src = !hq.src; ls.set('md-hq-src', hq.src); $('#root .hq')?.classList.toggle('hq-nosrc', !hq.src); t.setAttribute('aria-pressed', String(hq.src)); return; }
+  if (a === 'group'){ hq.group = k; ls.set('md-hq-group', k); return hqRedraw(); }
+  if (a === 'tip'){ hq.tip = !hq.tip; t.setAttribute('aria-expanded', String(hq.tip)); t.nextElementSibling.hidden = !hq.tip; return; }
+  if (a === 'dd'){ if (hq.open === k) return hqClose(); hq.open = k; hq.query = ''; hqRedraw(); const f = $('#hqsearch') || $('#hqpop input'); if (f && matchMedia('(hover:hover)').matches) f.focus(); return; }
+  if (a === 'done') return hqClose();
+  if (a === 'lall'){ p.l = []; return hqRedraw(); }
+  if (a === 'tall'){ p.t = null; p.s = []; return hqRedraw(); }
+  if (a === 'tclr'){ p.t = []; p.s = []; return hqRedraw(); }
+  if (a === 'exp'){ if (hq.exp.has(k)) hq.exp.delete(k); else hq.exp.add(k); return hqRedraw(); }
+  if (a === 'minus' || a === 'plus'){ p.n = Math.max(1, Math.min(50, p.n + (a === 'plus' ? 1 : -1))); hqSavePick(); $('#hqn').textContent = p.n; $('[data-hq="minus"]').disabled = p.n <= 1; $('[data-hq="plus"]').disabled = p.n >= 50; return; }
+  if (a === 'go'){ hq.open = null; const set = hqMix(hqPool(), p, p.n); hq.set[s] = set; hq.enter = true;
+    hq.recErr = 0; return hqPreload(s, set).then(() => { if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); const f = $('#root .hq-q'); if (f) f.scrollIntoView({ block: 'start', behavior: hqStill() ? 'auto' : 'smooth' }); }); }
+  const card = t.closest('.hq-q'); if (!card) return; const id = card.dataset.id;
+  if (a === 'try') return hqPad.open(hqD().byId.get(id) || hqD().Q.find(q => q.dup === id), card.querySelector('.hq-b')?.innerHTML || '');
+  if (a === 'tick'){ const v = !hqDone(id); hqSetMark(id, 1, v); card.classList.toggle('done', v); t.setAttribute('aria-pressed', String(v)); hqRefreshCounts();
+    if (v && hq.tab === 'pick') hqLeave(card);
+    else if (!v && hq.tab === 'done'){ hqLeave(card); }
+    toast(v ? 'Ticked off · ⌘Z to undo' : 'Back in the bank'); return; }
+  if (a === 'flag'){ const v = !hqFlagged(id); hqSetMark(id, 2, v); card.classList.toggle('flag', v); t.setAttribute('aria-pressed', String(v)); hqRefreshCounts(); if (!v && hq.tab === 'flag') hqLeave(card); return; }
+});
+function hqClose(back){ if (!hq.open) return; const k = hq.open; hq.open = null; hq.query = ''; hqRedraw(); if (back !== false) $('#hqb' + k)?.focus({ preventScroll: true }); }
+document.addEventListener('change', e => {
+  const i = e.target; if (view.name !== 'questions' || i.type !== 'checkbox' || !i.closest('#hqpop')) return;
+  const s = hq.subj, p = hqPick(s), d = i.dataset;
+  if (d.hqc){ hqSetCourses(s, p, hqAlone(s, p) ? [d.hqc] : hqToggleIn(p.c, hqAll(), d.hqc)); }
+  else if (d.hqx){ hqSetCourses(s, p, i.checked ? [d.hqx] : []); }
+  else if (d.hql){ p.l = hqToggleIn(p.l, [1,2,3,4,5,6], +d.hql); }
+  else if (d.hqt) hqToggleTopic(p, hqTree(s, hqD().Q, p), d.hqt);
+  else if (d.hqs) hqToggleSub(p, hqTree(s, hqD().Q, p), d.hqs);
+  else return;
+  hqRedraw();
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'hqsearch') return;
+  hq.query = e.target.value; const tree = $('#hqpop .hq-tree'); if (!tree) return;
+  const t = document.createElement('div'); t.innerHTML = hqTopicTree(); tree.replaceWith(t.firstChild);
+  $('#hqpop').querySelectorAll('input[data-mixed]').forEach(x => { x.indeterminate = true; }); $('#hqpop .hq-popb').scrollTop = 0;
+});
+/* a tap outside the open dropdown closes it without redrawing, so the tap still lands where it was aimed */
+document.addEventListener('pointerdown', e => {
+  if (view.name !== 'questions') return;
+  if (hq.tip && !e.target.closest('.hq-infow')){ hq.tip = false; const tp = $('.hq-tip'); if (tp) tp.hidden = true; $('.hq-info')?.setAttribute('aria-expanded', 'false'); }
+  if (!hq.open || e.target.closest('.hq-dd')) return;
+  const b = $('#hqb' + hq.open); hq.open = null; hq.query = ''; $('#hqpop')?.remove(); b?.setAttribute('aria-expanded', 'false'); document.body.classList.remove('hq-sheet');
+}, true);
+/* G generates; J and K move between questions; T ticks off and F flags the one you're on. Esc closes a dropdown first. */
+window.addEventListener('keydown', e => {
+  if (view.name !== 'questions' || hqPad.isOpen()) return;
+  if (e.key === 'Escape' && hq.open){ e.preventDefault(); e.stopImmediatePropagation(); return hqClose(); }
+  if (e.key === 'Escape' && hq.tip){ e.preventDefault(); e.stopImmediatePropagation(); hq.tip = false; const tp = $('.hq-tip'); if (tp) tp.hidden = true; return; }
+  if (e.metaKey || e.ctrlKey || e.altKey || hq.open || dialogOpen() || $('#menu') || $('.lightbox') || isTyping(document.activeElement) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase(); if (!['g', 'j', 'k', 't', 'f'].includes(k) || !hqD()) return;
+  const qs = [...document.querySelectorAll('#root .hq-list .hq-q')];
+  if (k === 'g'){ if (hq.tab !== 'pick') return; const b = $('#hqgo'); if (b && !b.disabled){ e.preventDefault(); e.stopImmediatePropagation(); b.click(); } return; }
+  if (!qs.length){ if (k === 't') return; return; }
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (hq.cur < 0 || hq.cur >= qs.length || !qs[hq.cur].isConnected){ const top = qs.findIndex(q => q.getBoundingClientRect().bottom > 90); hq.cur = top < 0 ? 0 : top; if (k === 'j' || k === 'k') return hqFocusQ(qs, hq.cur); }
+  if (k === 'j' || k === 'k'){ hq.cur = Math.max(0, Math.min(qs.length - 1, hq.cur + (k === 'j' ? 1 : -1))); return hqFocusQ(qs, hq.cur); }
+  qs[hq.cur].querySelector(k === 't' ? '.hq-done' : '.hq-flag')?.click();
+}, true);
+function hqFocusQ(qs, i){ const q = qs[i]; if (!q) return; qs.forEach(x => x.classList.toggle('hq-cur', x === q)); q.tabIndex = -1; q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'start', behavior: hqStill() ? 'auto' : 'smooth' }); }
+
+/* ---------- Try: a full-screen pad (the site's pad.js). The question is pinned on top and can be written on; the page
+   below grows as you write. Pressure-sensitive pen, eraser, undo, clear; once a pen is seen a finger scrolls instead
+   of drawing. Ink is kept on this device per question (ls md-hq-ink.<id>), never synced. ---------- */
+const hqPad = (() => {
+  const KEY = 'md-hq-ink.', INK = '#202226', GROW = 900, PALM = 30, MAXPX = 15e6;
+  let penNow = false, ui = null;
+  function Surface(cv, strokes, onChange){
+    const cx = cv.getContext('2d'); let dpr = 1, cur = null; const Sf = { strokes, erasing: false };
+    function seg(s){ const pt = s.pts; if (!pt.length) return; cx.lineCap = cx.lineJoin = 'round'; cx.strokeStyle = cx.fillStyle = INK;
+      if (pt.length === 1){ cx.beginPath(); cx.arc(pt[0][0] * dpr, pt[0][1] * dpr, (1 + pt[0][2] * 1.6) * dpr, 0, 7); cx.fill(); return; }
+      for (let i = Math.max(1, s.drawn || 1); i < pt.length; i++){ const a = pt[i - 1], b = pt[i]; cx.lineWidth = (1.1 + ((a[2] + b[2]) / 2) * 2.6) * dpr; cx.beginPath(); cx.moveTo(a[0] * dpr, a[1] * dpr); cx.lineTo(b[0] * dpr, b[1] * dpr); cx.stroke(); }
+      s.drawn = pt.length; }
+    Sf.redraw = () => { cx.clearRect(0, 0, cv.width, cv.height); for (const s of Sf.strokes){ s.drawn = 0; seg(s); } };
+    Sf.fit = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(MAXPX / (w * h))); const W = Math.round(w * dpr), H = Math.round(h * dpr); if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; } Sf.redraw(); };
+    const at = e => { const r = cv.getBoundingClientRect(); return [+(e.clientX - r.left).toFixed(1), +(e.clientY - r.top).toFixed(1), e.pressure > 0 && e.pointerType !== 'mouse' ? +e.pressure.toFixed(2) : .5]; };
+    const draws = e => e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0) || (e.pointerType === 'touch' && !penNow && !((+e.width || 0) > PALM || (+e.height || 0) > PALM));
+    function eraseAt(pt){ const hit = Sf.strokes.filter(s => s.pts.some(q => Math.abs(q[0] - pt[0]) < 10 && Math.abs(q[1] - pt[1]) < 10)); if (hit.length){ Sf.strokes = Sf.strokes.filter(s => !hit.includes(s)); Sf.redraw(); onChange({ erase: hit, surface: Sf }); } }
+    cv.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'pen' && !penNow){ penNow = true; ui?.root.classList.add('pen'); }
+      if (!draws(e)) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
+      if (Sf.erasing || e.button === 5 || (e.buttons & 32)){ cur = { erase: true, pid: e.pointerId }; eraseAt(at(e)); return; }
+      cur = { pts: [at(e)], pid: e.pointerId }; Sf.strokes.push(cur); seg(cur); });
+    cv.addEventListener('pointermove', e => { if (!cur || e.pointerId !== cur.pid) return; e.preventDefault();
+      if (e.pointerType === 'pen' && !(e.buttons & 1) && !(e.pressure > 0)){ end(); return; }
+      if (cur.erase){ eraseAt(at(e)); return; }
+      let evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!evs.length) evs = [e];
+      for (const ev of evs) cur.pts.push(at(ev)); seg(cur); Sf.onDraw?.(cur.pts[cur.pts.length - 1][1]); });
+    function end(){ if (!cur) return; const c = cur; cur = null; if (!c.erase){ delete c.pid; onChange({ add: c, surface: Sf }); } }
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', () => { if (cur && !cur.erase){ Sf.strokes = Sf.strokes.filter(s => s !== cur); Sf.redraw(); } cur = null; });
+    return Sf;
+  }
+  function open(q, html){
+    if (!q) return; close();
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY + (q.dup || q.id)) || '{}') || {}; } catch {}
+    const clean = a => (Array.isArray(a) ? a : []).filter(s => s && Array.isArray(s.pts)).map(s => ({ pts: s.pts }));
+    const root = document.createElement('div'); root.className = 'hq-pad' + (penNow ? ' pen' : ''); root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Try it: work out the question by hand');
+    root.innerHTML = `<div class="hq-padbar" role="toolbar" aria-label="Pen tools"><span class="hq-padt">${esc(hqSrcLine(q) || 'Try it')}</span><span class="grow"></span>
+      <div class="h7ppshow hq-padtool"><button type="button" data-pad="pen" aria-pressed="true">Pen</button><button type="button" data-pad="erase" aria-pressed="false">Eraser</button></div>
+      <button type="button" class="btn sm" data-pad="undo" disabled>Undo</button><button type="button" class="btn sm" data-pad="clear">Clear</button><button type="button" class="btn sm primary" data-pad="close">Done</button></div>
+      <div class="hq-padq"><div class="hq-b hq-padqb">${html}</div><canvas class="hq-padcv" aria-hidden="true"></canvas></div>
+      <div class="hq-padpage"><div class="hq-padsheet"><canvas class="hq-padcv" aria-hidden="true"></canvas></div></div>`;
+    document.body.appendChild(root); document.body.classList.add('hq-padding');
+    const [qcv, wcv] = root.querySelectorAll('canvas'), sheet = root.querySelector('.hq-padsheet'), page = root.querySelector('.hq-padpage');
+    const hist = [], undoB = root.querySelector('[data-pad="undo"]'); let saveT = 0;
+    const data = () => ({ q: qS.strokes.map(s => ({ pts: s.pts })), w: wS.strokes.map(s => ({ pts: s.pts })), h: sheet.offsetHeight });
+    const write = () => { const d = data(); try { if (d.q.length || d.w.length) localStorage.setItem(KEY + (q.dup || q.id), JSON.stringify(d)); else localStorage.removeItem(KEY + (q.dup || q.id)); } catch { toast('Couldn’t keep your working: this device’s storage is full.'); } };
+    const save = () => { clearTimeout(saveT); saveT = setTimeout(write, 300); };
+    const changed = a => { hist.push(a); if (hist.length > 200) hist.shift(); undoB.disabled = false; save(); };
+    const qS = Surface(qcv, clean(saved.q), changed), wS = Surface(wcv, clean(saved.w), changed);
+    sheet.style.height = Math.max(page.clientHeight + GROW / 2, +saved.h || 0) + 'px';
+    wS.onDraw = y => { if (y > sheet.offsetHeight - 300){ sheet.style.height = (sheet.offsetHeight + GROW) + 'px'; wS.fit(); } };
+    const fitAll = () => { qcv.style.height = root.querySelector('.hq-padqb').scrollHeight + 'px'; qS.fit(); wS.fit(); };
+    const pq = root.querySelector('.hq-padqb'); hqFigures(pq); pq.querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', () => requestAnimationFrame(fitAll), { once: true }));
+    requestAnimationFrame(fitAll);
+    const tool = t => { for (const Sf of [qS, wS]) Sf.erasing = t === 'erase'; root.querySelectorAll('[data-pad="pen"],[data-pad="erase"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pad === t))); };
+    root.addEventListener('click', e => { const b = e.target.closest('[data-pad]'); if (!b) return; const a = b.dataset.pad;
+      if (a === 'pen' || a === 'erase') tool(a);
+      else if (a === 'close') close();
+      else if (a === 'clear'){ if (!qS.strokes.length && !wS.strokes.length) return; changed({ clear: [[qS, qS.strokes], [wS, wS.strokes]] }); qS.strokes = []; wS.strokes = []; qS.redraw(); wS.redraw(); }
+      else if (a === 'undo'){ const h = hist.pop(); if (!h) return;
+        if (h.add){ h.surface.strokes = h.surface.strokes.filter(s => s !== h.add); h.surface.redraw(); }
+        else if (h.erase){ h.surface.strokes = h.surface.strokes.concat(h.erase); h.surface.redraw(); }
+        else if (h.clear){ for (const [Sf, st] of h.clear){ Sf.strokes = st; Sf.redraw(); } }
+        undoB.disabled = !hist.length; save(); } });
+    const onKey = e => { if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); close(); } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); e.stopImmediatePropagation(); undoB.click(); } };
+    const onResize = () => requestAnimationFrame(fitAll);
+    addEventListener('keydown', onKey, true); addEventListener('resize', onResize);
+    const was = document.activeElement;
+    ui = { root, id: q.dup || q.id, flush: () => { clearTimeout(saveT); write(); }, off: () => { removeEventListener('keydown', onKey, true); removeEventListener('resize', onResize); try { was?.focus?.({ preventScroll: true }); } catch {} } };
+    if (window.renderMathInElement) requestAnimationFrame(fitAll);
+    root.querySelector('[data-pad="close"]').focus({ preventScroll: true });
+  }
+  function close(){
+    if (!ui) return; const u = ui; ui = null; u.flush(); u.off(); document.body.classList.remove('hq-padding');
+    u.root.classList.add('out'); setTimeout(() => u.root.remove(), hqStill() ? 0 : 160);
+    const b = $(`#root .hq-q[data-id="${CSS.escape(u.id)}"] .hq-try`); if (b) b.classList.toggle('inked', hqInked(u.id));
+  }
+  return { open, close, isOpen: () => !!ui };
+})();
+
+/* ===== Sidebar C (17 Dec 2026): five pages in the sidebar. Library holds Cards and Resources; Practice holds Papers,
+   Questions, Mistakes and Memorise. The pages themselves are unchanged: a hub opens the one used last, and each page's
+   toolbar (or, on iPad, the top of the page) shows the hub's tabs while you're at that page's top level. On phones the
+   bottom bar still lists every page (the hubs are hidden there). ===== */
+const HUBS = { library: [['browse', 'Cards'], ['resources', 'Resources']], practice: [['papers', 'Papers'], ['questions', 'Questions'], ['mistakes', 'Mistakes'], ['memo', 'Memorise']] };
+const hubOf = v => Object.keys(HUBS).find(h => HUBS[h].some(x => x[0] === v)) || null;
+const hubOpen = h => { const v = ls.get('md-hub-' + h, HUBS[h][0][0]); return HUBS[h].some(x => x[0] === v) ? v : HUBS[h][0][0]; };
+function hubTop(){
+  const v = view.name;
+  if (v === 'resources') return !view.node;
+  if (v === 'memo') return !(typeof mm !== 'undefined' && mm.run);
+  return v === 'browse' || v === 'papers' || v === 'questions' || v === 'mistakes';
+}
+function hubTabs(h){ return `<div class="hubtabs" role="tablist" aria-label="${h === 'library' ? 'Library' : 'Practice'}">${HUBS[h].map(([v, l]) => `<button type="button" role="tab" data-nav="${v}" aria-selected="${view.name === v}">${l}</button>`).join('')}</div>`; }
+function hubIn(){ $('#hubin')?.remove(); if (document.body.classList.contains('desktop')) return; const h = hubOf(view.name); if (!h || !hubTop() || !$('#root')) return; const d = document.createElement('div'); d.id = 'hubin'; d.innerHTML = hubTabs(h); $('#root').prepend(d); }
+
+/* ===== Today without a countdown (17 Dec 2026): the countdown can be hidden (S.settings.cdHide, synced; it also hides
+   the countdown at the top of every page). Its half of Today then shows one of three panels: Today's plan (day notes
+   and today's to-dos, tickable), This week (cards reviewed, a bar a day) or Keeps slipping (with Practise these). It
+   changes each day; the arrows flick through them, and the one you flick to stays for the rest of the day
+   (ls md-h7side). Panels with nothing in them are skipped. ===== */
+const H7SIDE = ['plan', 'week', 'slip'];
+function h7Week(){
+  const log = reviewLog(), t0 = today0(), dow = (new Date(t0).getDay() + 6) % 7, mon = t0 - dow * DAY;
+  const days = [...Array(7)].map((_, i) => { const t = mon + i * DAY; return { n: log[dayKey(t + 3600e3)] || 0, l: 'MTWTFSS'[i], today: i === dow, future: i > dow }; });
+  let wrong = 0; for (const c of Object.values(S.cards)) for (const r of c.revs || []) if (r.r === 1 && r.t >= mon) wrong++;
+  return { days, total: days.reduce((a, d) => a + d.n, 0), studied: days.filter(d => d.n).length, sofar: dow + 1, wrong };
+}
+function h7SideKind(subj){
+  const has = { plan: () => dnOn(dayKey()).length || todoTasks(todoList(null, 'today')).length, week: () => h7Week().total, slip: () => forgotIn(subj.id).length };
+  const av = H7SIDE.filter(k => { try { return !!has[k](); } catch { return false; } });
+  const list = av.length ? av : ['plan'], st = ls.get('md-h7side', null), dk = dayKey();
+  const doy = Math.floor((today0() - new Date(new Date().getFullYear(), 0, 1).getTime()) / DAY);
+  const k = st && st.day === dk && list.includes(st.k) ? st.k : list[doy % list.length];
+  return { k, list };
+}
+function h7SideHtml(subj){
+  const { k, list } = h7SideKind(subj), i = list.indexOf(k);
+  const names = { plan: 'Today’s plan', week: 'This week', slip: 'Keeps slipping' };
+  const arr = list.length > 1 ? `<span class="h7arr"><button type="button" class="abi" data-act="h7-side" data-d="-1" aria-label="Show ${names[list[(i + list.length - 1) % list.length]]}" title="${names[list[(i + list.length - 1) % list.length]]}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="h7dots" aria-hidden="true">${list.map(x => `<i class="${x === k ? 'on' : ''}"></i>`).join('')}</span><button type="button" class="abi" data-act="h7-side" data-d="1" aria-label="Show ${names[list[(i + 1) % list.length]]}" title="${names[list[(i + 1) % list.length]]}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>` : '';
+  let body = '', head = '';
+  if (k === 'week'){
+    const w = h7Week(), max = Math.max(1, ...w.days.map(d => d.n));
+    head = '';
+    body = `<div class="h7big"><span class="h7n tick" data-n="${w.total}">${w.total}</span><span class="h7bl"><h2 class="h7sideh2">reviewed this week</h2><p>${w.studied} of ${w.sofar} ${w.sofar === 1 ? 'day' : 'days'}${w.wrong ? `, ${w.wrong} got wrong` : ''}</p></span>${arr}</div>
+      <div class="h7wk" role="img" aria-label="Cards reviewed each day this week: ${w.days.filter(d => !d.future).map(d => d.n).join(', ')}">${w.days.map(d => `<span class="${d.today ? 'today' : ''}${d.future ? ' future' : ''}"><i style="height:${d.future ? 2 : Math.max(2, Math.round(d.n / max * 52))}px"></i><b>${d.l}</b></span>`).join('')}</div>`;
+  } else if (k === 'slip'){
+    const xs = forgotIn(subj.id).slice(0, 3);
+    head = `<div class="h7sh"><h2>Keeps slipping</h2><span class="grow"></span><button class="link" data-act="practise-forgot" data-id="${subj.id}">Practise these</button>${arr}</div>`;
+    body = xs.map(x => h7CardRow(x, `Again ${failCount(x)} times${lastMissed(x) ? ', last ' + esc(dayWord(lastMissed(x))) : ''}`)).join('');
+  } else {
+    const notes = dnOn(dayKey()), tasks = todoTasks(todoList(null, 'today'));
+    head = `<div class="h7sh"><h2>Today’s plan</h2><span class="grow"></span><button class="link" data-nav="todo">Open Plan</button>${arr}</div>`;
+    body = notes.map(n => `<p class="h7dn">${esc(n.t)}</p>`).join('') + tasks.slice(0, 5).map(x => `<button type="button" class="h7td" data-act="h7-tick" data-tid="${esc(x.id)}"><span class="h7ck" aria-hidden="true"></span><span>${esc(x.t)}</span></button>`).join('')
+      + (tasks.length > 5 ? `<button class="link h7tdmore" data-nav="todo">${tasks.length - 5} more in Plan</button>` : '')
+      + (!notes.length && !tasks.length ? `<p class="h7none">Nothing planned for today. <button class="link" data-nav="todo">Add something to Plan</button></p>` : '');
+  }
+  return `<section class="h7exam h7side${h7SideAnim ? ' in' + (h7SideAnim > 0 ? 'r' : 'l') : ''}" aria-label="${names[k]}" data-k="${k}">${head}${body}<button class="link h7cdhide" data-act="cd-show">Show exam countdown</button></section>`;
+}
+let h7SideAnim = 0;
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-act="h7-side"],[data-act="h7-tick"],[data-act="cd-hide"],[data-act="cd-show"]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); const a = b.dataset.act;
+  if (a === 'h7-side'){ const subj = curSubj(), { k, list } = h7SideKind(subj), d = +b.dataset.d; ls.set('md-h7side', { day: dayKey(), k: list[(list.indexOf(k) + d + list.length) % list.length] }); h7SideAnim = reducedMotion() ? 0 : d; render(); h7SideAnim = 0; $(`[data-act="h7-side"][data-d="${d}"]`)?.focus({ preventScroll: true }); return; }
+  if (a === 'h7-tick'){ const row = b; row.classList.add('done'); setTimeout(() => { todoDone(b.dataset.tid); render(); }, reducedMotion() ? 0 : 420); return; }
+  const hide = a === 'cd-hide';
+  undoTx = null; undoLabel = hide ? 'hide countdown' : 'show countdown'; undoRecordSettings();
+  const s2 = { ...S.settings }; if (hide) s2.cdHide = true; else delete s2.cdHide; S.settings = s2; saveSettings(); render();
+  toast(hide ? 'Countdown hidden · ⌘Z to undo' : 'Countdown back on Today');
+}, true);
+
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
 render();
