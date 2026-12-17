@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261217102848 min-shell:1.27.0 -->
+<!-- recall-build:20261218000738 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -5712,8 +5712,139 @@ html .mkxt span{-webkit-user-select:text;user-select:text}
 #mi-selbar button:hover{background:color-mix(in srgb, var(--fg) 10%, transparent)}
 @keyframes mi-selin{from{opacity:0;transform:translateY(4px) scale(.96)}}
 @media (prefers-reduced-motion:reduce){ .mi-sk,img.mi-ld,.rscvph::after,.mi-busy::after{animation:none} #mi-selbar{animation:none} .mi-hold.mi-holding::after{transition:none} }
+/* ===== opening, higher contrast, graphics and the light/dark change (17 Dec 2026) =====
+   From RecallHSC's beta (Tim's site): an opening built from the logo, a Graphics setting, a higher-contrast switch and a
+   slow light/dark change. Everything moving is transform, opacity or clip-path; all of it is off with Reduce Motion. */
+
+/* -- the opening (about 0.8 s; the script just before the toolbar): the logo tile settles in, the gold cursor types
+      the R from left to right, then the logo fades away as the app rises underneath. Transform, opacity and a small
+      clip only. -- */
+.gxi{--cbg:#171B22;--gxa:#6FCFBF;--m:clamp(64px,min(12vw,14vh),104px);position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;contain:strict;background:var(--cbg);-webkit-app-region:no-drag}
+.gxi[hidden]{display:none}
+.gxi-m{position:relative;width:var(--m);height:var(--m);border-radius:23.4%;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black);box-shadow:0 12px 32px -14px rgba(0,0,0,.55)}
+.gxi-m svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.gxi-r{clip-path:inset(-10% 32% -10% -10%)}
+.gxi.go .gxi-m{animation:gxiIn .26s cubic-bezier(.2,.7,.2,1) both}
+.gxi.go .gxi-r{animation:gxiType .34s .1s cubic-bezier(.45,0,.2,1) both}
+.gxi.go .gxi-cur{animation:gxiCur .34s .1s cubic-bezier(.45,0,.2,1) both}
+.gxi.out{animation:gxiFade .34s cubic-bezier(.4,0,.2,1) forwards}
+.gxi.out .gxi-m{animation:gxiAway .34s cubic-bezier(.4,0,.2,1) forwards}
+.gxi.skip{animation:gxiFade .18s ease-out forwards}
+html.gxiout :is(#root,.toolbar,#appbar,#navcl){animation:gxiApp .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes gxiIn{from{opacity:0;transform:scale(.9)}}
+@keyframes gxiType{from{clip-path:inset(-10% 84% -10% -10%)}}
+@keyframes gxiCur{from{transform:translateX(-52%)}}
+@keyframes gxiFade{to{opacity:0}}
+@keyframes gxiAway{to{transform:scale(1.06)}}
+@keyframes gxiApp{from{translate:0 10px}}
+
+/* -- light/dark: a sun that turns into a moon, beside Settings at the bottom of the sidebar -- */
+.gxmode{display:none}
+html.lh body.desktop .sidefoot .gxmode{order:2;display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:var(--fg-3);cursor:pointer;-webkit-app-region:no-drag}
+html.lh body.desktop .sidefoot .gxmode:hover{background:var(--hover);color:var(--fg)}
+.gxmode svg{width:18px;height:18px;overflow:visible}
+.gxmode :is(.gxm-core,.gxm-bite,.gxm-rays){transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .6s cubic-bezier(.65,0,.35,1)}
+.gxmode .gxm-core{transform:scale(.62)}
+.gxmode .gxm-bite{transform:translate(7px,-7px)}
+html.dk .gxmode .gxm-core{transform:none}
+html.dk .gxmode .gxm-bite{transform:none}
+html.dk .gxmode .gxm-rays{transform:rotate(-90deg) scale(.4);opacity:0}
+
+/* -- the theme change: a soft-edged wave of the new colours (js: themeReveal) -- */
+@property --gxr{syntax:'<length>';inherits:false;initial-value:0px}
+html.gxwave::view-transition-new(root){-webkit-mask-image:radial-gradient(circle at var(--gxx) var(--gxy),#000 calc(var(--gxr) - var(--gxf)),transparent var(--gxr));mask-image:radial-gradient(circle at var(--gxx) var(--gxy),#000 calc(var(--gxr) - var(--gxf)),transparent var(--gxr))}
+
+/* -- Settings: Graphics, Higher contrast, Opening animation -- */
+.gxnote{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--fg-3);max-width:44ch}
+.gxplay{margin-left:8px}
+
+/* -- Standard: the sidebar's highlight glides to the page you pick -- */
+html.gxpill body.desktop .toolbar nav{position:relative}
+html.gxpill body.desktop .toolbar nav > button{position:relative;z-index:1}
+html.lh.gxpill body.desktop .toolbar nav > button[aria-current="true"]{background:transparent}
+.gxpillb{position:absolute;left:0;top:0;z-index:0;border-radius:var(--r-sm,6px);background:rgba(var(--ovr),.08);pointer-events:none;will-change:transform;transform-origin:50% 50%}
+html.gxhc .gxpillb{background:rgba(var(--ovr),.14);box-shadow:inset 0 0 0 1.5px var(--fg)}
+
+/* -- Standard: notices drop in on a spring, as glass over the page -- */
+html.gx-std:not(.gxhc) .toast{background:color-mix(in srgb,var(--surface-2) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-color:rgba(var(--ovr),.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 14px 36px -10px rgba(0,0,0,.45)}
+html.gx-std:not(.gxhc):not(.dk) .toast{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 36px -12px rgba(0,0,0,.22)}
+
+/* -- Standard: titles rise word by word as a page opens -- */
+.gxwd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.gxwd > span{display:inline-block}
+
+/* -- Higher contrast: brighter secondary text, lines that pass 3:1, thick focus rings, no patterns, glass or light -- */
+html.gxhc :focus-visible{outline:3px solid var(--fg) !important;outline-offset:2px}
+html.gxhc .btn:not(.primary):not(.danger){box-shadow:inset 0 0 0 1px var(--border-2)}
+html.gxhc :is(.seg,.hrsswitch,.hrsmode,.h7ppshow) > button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--fg)}
+html.lh.gxhc:not(.gxpill) body.desktop .toolbar nav > button[aria-current="true"]{box-shadow:inset 0 0 0 1.5px var(--fg)}
+html.gxhc body.desktop .page{border-color:var(--border-2)}
+html.gxhc .toast{border-color:var(--fg)}
+html.gxhc .mi-sk{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .gxi{display:none !important}
+  html.gxiout :is(#root,.toolbar,#appbar,#navcl){animation:none}
+  .gxmode :is(.gxm-core,.gxm-bite,.gxm-rays){transition:none}
+}
 </style>
 
+<div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-m"><svg viewBox="0 0 32 32"><defs><linearGradient id="gxilg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#gxilg)"/><rect x=".5" y=".5" width="31" height="31" rx="7" fill="none" stroke="rgba(255,255,255,.12)"/></svg><svg class="gxi-r" viewBox="0 0 32 32"><path transform="translate(5.35 22.10) scale(0.01778 -0.01778)" d="M858 95C858 117 844 117 834 117C813 117 812 107 811 94C806 47 777 25 747 25C687 25 678 96 673 138C671 149 663 218 662 223C648 293 593 324 550 340C666 370 717 435 717 501C717 602 607 686 419 686H39V639H147V47H39V0C75 3 173 3 215 3C257 3 355 3 391 0V47H283V325H400C414 325 458 325 489 291C521 256 521 237 521 164C521 98 521 49 591 15C635 -7 697 -11 738 -11C845 -11 858 79 858 95ZM564 500C564 444 564 361 399 361H283V639H401C562 639 564 561 564 500Z" fill="#ececec"/></svg><svg class="gxi-cur" viewBox="0 0 32 32"><rect x="21.69" y="20.44" width="4.27" height="1.60" rx=".4" style="fill:var(--gxa)"/></svg></div></div>
+<script>
+/* The opening (about 0.8 s), and the hook that lets the light/dark change animate when the computer switches by itself.
+   Plays each time Recall is opened (a new window, a launch from the dock or home screen), not on a reload in the same
+   window. Skipped with Reduce Motion, when switched off in Settings › Appearance, for a page opened in the background, for
+   ?nointro and automated browsers; ?intro forces it. A click, tap or key skips it. Fades once the library is loaded
+   (S.ready), holding the logo for up to 1 s more on a slow start. */
+(function(){
+'use strict';
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ window.__gxSys = Date.now(); }); } catch (e) {}
+var el = document.getElementById('gxintro'); if (!el) return;
+window.__gxIntroTpl = el.cloneNode(true);
+function lsGet(k, d){ try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+var MAP = { slate: ['#171B22', '#E6E9EE', '#6FCFBF', 1], graphite: ['#141414', '#EDEDED', '#E8B84A', 1], midnight: ['#101727', '#E3E8F2', '#8FB4F5', 1], paper: ['#FFFFFF', '#1D1F23', '#0E6B63', 0], fog: ['#EEF1F4', '#1B2230', '#2F5BD3', 0], hc: ['#FFFFFF', '#000000', '#005F57', 0] };
+var ALIAS = { harness: 'slate', appledark: 'slate', nord: 'midnight', mocha: 'midnight', sky: 'midnight', ink: 'graphite', klein: 'midnight', applelight: 'paper', solarized: 'fog', sepia: 'fog', cloud: 'fog', latte: 'paper', swiss: 'hc', riso: 'paper', book: 'paper', contrast: 'slate' };
+function colours(){
+  var ts = lsGet('md-theme', {}) || {}, sys = false; try { sys = matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+  var mode = ts.mode || 'system', id = mode === 'system' ? (sys ? ts.dark || 'slate' : ts.light || 'paper') : ts.base || 'slate';
+  id = ALIAS[id] || id; var m = MAP[id] || (mode === 'light' || (mode === 'system' && !sys) ? MAP.paper : MAP.slate), o = ts.over || {};
+  var ok = function(c){ return typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c); };
+  return { bg: ok(o.bg) ? o.bg : m[0], fg: ok(o.fg) ? o.fg : m[1], acc: ok(ts.acc) ? ts.acc : ok(o.btn) ? o.btn : m[2] };
+}
+function run(el, force){
+  var root = document.documentElement, c = colours();
+  el.style.setProperty('--cbg', c.bg); el.style.setProperty('--gxa', c.acc);
+  el.hidden = false; root.classList.add('gxiing');
+  void el.offsetWidth; el.classList.add('go');
+  var done = false, tm = 0, hold = 0;
+  function ready(){ try { return !!(S && S.ready); } catch (e) { return false; } }
+  function out(fast){
+    if (done) return; done = true; clearTimeout(tm); clearInterval(hold);
+    var bg = getComputedStyle(root).getPropertyValue('--bg').trim(); if (bg) el.style.setProperty('--cbg', bg);
+    el.classList.add(fast ? 'skip' : 'out'); root.classList.add('gxiout');
+    setTimeout(function(){ el.remove(); }, fast ? 200 : 360);
+    setTimeout(function(){ root.classList.remove('gxiing', 'gxiout'); }, 480);
+    removeEventListener('keydown', skip, true);
+  }
+  function skip(){ out(true); }
+  tm = setTimeout(function(){
+    if (ready()) return out(false);
+    var t0 = Date.now(); hold = setInterval(function(){ if (ready() || Date.now() - t0 > 1000) out(false); }, 40);
+  }, 460);
+  addEventListener('keydown', skip, true);
+  el.addEventListener('pointerdown', function(e){ e.preventDefault(); skip(); });
+}
+window.gxIntroPlay = function(){
+  var old = document.getElementById('gxintro'); if (old) return;
+  var el = window.__gxIntroTpl.cloneNode(true); document.body.appendChild(el); run(el, true);
+};
+var q = location.search, force = /[?&]intro(=|&|$)/.test(q), reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+var seen = false; try { seen = sessionStorage.getItem('md-intro-seen') === '1'; sessionStorage.setItem('md-intro-seen', '1'); } catch (e) {}
+var play = force || (!reduce && lsGet('md-intro', true) !== false && !/[?&]nointro(=|&|$)/.test(q) && !navigator.webdriver && !document.hidden && !seen);
+if (!play){ el.remove(); return; }
+run(el, false);
+})();
+</script>
 <header class="toolbar"><button class="sidetoggle" data-act="toggle-sidebar" aria-label="Hide sidebar" title="Hide sidebar (⌘S)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg></button><div class="tin">
   <button class="brand" data-nav="decks" aria-label="Recall home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#lgbg)"/><rect x=".5" y=".5" width="31" height="31" rx="7" fill="none" stroke="rgba(255,255,255,.12)"/><path transform="translate(5.35 22.10) scale(0.01778 -0.01778)" d="M858 95C858 117 844 117 834 117C813 117 812 107 811 94C806 47 777 25 747 25C687 25 678 96 673 138C671 149 663 218 662 223C648 293 593 324 550 340C666 370 717 435 717 501C717 602 607 686 419 686H39V639H147V47H39V0C75 3 173 3 215 3C257 3 355 3 391 0V47H283V325H400C414 325 458 325 489 291C521 256 521 237 521 164C521 98 521 49 591 15C635 -7 697 -11 738 -11C845 -11 858 79 858 95ZM564 500C564 444 564 361 399 361H283V639H401C562 639 564 561 564 500Z" fill="#ececec"/><rect class="cur" x="21.69" y="20.44" width="4.27" height="1.60" rx=".4" style="fill:var(--accent-btn)"/></svg><span class="wordmark">Recall</span></button>
   <nav aria-label="Main">
@@ -21064,6 +21195,191 @@ new MutationObserver(ms => {
   if (ins) miInsSoon();
 }).observe(document.body, { childList: true, subtree: true });
 document.querySelectorAll('input[type="number"]').forEach(miNumPrep); miInsSoon();
+
+/* ===== opening, higher contrast, graphics and the light/dark change (17 Dec 2026) =====
+   From RecallHSC's beta (Tim's site), worked into Recall's own look. Prefix gx. CSS block of the same name at the end of
+   the main style; the opening's markup and script sit just before the toolbar (gxIntroRun lives there).
+   · Graphics (Settings › Appearance, per device, ls md-gfx): Low = Recall's motion as before this round; Standard (the
+     default) = + the sidebar highlight glides, titles rise word by word, notices drop in as glass on a spring. A High
+     level (light under the pointer, click rings, magnets, springy buttons, page wipes) was built and dropped on 17 Dec
+     2026 as too much; a stored 'high' now reads as Standard. Classes on <html>: gx-low / gx-std.
+   · Higher contrast (synced with the theme, ts.hc; follows the system's "increase contrast" until set): brighter
+     secondary text, lines that pass 3:1, accents at 7:1, 3px focus rings, no patterns, glass or light. html.gxhc.
+   · Light/dark: a sun/moon button beside Settings and ⌘⇧L (Ctrl+Shift+L). The change spreads as a slow soft-edged wave
+     from where you clicked (1.1 s; picking a theme 0.7 s). When the computer switches by itself, the colours fade across.
+   Everything is off with Reduce Motion. */
+function gxLevel(){ return ls.get('md-gfx', null) === 'low' ? 'low' : 'std'; }
+function gxOn(){ return !reducedMotion() && gxLevel() !== 'low'; }
+function gxClasses(){ const R = document.documentElement, l = gxLevel(); R.classList.toggle('gx-low', l === 'low'); R.classList.toggle('gx-std', l !== 'low'); R.classList.remove('gx-high'); }
+function gxSpring(a, b, { z = .5, w = 22, ms = 520, n = 30 } = {}){
+  const wd = w * Math.sqrt(1 - z * z), out = [];
+  for (let i = 0; i <= n; i++){ const t = i / n * ms / 1000, e = Math.exp(-z * w * t); out.push(b + (a - b) * e * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t))); }
+  out[n] = b; return out;
+}
+const gxAnim = (el, k, o) => { try { return el.animate(k, o); } catch { return null; } };
+
+/* ---------- higher contrast ---------- */
+const GX_MORE = matchMedia('(prefers-contrast: more)');
+function gxHC(ts){ ts = ts || themeSettings(); return ts.hc === true || (ts.hc == null && GX_MORE.matches); }
+GX_MORE.addEventListener?.('change', () => { themeKey = ''; applyTheme(); if (view.name === 'themes') renderThemes(); });
+function gxContrast(ts){
+  const R = document.documentElement, on = gxHC(ts); R.classList.toggle('gxhc', on); if (!on) return;
+  const st = R.style, g = k => st.getPropertyValue(k).trim(), set = (k, v) => st.setProperty(k, v);
+  const bg = g('--bg'), fg = g('--fg'), sf = isHex(g('--surface')) ? g('--surface') : bg;
+  if (!isHex(bg) || !isHex(fg)) return;
+  const dark = lum(bg) < .3;
+  const line = (target) => { for (let i = 1; i <= 20; i++){ const c = mixc(sf, fg, i / 20); if (contrastOf(c, sf) >= target && contrastOf(c, bg) >= target) return c; } return fg; };
+  const text = (c, target) => { for (let i = 0; i <= 20; i++){ const x = i ? mixc(c, fg, i / 20) : c; if (contrastOf(x, sf) >= target && contrastOf(x, bg) >= target) return x; } return fg; };
+  set('--fg-2', mixc(fg, bg, .1)); set('--fg-3', mixc(fg, bg, .2)); set('--zero', mixc(fg, bg, .38));
+  set('--border', line(2.4)); set('--border-2', line(3.4)); set('--border-in', line(4.5));
+  if (isHex(g('--surface'))){ set('--hover', mixc(sf, fg, dark ? .14 : .1)); set('--surface-2', mixc(sf, fg, dark ? .1 : .06)); }
+  const acc = g('--accent'); if (isHex(acc)) set('--accent', text(acc, 7));
+  ['--again', '--hard', '--good', '--easy', '--mistake', '--solution', '--ex-t', '--new', '--learn', '--review'].forEach(k => { const c = g(k); if (isHex(c)) set(k, text(c, 6)); });
+  ['graph', 'contour', 'dots', 'book', 'stars'].forEach(p => R.classList.remove('pat-' + p));
+}
+
+/* ---------- applyTheme: contrast on top, and a fade when the computer switches light/dark by itself ---------- */
+let gxInVT = false;
+{ const o = applyTheme; applyTheme = function(ts){
+  const args = arguments, me = this, R = document.documentElement;
+  const run = () => { const r = o.apply(me, args); try { gxContrast(ts || themeLive || themeSettings()); gxModeIcon(); } catch (e){ console.error(e); } return r; };
+  if (window.__gxSys && Date.now() - window.__gxSys < 500 && !gxInVT && document.startViewTransition && !reducedMotion() && S.ready){
+    window.__gxSys = 0; gxInVT = true; let r;
+    try {
+      const vt = document.startViewTransition(() => { r = run(); });
+      vt.ready.then(() => R.animate({ opacity: [0, 1] }, { duration: 900, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+      vt.finished.finally(() => { gxInVT = false; });
+    } catch { gxInVT = false; return run(); }
+    return r;
+  }
+  return run();
+}; }
+
+/* ---------- the theme change: a slow soft-edged wave from where you clicked ---------- */
+let gxDur = 700;
+// the soft edge animates a registered custom property inside a mask: Chromium (the Mac/PC app, Chrome) only; Safari gets the hard circle
+const GX_SOFT = !!window.CSS?.registerProperty && /Chrome\/|Electron\//.test(navigator.userAgent) && !/iPad|iPhone/.test(navigator.userAgent) && CSS.supports('mask-image', 'radial-gradient(#000, transparent)');
+themeReveal = function(fn, x, y){
+  const D = gxDur; gxDur = 700;
+  if (!document.startViewTransition || reducedMotion() || x == null || gxInVT){ fn(); return; }
+  const R = document.documentElement, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const feather = D > 900 ? 160 : 90, soft = GX_SOFT;
+  gxInVT = true;
+  if (soft){ R.style.setProperty('--gxx', x + 'px'); R.style.setProperty('--gxy', y + 'px'); R.style.setProperty('--gxf', feather + 'px'); R.classList.add('gxwave'); }
+  let vt; try { vt = document.startViewTransition(fn); } catch { gxInVT = false; R.classList.remove('gxwave'); fn(); return; }
+  vt.ready.then(() => {
+    if (soft) R.animate({ '--gxr': ['0px', (r + feather + 2) + 'px'] }, { duration: D, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)', fill: 'both' });
+    else R.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: D, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' });
+  }).catch(() => {});
+  vt.finished.finally(() => { gxInVT = false; R.classList.remove('gxwave'); });
+};
+{ const o = themeMode; themeMode = function(m, x, y){ gxDur = 1100; return o.apply(this, arguments); }; }
+function gxToggleMode(x, y){
+  const b = $('#gxmode'), dark = document.documentElement.classList.contains('dk');
+  if (x == null){ const r = b?.getBoundingClientRect(); x = r && r.width ? r.left + r.width / 2 : innerWidth / 2; y = r && r.width ? r.top + r.height / 2 : innerHeight / 2; }
+  themeMode(dark ? 'light' : 'dark', x, y);
+  toast(dark ? 'Light' : 'Dark', 1200);
+}
+const GX_MODE_SVG = '<svg viewBox="0 0 20 20" aria-hidden="true"><mask id="gxmm"><rect x="-4" y="-4" width="28" height="28" fill="#fff"/><circle class="gxm-bite" cx="13.6" cy="6.4" r="4.6" fill="#000"/></mask><g class="gxm-rays" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 1.8v1.9M10 16.3v1.9M1.8 10h1.9M16.3 10h1.9M4.2 4.2l1.35 1.35M14.45 14.45l1.35 1.35M4.2 15.8l1.35-1.35M14.45 5.55l1.35-1.35"/></g><g mask="url(#gxmm)"><circle class="gxm-core" cx="10" cy="10" r="6.4" fill="currentColor"/></g></svg>';
+function gxModeIcon(){ const b = $('#gxmode'); if (!b) return; const dark = document.documentElement.classList.contains('dk'); const l = dark ? 'Switch to light (⌘⇧L)' : 'Switch to dark (⌘⇧L)'; b.title = l; b.setAttribute('aria-label', l.replace(/ \(.*/, '')); }
+function gxModeBtn(){ const ft = $('.toolbar .sidefoot'); if (!ft || $('#gxmode')) return; ft.insertAdjacentHTML('beforeend', `<button id="gxmode" class="gxmode" type="button" data-gx="mode">${GX_MODE_SVG}</button>`); gxModeIcon(); }
+{ const o = gbPaint; gbPaint = function(){ const r = o.apply(this, arguments); try { gxModeBtn(); gxPillInit(); } catch (e){ console.error(e); } return r; }; }
+document.addEventListener('keydown', e => {
+  if (!(e.metaKey || e.ctrlKey) || !e.shiftKey || e.altKey || (e.key !== 'l' && e.key !== 'L')) return;
+  e.preventDefault(); e.stopPropagation(); gxToggleMode(null, null);
+}, true);
+
+/* ---------- Settings › Appearance: Graphics, Higher contrast, Opening animation ---------- */
+{ const o = renderThemes; renderThemes = function(){
+  const r = o.apply(this, arguments);
+  try {
+    const first = $('#root .thopts > section'); if (!first) return r;
+    const l = gxLevel(), ts = themeSettings(), hc = gxHC(ts), intro = ls.get('md-intro', true) !== false;
+    const note = { low: 'Only the movement Recall always had.', std: 'Smooth movement: the sidebar highlight glides between pages, titles rise in as a page opens, and notices drop in as glass.' }[l];
+    first.insertAdjacentHTML('afterend', `<section class="gxset"><h3>Graphics</h3><div class="seg" role="group" aria-label="Graphics">${[['low', 'Low'], ['std', 'Standard']].map(([k, t]) => `<button type="button" data-gx="gfx" data-v="${k}" aria-pressed="${l === k}">${t}</button>`).join('')}</div><p class="gxnote">${note}${reducedMotion() ? ' Reduce Motion is on in your system settings, so none of this moves.' : ''}</p></section>
+      <section><button class="thsw" data-gx="hc" role="switch" aria-checked="${hc}"><span>Higher contrast<small>Brighter secondary text, stronger lines and focus rings, and no patterns, glass or light effects. Works with every theme.</small></span><i aria-hidden="true"></i></button>
+      <button class="thsw" data-gx="intro" role="switch" aria-checked="${intro}"><span>Opening animation<small>Plays when Recall opens. Click, tap or press any key to skip it. <span class="link gxplay" role="button" tabindex="0" data-gx="play">Play it now</span></small></span><i aria-hidden="true"></i></button></section>`);
+  } catch (e){ console.error(e); }
+  return r;
+}; }
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-gx]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const k = b.dataset.gx, cx = e.clientX || null, cy = e.clientY || null;
+  if (k === 'mode') return gxToggleMode(cx, cy);
+  if (k === 'play') return window.gxIntroPlay?.();
+  if (k === 'gfx'){ ls.set('md-gfx', b.dataset.v); gxClasses(); gxPillInit(); renderThemes(); return; }
+  if (k === 'intro'){ ls.set('md-intro', ls.get('md-intro', true) === false); renderThemes(); return; }
+  if (k === 'hc'){ const ts = { ...themeSettings() }; ts.hc = !gxHC(ts); themeReveal(() => { saveTheme(ts); renderThemes(); }, cx, cy); return; }
+}, true);
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('[data-gx="play"]')){ e.preventDefault(); e.stopPropagation(); window.gxIntroPlay?.(); } }, true);
+
+/* ---------- Standard: the sidebar highlight glides to the new page ---------- */
+let gxPill = null, gxPillAt = null, gxPillAnim = null;
+function gxPillPlace(animate){
+  const nav = $('.toolbar nav'); if (!gxPill || !nav) return;
+  const cur = nav.querySelector(':scope > button[aria-current="true"]');
+  if (!cur || !cur.offsetWidth){ gxPill.style.opacity = '0'; gxPillAt = null; return; }
+  const to = { x: cur.offsetLeft, y: cur.offsetTop, w: cur.offsetWidth, h: cur.offsetHeight };
+  gxPill.style.opacity = '1'; gxPill.style.width = to.w + 'px'; gxPill.style.height = to.h + 'px'; gxPill.style.transform = `translate(${to.x}px,${to.y}px)`;
+  const from = gxPillAt; gxPillAt = to;
+  if (!animate || !from || (Math.abs(from.y - to.y) < 1 && Math.abs(from.x - to.x) < 1) || !gxOn()) return;
+  gxPillAnim?.cancel();
+  const dy = from.y - to.y, dx = from.x - to.x, st = Math.min(.45, Math.abs(dy) / (to.h * 6));
+  gxPillAnim = gxAnim(gxPill, gxSpring(0, 1, { z: .62, ms: 460 }).map(k => { const s = Math.sin(Math.min(1, k) * Math.PI) * st; return { transform: `translate(${(to.x + dx * (1 - k)).toFixed(2)}px,${(to.y + dy * (1 - k)).toFixed(2)}px) scale(${(1 - s * .12).toFixed(4)},${(1 + s).toFixed(4)})` }; }), { duration: 460, easing: 'linear' });
+}
+function gxPillInit(){
+  const nav = $('.toolbar nav'), R = document.documentElement, on = !!nav && document.body.classList.contains('desktop') && gxLevel() !== 'low';
+  R.classList.toggle('gxpill', on);
+  if (!on){ gxPill?.remove(); gxPill = null; gxPillAt = null; return; }
+  if (!gxPill || !gxPill.isConnected){
+    gxPill = document.createElement('i'); gxPill.className = 'gxpillb'; gxPill.setAttribute('aria-hidden', 'true'); nav.prepend(gxPill);
+    new MutationObserver(() => gxPillPlace(true)).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+    return gxPillPlace(false);
+  }
+  gxPillPlace(true); // gbPaint runs on every render, often before the observer: glide from wherever it was
+}
+addEventListener('resize', () => gxPillPlace(false));
+
+/* ---------- Standard: notices drop in on a spring ---------- */
+{ const t = $('#toast'); if (t){ let was = !t.hidden, txt = t.textContent;
+  new MutationObserver(() => { const on = !t.hidden;
+    if (on && gxOn()){
+      if (!was) gxAnim(t, gxSpring(0, 1, { z: .5, ms: 560 }).map((k, i, a) => ({ scale: `${(.6 + .4 * k).toFixed(4)} ${(.45 + .55 * k).toFixed(4)}`, opacity: Math.min(1, i / (a.length * .22)) })), { duration: 560, easing: 'linear' });
+      else if (t.textContent !== txt) gxAnim(t, gxSpring(0, 1, { z: .35, ms: 460 }).map(k => { const w = 1 - k; return { scale: `${(1 + .05 * w).toFixed(4)} ${(1 - .07 * w).toFixed(4)}` }; }), { duration: 460, easing: 'linear' });
+    }
+    was = on; txt = t.textContent;
+  }).observe(t, { attributes: true, attributeFilter: ['hidden'], childList: true, characterData: true, subtree: true }); } }
+
+/* ---------- Standard: a new page's title and headings rise word by word ---------- */
+function gxRise(){
+  if (!gxOn()) return;
+  const els = [$('#abt'), ...document.querySelectorAll('#root :is(h1,h2)')].filter(h => h && h.offsetParent && h.getBoundingClientRect().top < innerHeight).slice(0, 6);
+  let i = 0;
+  els.forEach((h, n) => {
+    if (h.querySelector('.gxwd') || h.closest('.gxwd')) return;
+    const texts = [...h.childNodes].filter(x => x.nodeType === 3 && x.textContent.trim());
+    if (!texts.length || h.textContent.length > 120){ gxAnim(h, [{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 360, delay: n * 50, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }); return; }
+    const made = [];
+    texts.forEach(node => {
+      const f = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)){ f.appendChild(document.createTextNode(w)); return; }
+        const o = document.createElement('span'), s = document.createElement('span'); o.className = 'gxwd'; s.textContent = w; o.appendChild(s); f.appendChild(o); made.push({ o, s }); });
+      node.replaceWith(f);
+    });
+    made.forEach(({ s }) => gxAnim(s, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 520, delay: 40 * i++ + n * 30, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+    // put the plain text back once it has risen, so the heading is exactly as the app drew it
+    setTimeout(() => { if (!h.isConnected) return; h.querySelectorAll('.gxwd').forEach(o => o.replaceWith(document.createTextNode(o.textContent))); h.normalize(); }, 520 + 40 * i + n * 30 + 80);
+  });
+}
+
+{ const o = go; go = function(name, node){
+  const before = view.name, bn = view.node; const r = o.apply(this, arguments);
+  try { if ((view.name !== before || view.node !== bn) && view.name !== 'study') gxRise(); } catch (e){ console.error(e); }
+  return r;
+}; }
+
+gxClasses();
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
 render();
