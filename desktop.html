@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261218001746 min-shell:1.27.0 -->
+<!-- recall-build:20261218004731 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -5797,6 +5797,7 @@ html.gxhc .mi-sk{opacity:1}
 .hq-h1{display:none;margin:0;font:600 22px var(--ui);letter-spacing:-.01em;width:100%}
 .hq-subj button{font-size:15px}
 .hq-show{min-width:340px}
+.hq-show button{white-space:nowrap}
 .hq-show small{margin-left:2px}
 /* chips: courses or modules, then where the questions come from */
 .hq-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -5903,6 +5904,8 @@ html.dk .hq-gen{background:var(--surface-2);box-shadow:0 0 0 1px var(--border),0
 .hq-ic:hover{background:var(--hover);color:var(--fg)}
 .hq-done[aria-pressed="true"]{color:var(--fg);background:color-mix(in srgb, var(--fg) 10%, transparent)}
 .hq-flag[aria-pressed="true"]{color:var(--fg)}
+.hq-rm:hover{color:var(--again)}
+.hq-qh .btn.sm{margin-left:4px}
 .hq-flag[aria-pressed="true"] .flf{fill:currentColor}
 .hq-q.done .hq-b{opacity:.55}
 .hq-src{margin:16px 0 0;font:italic 400 13px/1.4 var(--ui);color:var(--fg-3)}
@@ -6019,7 +6022,7 @@ html:root body .toolbar nav button.navspoke{display:none}
 .h7side{display:flex;flex-direction:column;min-height:170px}
 .h7side .h7big{align-items:center}
 .h7sideh2{margin:0;font:400 22px var(--ui);letter-spacing:-.01em;color:var(--fg)}
-.h7sh{display:flex;align-items:center;gap:16px;padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.h7sh{display:flex;align-items:center;gap:16px;padding-bottom:4px}
 .h7sh h2{margin:0;font:500 17px var(--ui);color:var(--fg);white-space:nowrap}
 .h7sh .link{white-space:nowrap}
 .h7sh .grow{flex:1}
@@ -6027,9 +6030,11 @@ html:root body .toolbar nav button.navspoke{display:none}
 .h7side .h7big .h7arr{align-self:flex-start;margin-left:auto}
 .h7arr .abi{width:28px;height:28px}
 .h7arr .abi svg{width:14px;height:14px}
-.h7dots{display:inline-flex;gap:4px;padding:0 2px}
-.h7dots i{width:5px;height:5px;border-radius:50%;background:var(--border-2)}
-.h7dots i.on{background:var(--fg-2)}
+.h7boxes{display:inline-flex;align-items:center;gap:4px;padding:0 4px}
+@media (max-width:700px){ .h7sh,.h7side .h7big{flex-wrap:wrap} .h7sh .h7arr,.h7side .h7big .h7arr{order:-1;width:100%;justify-content:flex-end;margin:0 0 4px} }
+.h7boxes button{width:18px;height:24px;padding:9px 0;border:0;border-radius:3px;background-color:color-mix(in srgb, var(--fg) 16%, transparent);background-clip:content-box;cursor:pointer;transition:background-color .18s,width .18s}
+.h7boxes button:hover{background-color:color-mix(in srgb, var(--fg) 34%, transparent)}
+.h7boxes button[aria-pressed="true"]{width:26px;background-color:var(--fg-2)}
 .h7wk{display:flex;align-items:flex-end;gap:10px;height:76px;margin-top:16px}
 .h7wk span{display:flex;flex-direction:column;align-items:center;gap:6px;width:28px}
 .h7wk i{display:block;width:100%;border-radius:3px;background:color-mix(in srgb, var(--fg) 16%, transparent)}
@@ -11005,7 +11010,9 @@ const todoULists = () => Array.isArray(S.settings?.todoLists) ? S.settings.todoL
 /* the five built-in lists can be renamed too: S.settings.todoNames { today: 'Tonight', … } (synced); their ids never change */
 const todoNames = () => S.settings?.todoNames && typeof S.settings.todoNames === 'object' ? S.settings.todoNames : {};
 /* drag a tab sideways to reorder: S.settings.todoOrder [keys] (synced); lists not in it yet go at the end */
-const todoTabs = () => { const L = [...TODO_TABS0.map(([k, l]) => [k, String(todoNames()[k] || '').trim() || l]), ...todoULists().map(x => [x.id, x.name])], o = Array.isArray(S.settings?.todoOrder) ? S.settings.todoOrder : null;
+/* built-in lists you deleted: S.settings.todoHide [keys] (synced). A task still pointing at one (a repeat, the Today plan) shows in your first list */
+const todoHid = () => Array.isArray(S.settings?.todoHide) ? S.settings.todoHide.filter(k => TODO_TABS0.some(t => t[0] === k)) : [];
+const todoTabs = () => { const hid = todoHid(), L = [...TODO_TABS0.filter(([k]) => !hid.includes(k)).map(([k, l]) => [k, String(todoNames()[k] || '').trim() || l]), ...todoULists().map(x => [x.id, x.name])], o = Array.isArray(S.settings?.todoOrder) ? S.settings.todoOrder : null;
   if (!o) return L; const at = k => { const i = o.indexOf(k); return i < 0 ? 1e6 : i; }; return L.map((t, i) => [t, i]).sort((a, b) => at(a[0][0]) - at(b[0][0]) || a[1] - b[1]).map(x => x[0]); }, todoKeys = () => todoTabs().map(t => t[0]);
 const todoTabName = l => todoTabs().find(t => t[0] === l)?.[1] || 'Revision';
 let todoShowDone = false, todoTab = ls.get('md-todo-tab', 'today') || 'today', todoTabNew = false, todoTabRen = null;
@@ -11020,7 +11027,8 @@ const todoMatch = (x, f) => !f ? true : f.startsWith('tc:') ? x.tc === f.slice(3
 const todoFCol = f => !f ? 'var(--accent)' : f.startsWith('tc:') ? (todoCat(f.slice(3))?.color || 'var(--fg-3)') : scol(f);
 const todoFName = f => !f ? '' : f.startsWith('tc:') ? (todoCat(f.slice(3))?.name || 'Subtopic') : (nodeOf(f)?.name || 'Subject');
 const todoXCol = x => (x.tc && todoCat(x.tc)?.color) || (x.s ? scol(x.s) : 'var(--accent)');
-const todoL = x => x.l === 'today' || x.l === 'hw' || x.l === 'doing' || x.l === 'later' || (x.l && todoULists().some(u => u.id === x.l)) ? x.l : 'all';
+const todoL0 = x => x.l === 'today' || x.l === 'hw' || x.l === 'doing' || x.l === 'later' || (x.l && todoULists().some(u => u.id === x.l)) ? x.l : 'all';
+const todoL = x => { const l = todoL0(x); return todoHid().includes(l) ? (todoKeys()[0] || 'all') : l; };
 /* in progress: how many things you're actively working on, across every subject, against a limit you set */
 const todoWip = () => { const n = S.settings?.todoWip; return n === 0 ? 0 : Number.isFinite(n) && n > 0 ? n : 3; };
 const todoDoing = () => todoAll().filter(x => !x.done && !x.k && todoL(x) === 'doing').length;
@@ -11122,7 +11130,7 @@ function todoShown(open){
   return out;
 }
 function todoSection(subj, page){
-  todoSpawn(); calRoll(); todoRowSubj = subj || null; if (!todoKeys().includes(todoTab)) todoTab = 'today';
+  todoSpawn(); calRoll(); todoRowSubj = subj || null; if (!todoKeys().includes(todoTab)) todoTab = todoKeys()[0] || 'today';
   const f = todoEff(subj), addTo = f || subj, anName = todoFName(addTo);
   const nr = todoRules().filter(r => todoMatch(r, f)).length;
   const open = todoList(subj), doneAll = todoDoneList(subj), t0 = today0(), done = doneAll.filter(x => x.done < t0), today = doneAll.length - done.length, nTask = todoTasks(open).length, shown = todoShown(todoListShow(subj));
@@ -11591,11 +11599,13 @@ function todoCatDel(){
 }
 /* your own lists: + at the end of the tabs makes one; click the open one (or right-click it) to rename or delete it */
 function todoTabMenu(id, anchor){
-  closeMenu(); const n = todoAll().filter(x => !x.done && !x.k && x.l === id).length;
+  closeMenu(); const n = todoAll().filter(x => !x.done && !x.k && todoL(x) === id).length;
   const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
   const built = TODO_TABS0.find(t => t[0] === id), renamed = built && todoTabName(id) !== built[1];
   const ks = todoKeys(), at = ks.indexOf(id);
-  m.innerHTML = `<button data-act="todo-tabren" data-v="${id}">Rename</button>${at > 0 ? `<button data-act="todo-tabshift" data-v="${id}" data-d="-1">Move left</button>` : ''}${at < ks.length - 1 ? `<button data-act="todo-tabshift" data-v="${id}" data-d="1">Move right</button>` : ''}` + (built ? (renamed ? `<button data-act="todo-tabreset" data-v="${id}">Call it ${esc(built[1])} again</button>` : '') : `<hr><button class="danger" data-act="todo-tabdel" data-v="${id}">${n ? `Delete list and its ${n} task${n > 1 ? 's' : ''}` : 'Delete list'}</button>`);
+  m.innerHTML = `<button data-act="todo-tabren" data-v="${id}">Rename</button>${at > 0 ? `<button data-act="todo-tabshift" data-v="${id}" data-d="-1">Move left</button>` : ''}${at < ks.length - 1 ? `<button data-act="todo-tabshift" data-v="${id}" data-d="1">Move right</button>` : ''}` + (built && renamed ? `<button data-act="todo-tabreset" data-v="${id}">Call it ${esc(built[1])} again</button>` : '') +
+    todoHid().map(k => `<button data-act="todo-tabback" data-v="${k}">Bring back ${esc(TODO_TABS0.find(t => t[0] === k)[1])}</button>`).join('') +
+    (ks.length > 1 ? `<hr><button class="danger" data-act="todo-tabdel" data-v="${id}">${n ? `Delete list and its ${n} task${n > 1 ? 's' : ''}` : 'Delete list'}</button>` : '');
   document.body.appendChild(m); const r = anchor.getBoundingClientRect();
   m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left)) + 'px'; m.style.top = Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6) + 'px'; m.querySelector('button').focus();
 }
@@ -11652,11 +11662,18 @@ function todoTabRename0(k, name){
   S.settings = { ...S.settings, todoNames: m }; saveSettings();
 }
 function todoTabDel(id){
+  const b = TODO_TABS0.find(t => t[0] === id);
+  if (b){ if (todoKeys().length < 2) return toast('Keep at least one list');
+    const name = todoTabName(id), gone = x => !x.k && todoL(x) === id, n = todoAll().filter(x => gone(x) && !x.done).length;
+    undoTx = null; undoLabel = 'delete list'; undoRecordSettings();
+    S.settings = { ...S.settings, todos: todoAll().filter(x => !gone(x)), todoHide: [...todoHid(), id] }; saveSettings();
+    if (todoTab === id){ todoTab = todoKeys()[0]; ls.set('md-todo-tab', todoTab); }
+    todoRefresh(); return toast(`${name} deleted${n ? ` with ${n} task${n > 1 ? 's' : ''}` : ''} · ⌘Z to undo`, 2600); }
   const u = todoULists().find(x => x.id === id); if (!u) return;
   const n = todoAll().filter(x => !x.done && !x.k && x.l === id).length;
   undoTx = null; undoLabel = 'delete list'; undoRecordSettings();
   S.settings = { ...S.settings, todoLists: todoULists().filter(x => x.id !== id), todos: todoAll().filter(x => x.l !== id), todoRepeat: todoRules().map(r => r.l === id ? (({ l, ...y }) => y)(r) : r) }; saveSettings();
-  if (todoTab === id){ todoTab = 'today'; ls.set('md-todo-tab', 'today'); }
+  if (todoTab === id){ todoTab = todoKeys()[0] || 'today'; ls.set('md-todo-tab', todoTab); }
   todoRefresh(); toast(`${u.name} deleted${n ? ` with ${n} task${n > 1 ? 's' : ''}` : ''} · ⌘Z to undo`, 2600);
 }
 document.addEventListener('keydown', e => {
@@ -12098,13 +12115,15 @@ document.addEventListener('click', async e => {
     case 'todo-reps': return todoRepsDialog();
     case 'todo-repsave': return todoRepSave();
     case 'todo-clear': return todoClearDone($('#tdo')?.dataset.subj || null);
-    case 'todo-tab': { const v = todoKeys().includes(a.dataset.v) ? a.dataset.v : 'today';
+    case 'todo-tab': { const v = todoKeys().includes(a.dataset.v) ? a.dataset.v : todoKeys()[0];
       if (v === todoTab && a.dataset.own){ e.stopPropagation(); return $('#menu') ? closeMenu() : todoTabMenu(v, a); }
       todoTab = v; ls.set('md-todo-tab', todoTab); return todoRefresh(); }
     case 'todo-tabnew': todoTabNew = true; todoTabRen = null; todoRefresh(); return $('.tdtabin[data-new]')?.focus();
     case 'todo-tabren': closeMenu(); todoTabRen = a.dataset.v; todoTabNew = false; todoRefresh(); { const i = $('.tdtabin[data-ren]'); i?.focus(); i?.select(); } return;
     case 'todo-tabreset': closeMenu(); todoTabRename0(a.dataset.v, ''); return todoRefresh();
     case 'todo-tabdel': closeMenu(); return todoTabDel(a.dataset.v);
+    case 'todo-tabback': { closeMenu(); const k = a.dataset.v; undoTx = null; undoLabel = 'bring back list'; undoRecordSettings();
+      S.settings = { ...S.settings, todoHide: todoHid().filter(x => x !== k) }; saveSettings(); todoTab = k; ls.set('md-todo-tab', k); todoRefresh(); return toast(`${todoTabName(k)} is back · ⌘Z to undo`, 2000); }
     case 'todo-move': e.stopPropagation(); return $('#menu') ? closeMenu() : todoMoveMenu(id, a);
     case 'todo-moveto': return todoMoveTo(id, a.dataset.l);
     case 'todo-subj': return todoSetSubj(id, a.dataset.s || '');
@@ -14527,7 +14546,7 @@ function renderDecks(){
     <div class="h7topics">${topics.map(t => h7Topic(t, maxN)).join('') || `<p class="h7none">No topics yet. <button class="link" data-act="add-child" data-id="${subj.id}">Make the first one</button></p>`}</div>
     ${wrongToday.length || forgot.length || recent.length ? `<div class="h7lower">
       ${wrongToday.length ? `<section><div class="h7lh"><h2>Got wrong today</h2><span>flagged, back in 10 minutes</span></div>${wrongToday.slice(0, 5).map(x => h7CardRow(x, esc(atTime(x)))).join('')}</section>` : ''}
-      ${forgot.length ? `<section><div class="h7lh"><h2>Keeps slipping</h2><button class="link" data-act="practise-forgot" data-id="${subj.id}">Practise these</button></div>${forgot.map(x => h7CardRow(x, `Again ${failCount(x)} times${lastMissed(x) ? ', last ' + esc(dayWord(lastMissed(x))) : ''}`)).join('')}</section>` : ''}
+      ${forgot.length ? `<section><div class="h7lh"><h2>Keeps slipping</h2><button class="link" data-act="practise-forgot" data-id="${subj.id}">Practise these</button></div>${forgot.map(x => h7CardRow(x, `${h7Again(failCount(x))}${lastMissed(x) ? ', last ' + esc(dayWord(lastMissed(x))) : ''}`)).join('')}</section>` : ''}
       ${recent.length ? `<section><div class="h7lh"><h2>Carry on</h2></div>${recent.map(r => { const nd = nodeOf(r.id), d = toStudy(counts(r.id)); return `<button class="h7rr" data-act="open" data-id="${esc(r.id)}"><span>${esc(nd.name)}</span><small>${d ? d + ' due, ' : ''}${esc(relTime(r.t))}</small></button>`; }).join('')}</section>` : ''}
     </div>` : ''}
     ${foot}
@@ -21657,7 +21676,7 @@ function gxRise(){
 gxClasses();
 
 /* ===== Questions (17 Dec 2026): an HSC question bank, set out like Tim's HSC Question Bank (timliniscool.github.io/hsc)
-   Maths (Advanced, Extension 1, Extension 2, H3; not the Integration Bee) and Physics (Modules 1-8, Working Scientifically,
+   Maths (Advanced, Extension 1, Extension 2; not the Integration Bee or H3, Singapore's A-level H3, dropped 18 Dec) and Physics (Modules 1-8, Working Scientifically,
    former syllabus). Choose courses or modules, topics and subtopics, levels, and where the questions come from (HSC papers,
    trials and tasks, textbooks and more), each with counts, then Generate a random set (a balanced mix of multiple choice,
    short, multi-part and long). Each question can be ticked off (never drawn again) or flagged (kept under Flagged); ticks
@@ -21678,8 +21697,8 @@ const HQ_MACROS = {'\\ut':'\\underset{\\sim}{#1}','\\vect':'\\underset{\\sim}{#1
   '\\R':'\\mathbb{R}','\\Q':'\\mathbb{Q}','\\SI':'#1\\,\\mathrm{#2}','\\si':'\\mathrm{#1}','\\num':'#1','\\degree':'^\\circ','\\ang':'#1^\\circ'};
 const HQ_Y11 = ['m1','m2','m3','m4'], HQ_Y12 = ['m5','m6','m7','m8'];
 const HQ_SUBJ = {
-  maths: { name: 'Maths', order: ['adv','mx1','mx2'], alone: ['h3'], levels: true,
-    course: { adv: 'Advanced', mx1: 'Extension 1', mx2: 'Extension 2', h3: 'H3' }, short: { adv: 'Adv', mx1: 'Ext 1', mx2: 'Ext 2', h3: 'H3' },
+  maths: { name: 'Maths', order: ['adv','mx1','mx2'], alone: [], levels: true,
+    course: { adv: 'Advanced', mx1: 'Extension 1', mx2: 'Extension 2' }, short: { adv: 'Adv', mx1: 'Ext 1', mx2: 'Ext 2' },
     courseTitle: 'Course', all: 'All HSC courses' },
   physics: { name: 'Physics', order: ['m1','m2','m3','m4','m5','m6','m7','m8','ws','old'], alone: [], cog: true, defaultC: HQ_Y12,
     course: { m1: 'Module 1: Kinematics', m2: 'Module 2: Dynamics', m3: 'Module 3: Waves and Thermodynamics', m4: 'Module 4: Electricity and Magnetism', m5: 'Module 5: Advanced Mechanics', m6: 'Module 6: Electromagnetism', m7: 'Module 7: The Nature of Light', m8: 'Module 8: From the Universe to the Atom', ws: 'Working Scientifically', old: 'Former syllabus' },
@@ -21699,11 +21718,36 @@ const hq = { R: new Map(), lim: 40, subj: ls.get('md-hq-subj', 'maths'), tab: 'p
   group: ls.get('md-hq-group', 'none'), src: ls.get('md-hq-src', true), noCog: ls.get('md-hq-nocog', false) };
 if (!HQ_SUBJ[hq.subj]) hq.subj = 'maths';
 
+/* ---------- questions an admin removed from the bank, for everyone (18 Dec 2026). Supabase table qbank_removed
+   (supabase/qbank-removed.sql): anyone can read it, only admins (private.app_admins, the announcements admins) can add or
+   delete rows; the database checks that. Kept on the device too (ls md-hq-rm) so it holds offline and before sync. ---------- */
+const hqAdmin = () => !!(typeof ann !== 'undefined' && ann.admin && typeof cloud !== 'undefined' && cloud.user && cloud.sb);
+const hqRm = new Set(ls.get('md-hq-rm', []));
+const hqGone = q => hqRm.has(q.id) || (!!q.dup && hqRm.has(q.dup));
+let hqRmAt = 0;
+async function hqRmLoad(force){
+  if (typeof cloud === 'undefined' || !cloud.sb || (!force && Date.now() - hqRmAt < 60000)) return; hqRmAt = Date.now();
+  try { const { data, error } = await cloud.sb.from('qbank_removed').select('qid'); if (error) return;
+    const nw = new Set((data || []).map(r => r.qid)); if (nw.size === hqRm.size && [...nw].every(x => hqRm.has(x))) return;
+    hqRm.clear(); nw.forEach(x => hqRm.add(x)); ls.set('md-hq-rm', [...hqRm]); if (view.name === 'questions' && !hq.open) hqRedraw(); } catch {}
+}
+function hqToastUndo(msg, fn){ toast(msg, 5000); const t = $('#toast'); if (!t) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'toastundo'; b.textContent = 'Undo'; b.onclick = e => { e.stopPropagation(); t.hidden = true; fn(); }; t.appendChild(b); }
+async function hqRemove(id, on){
+  if (!hqAdmin()) return toast('Only Recall’s admins can remove questions');
+  const s = hq.subj; if (on) hqRm.add(id); else hqRm.delete(id); ls.set('md-hq-rm', [...hqRm]);
+  try { const q = on ? cloud.sb.from('qbank_removed').insert({ qid: id, subject: s, removed_by: cloud.user.id }) : cloud.sb.from('qbank_removed').delete().eq('qid', id);
+    const { error } = await q; if (error && !/duplicate key/i.test(error.message || '')) throw error;
+  } catch (e){ if (on) hqRm.delete(id); else hqRm.add(id); ls.set('md-hq-rm', [...hqRm]); hqRefreshCounts(); if (view.name === 'questions') hqRedraw();
+    return toast(/qbank_removed|relation|schema cache/i.test(e?.message || '') ? 'Removing questions needs qbank-removed.sql run in Supabase first' : /row-level|permission/i.test(e?.message || '') ? 'Only Recall’s admins can remove questions' : 'Couldn’t save that: ' + (e?.message || e), 4200); }
+  hqRefreshCounts();
+}
+
 /* ---------- the selection (a port of the site's select.js; alone = courses never mixed with the others, like H3) ---------- */
 const hqTK = q => q.course + '|' + q.topic, hqSK = q => q.course + '|' + q.topic + '|' + (q.subtopic || ''), hqPar = sk => sk.split('|').slice(0, 2).join('|');
 const hqAlone = (s, p) => p.c.length === 1 && HQ_SUBJ[s].alone.includes(p.c[0]) ? p.c[0] : null;
 function hqPasses(s, q, p, skip, done){
   skip = skip || '';
+  if (hqGone(q)) return false;
   if (done && done(q.dup || q.id)) return false;
   if (HQ_SUBJ[s].cog && hq.noCog && q.cog) return false;
   if (q.inv && !skip.includes('t') && !(p.s || []).includes(hqSK(q))) return false;
@@ -21769,7 +21813,7 @@ function hqPick(s){
   if (hq.P[s]) return hq.P[s];
   const v = ls.get('md-hq-pick-' + s, null), ok = v && typeof v === 'object', arr = (x, f) => Array.isArray(x) ? x.filter(f) : [];
   const t = ok && Array.isArray(v.t) && v.t.length ? v.t.filter(x => typeof x === 'string') : null;
-  let c = arr(ok && v.c, x => typeof x === 'string'); const a = c.find(x => HQ_SUBJ[s].alone.includes(x)); if (a) c = [a];
+  let c = arr(ok && v.c, x => typeof x === 'string' && !!HQ_SUBJ[s].course[x]); const a = c.find(x => HQ_SUBJ[s].alone.includes(x)); if (a) c = [a];
   if (!ok && HQ_SUBJ[s].defaultC) c = HQ_SUBJ[s].defaultC.slice();
   return hq.P[s] = { c, t, s: t ? arr(v.s, x => typeof x === 'string') : [], l: arr(ok && v.l, x => Number.isInteger(x)), k: arr(ok && v.k, x => HQ_KINDS.some(k => k[0] === x)), n: ok && Number.isInteger(v.n) && v.n > 0 && v.n <= 50 ? v.n : 1 };
 }
@@ -21808,7 +21852,8 @@ async function hqFetch(file, range){
 const HQ_KIND = { h: 'hsc', t: 'trial', b: 'book' };
 function hqUse(s, ix){
   const T = ix.T, Q = [], byId = new Map();
-  for (const r of ix.Q){ const [id, course, t, st, level, marks, shape, k, f, dup, title, o, n] = r;
+  const known = HQ_SUBJ[s].course;
+  for (const r of ix.Q){ const [id, course, t, st, level, marks, shape, k, f, dup, title, o, n] = r; if (!known[course]) continue;
     const q = { id, course, topic: T[t], subtopic: T[st] || '', level, marks, shape, kind: HQ_KIND[k] || 'book', oos: !!(f & 1), cog: !!(f & 2), inv: !!(f & 4), dup: dup || '', title: title || '', o, n };
     Q.push(q); byId.set(id, q); }
   hq.D[s] = { Q, byId, levels: ix.levels || {}, v: ix.v, text: ix.text, packs: ix.packs || [] };
@@ -21858,7 +21903,7 @@ function hqKatex(){
 }
 
 /* ---------- the page ---------- */
-const HQ_IC = { pen: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16l-4 1 1-4z"/></svg>', tick: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>', flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="flf" d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5"/></svg>', down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>' };
+const HQ_IC = { bin: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4.5h4V6M5.5 6l.8 10h7.4l.8-10M8.5 9v4.5M11.5 9v4.5"/></svg>', pen: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16l-4 1 1-4z"/></svg>', tick: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>', flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="flf" d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5"/></svg>', down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>' };
 const hqD = () => hq.D[hq.subj], hqC = () => HQ_SUBJ[hq.subj];
 const hqPool = () => { const d = hqD(), p = hqPick(hq.subj); return d.Q.filter(q => hqPasses(hq.subj, q, p, '', hqDone)); };
 function hqCounts(skip, keyOf){ const m = new Map(), p = hqPick(hq.subj); for (const q of hqD().Q){ if (!hqPasses(hq.subj, q, p, skip, hqDone)) continue; const k = keyOf(q); if (k != null) m.set(k, (m.get(k) || 0) + 1); } return m; }
@@ -21941,7 +21986,8 @@ function hqQHtml(q, i){
   return `<article class="hq-q${hqDone(id) ? ' done' : ''}${hqFlagged(id) ? ' flag' : ''}" data-id="${esc(id)}"><header class="hq-qh"><h3>${esc(q.title || 'Question')} ${i + 1}</h3>${q.marks ? `<span class="hq-mk">${q.marks} mark${q.marks > 1 ? 's' : ''}</span>` : ''}${q.oos ? '<span class="hq-oos">Out of syllabus</span>' : ''}<span class="grow"></span>` +
     `<button type="button" class="hq-try${hqInked(id) ? ' inked' : ''}" data-hq="try" title="Work it out by hand">${HQ_IC.pen}Try</button>` +
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${hqDone(id)}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button>` +
-    `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${hqFlagged(id)}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button></header>` +
+    `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${hqFlagged(id)}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
+    (hqAdmin() ? (hqGone(q) ? `<button type="button" class="btn sm" data-hq="unrm">Put back</button>` : `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>`) : '') + `</header>` +
     `<div class="hq-b">${r.body || ''}</div>${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
     `${hqSrcLine(q) ? `<p class="hq-src">${hqSrcLine(q)}</p>` : ''}<p class="hq-cat">${hqCatLine(q)}</p></article>`;
 }
@@ -21964,12 +22010,13 @@ function hqListHtml(list, empty){
 }
 function hqHeadHtml(){
   const subj = Object.entries(HQ_SUBJ).map(([k, c]) => `<button type="button" data-hq="subj" data-k="${k}" aria-pressed="${hq.subj === k}">${c.name}</button>`).join('');
-  const d = hqD(), fl = d ? d.Q.filter(q => hqFlagged(q.id)).length : 0, dn = d ? d.Q.filter(q => hqDone(q.id)).length : 0;
-  const tabs = d ? `<div class="h7ppshow hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn]].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
+  const d = hqD(), fl = d ? d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length : 0, dn = d ? d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length : 0, rmN = d ? d.Q.filter(hqGone).length : 0;
+  const tabs = d ? `<div class="h7ppshow hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn], ...(hqAdmin() ? [['rm', 'Removed', rmN]] : [])].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
   return `<div class="hq-top"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div><span class="grow"></span>${tabs}</div>`;
 }
 function renderQuestions(){
   const root = $('#root'), s = hq.subj;
+  hqRmLoad();
   if (hq.D[s]) return hqDraw();
   root.innerHTML = `<div class="hq tex2jax_ignore mathjax_ignore">${hqHeadHtml()}` + (hq.err[s] ? `<div class="hq-err"><p>Couldn’t load the ${esc(HQ_SUBJ[s].name)} questions. Each question needs the internet the first time you see it, then works offline.</p><button class="btn" data-hq="retry">Try again</button></div>`
     : `<div class="hq-loading" role="status"><p>Getting the ${esc(HQ_SUBJ[s].name)} questions…</p><i class="mi-sk" style="width:62%"></i><i class="mi-sk" style="width:44%"></i><i class="mi-sk" style="width:100%;height:120px"></i><i class="mi-sk" style="width:80%"></i></div>`) + '</div>';
@@ -21979,16 +22026,18 @@ function renderQuestions(){
 }
 function hqDraw(){
   const root = $('#root'); if (view.name !== 'questions' || !hqD()) return;
-  const s = hq.subj, d = hqD(), set = (hq.set[s] || []).filter(q => d.byId.has(q.id) && !hqDone(q.dup || q.id));
-  const fl = d.Q.filter(q => hqFlagged(q.id)), dn = d.Q.filter(q => hqDone(q.id));
+  const s = hq.subj, d = hqD(), set = (hq.set[s] || []).filter(q => d.byId.has(q.id) && !hqDone(q.dup || q.id) && !hqGone(q));
+  if (hq.tab === 'rm' && !hqAdmin()) hq.tab = 'pick';
+  const fl = d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)), dn = d.Q.filter(q => hqDone(q.id) && !hqGone(q)), rmd = d.Q.filter(hqGone);
   hq.cur = -1;
-  const shown = hq.tab === 'pick' ? set : (hq.tab === 'flag' ? fl : dn).slice(0, hq.lim), miss = shown.filter(q => !hq.R.has(q.id));
+  const shown = hq.tab === 'pick' ? set : (hq.tab === 'flag' ? fl : hq.tab === 'rm' ? rmd : dn).slice(0, hq.lim), miss = shown.filter(q => !hq.R.has(q.id));
   if (miss.length && !hq.recErr){ const want = hq.tab + s; hqRecs(s, miss).then(() => { if (view.name === 'questions' && hq.tab + hq.subj === want) hqRedraw(); }, () => { hq.recErr = 1; if (view.name === 'questions') hqRedraw(); }); }
   const wait = miss.length ? (hq.recErr ? '<div class="hq-err"><p>Couldn’t load these questions. Check your connection.</p><button class="btn" data-hq="reretry">Try again</button></div>' : '<div class="hq-list hq-wait" role="status" aria-label="Loading questions"><i class="mi-sk" style="width:30%"></i><i class="mi-sk" style="width:100%;height:96px"></i><i class="mi-sk" style="width:60%"></i></div>') : null;
   const more = n => n > hq.lim ? `<div class="hq-more"><button class="btn" data-hq="more">Show more</button><span>${hq.lim} of ${n.toLocaleString()}</span></div>` : '';
   let pane = '';
   if (hq.tab === 'pick') pane = hqChipsHtml() + hqProgHtml() + hqPickHtml() + (wait && set.length ? wait : set.length ? hqListHtml(set, '') : `<p class="hq-hello">Choose ${HQ_SUBJ[s].courseTitle === 'Modules' ? 'modules and dot points' : 'a course, topics and levels'}, then Generate.<span class="hq-keysi"> Or press <kbd>G</kbd>.</span></p>`);
   else if (hq.tab === 'flag') pane = wait || hqListHtml(fl.slice(0, hq.lim), 'Nothing flagged. Flag a question to keep it here.') + more(fl.length);
+  else if (hq.tab === 'rm') pane = wait || hqListHtml(rmd.slice(0, hq.lim), 'Nothing removed. The bin on a question removes it from the bank for everyone.') + more(rmd.length);
   else pane = wait || hqListHtml(dn.slice(0, hq.lim), 'Nothing ticked off.') + more(dn.length);
   root.innerHTML = `<div class="hq tex2jax_ignore mathjax_ignore${hq.src ? '' : ' hq-nosrc'}">${hqHeadHtml()}<div class="hq-pane">${pane}</div></div>`;
   root.querySelectorAll('input[data-mixed]').forEach(i => { i.indeterminate = true; });
@@ -22071,6 +22120,7 @@ function hqLeave(card){
 function hqRefreshCounts(){
   const d = hqD(), root = $('#root'); if (!d || !root) return;
   const n = { flag: d.Q.filter(q => hqFlagged(q.id)).length, done: d.Q.filter(q => hqDone(q.id)).length };
+  n.flag = d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length; n.done = d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length; n.rm = d.Q.filter(hqGone).length;
   root.querySelectorAll('.hq-show button').forEach(b => { const sm = b.querySelector('small'); if (sm && n[b.dataset.k] != null) sm.textContent = n[b.dataset.k]; });
   const pr = root.querySelector('.hq-prog'); if (pr){ const t = document.createElement('div'); t.innerHTML = hqProgHtml(); const nw = t.firstChild; pr.querySelector('.hq-progl').textContent = nw.querySelector('.hq-progl').textContent; pr.querySelector('.hq-bar span').style.transform = nw.querySelector('.hq-bar span').style.transform; }
   const left = root.querySelector('.hq-left b'); if (left) left.textContent = hqPool().length.toLocaleString();
@@ -22118,6 +22168,8 @@ document.addEventListener('click', e => {
     if (v && hq.tab === 'pick') hqLeave(card);
     else if (!v && hq.tab === 'done'){ hqLeave(card); }
     toast(v ? 'Ticked off · ⌘Z to undo' : 'Back in the bank'); return; }
+  if (a === 'rm'){ hqRemove(id, true); hqLeave(card); return hqToastUndo('Removed from the bank for everyone', () => { hqRemove(id, false); if (view.name === 'questions') hqRedraw(); }); }
+  if (a === 'unrm'){ hqRemove(id, false); hqLeave(card); return toast('Back in the bank'); }
   if (a === 'flag'){ const v = !hqFlagged(id); hqSetMark(id, 2, v); card.classList.toggle('flag', v); t.setAttribute('aria-pressed', String(v)); hqRefreshCounts(); if (!v && hq.tab === 'flag') hqLeave(card); return; }
 });
 function hqClose(back){ if (!hq.open) return; const k = hq.open; hq.open = null; hq.query = ''; hqRedraw(); if (back !== false) $('#hqb' + k)?.focus({ preventScroll: true }); }
@@ -22264,6 +22316,7 @@ function hubIn(){ $('#hubin')?.remove(); if (document.body.classList.contains('d
    changes each day; the arrows flick through them, and the one you flick to stays for the rest of the day
    (ls md-h7side). Panels with nothing in them are skipped. ===== */
 const H7SIDE = ['plan', 'week', 'slip'];
+const h7Again = n => n === 1 ? 'Again once' : `Again ${n} times`;
 function h7Week(){
   const log = reviewLog(), t0 = today0(), dow = (new Date(t0).getDay() + 6) % 7, mon = t0 - dow * DAY;
   const days = [...Array(7)].map((_, i) => { const t = mon + i * DAY; return { n: log[dayKey(t + 3600e3)] || 0, l: 'MTWTFSS'[i], today: i === dow, future: i > dow }; });
@@ -22273,25 +22326,27 @@ function h7Week(){
 function h7SideKind(subj){
   const has = { plan: () => dnOn(dayKey()).length || todoTasks(todoList(null, 'today')).length, week: () => h7Week().total, slip: () => forgotIn(subj.id).length };
   const av = H7SIDE.filter(k => { try { return !!has[k](); } catch { return false; } });
-  const list = av.length ? av : ['plan'], st = ls.get('md-h7side', null), dk = dayKey();
+  /* all three can always be flicked to; the one each day opens on skips any with nothing in it */
+  const list = H7SIDE, pick = av.length ? av : list, st = ls.get('md-h7side', null), dk = dayKey();
   const doy = Math.floor((today0() - new Date(new Date().getFullYear(), 0, 1).getTime()) / DAY);
-  const k = st && st.day === dk && list.includes(st.k) ? st.k : list[doy % list.length];
+  const k = st && st.day === dk && list.includes(st.k) ? st.k : pick[doy % pick.length];
   return { k, list };
 }
 function h7SideHtml(subj){
   const { k, list } = h7SideKind(subj), i = list.indexOf(k);
   const names = { plan: 'Today’s plan', week: 'This week', slip: 'Keeps slipping' };
-  const arr = list.length > 1 ? `<span class="h7arr"><button type="button" class="abi" data-act="h7-side" data-d="-1" aria-label="Show ${names[list[(i + list.length - 1) % list.length]]}" title="${names[list[(i + list.length - 1) % list.length]]}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="h7dots" aria-hidden="true">${list.map(x => `<i class="${x === k ? 'on' : ''}"></i>`).join('')}</span><button type="button" class="abi" data-act="h7-side" data-d="1" aria-label="Show ${names[list[(i + 1) % list.length]]}" title="${names[list[(i + 1) % list.length]]}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>` : '';
+  const nb = d => list[(i + d + list.length) % list.length], chev = p => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const arr = `<span class="h7arr"><button type="button" class="abi" data-act="h7-side" data-d="-1" aria-label="Show ${names[nb(-1)]}" title="${names[nb(-1)]}">${chev('M10 3.5 5.5 8l4.5 4.5')}</button><span class="h7boxes" role="group" aria-label="Panels">${list.map(x => `<button type="button" data-act="h7-side" data-k="${x}" aria-label="${names[x]}" title="${names[x]}" aria-pressed="${x === k}"></button>`).join('')}</span><button type="button" class="abi" data-act="h7-side" data-d="1" aria-label="Show ${names[nb(1)]}" title="${names[nb(1)]}">${chev('M6 3.5 10.5 8 6 12.5')}</button></span>`;
   let body = '', head = '';
   if (k === 'week'){
     const w = h7Week(), max = Math.max(1, ...w.days.map(d => d.n));
     head = '';
-    body = `<div class="h7big"><span class="h7n tick" data-n="${w.total}">${w.total}</span><span class="h7bl"><h2 class="h7sideh2">reviewed this week</h2><p>${w.studied} of ${w.sofar} ${w.sofar === 1 ? 'day' : 'days'}${w.wrong ? `, ${w.wrong} got wrong` : ''}</p></span>${arr}</div>
+    body = `<div class="h7big"><span class="h7n tick" data-n="${w.total}">${w.total}</span><span class="h7bl"><h2 class="h7sideh2">reviewed this week</h2><p>${w.total ? `${w.studied} of ${w.sofar} ${w.sofar === 1 ? 'day' : 'days'}${w.wrong ? `, ${w.wrong} got wrong` : ''}` : 'Nothing reviewed yet this week'}</p></span>${arr}</div>
       <div class="h7wk" role="img" aria-label="Cards reviewed each day this week: ${w.days.filter(d => !d.future).map(d => d.n).join(', ')}">${w.days.map(d => `<span class="${d.today ? 'today' : ''}${d.future ? ' future' : ''}"><i style="height:${d.future ? 2 : Math.max(2, Math.round(d.n / max * 52))}px"></i><b>${d.l}</b></span>`).join('')}</div>`;
   } else if (k === 'slip'){
     const xs = forgotIn(subj.id).slice(0, 3);
-    head = `<div class="h7sh"><h2>Keeps slipping</h2><span class="grow"></span><button class="link" data-act="practise-forgot" data-id="${subj.id}">Practise these</button>${arr}</div>`;
-    body = xs.map(x => h7CardRow(x, `Again ${failCount(x)} times${lastMissed(x) ? ', last ' + esc(dayWord(lastMissed(x))) : ''}`)).join('');
+    head = `<div class="h7sh"><h2>Keeps slipping</h2><span class="grow"></span>${xs.length ? `<button class="link" data-act="practise-forgot" data-id="${subj.id}">Practise these</button>` : ''}${arr}</div>`;
+    body = xs.map(x => h7CardRow(x, `${h7Again(failCount(x))}${lastMissed(x) ? ', last ' + esc(dayWord(lastMissed(x))) : ''}`)).join('') || `<p class="h7none">Nothing in ${esc(subj.name)} keeps slipping.</p>`;
   } else {
     const notes = dnOn(dayKey()), tasks = todoTasks(todoList(null, 'today'));
     head = `<div class="h7sh"><h2>Today’s plan</h2><span class="grow"></span><button class="link" data-nav="todo">Open Plan</button>${arr}</div>`;
@@ -22305,7 +22360,8 @@ let h7SideAnim = 0;
 document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-act="h7-side"],[data-act="h7-tick"],[data-act="cd-hide"],[data-act="cd-show"]'); if (!b) return;
   e.preventDefault(); e.stopPropagation(); const a = b.dataset.act;
-  if (a === 'h7-side'){ const subj = curSubj(), { k, list } = h7SideKind(subj), d = +b.dataset.d; ls.set('md-h7side', { day: dayKey(), k: list[(list.indexOf(k) + d + list.length) % list.length] }); h7SideAnim = reducedMotion() ? 0 : d; render(); h7SideAnim = 0; $(`[data-act="h7-side"][data-d="${d}"]`)?.focus({ preventScroll: true }); return; }
+  if (a === 'h7-side'){ const subj = curSubj(), { k, list } = h7SideKind(subj), to = b.dataset.k || list[(list.indexOf(k) + +b.dataset.d + list.length) % list.length], d = b.dataset.k ? Math.sign(list.indexOf(to) - list.indexOf(k)) : +b.dataset.d; if (to === k) return;
+    ls.set('md-h7side', { day: dayKey(), k: to }); h7SideAnim = reducedMotion() ? 0 : d; render(); h7SideAnim = 0; $(b.dataset.k ? `[data-act="h7-side"][data-k="${to}"]` : `[data-act="h7-side"][data-d="${b.dataset.d}"]`)?.focus({ preventScroll: true }); return; }
   if (a === 'h7-tick'){ const row = b; row.classList.add('done'); setTimeout(() => { todoDone(b.dataset.tid); render(); }, reducedMotion() ? 0 : 420); return; }
   const hide = a === 'cd-hide';
   undoTx = null; undoLabel = hide ? 'hide countdown' : 'show countdown'; undoRecordSettings();
