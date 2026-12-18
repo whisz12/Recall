@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261218004731 min-shell:1.27.0 -->
+<!-- recall-build:20261218142438 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -2973,6 +2973,7 @@ html.ppfull body.desktop::after{display:none}
 .tdtabs button[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:var(--fg)}
 .tdtabs b{font:400 13px var(--ui);color:var(--fg-3);font-variant-numeric:tabular-nums}
 .tdtabs button.over b{color:var(--accent)}
+.tdtabs .tdtabm{width:10px;height:10px;margin-left:-4px;color:var(--fg-3)}
 .tdtabs .tdtabadd{width:36px;justify-content:center;padding:0;color:var(--fg-3)}
 .tdtabs .tdtabadd svg{width:16px;height:16px}
 .tdtabs .tdtabadd:hover{color:var(--fg)}
@@ -5770,8 +5771,8 @@ html.gx-std:not(.gxhc) .toast{background:color-mix(in srgb,var(--surface-2) 74%,
 html.gx-std:not(.gxhc):not(.dk) .toast{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 36px -12px rgba(0,0,0,.22)}
 
 /* -- Standard: titles rise word by word as a page opens -- */
-.gxwd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.gxwd > span{display:inline-block}
+span.gxwd{display:inline-block!important;overflow:hidden;vertical-align:top;padding:0 0 .12em!important;margin:0 0 -.12em!important;color:inherit!important;font:inherit!important;gap:0!important;flex:none!important;border:0!important;background:none!important}
+span.gxwd > span{display:inline-block!important;color:inherit!important;font:inherit!important;gap:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
 
 /* -- Higher contrast: brighter secondary text, lines that pass 3:1, thick focus rings, no patterns, glass or light -- */
 html.gxhc :focus-visible{outline:3px solid var(--fg) !important;outline-offset:2px}
@@ -6054,6 +6055,43 @@ html:root body .toolbar nav button.navspoke{display:none}
 @keyframes h7sidein{from{opacity:0;transform:translateX(12px)}}
 @keyframes h7sideinl{from{opacity:0;transform:translateX(-12px)}}
 @media (prefers-reduced-motion:reduce){ .h7side.inr,.h7side.inl{animation:none} .h7ck{transition:none} }
+/* Questions added in Recall (18 Dec 2026) */
+.hq-top .hqu-add{flex:none}
+.hqu-comp .hqu-drop{min-height:64px}
+.hqu-comp .hqu-drop.busy{opacity:.55;pointer-events:none}
+.hqu-comp .hqu-drop.over{border-color:var(--fg-2);background:rgba(var(--ovr),.04)}
+.hqu-msg{margin:8px 0;font-size:12px;line-height:1.5;color:var(--fg-3)}
+.hqu-msg:empty{display:none}
+.hqu-figs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hqu-figs:empty{display:none}
+.hqu-fig{position:relative;margin:0;width:156px;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
+.hqu-fig img{display:block;width:100%;height:72px;object-fit:contain;background:#fff;border-radius:4px}
+.hqu-fig figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;font-size:12px;color:var(--fg-3);min-width:0}
+.hqu-fig figcaption b{font-weight:500;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.hqu-fig figcaption .link{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0;height:auto;font-size:12px}
+.hqu-figx{position:absolute;top:4px;right:4px;width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:6px;background:var(--surface-2);color:var(--fg-2);cursor:pointer}
+.hqu-figx:hover{color:var(--fg)}
+.hqu-figx svg{width:12px;height:12px}
+.hqu-solpic{margin-top:6px;align-self:flex-start;padding-left:0}
+.hqu-prev{padding:16px 4px 32px;font-size:18px}
+.hqu-prev .hq-list{margin:0}
+.hqu-bar{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.hqu-bar p{flex:1;margin:0;font-size:13px;color:var(--fg-3)}
+.hqu-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font:400 12px var(--ui);color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hqu-pill{padding:2px 8px;border-radius:4px;background:var(--surface-2);color:var(--fg-2);font-weight:500}
+.hqu-note{flex-basis:100%;color:var(--fg-2);font-size:13px}
+.hqu-bcheck{margin-top:4px}
+@media (max-width:700px){ .hq-top .hqu-add{order:3} .hqu-bar{flex-direction:column;align-items:stretch} .hqu-foot .btn{flex:1} }
+/* a line read as a picture (maths it couldn't type out) sits in the text like a line, not a centred diagram */
+.hq-b img.hqu-line{display:block;max-width:100%;height:auto;margin:0 0 .2em;mix-blend-mode:multiply}
+html.dk .hq-b img.hqu-line{filter:invert(1) hue-rotate(180deg) brightness(.92);mix-blend-mode:screen}
+.hq-padq .hq-b img.hqu-line{filter:none!important;mix-blend-mode:multiply!important}
+.hqu-comp .bform .field,.hqu-comp .bform .row2 > *{min-width:0}
+.hqu-comp .bform .in{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+.hqu-comp .bform select.in{text-overflow:ellipsis}
+.hqu-comp .bform .seg{flex-wrap:wrap}
+@media (max-width:900px){ html body .hq-show{overflow-x:auto;scrollbar-width:none;justify-content:flex-start} html body .hq-show::-webkit-scrollbar{display:none} html body .hq-show button{flex:none} }
+
 </style>
 
 <div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-m"><svg viewBox="0 0 32 32"><defs><linearGradient id="gxilg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#gxilg)"/><rect x=".5" y=".5" width="31" height="31" rx="7" fill="none" stroke="rgba(255,255,255,.12)"/></svg><svg class="gxi-r" viewBox="0 0 32 32"><path transform="translate(5.35 22.10) scale(0.01778 -0.01778)" d="M858 95C858 117 844 117 834 117C813 117 812 107 811 94C806 47 777 25 747 25C687 25 678 96 673 138C671 149 663 218 662 223C648 293 593 324 550 340C666 370 717 435 717 501C717 602 607 686 419 686H39V639H147V47H39V0C75 3 173 3 215 3C257 3 355 3 391 0V47H283V325H400C414 325 458 325 489 291C521 256 521 237 521 164C521 98 521 49 591 15C635 -7 697 -11 738 -11C845 -11 858 79 858 95ZM564 500C564 444 564 361 399 361H283V639H401C562 639 564 561 564 500Z" fill="#ececec"/></svg><svg class="gxi-cur" viewBox="0 0 32 32"><rect x="21.69" y="20.44" width="4.27" height="1.60" rx=".4" style="fill:var(--gxa)"/></svg></div></div>
@@ -10266,6 +10304,7 @@ function editor(cardId, presetNode, pasted){
           ${rteBox('es', card.solText, 'Optional notes')}
         </div>
         <div class="field"><span class="lbl">Also show in <span class="hint">· optional, the same card in more decks</span></span><div class="alsos" id="ealso"></div></div>
+        ${hquBuilderRow()}
         <label class="check"><input type="checkbox" id="eauto" ${ls.get('md-autoclean', false) ? 'checked' : ''}> Clean up photos automatically when adding them (white background, sharper, PNG)</label>
         <input type="file" id="efile" accept="image/*,.heic,.heif" multiple hidden>
         ${ex ? '<div class="bdanger"><button class="btn" data-act="reset-srs">Reset progress</button><button class="btn danger" data-act="del-card">Delete card</button></div>' : ''}
@@ -10414,6 +10453,7 @@ async function saveCard(stay){
   c.updatedAt = Date.now(); ls.set('md-last-node', c.nodeId);
   const isNew = ed.isNew;
   if (!await put('cards', c)) return;
+  if ($('#eqbank')?.checked){ const cc = JSON.parse(JSON.stringify(c)); setTimeout(() => hquFromCard(cc), 60); }
   if (isNew){
     toast('Added');
     ed.card = { id: uid('c'), nodeId: c.nodeId, label:'', qText:'', qImg:null, qImgs:[], mistake:'', solText:'', solImgs:[], createdAt: Date.now(), order: Date.now(), srs: freshSrs() }; if (c.qtype) ed.card.qtype = c.qtype; if (c.kind) ed.card.kind = c.kind;
@@ -11151,7 +11191,7 @@ function todoSection(subj, page){
         ${subs.length > 1 ? `<button type="button" class="tdfbtn" data-act="todo-fmenu" aria-haspopup="true" title="Which subject's tasks to show">${f ? `<span class="sdot2" style="--sc:${todoFCol(f)}"></span>` : ''}${fl}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ''}</div>
       <div class="tdtabs" role="tablist" aria-label="Which list">${todoTabs().map(([k, l]) => { const n = nOf(k), own = !TODO_TABS0.some(t => t[0] === k);
         if (todoTabRen === k) return `<input class="tdtabin" data-ren="${k}" maxlength="40" value="${esc(l)}" aria-label="Rename list" size="${Math.max(6, l.length + 1)}">`;
-        return `<button type="button" role="tab" data-act="todo-tab" data-v="${k}" aria-selected="${todoTab === k}" class="${k === 'doing' && over ? 'over' : ''}" data-own="1" aria-haspopup="true" title="${todoTab === k ? (own ? 'Rename or delete this list' : 'Rename this list') : esc(l)}">${esc(l)}${n ? `<b>${n}</b>` : ''}</button>`; }).join('')}${todoTabNew ? `<input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="12">` : `<button type="button" class="tdtabadd" data-act="todo-tabnew" title="New list, like Assignments" aria-label="New list">${'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}</button>`}</div>
+        return `<button type="button" role="tab" data-act="todo-tab" data-v="${k}" aria-selected="${todoTab === k}" class="${k === 'doing' && over ? 'over' : ''}" data-own="1" aria-haspopup="true" title="${todoTab === k ? 'Rename, move or delete this list' : esc(l)}">${esc(l)}${n ? `<b>${n}</b>` : ''}${todoTab === k ? '<svg class="tdtabm" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</button>`; }).join('')}${todoTabNew ? `<input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="12">` : `<button type="button" class="tdtabadd" data-act="todo-tabnew" title="New list, like Assignments" aria-label="New list">${'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}</button>`}</div>
       ${nSel ? `<div class="tdselbar" role="toolbar" aria-label="Selected tasks"><b>${nSel} selected</b><button type="button" data-act="todo-bmove" aria-haspopup="true">Move to…</button><button type="button" data-act="todo-bsubj" aria-haspopup="true">Subject…</button><button type="button" data-act="todo-btick">Tick off</button><button type="button" class="danger" data-act="todo-bdel">Delete</button><span class="grow"></span><span class="tdselhint">Drag any of them to move them all</span><button type="button" data-act="todo-selclear" aria-label="Clear the selection">${I.x}</button></div>` : ''}
       ${shown.length + done.length ? `<div class="tdl">${shown.map(todoRow).join('')}${done.length ? todoDoneHead(done.length) + done.map((x, i) => todoRow(x, shown.length + 1 + i)).join('') : ''}</div>` : ''}
       <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : todoTab === 'doing' ? 'Something you’re working on now' : todoTab === 'hw' ? 'New homework' : 'New task'}${anName && todoNewKind !== 'h' && todoTab !== 'doing' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
@@ -21987,7 +22027,7 @@ function hqQHtml(q, i){
     `<button type="button" class="hq-try${hqInked(id) ? ' inked' : ''}" data-hq="try" title="Work it out by hand">${HQ_IC.pen}Try</button>` +
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${hqDone(id)}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button>` +
     `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${hqFlagged(id)}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
-    (hqAdmin() ? (hqGone(q) ? `<button type="button" class="btn sm" data-hq="unrm">Put back</button>` : `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>`) : '') + `</header>` +
+    (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') + (hqAdmin() ? (hqGone(q) ? `<button type="button" class="btn sm" data-hq="unrm">Put back</button>` : `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>`) : '') + `</header>` +
     `<div class="hq-b">${r.body || ''}</div>${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
     `${hqSrcLine(q) ? `<p class="hq-src">${hqSrcLine(q)}</p>` : ''}<p class="hq-cat">${hqCatLine(q)}</p></article>`;
 }
@@ -22011,8 +22051,8 @@ function hqListHtml(list, empty){
 function hqHeadHtml(){
   const subj = Object.entries(HQ_SUBJ).map(([k, c]) => `<button type="button" data-hq="subj" data-k="${k}" aria-pressed="${hq.subj === k}">${c.name}</button>`).join('');
   const d = hqD(), fl = d ? d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length : 0, dn = d ? d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length : 0, rmN = d ? d.Q.filter(hqGone).length : 0;
-  const tabs = d ? `<div class="h7ppshow hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn], ...(hqAdmin() ? [['rm', 'Removed', rmN]] : [])].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
-  return `<div class="hq-top"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div><span class="grow"></span>${tabs}</div>`;
+  const tabs = d ? `<div class="h7ppshow hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn], ...(hqAdmin() ? [['rm', 'Removed', rmN]] : []), ...(hquTabOn() ? [['u', hqAdmin() ? 'Review' : 'Suggested', hquCount()]] : [])].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
+  return `<div class="hq-top"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div><span class="grow"></span><button type="button" class="btn hqu-add" data-hqu="add">${hqAdmin() ? 'Add a question' : 'Suggest a question'}</button>${tabs}</div>`;
 }
 function renderQuestions(){
   const root = $('#root'), s = hq.subj;
@@ -22027,16 +22067,17 @@ function renderQuestions(){
 function hqDraw(){
   const root = $('#root'); if (view.name !== 'questions' || !hqD()) return;
   const s = hq.subj, d = hqD(), set = (hq.set[s] || []).filter(q => d.byId.has(q.id) && !hqDone(q.dup || q.id) && !hqGone(q));
-  if (hq.tab === 'rm' && !hqAdmin()) hq.tab = 'pick';
+  if ((hq.tab === 'rm' && !hqAdmin()) || (hq.tab === 'u' && !hquTabOn())) hq.tab = 'pick';
   const fl = d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)), dn = d.Q.filter(q => hqDone(q.id) && !hqGone(q)), rmd = d.Q.filter(hqGone);
   hq.cur = -1;
-  const shown = hq.tab === 'pick' ? set : (hq.tab === 'flag' ? fl : hq.tab === 'rm' ? rmd : dn).slice(0, hq.lim), miss = shown.filter(q => !hq.R.has(q.id));
+  const shown = hq.tab === 'pick' ? set : (hq.tab === 'flag' ? fl : hq.tab === 'rm' ? rmd : hq.tab === 'u' ? hquListQ() : dn).slice(0, hq.lim), miss = shown.filter(q => !hq.R.has(q.id));
   if (miss.length && !hq.recErr){ const want = hq.tab + s; hqRecs(s, miss).then(() => { if (view.name === 'questions' && hq.tab + hq.subj === want) hqRedraw(); }, () => { hq.recErr = 1; if (view.name === 'questions') hqRedraw(); }); }
   const wait = miss.length ? (hq.recErr ? '<div class="hq-err"><p>Couldn’t load these questions. Check your connection.</p><button class="btn" data-hq="reretry">Try again</button></div>' : '<div class="hq-list hq-wait" role="status" aria-label="Loading questions"><i class="mi-sk" style="width:30%"></i><i class="mi-sk" style="width:100%;height:96px"></i><i class="mi-sk" style="width:60%"></i></div>') : null;
   const more = n => n > hq.lim ? `<div class="hq-more"><button class="btn" data-hq="more">Show more</button><span>${hq.lim} of ${n.toLocaleString()}</span></div>` : '';
   let pane = '';
   if (hq.tab === 'pick') pane = hqChipsHtml() + hqProgHtml() + hqPickHtml() + (wait && set.length ? wait : set.length ? hqListHtml(set, '') : `<p class="hq-hello">Choose ${HQ_SUBJ[s].courseTitle === 'Modules' ? 'modules and dot points' : 'a course, topics and levels'}, then Generate.<span class="hq-keysi"> Or press <kbd>G</kbd>.</span></p>`);
   else if (hq.tab === 'flag') pane = wait || hqListHtml(fl.slice(0, hq.lim), 'Nothing flagged. Flag a question to keep it here.') + more(fl.length);
+  else if (hq.tab === 'u') pane = hquPaneHtml(wait);
   else if (hq.tab === 'rm') pane = wait || hqListHtml(rmd.slice(0, hq.lim), 'Nothing removed. The bin on a question removes it from the bank for everyone.') + more(rmd.length);
   else pane = wait || hqListHtml(dn.slice(0, hq.lim), 'Nothing ticked off.') + more(dn.length);
   root.innerHTML = `<div class="hq tex2jax_ignore mathjax_ignore${hq.src ? '' : ' hq-nosrc'}">${hqHeadHtml()}<div class="hq-pane">${pane}</div></div>`;
@@ -22061,8 +22102,9 @@ function hqTypeset(el){
 }
 /* figures at their printed size against the 18px text (cut-outs are 200 dpi, SVGs are in points) */
 function hqFigures(el){
-  el.querySelectorAll('.mq-img img, img[data-hqf]').forEach(img => {
+  el.querySelectorAll('.mq-img img, img[data-hqf], img.hqu-line').forEach(img => {
     img.referrerPolicy = 'no-referrer';
+    if (img.dataset.w){ img.style.width = img.dataset.w + 'px'; return; }
     const fit = () => { if (!img.naturalWidth) return; const w = /webp/.test(img.dataset.hqf || img.src) ? img.naturalWidth * 96 / 200 : img.naturalWidth; img.style.width = Math.round(w * 18 / 14.7) + 'px'; };
     if (img.complete) fit(); else img.addEventListener('load', fit, { once: true });
   });
@@ -22120,7 +22162,7 @@ function hqLeave(card){
 function hqRefreshCounts(){
   const d = hqD(), root = $('#root'); if (!d || !root) return;
   const n = { flag: d.Q.filter(q => hqFlagged(q.id)).length, done: d.Q.filter(q => hqDone(q.id)).length };
-  n.flag = d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length; n.done = d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length; n.rm = d.Q.filter(hqGone).length;
+  n.flag = d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length; n.done = d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length; n.rm = d.Q.filter(hqGone).length; n.u = hquCount();
   root.querySelectorAll('.hq-show button').forEach(b => { const sm = b.querySelector('small'); if (sm && n[b.dataset.k] != null) sm.textContent = n[b.dataset.k]; });
   const pr = root.querySelector('.hq-prog'); if (pr){ const t = document.createElement('div'); t.innerHTML = hqProgHtml(); const nw = t.firstChild; pr.querySelector('.hq-progl').textContent = nw.querySelector('.hq-progl').textContent; pr.querySelector('.hq-bar span').style.transform = nw.querySelector('.hq-bar span').style.transform; }
   const left = root.querySelector('.hq-left b'); if (left) left.textContent = hqPool().length.toLocaleString();
@@ -22368,6 +22410,412 @@ document.addEventListener('click', e => {
   const s2 = { ...S.settings }; if (hide) s2.cdHide = true; else delete s2.cdHide; S.settings = s2; saveSettings(); render();
   toast(hide ? 'Countdown hidden · ⌘Z to undo' : 'Countdown back on Today');
 }, true);
+
+
+/* ===== Questions added in Recall (18 Dec 2026). Admins add questions to the bank for everyone; anyone signed in can suggest
+   one, and an admin approves or turns it down. Supabase table qbank_added (supabase/qbank-added.sql): the database decides who
+   can see, add, edit, approve and delete. A question is stored as plain text with $maths$ ("(a)", "(i)", "(A)" lines become
+   parts, sub-parts and choices; "[fig 2]" places a diagram) and its diagrams as pictures, and is turned into the same markup as
+   the packed bank when shown, so it looks like every other question and nothing in it can run as code.
+   A screenshot is read with tesseract (the one Browse already uses): lines it reads confidently become text, everything else
+   with ink (diagrams, and lines it can't read, like fractions) is cut out as a picture. Unsure lines can be switched to text.
+   The approved list (no bodies) is kept in ls md-hq-u-<subject> and merged into the subject's questions; each body is fetched
+   when first shown and kept in IndexedDB like the packed ones. ===== */
+const HQU_IX = 'id,subject,course,topic,subtopic,level,marks,shape,kind,source,ref,status,updated_at';
+const HQU_LIST = HQU_IX + ',note,author,created_by,created_at';
+const HQU_KINDS = [['hsc', 'HSC paper'], ['trial', 'Trial or task'], ['book', 'Textbook or other']];
+const HQU_SHAPES = [['mc', 'Multiple choice'], ['short', 'Short'], ['multi', 'Parts'], ['long', 'Long']];
+const hqu = { at: {}, list: null, listAt: 0, listErr: '', c: null, busy: false };
+const hquSb = () => typeof cloud !== 'undefined' && cloud.sb ? cloud.sb : null;
+const hquSigned = () => !!(hquSb() && cloud.user);
+const hquIsU = id => typeof id === 'string' && id.startsWith('u:');
+const hquFigOk = f => !!f && typeof f.d === 'string' && f.d.length < 1600000 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(f.d);
+const hquQ = r => ({ id: 'u:' + r.id, course: r.course, topic: r.topic, subtopic: r.subtopic || '', level: r.level || 0, marks: r.marks || 0,
+  shape: HQ_SHARES[r.shape] != null ? r.shape : 'short', kind: HQ_KINDS.some(k => k[0] === r.kind) ? r.kind : 'book',
+  oos: false, cog: false, inv: false, dup: '', title: '', o: 0, n: 0, u: r });
+
+/* ---------- the approved ones, merged into the subject's questions ---------- */
+function hquMerge(s){
+  const d = hq.D[s]; if (!d) return false;
+  const known = HQ_SUBJ[s].course, rows = ls.get('md-hq-u-' + s, []);
+  d.Q = d.Q.filter(q => !hquIsU(q.id)).concat((Array.isArray(rows) ? rows : []).filter(r => r && r.id && known[r.course] && r.topic).map(hquQ));
+  for (const q of d.Q){ if (!hquIsU(q.id)) continue; const r = hq.R.get(q.id); if (r && r.v !== (q.u.updated_at || '')) hq.R.delete(q.id); }   // edited since
+  d.byId = new Map(d.Q.map(q => [q.id, q]));
+  if (hq.set[s]) hq.set[s] = hq.set[s].map(q => d.byId.get(q.id) || q);
+  return true;
+}
+{ const o = hqUse; hqUse = function(s, ix){ o(s, ix); hquMerge(s); }; }
+async function hquLoad(s, force){
+  const sb = hquSb(); if (!sb || (!force && Date.now() - (hqu.at[s] || 0) < 60000)) return; hqu.at[s] = Date.now();
+  try { const { data, error } = await sb.from('qbank_added').select(HQU_IX).eq('subject', s).eq('status', 'approved'); if (error) return;
+    const rows = data || []; if (JSON.stringify(rows) === JSON.stringify(ls.get('md-hq-u-' + s, []))) return;
+    ls.set('md-hq-u-' + s, rows); hquMerge(s);
+    if (view.name === 'questions' && hq.subj === s && !hq.open && !$('#layer .hqu-comp')) hqRedraw(); } catch {}
+}
+
+/* ---------- a question's words: plain text → the bank's markup ---------- */
+function hquHtml(text, figs, sol){
+  const F = (Array.isArray(figs) ? figs : []).map(f => hquFigOk(f) ? f : null), used = new Set();
+  const fig = i => { const f = F[i]; if (!f) return ''; used.add(i); const w = Math.max(24, Math.min(900, Math.round(+f.w) || 0));
+    return f.alt ? `<img class="hqu-line" src="${f.d}"${f.w ? ` data-w="${w}"` : ''} alt="${esc(f.alt)}">` : `<div class="mq-c"><p class="mq-img"><img src="${f.d}"${f.w ? ` data-w="${w}"` : ''} alt="Diagram"></p></div>`; };
+  const inl = t => esc(t).replace(/\[fig\s*(\d{1,2})\]/gi, (m, n) => fig(+n - 1));
+  const st = []; let h = '', ch = false, gap = false, fresh = true;
+  const pop = () => { h += '</li></ol>'; st.pop(); };
+  const endCh = () => { if (ch){ h += '</li></ol>'; ch = false; } };
+  for (const raw of String(text || '').replace(/\r\n?/g, '\n').split('\n')){
+    const ln = raw.trim(); if (!ln){ gap = true; continue; }
+    let m;
+    if ((m = /^\(([A-E])\)\s*(.*)$/.exec(ln))){ h += ch ? '</li><li>' : '<ol class="mq-choices"><li>'; ch = true; h += inl(m[2]); fresh = gap = false; continue; }
+    if ((m = /^\(([a-h])\)\s*(.*)$/.exec(ln))){ endCh(); while (st.length && st[st.length - 1] === 's') pop();
+      h += (st.length ? '</li>' : '<ol class="mq-parts">') + `<li class="mq-l" data-l="(${m[1]})">`; if (!st.length) st.push('p'); h += inl(m[2]); fresh = !m[2]; gap = false; continue; }
+    if ((m = /^\((i{1,3}|iv|vi{0,3}|ix|x)\)\s*(.*)$/.exec(ln))){ endCh();
+      if (st[st.length - 1] === 's') h += '</li>'; else { h += '<ol class="mq-sub">'; st.push('s'); }
+      h += `<li class="mq-l" data-l="(${m[1]})">` + inl(m[2]); fresh = !m[2]; gap = false; continue; }
+    if (ch && gap) endCh();
+    const solo = /^\[fig\s*\d{1,2}\]$/i.test(ln);
+    if (!fresh && !solo) h += gap ? '<br class="mq-pb">' : '<br>';
+    h += inl(ln); fresh = solo; gap = false;
+  }
+  endCh(); while (st.length) pop();
+  F.forEach((f, i) => { if (f && !used.has(i) && !!f.s === !!sol) h += fig(i); });
+  return h;
+}
+const hquRec = (q, f) => { const figs = Array.isArray(f.figs) ? f.figs : [];
+  return { id: q.id, v: q.u?.updated_at || '', body: hquHtml(f.body, figs, false), sol: (f.sol || figs.some(x => x && x.s)) ? hquHtml(f.sol || '', figs, true) : '', source: q.u?.source || '', ref: q.u?.ref || '' }; };
+async function hquRecs(list){
+  const need = [];
+  for (const q of list){ const v = q.u?.updated_at || '', r = hq.R.get(q.id); if (r && r.v === v) continue;
+    const c = await hqGet(`u|${q.id}|${v}`); if (c) hq.R.set(q.id, hquRec(q, c)); else need.push(q); }
+  if (!need.length) return;
+  const sb = hquSb(); if (!sb) throw new Error('offline');
+  const { data, error } = await sb.from('qbank_added').select('id,body,sol,figs,updated_at').in('id', need.map(q => q.id.slice(2))); if (error) throw error;
+  for (const row of data || []){ const q = need.find(x => x.id === 'u:' + row.id); if (!q) continue; const full = { body: row.body, sol: row.sol, figs: row.figs };
+    if (q.u) q.u.updated_at = row.updated_at; hqPut(`u|${q.id}|${row.updated_at || ''}`, full); hq.R.set(q.id, hquRec(q, full)); }
+  for (const q of need) if (!hq.R.has(q.id)) hq.R.set(q.id, { id: q.id, v: q.u?.updated_at || '', body: '<p class="mq-fig">This question has been taken out of the bank.</p>' });
+}
+{ const o = hqRecs; hqRecs = async function(s, list){ const u = list.filter(q => hquIsU(q.id)), t = list.filter(q => !hquIsU(q.id)); await Promise.all([t.length ? o(s, t) : null, u.length ? hquRecs(u) : null]); }; }
+
+/* ---------- reading a screenshot: text lines it's sure of become text; the rest (diagrams, maths it can't read) becomes pictures ---------- */
+function hquEncode(cv){
+  let d = cv.toDataURL('image/png'); if (d.length < 360000) return d;
+  d = cv.toDataURL('image/jpeg', .86); if (d.length < 520000) return d;
+  const c2 = document.createElement('canvas'), k = Math.sqrt(480000 / d.length); c2.width = Math.max(1, Math.round(cv.width * k)); c2.height = Math.max(1, Math.round(cv.height * k));
+  const x = c2.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c2.width, c2.height); x.drawImage(cv, 0, 0, c2.width, c2.height); return c2.toDataURL('image/jpeg', .82);
+}
+function hquCrop(cv, b, pad){
+  const x0 = Math.max(0, Math.floor(b.x0 - pad)), y0 = Math.max(0, Math.floor(b.y0 - pad)), x1 = Math.min(cv.width, Math.ceil(b.x1 + pad)), y1 = Math.min(cv.height, Math.ceil(b.y1 + pad));
+  const c = document.createElement('canvas'); c.width = Math.max(1, x1 - x0); c.height = Math.max(1, y1 - y0);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(cv, x0, y0, c.width, c.height, 0, 0, c.width, c.height); return c;
+}
+const HQU_MARK = /^(\(([a-h]|i{1,3}|iv|vi{0,3}|ix|x|[A-E])\)|question\s+\d+|q\s?\d+\b|\d{1,2}[.)]\s)/i;
+async function hquRead(src){
+  const cv = await ocrCanvas(src), W = cv.width, H = cv.height;
+  const T = await tessWorker();
+  const { data } = await T.recognize(cv, {}, { text: true, blocks: true });
+  let raw = [];
+  (data?.blocks || []).forEach(b => (b.paragraphs || []).forEach(p => (p.lines || []).forEach(l => raw.push(l))));
+  if (!raw.length && Array.isArray(data?.lines)) raw = data.lines;
+  const L = raw.map(l => ({ t: String(l.text || '').replace(/\s+/g, ' ').trim(), c: +l.confidence || 0, x0: l.bbox.x0, y0: l.bbox.y0, x1: l.bbox.x1, y1: l.bbox.y1, ws: (l.words || []).map(w => ({ t: String(w.text || ''), x0: w.bbox?.x0, x1: w.bbox?.x1 })) }))
+    .filter(l => l.t && l.x1 > l.x0 && l.y1 > l.y0);
+  const hs = L.filter(l => l.c >= 60).map(l => l.y1 - l.y0).sort((a, b) => a - b), mh = hs.length ? hs[hs.length >> 1] : Math.max(16, Math.round(W / 60));
+  const sure = l => l.c >= 62 && (l.y1 - l.y0) < mh * 1.9 && (/[A-Za-z]{3}/.test(l.t) || /^\(?[a-hA-E]\)?$/.test(l.t)) && l.t.length >= 2 && (l.x1 - l.x0) > mh * 1.2;
+  const text = L.filter(sure);
+  // ink that isn't in a sure line: diagrams, labels, and lines it couldn't read
+  const g = Math.max(2, Math.round(mh / 5)), gw = Math.ceil(W / g), gh = Math.ceil(H / g), ink = new Uint8Array(gw * gh);
+  const px = cv.getContext('2d').getImageData(0, 0, W, H).data;
+  for (let y = 0; y < H; y++){ const r = ((y / g) | 0) * gw; for (let x = 0, i = y * W * 4; x < W; x++, i += 4) if (px[i] * .3 + px[i + 1] * .59 + px[i + 2] * .11 < 165) ink[r + ((x / g) | 0)] = 1; }
+  for (const l of text){ const a = Math.max(0, ((l.x0 - 2) / g) | 0), b = Math.min(gw - 1, ((l.x1 + 2) / g) | 0), c = Math.max(0, ((l.y0 - 2) / g) | 0), e = Math.min(gh - 1, ((l.y1 + 2) / g) | 0);
+    for (let y = c; y <= e; y++) ink.fill(0, y * gw + a, y * gw + b + 1); }
+  const rad = Math.max(1, Math.round(mh * .75 / g)), tmp = new Uint8Array(gw * gh), m = new Uint8Array(gw * gh);
+  for (let y = 0; y < gh; y++){ let run = -1e9; for (let x = 0; x < gw; x++){ if (ink[y * gw + x]) run = x; if (x - run <= rad) tmp[y * gw + x] = 1; } run = 1e9; for (let x = gw - 1; x >= 0; x--){ if (ink[y * gw + x]) run = x; if (run - x <= rad) tmp[y * gw + x] = 1; } }
+  for (let x = 0; x < gw; x++){ let run = -1e9; for (let y = 0; y < gh; y++){ if (tmp[y * gw + x]) run = y; if (y - run <= rad) m[y * gw + x] = 1; } run = 1e9; for (let y = gh - 1; y >= 0; y--){ if (tmp[y * gw + x]) run = y; if (run - y <= rad) m[y * gw + x] = 1; } }
+  const seen = new Uint8Array(gw * gh), regs = [];
+  for (let i = 0; i < m.length; i++){ if (!m[i] || seen[i]) continue;
+    const q = [i]; seen[i] = 1; let n = 0, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+    while (q.length){ const j = q.pop(), x = j % gw, y = (j / gw) | 0;
+      if (ink[j]){ n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      for (const k of [j - 1, j + 1, j - gw, j + gw]){ if (k < 0 || k >= m.length || seen[k] || !m[k]) continue; if ((k === j - 1 && x === 0) || (k === j + 1 && x === gw - 1)) continue; seen[k] = 1; q.push(k); } }
+    if (!n) continue;
+    regs.push({ x0: x0 * g, y0: y0 * g, x1: (x1 + 1) * g, y1: (y1 + 1) * g, n }); }
+  // a line with maths standing out above or below it (a stacked fraction, a big bracket): the whole line becomes a picture
+  for (const l of text){
+    const hits = regs.filter(b => !b.used && (b.y1 - b.y0) <= mh * 3 && b.x1 > l.x0 - mh * .3 && b.x0 < l.x1 + mh && b.y1 > l.y0 - mh * .8 && b.y0 < l.y1 + mh * .8
+      && (b.y0 < l.y0 - mh * .25 || b.y1 > l.y1 + mh * .25) && b.y0 < l.y1 && b.y1 > l.y0 - mh * .8);
+    const near = regs.filter(b => !b.used && (b.y1 - b.y0) <= mh * 3 && b.x1 > l.x0 - mh * .3 && b.x0 < l.x1 + mh && ((b.y0 >= l.y1 - mh * .3 && b.y0 < l.y1 + mh * .8) || (b.y1 <= l.y0 + mh * .3 && b.y1 > l.y0 - mh * .8)));
+    const all = [...new Set([...hits, ...(hits.length ? near : [])])];
+    if (!all.length || all.reduce((a, b) => a + b.n, 0) < 4) continue;
+    l.pic = { x0: Math.min(l.x0, ...all.map(b => b.x0)), y0: Math.min(l.y0, ...all.map(b => b.y0)), x1: Math.max(l.x1, ...all.map(b => b.x1)), y1: Math.max(l.y1, ...all.map(b => b.y1)) };
+    all.forEach(b => { b.used = true; });
+  }
+  for (let i = regs.length - 1; i >= 0; i--){ const b = regs[i]; if (b.used || (b.n * g * g < mh * mh * .5 && (b.x1 - b.x0) < mh * 1.5 && (b.y1 - b.y0) < mh * 1.5)) regs.splice(i, 1); }   // and specks
+  // what the unsure lines said, for "use the text instead"
+  const unsure = L.filter(l => !sure(l));
+  const scale = 19.5 / mh, items = [];
+  for (const l of text){
+    if (l.pic){ // "(c) Hence show that…": the label stays text (so it's part (c)), the rest is the picture
+      const pad = Math.round(mh * .25), mk = /^\(([a-h]|i{1,3}|iv|vi{0,3}|ix|x|[A-E])\)$/.exec(l.ws[0]?.t || ''), x0 = mk && l.ws[1]?.x0 != null ? l.ws[1].x0 - 3 + pad : null;
+      const box = x0 != null ? { ...l.pic, x0: Math.max(l.pic.x0, x0) } : l.pic, c = hquCrop(cv, box, pad);
+      items.push({ y: l.pic.y0, y1: l.pic.y1, x: l.pic.x0, lab: x0 != null ? mk[0] : '', fig: { d: hquEncode(c), w: Math.round(c.width * scale), alt: x0 != null ? l.t.replace(/^\S+\s*/, '') : l.t } }); }
+    else items.push({ y: l.y0, y1: l.y1, x: l.x0, t: l.t }); }
+  for (const b of regs){ const pad = Math.round(mh * .3), c = hquCrop(cv, b, pad);
+    const alt = unsure.filter(l => l.y0 < b.y1 && l.y1 > b.y0 && l.x0 < b.x1 && l.x1 > b.x0).map(l => l.t).join(' ').trim();
+    const lineish = (b.y1 - b.y0) <= mh * 1.9 && alt;
+    items.push({ y: b.y0, y1: b.y1, x: b.x0, fig: { d: hquEncode(c), w: Math.round(c.width * scale), ...(lineish ? { alt } : {}) } }); }
+  items.sort((a, b) => (a.y - b.y) || (a.x - b.x));
+  const figs = []; let out = '', last = null;
+  for (const it of items){
+    if (it.fig){ figs.push(it.fig); out = out.replace(/ $/, '') + (out ? '\n' : '') + (it.lab ? it.lab + ' ' : '') + `[fig ${figs.length}]\n`; last = it; continue; }
+    const t = it.t.replace(/\s+([,.;:?!])/g, '$1');
+    if (!out || out.endsWith('\n')) out += (last && !last.fig && it.y - last.y1 > mh * .9 && out ? '\n' : '') + t;
+    else if (HQU_MARK.test(t)) out += '\n' + t;
+    else if (it.y - last.y1 > mh * .9) out += '\n\n' + t;
+    else if (/[A-Za-z]-$/.test(out) && /^[a-z]/.test(t)) out = out.slice(0, -1) + t;   // a word split over two lines
+    else out += ' ' + t;
+    last = it;
+  }
+  out = out.replace(/\n{3,}/g, '\n\n').trim();
+  return { text: out, figs, lines: text.filter(l => !l.pic).length };
+}
+
+/* ---------- guesses ---------- */
+function hquGuessShape(t, marks){ t = String(t || ''); if (/^\s*\(A\)/m.test(t) && /^\s*\(B\)/m.test(t)) return 'mc'; if (/^\s*\([a-h]\)/m.test(t)) return 'multi'; return marks >= 4 ? 'long' : 'short'; }
+function hquGuessKind(t){ t = String(t || ''); return /trial|task|assessment|half.?yearly|term/i.test(t) ? 'trial' : /\bhsc\b/i.test(t) ? 'hsc' : 'book'; }
+function hquTopics(s, c){ const d = hq.D[s], m = new Map(); if (!d) return m; for (const q of d.Q){ if (q.course !== c || hquIsU(q.id) || !q.topic) continue; if (!m.has(q.topic)) m.set(q.topic, new Set()); if (q.subtopic) m.get(q.topic).add(q.subtopic); } return m; }
+function hquGuessPlace(s, path){
+  const p = String(path || '').toLowerCase(), C = HQ_SUBJ[s];
+  let c = s === 'maths' ? (/ext(ension)?\.?\s*2|4u|mx2/.test(p) ? 'mx2' : /ext(ension)?\.?\s*1|3u|mx1/.test(p) ? 'mx1' : 'adv') : ((/mod(ule)?\s*([1-8])/.exec(p) || [])[2] ? 'm' + /mod(ule)?\s*([1-8])/.exec(p)[2] : 'm5');
+  if (!C.course[c]) c = C.order[0];
+  let topic = '', sub = '';
+  for (const [t, subs] of hquTopics(s, c)){ if (!topic && p.includes(t.toLowerCase())) topic = t; for (const x of subs) if (!sub && p.includes(x.toLowerCase())){ sub = x; topic = t; } }
+  return { course: c, topic, subtopic: sub };
+}
+
+/* ---------- the add / suggest window ---------- */
+const hquMode = () => hqAdmin() ? 'admin' : 'user';
+async function hquOpen(pre){
+  if (!hquSigned()) return toast(hqAdmin() ? 'Sign in first' : 'Turn on sync in Settings to suggest questions for the bank', 3200);
+  const s = pre?.subject && HQ_SUBJ[pre.subject] ? pre.subject : hq.subj;
+  try { await hqData(s); } catch { return toast('Couldn’t load the question bank. Check your connection.'); }
+  const c = { id: pre?.id || null, status: pre?.status || '', s, course: pre?.course || '', topic: pre?.topic || '', subtopic: pre?.subtopic || '', level: pre?.level || 0, marks: pre?.marks || 0,
+    shape: pre?.shape || '', kind: pre?.kind || '', source: pre?.source || '', ref: pre?.ref || '', body: pre?.body || '', sol: pre?.sol || '', figs: (pre?.figs || []).filter(hquFigOk).map(f => ({ ...f })), msg: '', from: pre?.from || '' };
+  if (!c.course){ const g = hquGuessPlace(s, pre?.path); c.course = g.course; c.topic = c.topic || g.topic; c.subtopic = c.subtopic || g.subtopic; }
+  if (!c.kind) c.kind = hquGuessKind((c.source || '') + ' ' + (pre?.path || ''));
+  hqu.c = c; ed = null;
+  const admin = hquMode() === 'admin', edit = !!c.id;
+  const title = edit ? 'Edit question' : admin ? 'Add a question' : 'Suggest a question';
+  const go = edit ? 'Save' : admin ? 'Add to the bank' : 'Send for review';
+  openDialog(`<div class="dialog builder hqu-comp" role="dialog" aria-modal="true" aria-labelledby="hquh" tabindex="-1">
+    <header class="bhead"><button class="icon bback" data-act="close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 id="hquh">${title}</h2><span class="bwhere">${admin ? 'Shows for everyone once added' : 'An admin checks it before it’s added'}</span><span class="grow"></span>
+      ${edit && admin ? '<button class="btn danger" data-hqu="cdel">Delete</button><span class="bsep"></span>' : ''}
+      <button class="btn" data-act="close">Cancel</button><button class="btn primary" data-hqu="send">${go}<kbd>⌘↵</kbd></button></header>
+    <div class="bcols"><div class="bform" id="hquf"></div>
+      <div class="bprev" aria-label="Preview"><div class="bprevh"><span>Preview · how it shows in Questions</span></div><div class="hq hqu-prev tex2jax_ignore mathjax_ignore" id="hqup"></div></div></div>
+    <input type="file" id="hqu-file" accept="image/*" hidden></div>`, d => { hquForm(); hquWire(d); hquPreview(); setTimeout(() => { $('#hqu-q')?.focus(); }, 30); });
+  if (pre?.imgs?.length) for (const src of pre.imgs) await hquAddPic(src, false);
+}
+function hquFormHtml(){
+  const c = hqu.c, C = HQ_SUBJ[c.s], T = hquTopics(c.s, c.course), subs = T.get(c.topic) || new Set(), L = hq.D[c.s]?.levels?.[c.course] || {};
+  const seg = (id, opts, cur) => `<div class="seg" id="${id}">${opts.map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${cur === k}">${l}</button>`).join('')}</div>`;
+  const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+  return `<div class="row2"><div class="field"><span class="lbl">Subject</span>${seg('hqu-s', Object.entries(HQ_SUBJ).map(([k, x]) => [k, x.name]), c.s)}</div>
+      <div class="field"><label for="hqu-m">Marks <span class="hint">· optional</span></label><input class="in" id="hqu-m" type="number" min="0" max="40" inputmode="numeric" value="${c.marks || ''}"></div></div>
+    <div class="field"><span class="lbl">Where it’s from</span>${seg('hqu-k', HQU_KINDS, c.kind)}</div>
+    <div class="row2"><div class="field"><label for="hqu-c">${C.courseTitle === 'Modules' ? 'Module' : 'Course'}</label><select class="in" id="hqu-c">${C.order.map(k => opt(k, C.course[k], c.course)).join('')}</select></div>
+      <div class="field"><label for="hqu-t">Topic</label><select class="in" id="hqu-t">${opt('', 'Choose a topic', c.topic)}${[...T.keys()].map(t => opt(t, t, c.topic)).join('')}</select></div></div>
+    <div class="row2"><div class="field"><label for="hqu-sub">Subtopic <span class="hint">· optional</span></label><select class="in" id="hqu-sub"${subs.size ? '' : ' disabled'}>${opt('', subs.size ? 'None' : 'No subtopics', c.subtopic)}${[...subs].map(t => opt(t, t, c.subtopic)).join('')}</select></div>
+      ${C.levels ? `<div class="field"><label for="hqu-l">Level</label><select class="in" id="hqu-l">${opt('', 'Choose a level', String(c.level || ''))}${[1, 2, 3, 4, 5, 6].map(l => opt(String(l), `Level ${l}${L[l] ? ' · ' + L[l] : ''}`, String(c.level || ''))).join('')}</select></div>` : '<div></div>'}</div>
+    <div class="row2"><div class="field"><label for="hqu-src">Source</label><input class="in" id="hqu-src" maxlength="120" value="${esc(c.source)}" placeholder="${c.kind === 'hsc' ? 'HSC 2023' : c.kind === 'trial' ? '2024 Sydney Boys Trial' : 'Cambridge Year 12, Ex 4B'}"></div>
+      <div class="field"><label for="hqu-ref">Question number</label><input class="in" id="hqu-ref" maxlength="40" value="${esc(c.ref)}" placeholder="Q14 (b)"></div></div>
+    <div class="field"><span class="lbl">Type <span class="hint">${c.shape ? '' : '· worked out from the question'}</span></span>${seg('hqu-sh', HQU_SHAPES, c.shape || hquGuessShape(c.body, c.marks))}</div>
+    <div class="field"><label for="hqu-q">Question <span class="hint">· $…$ for maths, a line starting (a) or (i) for parts, (A) for choices, [fig 1] puts diagram 1 there</span></label>
+      <div class="drop hqu-drop" id="hqu-z" tabindex="0" aria-label="Question picture: click to choose, drop, or paste"><div class="dropcta">Drop or paste <kbd>Ctrl/⌘ V</kbd> a screenshot and Recall types it out, or <button type="button" class="btn sm" data-hqu="pick">Choose picture</button></div></div>
+      <p class="hqu-msg" id="hqu-msg" role="status">${esc(c.msg)}</p>
+      <textarea class="in" id="hqu-q" rows="7" placeholder="Find the area enclosed by $y = x^2$ and $y = 2x$.">${esc(c.body)}</textarea>
+      <div class="hqu-figs" id="hqu-figs"></div></div>
+    <div class="field"><label for="hqu-sol">Solution <span class="hint">· optional</span></label><textarea class="in" id="hqu-sol" rows="4" placeholder="Worked solution, with $…$ for maths">${esc(c.sol)}</textarea>
+      <button type="button" class="link hqu-solpic" data-hqu="solpic">Add a picture to the solution</button></div>`;
+}
+function hquForm(){ const f = $('#hquf'); if (!f) return; f.innerHTML = hquFormHtml(); hquFigsDraw(); autoGrow?.($('#hqu-q')); }
+function hquFigsDraw(){
+  const el = $('#hqu-figs'); if (!el) return; const c = hqu.c;
+  el.innerHTML = c.figs.map((f, i) => f.off ? '' : `<figure class="hqu-fig"><img src="${f.d}" alt=""><figcaption><b>${f.s ? 'Solution ' : ''}[fig ${i + 1}]</b>${f.alt ? `<button type="button" class="link sm" data-hqu="figtext" data-i="${i}" title="${esc(f.alt)}">Use text: ${esc(f.alt.length > 28 ? f.alt.slice(0, 27) + '…' : f.alt)}</button>` : ''}</figcaption>
+    <button type="button" class="hqu-figx" data-hqu="figrm" data-i="${i}" aria-label="Remove diagram ${i + 1}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></figure>`).join('');
+}
+function hquSync(){
+  const c = hqu.c; if (!c) return;
+  const v = id => $('#' + id)?.value ?? '';
+  c.course = v('hqu-c') || c.course; c.topic = v('hqu-t'); c.subtopic = v('hqu-sub'); c.level = +v('hqu-l') || 0; c.marks = Math.max(0, Math.min(40, +v('hqu-m') || 0));
+  c.source = v('hqu-src').trim(); c.ref = v('hqu-ref').trim(); c.body = v('hqu-q'); c.sol = v('hqu-sol');
+  c.shape = $('#hqu-sh [aria-pressed="true"]')?.dataset.v || hquGuessShape(c.body, c.marks);
+}
+let hquPT = 0;
+function hquPreview(){ clearTimeout(hquPT); hquPT = setTimeout(() => {
+  const c = hqu.c, el = $('#hqup'); if (!c || !el) return;
+  const figs = c.figs.map(f => f.off ? null : f);
+  const q = { id: 'u:preview', course: c.course, topic: c.topic || 'No topic yet', subtopic: c.subtopic, level: c.level, marks: c.marks || 0, title: '', dup: '', u: { source: c.source, ref: c.ref } };
+  const was = hq.R.get(q.id); hq.R.set(q.id, { ...hquRec(q, { body: c.body || ' ', sol: c.sol, figs }) });
+  const keep = hq.subj; hq.subj = c.s;
+  try { el.innerHTML = `<div class="hq-list">${hqQHtml(q, 0).replace(/<button[^]*?<\/button>/g, '')}</div>`; } finally { hq.subj = keep; if (was) hq.R.set(q.id, was); else hq.R.delete(q.id); }
+  el.querySelectorAll('details').forEach(x => { x.open = true; });
+  hqTypeset(el); hqFigures(el); hqWide(el);
+}, 120); }
+function hquMsg(t){ if (!hqu.c) return; hqu.c.msg = t; const m = $('#hqu-msg'); if (m) m.textContent = t; }
+async function hquAddPic(src, sol){
+  const c = hqu.c; if (!c) return;
+  if (sol){ c.figs.push({ d: hquEncode(await ocrCanvas(src)), w: 0, s: 1 }); hquSync(); const n = c.figs.length; c.sol = (c.sol.trim() ? c.sol.trim() + '\n' : '') + `[fig ${n}]`; $('#hqu-sol').value = c.sol; hquFigsDraw(); return hquPreview(); }
+  hquMsg('Reading the picture…'); $('#hqu-z')?.classList.add('busy');
+  try {
+    const r = await hquRead(src); if (hqu.c !== c) return;
+    hquSync(); const base = c.figs.length;
+    const text = r.text.replace(/\[fig (\d+)\]/g, (m, n) => `[fig ${+n + base}]`);
+    c.figs.push(...r.figs); c.body = c.body.trim() ? c.body.trim() + '\n\n' + text : text; $('#hqu-q').value = c.body; autoGrow?.($('#hqu-q'));
+    const un = r.figs.filter(f => f.alt).length, dg = r.figs.length - un;
+    if (!c.marks){ const mk = detectMarks(c.body); if (mk){ c.marks = mk; $('#hqu-m').value = mk; } }
+    if (!$('#hqu-sh')?.dataset.set){ const sh = hquGuessShape(c.body, c.marks); $('#hqu-sh').querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === sh))); c.shape = sh; }
+    hquMsg(!r.lines && !r.figs.length ? 'Couldn’t find anything in that picture.' : `Typed out ${r.lines} line${r.lines === 1 ? '' : 's'}${dg ? `, cut out ${dg} diagram${dg === 1 ? '' : 's'}` : ''}${un ? `, kept ${un} line${un === 1 ? '' : 's'} it couldn’t read as picture${un === 1 ? '' : 's'}` : ''}. Check the text before sending, especially the maths.`);
+  } catch (e){
+    if (hqu.c !== c) return; hquSync();
+    c.figs.push({ d: hquEncode(await ocrCanvas(src)), w: 0 }); c.body = (c.body.trim() ? c.body.trim() + '\n' : '') + `[fig ${c.figs.length}]`; $('#hqu-q').value = c.body;
+    hquMsg('Couldn’t read the text (it needs the internet the first time), so the whole picture is kept. You can type the question in instead.');
+  } finally { $('#hqu-z')?.classList.remove('busy'); }
+  hquFigsDraw(); hquPreview();
+}
+const hquFileSrc = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+let hquSolPick = false;
+function hquWire(d){
+  d.addEventListener('input', e => { if (e.target.closest('#hquf')){ hquSync(); if (e.target.id === 'hqu-q' && !$('#hqu-sh').dataset.set){ const sh = hquGuessShape(hqu.c.body, hqu.c.marks); $('#hqu-sh').querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === sh))); } hquPreview(); } });
+  d.addEventListener('change', e => { const id = e.target.id; if (id === 'hqu-c' || id === 'hqu-t'){ hquSync(); if (id === 'hqu-c'){ hqu.c.topic = ''; hqu.c.subtopic = ''; } else hqu.c.subtopic = ''; hquForm(); $('#' + id)?.focus(); hquPreview(); } });
+  d.addEventListener('click', async e => {
+    const sg = e.target.closest('#hqu-s [data-v], #hqu-k [data-v], #hqu-sh [data-v]');
+    if (sg){ const box = sg.parentElement; box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b === sg))); hquSync();
+      if (box.id === 'hqu-s' && sg.dataset.v !== hqu.c.s){ const s = sg.dataset.v; try { await hqData(s); } catch { return toast('Couldn’t load that subject'); } hqu.c.s = s; hqu.c.course = HQ_SUBJ[s].order[0]; hqu.c.topic = hqu.c.subtopic = ''; hqu.c.level = 0; hquForm(); }
+      if (box.id === 'hqu-k'){ hqu.c.kind = sg.dataset.v; const i = $('#hqu-src'); if (i) i.placeholder = sg.dataset.v === 'hsc' ? 'HSC 2023' : sg.dataset.v === 'trial' ? '2024 Sydney Boys Trial' : 'Cambridge Year 12, Ex 4B'; }
+      if (box.id === 'hqu-sh') box.dataset.set = 1;
+      return hquPreview(); }
+    const b = e.target.closest('[data-hqu]'), z = e.target.closest('#hqu-z');
+    if (!b && z){ hquSolPick = false; return $('#hqu-file').click(); }
+    if (!b) return; const a = b.dataset.hqu;
+    if (a === 'pick'){ e.stopPropagation(); hquSolPick = false; return $('#hqu-file').click(); }
+    if (a === 'solpic'){ hquSolPick = true; return $('#hqu-file').click(); }
+    if (a === 'figrm' || a === 'figtext'){ hquSync(); const i = +b.dataset.i, f = hqu.c.figs[i]; if (!f) return; f.off = true;
+      const put = a === 'figtext' ? f.alt : ''; const re = new RegExp(`\\[fig\\s*${i + 1}\\]`, 'gi');
+      hqu.c.body = hqu.c.body.replace(re, put).replace(/\n{3,}/g, '\n\n'); hqu.c.sol = hqu.c.sol.replace(re, put);
+      $('#hqu-q').value = hqu.c.body; $('#hqu-sol').value = hqu.c.sol; hquFigsDraw(); return hquPreview(); }
+    if (a === 'send') return hquSend();
+    if (a === 'cdel') return hquDelete(hqu.c.id);
+  });
+  $('#hqu-file').addEventListener('change', async e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) hquAddPic(await hquFileSrc(f), hquSolPick); });
+  const z = $('#hqu-z');
+  ['dragenter', 'dragover'].forEach(k => d.addEventListener(k, e => { if (dropHasFiles(e.dataTransfer)){ e.preventDefault(); e.stopPropagation(); z?.classList.add('over'); } }, true));
+  d.addEventListener('dragleave', e => { if (!d.contains(e.relatedTarget)) z?.classList.remove('over'); });
+  d.addEventListener('drop', async e => { const f = dropPics(e.dataTransfer)[0]; z?.classList.remove('over'); if (!f) return; e.preventDefault(); e.stopPropagation(); hquAddPic(await hquFileSrc(f), !!e.target.closest('#hqu-sol, .hqu-solpic')); }, true);
+  d.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); hquSend(); } else if (e.key === 'Enter' && e.target.id === 'hqu-z'){ e.preventDefault(); $('#hqu-file').click(); } });
+}
+document.addEventListener('paste', async e => {
+  if (!$('#layer .hqu-comp')) return;
+  const f = [...(e.clipboardData?.items || [])].find(i => i.kind === 'file' && i.type.startsWith('image/'))?.getAsFile(); if (!f) return;
+  e.preventDefault(); e.stopImmediatePropagation(); hquAddPic(await hquFileSrc(f), !!document.activeElement?.closest?.('#hqu-sol'));
+}, true);
+async function hquSend(){
+  const c = hqu.c; if (!c || hqu.busy) return; hquSync();
+  const C = HQ_SUBJ[c.s];
+  if (!c.body.trim()) { toast('Add the question first'); return $('#hqu-q').focus(); }
+  if (!c.topic){ toast('Choose a topic'); return $('#hqu-t').focus(); }
+  if (C.levels && !c.level){ toast('Choose a level'); return $('#hqu-l').focus(); }
+  // drop the diagrams taken out, and renumber the rest
+  const keep = [], map = {}; c.figs.forEach((f, i) => { if (!f.off){ keep.push(f); map[i + 1] = keep.length; } });
+  const ren = t => t.replace(/\[fig\s*(\d{1,2})\]/gi, (m, n) => map[n] ? `[fig ${map[n]}]` : '');
+  const figs = keep.map(f => ({ d: f.d, w: f.w || 0, ...(f.s ? { s: 1 } : {}), ...(f.alt ? { alt: String(f.alt).slice(0, 200) } : {}) }));
+  if (figs.length > 12) return toast('At most 12 pictures in a question');
+  if (JSON.stringify(figs).length > 1900000) return toast('The pictures are too big. Remove one or use a smaller screenshot.');
+  const admin = hquMode() === 'admin';
+  const row = { subject: c.s, course: c.course, topic: c.topic, subtopic: c.subtopic || '', level: C.levels ? c.level : null, marks: c.marks || null, shape: c.shape || hquGuessShape(c.body, c.marks), kind: c.kind || 'book',
+    source: c.source, ref: c.ref, body: ren(c.body).trim(), sol: ren(c.sol).trim(), figs };
+  if (!c.id){ row.status = admin ? 'approved' : 'pending'; row.author = String(cloud.user?.user_metadata?.name || cloud.user?.email?.split('@')[0] || '').slice(0, 60); }
+  hqu.busy = true; const btn = $('[data-hqu="send"]'); if (btn) btn.disabled = true;
+  try {
+    const sb = hquSb(); const q = c.id ? sb.from('qbank_added').update(row).eq('id', c.id) : sb.from('qbank_added').insert(row);
+    const { error } = await q; if (error) throw error;
+  } catch (e){ hqu.busy = false; if (btn) btn.disabled = false;
+    const m = e?.message || String(e);
+    return toast(/qbank_added|relation|schema cache/i.test(m) ? 'Adding questions needs qbank-added.sql run in Supabase first' : /20 questions waiting/.test(m) ? m : /row-level|permission/i.test(m) ? 'You need to be signed in to sync to do that' : 'Couldn’t send it: ' + m, 4200); }
+  hqu.busy = false; hqu.c = null; $('#layer').innerHTML = '';
+  ls.set('md-hq-subj', c.s); hq.subj = c.s; hqu.at[c.s] = 0; hqu.listAt = 0;
+  toast(c.id ? 'Saved' : admin ? 'Added to the question bank' : 'Sent. An admin will check it, and you’ll see what happens under Suggested.', 3600);
+  await hquLoad(c.s, true); await hquList(true);
+  if (view.name === 'questions') hqRedraw(); else if (!c.id && !admin){ /* stay where you were */ }
+}
+async function hquDelete(id){
+  if (!id || !hquSb()) return; if (!confirm('Delete this question for everyone? This can’t be undone.')) return;
+  const { error } = await hquSb().from('qbank_added').delete().eq('id', id); if (error) return toast('Couldn’t delete it: ' + error.message, 3600);
+  $('#layer').innerHTML = ''; hqu.c = null; toast('Deleted'); for (const s of Object.keys(HQ_SUBJ)){ hqu.at[s] = 0; await hquLoad(s, true); } await hquList(true); if (view.name === 'questions') hqRedraw();
+}
+async function hquEdit(id){
+  const sb = hquSb(); if (!sb) return; const { data, error } = await sb.from('qbank_added').select('*').eq('id', id); const r = data?.[0];
+  if (error || !r) return toast('Couldn’t open that question');
+  hquOpen({ ...r, figs: Array.isArray(r.figs) ? r.figs : [] });
+}
+
+/* ---------- the Suggested / Review tab ---------- */
+const hquTabOn = () => hquSigned();
+async function hquList(force){
+  const sb = hquSb(); if (!sb || !cloud.user){ hqu.list = null; return; }
+  if (!force && hqu.list && Date.now() - hqu.listAt < 60000) return; hqu.listAt = Date.now();
+  try { let q = sb.from('qbank_added').select(HQU_LIST);
+    q = hqAdmin() ? q.eq('status', 'pending') : q.eq('created_by', cloud.user.id);
+    const { data, error } = await q; if (error) throw error;
+    hqu.list = (data || []).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))); hqu.listErr = '';
+  } catch (e){ hqu.listErr = /qbank_added|relation|schema cache/i.test(e?.message || '') ? 'Suggestions need qbank-added.sql run in Supabase first.' : 'Couldn’t load suggestions.'; hqu.list = hqu.list || []; }
+}
+const hquListQ = () => (hqu.list || []).filter(r => r.subject === hq.subj).map(hquQ);
+const hquCount = () => hqAdmin() ? (hqu.list || []).length : (hqu.list || []).filter(r => r.status === 'pending').length;
+function hquPaneHtml(wait){
+  const admin = hqAdmin(), qs = hquListQ(), other = (hqu.list || []).filter(r => r.subject !== hq.subj).length;
+  const head = `<div class="hqu-bar"><p>${admin ? 'Questions people have suggested. Approve adds one to the bank for everyone.' : 'Questions you’ve suggested for the bank. An admin checks each one first.'}</p></div>`;
+  if (hqu.listErr) return head + `<p class="hq-empty">${esc(hqu.listErr)}</p>`;
+  if (!hqu.list) return head + '<div class="hq-list hq-wait" role="status"><i class="mi-sk" style="width:100%;height:96px"></i></div>';
+  if (!qs.length) return head + `<p class="hq-empty">${admin ? 'Nothing waiting.' : 'Nothing suggested yet.'}${other ? ` ${other} in ${HQ_SUBJ[hq.subj === 'maths' ? 'physics' : 'maths'].name}.` : ''}</p>`;
+  if (wait) return head + wait;
+  return head + `<div class="hq-list">` + qs.map((q, i) => { const r = q.u, when = new Date(r.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    const st = r.status === 'approved' ? '<span class="hqu-pill ok">Added</span>' : r.status === 'denied' ? '<span class="hqu-pill no">Not added</span>' : '<span class="hqu-pill">Waiting for review</span>';
+    const acts = admin ? `<button type="button" class="btn" data-hqu="deny" data-id="${r.id}">Turn down</button><button type="button" class="btn" data-hqu="edit" data-id="${r.id}">Edit</button><button type="button" class="btn primary" data-hqu="approve" data-id="${r.id}">Approve</button>`
+      : r.status === 'pending' ? `<button type="button" class="btn" data-hqu="withdraw" data-id="${r.id}">Withdraw</button><button type="button" class="btn" data-hqu="edit" data-id="${r.id}">Edit</button>` : r.status === 'denied' ? `<button type="button" class="btn" data-hqu="withdraw" data-id="${r.id}">Remove</button>` : '';
+    return hqQHtml(q, i).replace(/<span class="grow"><\/span>[^]*?<\/header>/, '<span class="grow"></span></header>').replace(/<\/article>$/, `<footer class="hqu-foot">${admin ? `<span>${esc(r.author || 'Someone')} · ${when}</span>` : `${st}<span>${when}</span>`}${!admin && r.note ? `<span class="hqu-note">${esc(r.note)}</span>` : ''}<span class="grow"></span>${acts}</footer></article>`); }).join('') + '</div>';
+}
+async function hquAct(a, id){
+  const sb = hquSb(); if (!sb) return;
+  if (a === 'add') return hquOpen();
+  if (a === 'edit') return hquEdit(id);
+  let q, msg;
+  if (a === 'approve'){ q = sb.from('qbank_added').update({ status: 'approved' }).eq('id', id); msg = 'Approved. It’s in the bank for everyone.'; }
+  else if (a === 'deny'){ const note = prompt('Turn it down. A short reason for them (optional):', ''); if (note === null) return; q = sb.from('qbank_added').update({ status: 'denied', note: note.slice(0, 500) }).eq('id', id); msg = 'Turned down'; }
+  else if (a === 'withdraw'){ q = sb.from('qbank_added').delete().eq('id', id); msg = 'Removed'; }
+  else return;
+  const card = document.querySelector(`.hq-q[data-id="u:${CSS.escape(id)}"]`); if (card) hqLeave(card);
+  const { error } = await q; if (error) return toast('Couldn’t do that: ' + error.message, 3600);
+  toast(msg, 2600); const s = (hqu.list || []).find(r => r.id === id)?.subject || hq.subj; hqu.at[s] = 0;
+  await Promise.all([hquList(true), hquLoad(s, true)]); if (view.name === 'questions' && hq.tab === 'u') hqRedraw();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#root .hq [data-hqu], #root .hq-top [data-hqu]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  if (b.dataset.hqu === 'uedit'){ const id = b.closest('.hq-q')?.dataset.id || ''; return hquIsU(id) ? hquEdit(id.slice(2)) : null; }
+  hquAct(b.dataset.hqu, b.dataset.id);
+}, true);
+{ const o = renderQuestions; renderQuestions = function(){ hquLoad(hq.subj); if (hquSigned()) hquList().then(() => { if (view.name === 'questions' && hq.D[hq.subj] && !hq.open) hqRedraw(); }); return o(); }; }
+
+/* ---------- from the card builder: "Also add this question to the bank" ---------- */
+function hquBuilderRow(){
+  if (!hquSigned()) return '';
+  return `<label class="check hqu-bcheck"><input type="checkbox" id="eqbank"> ${hqAdmin() ? 'Also add the question to the question bank (everyone sees it)' : 'Also suggest the question for the question bank'}</label>`;
+}
+function hquFromCard(c){
+  if (!c) return;
+  const path = refLabel(homeRef(c)), s = /phys/i.test(path) ? 'physics' : 'maths';
+  const imgs = qImgsOf(c).map(imgSrc).filter(Boolean);
+  hquOpen({ subject: s, path, body: c.qText || '', marks: +c.marks || 0, source: c.label || '', imgs, from: 'card' });
+}
 
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
