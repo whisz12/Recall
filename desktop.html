@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261218142438 min-shell:1.27.0 -->
+<!-- recall-build:20261218145556 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -5797,9 +5797,11 @@ html.gxhc .mi-sk{opacity:1}
 .hq-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border)}
 .hq-h1{display:none;margin:0;font:600 22px var(--ui);letter-spacing:-.01em;width:100%}
 .hq-subj button{font-size:15px}
-.hq-show{min-width:340px}
-.hq-show button{white-space:nowrap}
-.hq-show small{margin-left:2px}
+.hq-show{display:flex;align-items:center;gap:18px}
+.hq-show button{border:0;background:none;padding:6px 0;display:inline-flex;align-items:baseline;gap:6px;font:400 13px var(--ui);color:var(--fg-3);white-space:nowrap;cursor:pointer}
+.hq-show button:hover{color:var(--fg)}
+.hq-show button[aria-pressed="true"]{color:var(--fg);font-weight:500;box-shadow:inset 0 -2px 0 var(--fg)}
+.hq-show small{font-size:12px;font-weight:400;color:var(--fg-3);font-variant-numeric:tabular-nums}
 /* chips: courses or modules, then where the questions come from */
 .hq-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .hq-chipg{display:flex;gap:8px;flex-wrap:wrap}
@@ -5908,7 +5910,7 @@ html.dk .hq-gen{background:var(--surface-2);box-shadow:0 0 0 1px var(--border),0
 .hq-rm:hover{color:var(--again)}
 .hq-qh .btn.sm{margin-left:4px}
 .hq-flag[aria-pressed="true"] .flf{fill:currentColor}
-.hq-q.done .hq-b{opacity:.55}
+.hq-q.hq-dn .hq-b{opacity:.55}
 .hq-src{margin:16px 0 0;font:italic 400 13px/1.4 var(--ui);color:var(--fg-3)}
 .hq-cat{margin:4px 0 0;font-size:12px;line-height:1.4;color:var(--fg-3)}
 .hq.hq-nosrc .hq-src{display:none}
@@ -6006,6 +6008,78 @@ body:not(.desktop) .hq-gen{top:max(0px, var(--tbh, 0px))}
   .hq-padsheet{margin:12px}
 }
 @keyframes hq-sheet{from{transform:translateY(24px);opacity:0}}
+
+/* B3 (18 Dec 2026): the set-up row, the set as a paper, the answer sheet, working under a question */
+.hq-lk{height:auto;padding:0;border:0;background:none;font:400 13px var(--ui);color:var(--fg-3);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.hq-lk:hover{color:var(--fg);text-decoration-color:currentColor}
+.hq-lk:disabled{opacity:.45;cursor:default}
+.hq-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hq-setup{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hq-setup .hq-step{height:36px}
+.hq-setup .btn.primary{height:36px;padding:0 16px;background:var(--accent-btn);color:var(--btn-fg)}
+.hq-typebar .in{flex:1 1 320px;min-width:0;height:38px;box-sizing:border-box;font-size:14px}
+.hq-typebar .btn.primary{height:38px}
+.hq-match{margin:10px 0 8px;padding-bottom:18px;border-bottom:1px solid var(--border);font-size:12px;line-height:1.5;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hq-match b{font-weight:500;color:var(--fg-2)}
+.hq-paper{display:flex;align-items:flex-start;gap:40px}
+.hq-paper .hq-list{flex:1 1 0;min-width:0;max-width:820px;margin:0}
+.hq-pq{padding:22px 0 24px}
+.hq-pqh{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:0 16px;align-items:baseline}
+.hq-pqn{font:500 18px 'STIX Two Text',Georgia,serif;color:var(--fg)}
+.hq-pqh .hq-b{cursor:pointer}
+.hq-pq .hq-mk{white-space:nowrap}
+.hq-pq.hq-dn .hq-pqh .hq-b,.hq-pq.hq-dn .hq-pqn{color:var(--fg-3)}
+.hq-pq.hq-dn .hq-b{opacity:1}
+.hq-pqm{display:flex;align-items:center;gap:14px;min-height:30px;margin:6px 0 0 calc(2em + 16px);font-size:12px;color:var(--fg-3)}
+.hq-pqs{flex:1;min-width:0}
+.hq-pq .hq-lk{font-size:12px}
+.hq-pq .hq-try{height:auto;padding:0;gap:6px;background:none;border-radius:0;font:400 12px var(--ui);color:var(--fg-3)}
+.hq-pq .hq-try:hover{background:none;color:var(--fg)}
+.hq-pq .hq-sol,.hq-work{margin-left:calc(2em + 16px)}
+.hq-work{margin-top:10px}
+.hq-wbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:0 0 8px;font-size:12px}
+.hq-wtool{display:flex;gap:2px;padding:2px;border-radius:7px;background:color-mix(in srgb, var(--fg) 6%, transparent)}
+.hq-wtool button{border:0;background:none;padding:4px 10px;border-radius:5px;font:400 12px var(--ui);color:var(--fg-3);cursor:pointer}
+.hq-wtool button[aria-pressed="true"]{background:var(--surface);color:var(--fg);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.hq-wnote{color:var(--fg-3)}
+.hq-wsheet{position:relative;border:1px solid var(--border);border-radius:10px;background-color:#fdfdfd;background-image:radial-gradient(#d5dadf 1px, transparent 1px);background-size:22px 22px;overflow:hidden}
+.hq-wsheet .hq-padcv{height:100%}
+.hq-sheet{position:sticky;top:76px;flex:0 0 260px;display:flex;flex-direction:column;gap:10px;padding-top:20px}
+.hq-shh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+.hq-shh b{font:500 15px var(--ui);color:var(--fg)}
+.hq-shh span{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hq-shl{list-style:none;margin:0 0 6px;padding:0}
+.hq-shl li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--border)}
+.hq-shj{flex:1;min-width:0;display:flex;align-items:center;gap:12px;height:44px;padding:0;border:0;background:none;font:400 13px var(--ui);color:var(--fg);text-align:left;cursor:pointer}
+.hq-shn{width:18px;flex:none;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hq-sht{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hq-shl li.hq-dn .hq-sht{color:var(--fg-3)}
+.hq-shf,.hq-shd{flex:none;display:grid;place-items:center;padding:0;cursor:pointer}
+.hq-shf{width:32px;height:32px;border:0;border-radius:6px;background:none;color:var(--fg-3)}
+.hq-shf:hover{background:var(--hover);color:var(--fg)}
+.hq-shf[aria-pressed="true"]{background:color-mix(in srgb, var(--fg) 8%, transparent);color:var(--fg)}
+.hq-shd{width:30px;height:30px;border:1.5px solid var(--border-2);border-radius:50%;background:none;color:transparent}
+.hq-shd:hover{border-color:var(--fg-3);color:var(--fg-3)}
+.hq-shd[aria-pressed="true"]{background:var(--accent-btn);border-color:var(--accent-btn);color:var(--btn-fg)}
+.hq-shf svg,.hq-shd svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hq-sheet .btn{width:100%;justify-content:center}
+.hq-shk{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--fg-3)}
+.hq-shk .hq-keysi{display:block;margin-top:6px}
+.hq-match .hq-left{display:inline}
+.hq-optx{border-top:1px solid var(--border);margin-top:4px;padding-top:8px}
+.hq-prnote{margin:0 0 12px;font-size:13px;color:var(--fg-2)}
+@media (min-width:1101px){ .hq-paper .hq-pqm .hq-flag,.hq-paper .hq-pqm .hq-done{display:none} }
+@media (max-width:1100px){ .hq-paper{flex-direction:column;gap:8px} .hq-paper .hq-list{max-width:none;width:100%} .hq-sheet{position:static;flex:none;width:100%;max-width:520px;padding-top:8px;border-top:1px solid var(--border)} }
+@media (max-width:700px){
+  .hq-show{gap:16px}
+  .hq-setup .hq-dd{flex:1 1 calc(50% - 4px);min-width:0}.hq-setup .hq-ddb{width:100%;max-width:none;justify-content:space-between}
+  .hq-setup .btn.primary{flex:1 1 100%}.hq-setup .grow{display:none}.hq-setup [data-hq="typeon"],.hq-typebar .hq-lk{flex:1 1 100%;text-align:center;padding:8px 0}
+  .hq-pqh{grid-template-columns:1.6em minmax(0,1fr);gap:0 10px}.hq-pqh .hq-mk{grid-column:2;margin-top:4px}
+  .hq-pqm{margin-left:0;flex-wrap:wrap;gap:4px 14px}.hq-pqs{flex-basis:100%}
+  .hq-pq .hq-sol,.hq-work{margin-left:0}
+  .hq-shk .hq-keysi{display:none}
+}
+@media (max-width:700px){ .hq-wnote{display:none} }
 
 /* ===== Sidebar C hubs and the Today side panel (17 Dec 2026) ===== */
 html:root body .toolbar nav button.navspoke{display:none}
@@ -22023,7 +22097,7 @@ const hqCatLine = q => { const C = HQ_SUBJ[hq.subj]; return [...new Set([C.cours
 const hqInked = id => !!localStorage.getItem('md-hq-ink.' + id);
 function hqQHtml(q, i){
   const id = q.dup || q.id, r = hqR(q);
-  return `<article class="hq-q${hqDone(id) ? ' done' : ''}${hqFlagged(id) ? ' flag' : ''}" data-id="${esc(id)}"><header class="hq-qh"><h3>${esc(q.title || 'Question')} ${i + 1}</h3>${q.marks ? `<span class="hq-mk">${q.marks} mark${q.marks > 1 ? 's' : ''}</span>` : ''}${q.oos ? '<span class="hq-oos">Out of syllabus</span>' : ''}<span class="grow"></span>` +
+  return `<article class="hq-q${hqDone(id) ? ' hq-dn' : ''}${hqFlagged(id) ? ' flag' : ''}" data-id="${esc(id)}"><header class="hq-qh"><h3>${esc(q.title || 'Question')} ${i + 1}</h3>${q.marks ? `<span class="hq-mk">${q.marks} mark${q.marks > 1 ? 's' : ''}</span>` : ''}${q.oos ? '<span class="hq-oos">Out of syllabus</span>' : ''}<span class="grow"></span>` +
     `<button type="button" class="hq-try${hqInked(id) ? ' inked' : ''}" data-hq="try" title="Work it out by hand">${HQ_IC.pen}Try</button>` +
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${hqDone(id)}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button>` +
     `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${hqFlagged(id)}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
@@ -22051,8 +22125,8 @@ function hqListHtml(list, empty){
 function hqHeadHtml(){
   const subj = Object.entries(HQ_SUBJ).map(([k, c]) => `<button type="button" data-hq="subj" data-k="${k}" aria-pressed="${hq.subj === k}">${c.name}</button>`).join('');
   const d = hqD(), fl = d ? d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length : 0, dn = d ? d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length : 0, rmN = d ? d.Q.filter(hqGone).length : 0;
-  const tabs = d ? `<div class="h7ppshow hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn], ...(hqAdmin() ? [['rm', 'Removed', rmN]] : []), ...(hquTabOn() ? [['u', hqAdmin() ? 'Review' : 'Suggested', hquCount()]] : [])].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
-  return `<div class="hq-top"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div><span class="grow"></span><button type="button" class="btn hqu-add" data-hqu="add">${hqAdmin() ? 'Add a question' : 'Suggest a question'}</button>${tabs}</div>`;
+  const tabs = d ? `<div class="hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn], ...(hqAdmin() ? [['rm', 'Removed', rmN]] : []), ...(hquTabOn() ? [['u', hqAdmin() ? 'Review' : 'Suggested', hquCount()]] : [])].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
+  return `<div class="hq-top"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div><span class="grow"></span><button type="button" class="hq-lk hqu-add" data-hqu="add">${hqAdmin() ? 'Add a question' : 'Suggest a question'}</button>${tabs}</div>`;
 }
 function renderQuestions(){
   const root = $('#root'), s = hq.subj;
@@ -22066,7 +22140,7 @@ function renderQuestions(){
 }
 function hqDraw(){
   const root = $('#root'); if (view.name !== 'questions' || !hqD()) return;
-  const s = hq.subj, d = hqD(), set = (hq.set[s] || []).filter(q => d.byId.has(q.id) && !hqDone(q.dup || q.id) && !hqGone(q));
+  const s = hq.subj, d = hqD(), set = hqCurSet();
   if ((hq.tab === 'rm' && !hqAdmin()) || (hq.tab === 'u' && !hquTabOn())) hq.tab = 'pick';
   const fl = d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)), dn = d.Q.filter(q => hqDone(q.id) && !hqGone(q)), rmd = d.Q.filter(hqGone);
   hq.cur = -1;
@@ -22075,12 +22149,14 @@ function hqDraw(){
   const wait = miss.length ? (hq.recErr ? '<div class="hq-err"><p>Couldn’t load these questions. Check your connection.</p><button class="btn" data-hq="reretry">Try again</button></div>' : '<div class="hq-list hq-wait" role="status" aria-label="Loading questions"><i class="mi-sk" style="width:30%"></i><i class="mi-sk" style="width:100%;height:96px"></i><i class="mi-sk" style="width:60%"></i></div>') : null;
   const more = n => n > hq.lim ? `<div class="hq-more"><button class="btn" data-hq="more">Show more</button><span>${hq.lim} of ${n.toLocaleString()}</span></div>` : '';
   let pane = '';
-  if (hq.tab === 'pick') pane = hqChipsHtml() + hqProgHtml() + hqPickHtml() + (wait && set.length ? wait : set.length ? hqListHtml(set, '') : `<p class="hq-hello">Choose ${HQ_SUBJ[s].courseTitle === 'Modules' ? 'modules and dot points' : 'a course, topics and levels'}, then Generate.<span class="hq-keysi"> Or press <kbd>G</kbd>.</span></p>`);
+  if (hq.tab === 'pick') pane = hqBarHtml() + (wait && set.length ? wait : set.length ? `<div class="hq-paper"><div class="hq-list">${set.map(hqPaperQ).join('')}</div>${hqSheetHtml(set)}</div>` : `<p class="hq-hello">Choose ${HQ_SUBJ[s].courseTitle === 'Modules' ? 'modules and dot points' : 'a course, topics and levels'}, then Make the set.<span class="hq-keysi"> Or press <kbd>G</kbd>.</span></p>`);
   else if (hq.tab === 'flag') pane = wait || hqListHtml(fl.slice(0, hq.lim), 'Nothing flagged. Flag a question to keep it here.') + more(fl.length);
   else if (hq.tab === 'u') pane = hquPaneHtml(wait);
   else if (hq.tab === 'rm') pane = wait || hqListHtml(rmd.slice(0, hq.lim), 'Nothing removed. The bin on a question removes it from the bank for everyone.') + more(rmd.length);
   else pane = wait || hqListHtml(dn.slice(0, hq.lim), 'Nothing ticked off.') + more(dn.length);
+  hqPad.closeInline(true);
   root.innerHTML = `<div class="hq tex2jax_ignore mathjax_ignore${hq.src ? '' : ' hq-nosrc'}">${hqHeadHtml()}<div class="hq-pane">${pane}</div></div>`;
+  if (hq.solsOpen && hq.tab === 'pick') root.querySelectorAll('.hq-paper .hq-solx').forEach(x => { x.open = true; });
   root.querySelectorAll('input[data-mixed]').forEach(i => { i.indeterminate = true; });
   document.body.classList.toggle('hq-sheet', !!hq.open);
   const list = root.querySelector('.hq-list:not(.hq-wait)'); if (list){ hqTypeset(list); hqImgs(list); hqFigures(list); hqWide(list); }
@@ -22166,6 +22242,8 @@ function hqRefreshCounts(){
   root.querySelectorAll('.hq-show button').forEach(b => { const sm = b.querySelector('small'); if (sm && n[b.dataset.k] != null) sm.textContent = n[b.dataset.k]; });
   const pr = root.querySelector('.hq-prog'); if (pr){ const t = document.createElement('div'); t.innerHTML = hqProgHtml(); const nw = t.firstChild; pr.querySelector('.hq-progl').textContent = nw.querySelector('.hq-progl').textContent; pr.querySelector('.hq-bar span').style.transform = nw.querySelector('.hq-bar span').style.transform; }
   const left = root.querySelector('.hq-left b'); if (left) left.textContent = hqPool().length.toLocaleString();
+  const tk = root.querySelector('#hqtk'); if (tk) tk.textContent = hqTally().tk.toLocaleString();
+  hqSheetRefresh();
 }
 /* a new set: its words first (a few KB each), then on computers its pictures during a short pause (at most 2.5 s) */
 async function hqPreload(s, list){
@@ -22175,6 +22253,161 @@ async function hqPreload(s, list){
   const locs = [...new Set(list.flatMap(q => [...(hqR(q).body || '').matchAll(/data-hqf="([^"]+)"/g)].map(m => m[1])))];
   await Promise.race([Promise.all(locs.map(l => hqImgUrl(s, l).catch(() => {}))), new Promise(r => setTimeout(r, 2500))]);
 }
+
+/* ---------- the set-up row (18 Dec 2026, "B3"): how many, course, topics, levels and where from as menus, then Make the set.
+   Typing it out ("8 mx1 vectors level 3+ HSC only") is an option behind "Type it instead"; it fills in the same menus. ---------- */
+hq.typing = ls.get('md-hq-typing', false); hq.typed = ''; hq.typeMsg = '';
+function hqKindLabel(){ const k = hqPick(hq.subj).k; if (!k.length || k.length === 3) return 'All sources'; const L = { hsc: 'HSC', trial: 'trials', book: 'textbooks' }; const t = k.map(x => L[x]).join(' and '); return t[0].toUpperCase() + t.slice(1); }
+function hqKindPop(){
+  const n = hqCounts('k', q => hqKind(q)), p = hqPick(hq.subj), C = hqC();
+  return hqPopHtml('k', 'Where from', HQ_KINDS.map(([k, l]) => hqRow('data-hqk', k, esc(l), n.get(k) || 0, !p.k.length || p.k.includes(k))).join('') +
+    (C.cog ? `<label class="hq-opt hq-optx"><input type="checkbox" data-hqcog="1"${hq.noCog ? ' checked' : ''}><span class="hq-optl">Leave out Cognito’s questions</span></label>` : ''));
+}
+function hqTally(){ const s = hq.subj, p = hqPick(s); let n = 0, tk = 0; for (const q of hqD().Q){ if (!hqPasses(s, q, p, '', null)) continue; if (hqDone(q.dup || q.id)) tk++; else n++; } return { n, tk }; }
+function hqMatchHtml(){ const { n, tk } = hqTally(); return `<p class="hq-match" role="status"><span class="hq-left"><b>${n.toLocaleString()}</b></span> question${n === 1 ? '' : 's'} match${tk ? ` · leaves out the <span id="hqtk">${tk.toLocaleString()}</span> you’ve ticked off` : ''}</p>`; }
+function hqBarHtml(){
+  const s = hq.subj, p = hqPick(s), Q = hqD().Q, T = hqTree(s, Q, p), a = hqAlone(s, p);
+  if (hq.typing) return `<div class="hq-setup hq-typebar"><label class="hq-vh" for="hqtype">Describe the set you want</label><input id="hqtype" type="text" class="in" value="${esc(hq.typed)}" placeholder="${s === 'maths' ? '5 ext 2 complex numbers and proof, levels 2 to 4, HSC and trials' : '6 module 7 light, HSC only'}" autocomplete="off" spellcheck="false">` +
+    `<button type="button" class="btn primary" data-hq="go" id="hqgo">Make the set</button><button type="button" class="hq-lk" data-hq="typeoff">Use the menus</button></div>` +
+    `<p class="hq-match" role="status">${hq.typeMsg ? esc(hq.typeMsg) : `Say how many, the ${s === 'maths' ? 'course' : 'modules'}, topics, levels and where from, like “${s === 'maths' ? '8 mx1 vectors level 3+ HSC only' : '5 module 6 motors and generators, trials'}”. Anything you leave out stays as it is.`}</p>`;
+  const lv = hqC().levels && Q.some(q => q.level), off = { t: !!a, l: a && !Q.some(q => q.course === a && q.level) };
+  const set = { c: !!p.c.length && !(hqC().defaultC && !a && hqC().defaultC.join() === p.c.join()), t: !!p.t, l: !!p.l.length, k: !!p.k.length };
+  const pop = k => k === 'c' ? hqCoursePop() : k === 't' ? hqTopicPop() : k === 'l' ? hqLevelPop() : hqKindPop();
+  const dd = (k, label) => `<div class="hq-dd"><button type="button" class="hq-ddb${!off[k] && set[k] ? ' set' : ''}" data-hq="dd" data-k="${k}" id="hqb${k}" aria-haspopup="dialog" aria-expanded="${hq.open === k}"${off[k] ? ' disabled' : ''}><span>${esc(label)}</span>${HQ_IC.down}</button>` + (hq.open === k ? pop(k) : '') + '</div>';
+  return `<div class="hq-setup"><div class="hq-step" role="group" aria-label="How many questions"><button type="button" class="hq-pm" data-hq="minus" aria-label="Fewer"${p.n <= 1 ? ' disabled' : ''}>−</button><output id="hqn" aria-live="polite">${p.n}</output><button type="button" class="hq-pm" data-hq="plus" aria-label="More"${p.n >= 50 ? ' disabled' : ''}>+</button></div>` +
+    ((hqAll().length + hqAloneAll().length) > 1 ? dd('c', hqCourseLabel()) : '') + dd('t', off.t ? 'No topics' : hqTopicSummary(p, T)) + (lv ? dd('l', off.l ? 'No levels' : hqLevelLabel()) : '') + dd('k', hqKindLabel()) +
+    `<button type="button" class="btn primary" data-hq="go" id="hqgo">Make the set</button><span class="grow"></span><button type="button" class="hq-lk" data-hq="typeon">Type it instead</button></div>` + hqMatchHtml();
+}
+/* typing it out: picks out how many, courses or modules, levels and where from, and matches what's left against topic and subtopic names */
+const HQ_STOP = new Set('give me some questions question qs on about of the and with from at in for only please a an to set some any do want need few couple'.split(' '));
+function hqParse(s, p, raw){
+  const C = HQ_SUBJ[s], got = {}, miss = [];
+  let t = ' ' + String(raw || '').toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, ' ') + ' ';
+  const take = (re, fn) => { t = t.replace(re, (...m) => { fn(m); return ' '; }); };
+  const cs = new Set();
+  if (s === 'maths'){
+    take(/\b(?:ext(?:ension)?\.?\s*(?:2|two|ii)|mx2|4u|4 unit)\b/g, () => cs.add('mx2'));
+    take(/\b(?:ext(?:ension)?\.?\s*(?:1|one|i)|mx1|3u|3 unit)\b/g, () => cs.add('mx1'));
+    take(/\b(?:adv(?:anced)?|2u|2 unit)\b/g, () => cs.add('adv'));
+  } else {
+    take(/\bmod(?:ule)?s?\.?\s*(\d(?:\s*(?:,|and|&|-|to)\s*\d)*)/g, m => { const xs = m[1].match(/\d/g).map(Number), range = /-|to/.test(m[1]) && xs.length === 2;
+      (range ? Array.from({ length: Math.abs(xs[1] - xs[0]) + 1 }, (_, i) => Math.min(xs[0], xs[1]) + i) : xs).forEach(x => { if (x >= 1 && x <= 8) cs.add('m' + x); }); });
+    take(/\b(?:year|yr) ?11\b/g, () => HQ_Y11.forEach(c => cs.add(c)));
+    take(/\b(?:year|yr) ?12\b/g, () => HQ_Y12.forEach(c => cs.add(c)));
+    take(/\b(?:working scientifically|ws)\b/g, () => cs.add('ws'));
+    take(/\b(?:former|old) syllabus\b/g, () => cs.add('old'));
+  }
+  if (cs.size) got.c = C.order.filter(c => cs.has(c));
+  if (C.levels) take(/\blevels? ?(\d)(?: ?(\+|and up|and above|or (?:more|higher|above|harder))| ?(?:-|to|or) ?(\d))?/g, m => { const a = +m[1], b = m[2] ? 6 : m[3] ? +m[3] : a; got.l = []; for (let x = Math.min(a, b); x <= Math.max(a, b); x++) if (x >= 1 && x <= 6) got.l.push(x); });
+  const ks = new Set();
+  take(/\bhsc(?: papers?| exams?| questions?)?\b/g, () => ks.add('hsc'));
+  take(/\b(?:trials?|tasks?|school papers?|assessments?)\b/g, () => ks.add('trial'));
+  take(/\b(?:text ?books?|cambridge|books?)\b/g, () => ks.add('book'));
+  take(/\b(?:all sources|anywhere|everywhere)\b/g, () => { ks.add('hsc'); ks.add('trial'); ks.add('book'); });
+  if (ks.size) got.k = ks.size === 3 ? [] : HQ_KINDS.map(k => k[0]).filter(k => ks.has(k));
+  take(/(?:^|\s)(\d{1,2})(?=\s)(?! ?marks?)/, m => { const n = +m[1]; if (n >= 1 && n <= 50) got.n = n; });
+  // what's left names topics: each phrase becomes the topic or subtopic whose name its words fit best
+  const courses = got.c || (p.c.length ? p.c : hqAll()), names = new Map();
+  for (const q of hqD().Q){ if (!courses.includes(q.course) || hquIsU(q.id)) continue; names.set(hqTK(q), q.topic); if (q.subtopic) names.set(hqSK(q), q.subtopic); }
+  const stem = w => w.replace(/(ies|es|s|ing|al)$/, '').slice(0, Math.max(4, w.length - 3));
+  const tks = new Set(), sks = new Set();
+  for (const ph of t.split(/,|;|\band\b|&|\+|\bplus\b/)){
+    const ws = (ph.match(/[a-z][a-z'’-]+/g) || []).filter(w => !HQ_STOP.has(w) && w.length > 2); if (!ws.length) continue;
+    let best = null, bs = 0;
+    for (const [k, nm] of names){ const n = nm.toLowerCase(), hit = ws.filter(w => n.includes(stem(w))).length; if (!hit) continue;
+      const sc = hit / ws.length + (k.split('|').length === 2 ? .01 : 0) - nm.length / 1e4; if (sc > bs){ bs = sc; best = k; } }
+    if (best && bs >= .5){ if (best.split('|').length === 2) tks.add(best); else { sks.add(best); tks.add(hqPar(best)); } }
+    else miss.push(ws.join(' '));
+  }
+  if (got.c) hqSetCourses(s, p, got.c.length === hqAll().length ? [] : got.c);
+  if (tks.size){ p.t = [...tks]; p.s = [...sks]; }
+  if (got.l) p.l = got.l.length === 6 ? [] : got.l;
+  if (got.k) p.k = got.k;
+  if (got.n) p.n = got.n;
+  hqSavePick();
+  return { miss, any: !!(got.c || tks.size || got.l || got.k || got.n) };
+}
+const hqSetSummary = () => { const s = hq.subj, p = hqPick(s), T = hqTree(s, hqD().Q, p); return [p.n + (p.n === 1 ? ' question' : ' questions'), hqCourseLabel(), hqTopicSummary(p, T), hqC().levels ? hqLevelLabel() : '', hqKindLabel()].filter(Boolean).join(' · '); };
+
+/* ---------- the set, laid out like a paper; the answer sheet beside it ---------- */
+function hqPaperQ(q, i){
+  const id = q.dup || q.id, r = hqR(q), done = hqDone(id), fl = hqFlagged(id);
+  const meta = [hqSrcLine(q), q.level ? 'Level ' + q.level : '', q.oos ? 'Out of syllabus' : ''].filter(Boolean).join(' · ');
+  return `<article class="hq-q hq-pq${done ? ' hq-dn' : ''}${fl ? ' flag' : ''}" data-id="${esc(id)}">` +
+    `<div class="hq-pqh"><span class="hq-pqn">${i + 1}.</span><div class="hq-b" title="Tap to work it out">${r.body || ''}</div><span class="hq-mk">${q.marks ? q.marks + ' mark' + (q.marks > 1 ? 's' : '') : ''}</span></div>` +
+    `<div class="hq-pqm"><span class="hq-pqs">${meta}</span>` +
+    `<button type="button" class="hq-lk hq-try${hqInked(id) ? ' inked' : ''}" data-hq="work" aria-expanded="false">Work it out</button>` +
+    (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') +
+    (hqAdmin() ? `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>` : '') +
+    `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${fl}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
+    `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${done}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button></div>` +
+    `${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol hq-solx"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
+    `<div class="hq-work" hidden></div></article>`;
+}
+function hqSheetHtml(set){
+  const done = set.filter(q => hqDone(q.dup || q.id)).length, marks = set.reduce((a, q) => a + (+q.marks || 0), 0), sols = set.some(q => hqR(q).sol);
+  return `<aside class="hq-sheet" aria-label="This set"><div class="hq-shh"><b>This set</b><span>${done} of ${set.length} done${marks ? ' · ' + marks + ' marks' : ''}</span></div><ol class="hq-shl">` +
+    set.map((q, i) => { const id = q.dup || q.id, d = hqDone(id), f = hqFlagged(id);
+      return `<li class="${d ? 'hq-dn' : ''}"><button type="button" class="hq-shj" data-hq="jump" data-k="${esc(id)}"><span class="hq-shn">${i + 1}</span><span class="hq-sht">${esc(q.subtopic || q.topic || 'Question')}</span></button>` +
+        `<button type="button" class="hq-shf" data-hq="rflag" data-k="${esc(id)}" aria-pressed="${f}" aria-label="Flag question ${i + 1}">${HQ_IC.flag}</button>` +
+        `<button type="button" class="hq-shd" data-hq="rtick" data-k="${esc(id)}" aria-pressed="${d}" aria-label="Tick off question ${i + 1}">${HQ_IC.tick}</button></li>`; }).join('') + '</ol>' +
+    (sols ? `<button type="button" class="btn" data-hq="sols">${hq.solsOpen ? 'Hide all solutions' : 'Show all solutions'}</button>` : '') +
+    `<button type="button" class="btn" data-hq="print">Print this set</button>` +
+    `<p class="hq-shk">Tap a question to work it out. Ticked questions don’t come back in later sets.<span class="hq-keysi"> <kbd>J</kbd> <kbd>K</kbd> move, <kbd>T</kbd> tick, <kbd>F</kbd> flag, <kbd>G</kbd> new set.</span></p></aside>`;
+}
+const hqCurSet = () => { const s = hq.subj, d = hqD(); return d ? (hq.set[s] || []).filter(q => d.byId.has(q.id) && !hqGone(q)) : []; };
+function hqSheetRefresh(){ const a = $('#root .hq-sheet'); if (!a) return; const t = document.createElement('div'); t.innerHTML = hqSheetHtml(hqCurSet()); a.replaceWith(t.firstChild); }
+function hqWork(card){
+  const id = card.dataset.id, q = hqD().byId.get(id) || hqD().Q.find(x => x.dup === id) || hquListQ?.().find(x => x.id === id); if (!q) return;
+  const host = card.querySelector('.hq-work'), b = card.querySelector('[data-hq="work"]');
+  if (hqPad.inlineId() === id){ hqPad.closeInline(); return; }
+  hqPad.inline(host, q, card.querySelector('.hq-pqh .hq-b')?.innerHTML || '', on => { if (b){ b.setAttribute('aria-expanded', String(on)); b.textContent = on ? 'Hide working' : 'Work it out'; b.classList.toggle('inked', hqInked(id)); } });
+}
+
+/* ---------- print this set: like printing cards, each question at the top of its own page with room to work, the number and
+   source on top if you like, solutions at the back. The printed copy is the one on screen, maths and diagrams included. ---------- */
+function hqPrint(){
+  const set = hqCurSet(); if (!set.length) return;
+  const o = { meta: true, ans: false, mix: false, ...ls.get('md-print', {}) }, hasSol = set.some(q => hqR(q).sol);
+  openDialog(`<div class="dialog prdlg" role="dialog" aria-modal="true" aria-labelledby="hqprh" style="max-width:520px"><header><h2 id="hqprh">Print this set</h2><span class="prwhere">${set.length} question${set.length === 1 ? '' : 's'}</span></header>
+    <div class="body"><p class="hq-prnote">Each question goes at the top of its own page, with the rest of the page left for working.</p><div class="propts">
+      <label class="grsw"><input type="checkbox" data-hqpr="meta" ${o.meta ? 'checked' : ''}><span>Question number and source at the top of each page</span></label>
+      <label class="grsw"><input type="checkbox" data-hqpr="ans" ${o.ans && hasSol ? 'checked' : ''}${hasSol ? '' : ' disabled'}><span>${hasSol ? 'Solutions at the back, one per page' : 'Solutions at the back (none in this set)'}</span></label>
+      <label class="grsw"><input type="checkbox" data-hqpr="mix" ${o.mix ? 'checked' : ''}><span>Shuffle the order</span></label></div></div>
+    <footer><span class="prhint">Choose Save as PDF in the print window to keep a copy.</span><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-hq-print="go">Print or save as PDF</button></footer></div>`);
+}
+const HQ_PR_CSS = `@page{size:A4;margin:16mm}html,body{background:#fff;color:#111;margin:0}
+body{font:16px/1.6 'STIX Two Text','Iowan Old Style',Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}
+.pm{display:flex;gap:12px;align-items:baseline;font:11px -apple-system,'Segoe UI',system-ui,sans-serif;color:#666;padding-bottom:8px;margin-bottom:16px;border-bottom:1px solid #ddd}.pm b{font-size:13px;color:#111}.pm .gr{flex:1}
+.hq-b p{margin:0 0 .6em}.hq-b .mq-pb{display:block;content:"";margin-top:.6em}.hq-b ol{list-style:none;padding:0;margin:.6em 0}.hq-b ol>li{position:relative;padding-left:2.4em;margin:.8em 0;break-inside:avoid}
+.hq-b ol>li::before{position:absolute;left:0;width:2.1em}.hq-b .mq-parts{counter-reset:pa}.hq-b .mq-parts>li{counter-increment:pa}.hq-b .mq-parts>li::before{content:"(" counter(pa,lower-alpha) ")"}
+.hq-b .mq-sub{counter-reset:pr}.hq-b .mq-sub>li{counter-increment:pr;padding-left:2.6em}.hq-b .mq-sub>li::before{content:"(" counter(pr,lower-roman) ")";width:2.3em}
+.hq-b .mq-choices{counter-reset:pc}.hq-b .mq-choices>li{counter-increment:pc}.hq-b .mq-choices>li::before{content:"(" counter(pc,upper-alpha) ")"}.hq-b .mq-bullets>li::before{content:"•"}.hq-b ol>li.mq-l::before{content:attr(data-l)}
+.hq-b .mq-c,.hq-b .mq-img{text-align:center;margin:.8em 0}.hq-b img{max-width:100%;max-height:130mm;height:auto}.hq-b img.hqu-line{display:block;margin:0 0 .2em}
+.hq-b table{border-collapse:collapse;margin:.6em auto}.hq-b td,.hq-b th{border:1px solid #999;padding:3px 8px}.hq-b .katex-display{margin:.6em 0;overflow:visible}.hq-fit{transform:none!important;width:auto!important}`;
+document.addEventListener('click', async e => {
+  if (!e.target.closest('[data-hq-print="go"]')) return;
+  const o = { meta: !!$('[data-hqpr="meta"]')?.checked, ans: !!$('[data-hqpr="ans"]')?.checked, mix: !!$('[data-hqpr="mix"]')?.checked };
+  ls.set('md-print', { ...ls.get('md-print', {}), ...o });
+  let set = hqCurSet(); if (o.mix) set = shuffled(set);
+  const list = $('#root .hq-paper .hq-list'); if (list) await hqImgs(list);
+  const cards = new Map([...document.querySelectorAll('#root .hq-paper .hq-q')].map(c => [c.dataset.id, c]));
+  const html = (q, sel) => { const c = cards.get(q.dup || q.id), el = c && c.querySelector(sel); return el ? el.innerHTML : ''; };
+  const head = (q, i, what) => o.meta ? `<div class="pm"><b>${i + 1}</b><span class="gr">${hqSrcLine(q) || esc(q.topic || '')}${what ? ' · ' + what : ''}</span>${q.marks ? `<span>${q.marks} mark${q.marks > 1 ? 's' : ''}</span>` : ''}</div>` : '';
+  const pages = set.map((q, i) => `<section class="pg">${head(q, i, '')}<div class="hq-b">${html(q, '.hq-pqh .hq-b')}</div></section>`).join('') +
+    (o.ans ? set.map((q, i) => `<section class="pg">${head(q, i, 'Solution')}<div class="hq-b">${html(q, '.hq-solx .hq-b') || '<p>No solution in the bank for this question.</p>'}</div></section>`).join('') : '');
+  const fonts = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules].filter(r => r.type === 5 && /STIX/.test(r.cssText)).map(r => r.cssText); } catch { return []; } }).join('');
+  const doc = `<!doctype html><html><head><meta charset="utf-8"><title>Questions</title><link rel="stylesheet" href="${HQ_KX}katex.min.css"><style>${fonts}${HQ_PR_CSS}</style></head><body>${pages}</body></html>`;
+  closeDialog();
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(doc); f.contentDocument.close();
+  const d = f.contentDocument, waits = [...d.images].map(im => im.complete ? null : new Promise(r => { im.onload = im.onerror = r; })).filter(Boolean);
+  const css = d.querySelector('link'); if (css && !css.sheet) waits.push(new Promise(r => { css.onload = css.onerror = r; }));
+  toast('Opening printing…');
+  await Promise.race([Promise.all(waits).then(() => d.fonts?.ready), new Promise(r => setTimeout(r, 6000))]);
+  setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch { toast('Couldn’t open printing'); } setTimeout(() => f.remove(), 60000); }, 150);
+});
 
 /* ---------- clicks, checkboxes, the topic search, keys ---------- */
 document.addEventListener('click', e => {
@@ -22202,17 +22435,33 @@ document.addEventListener('click', e => {
   if (a === 'tclr'){ p.t = []; p.s = []; return hqRedraw(); }
   if (a === 'exp'){ if (hq.exp.has(k)) hq.exp.delete(k); else hq.exp.add(k); return hqRedraw(); }
   if (a === 'minus' || a === 'plus'){ p.n = Math.max(1, Math.min(50, p.n + (a === 'plus' ? 1 : -1))); hqSavePick(); $('#hqn').textContent = p.n; $('[data-hq="minus"]').disabled = p.n <= 1; $('[data-hq="plus"]').disabled = p.n >= 50; return; }
-  if (a === 'go'){ hq.open = null; const set = hqMix(hqPool(), p, p.n); hq.set[s] = set; hq.enter = true;
+  if (a === 'typeon' || a === 'typeoff'){ hq.typing = a === 'typeon'; ls.set('md-hq-typing', hq.typing); hq.open = null; hq.typeMsg = ''; hqRedraw(); if (hq.typing) $('#hqtype')?.focus(); else $('#hqbc, #hqbt')?.focus(); return; }
+  if (a === 'sols'){ hq.solsOpen = !hq.solsOpen; $('#root').querySelectorAll('.hq-paper .hq-solx').forEach(x => { x.open = hq.solsOpen; }); t.textContent = hq.solsOpen ? 'Hide all solutions' : 'Show all solutions'; return; }
+  if (a === 'print') return hqPrint();
+  if (a === 'jump' || a === 'rtick' || a === 'rflag'){ const c = $(`#root .hq-paper .hq-q[data-id="${CSS.escape(k)}"]`); if (!c) return;
+    if (a === 'jump'){ const qs = [...document.querySelectorAll('#root .hq-list .hq-q')]; hq.cur = qs.indexOf(c); return hqFocusQ(qs, hq.cur); }
+    return c.querySelector(a === 'rtick' ? '.hq-done' : '.hq-flag')?.click(); }
+  if (a === 'go' && hq.typing){ const r = hqParse(s, p, $('#hqtype')?.value); hq.typed = $('#hqtype')?.value || '';
+    if (!r.any && !r.miss.length) { $('#hqtype')?.focus(); return toast('Say what you want, like “5 ext 2 vectors level 3+”'); }
+    hq.typeMsg = (r.miss.length ? `Couldn’t find a topic called “${r.miss.join('”, “')}”. ` : '') + 'Made: ' + hqSetSummary() + '.'; }
+  if (a === 'go' && !hqPool().length){ hq.open = null; hqRedraw(); return toast('No questions match. Choose more topics, levels or sources.', 3200); }
+  if (a === 'go'){ hq.open = null; hq.solsOpen = false; const set = hqMix(hqPool(), p, p.n); hq.set[s] = set; hq.enter = true;
     hq.recErr = 0; return hqPreload(s, set).then(() => { if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); const f = $('#root .hq-q'); if (f) f.scrollIntoView({ block: 'start', behavior: hqStill() ? 'auto' : 'smooth' }); }); }
   const card = t.closest('.hq-q'); if (!card) return; const id = card.dataset.id;
   if (a === 'try') return hqPad.open(hqD().byId.get(id) || hqD().Q.find(q => q.dup === id), card.querySelector('.hq-b')?.innerHTML || '');
-  if (a === 'tick'){ const v = !hqDone(id); hqSetMark(id, 1, v); card.classList.toggle('done', v); t.setAttribute('aria-pressed', String(v)); hqRefreshCounts();
-    if (v && hq.tab === 'pick') hqLeave(card);
-    else if (!v && hq.tab === 'done'){ hqLeave(card); }
+  if (a === 'tick'){ const v = !hqDone(id); hqSetMark(id, 1, v); card.classList.toggle('hq-dn', v); t.setAttribute('aria-pressed', String(v)); hqRefreshCounts();
+    if (!v && hq.tab === 'done') hqLeave(card);
+    card.querySelector('.hq-done')?.setAttribute('aria-pressed', String(v));
     toast(v ? 'Ticked off · ⌘Z to undo' : 'Back in the bank'); return; }
   if (a === 'rm'){ hqRemove(id, true); hqLeave(card); return hqToastUndo('Removed from the bank for everyone', () => { hqRemove(id, false); if (view.name === 'questions') hqRedraw(); }); }
   if (a === 'unrm'){ hqRemove(id, false); hqLeave(card); return toast('Back in the bank'); }
-  if (a === 'flag'){ const v = !hqFlagged(id); hqSetMark(id, 2, v); card.classList.toggle('flag', v); t.setAttribute('aria-pressed', String(v)); hqRefreshCounts(); if (!v && hq.tab === 'flag') hqLeave(card); return; }
+  if (a === 'flag'){ const v = !hqFlagged(id); hqSetMark(id, 2, v); card.classList.toggle('flag', v); card.querySelector('.hq-flag')?.setAttribute('aria-pressed', String(v)); hqRefreshCounts(); if (!v && hq.tab === 'flag') hqLeave(card); return; }
+  if (a === 'work') return hqWork(card);
+});
+document.addEventListener('click', e => {
+  if (view.name !== 'questions') return;
+  const b = e.target.closest('#root .hq-paper .hq-pqh .hq-b'); if (!b || e.target.closest('a, button, summary, input, .hq-imgx') || String(getSelection() || '').trim()) return;
+  hqWork(b.closest('.hq-q'));
 });
 function hqClose(back){ if (!hq.open) return; const k = hq.open; hq.open = null; hq.query = ''; hqRedraw(); if (back !== false) $('#hqb' + k)?.focus({ preventScroll: true }); }
 document.addEventListener('change', e => {
@@ -22223,10 +22472,14 @@ document.addEventListener('change', e => {
   else if (d.hql){ p.l = hqToggleIn(p.l, [1,2,3,4,5,6], +d.hql); }
   else if (d.hqt) hqToggleTopic(p, hqTree(s, hqD().Q, p), d.hqt);
   else if (d.hqs) hqToggleSub(p, hqTree(s, hqD().Q, p), d.hqs);
+  else if (d.hqk) p.k = hqToggleIn(p.k, HQ_KINDS.map(x => x[0]), d.hqk);
+  else if (d.hqcog){ hq.noCog = i.checked; ls.set('md-hq-nocog', hq.noCog); }
   else return;
   hqRedraw();
 });
+document.addEventListener('keydown', e => { if (e.target.id === 'hqtype' && e.key === 'Enter'){ e.preventDefault(); $('#hqgo')?.click(); } });
 document.addEventListener('input', e => {
+  if (e.target.id === 'hqtype'){ hq.typed = e.target.value; return; }
   if (e.target.id !== 'hqsearch') return;
   hq.query = e.target.value; const tree = $('#hqpop .hq-tree'); if (!tree) return;
   const t = document.createElement('div'); t.innerHTML = hqTopicTree(); tree.replaceWith(t.firstChild);
@@ -22328,12 +22581,40 @@ const hqPad = (() => {
     if (window.renderMathInElement) requestAnimationFrame(fitAll);
     root.querySelector('[data-pad="close"]').focus({ preventScroll: true });
   }
+  /* inline: a working area under a question in the set; same ink as the full-screen pad (its page), grows as you write */
+  let inl = null;
+  function inline(host, q, html, onToggle){
+    closeInline(); if (!host || !q) return;
+    const id = q.dup || q.id; let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY + id) || '{}') || {}; } catch {}
+    const clean = a => (Array.isArray(a) ? a : []).filter(s => s && Array.isArray(s.pts)).map(s => ({ pts: s.pts }));
+    host.hidden = false;
+    host.innerHTML = `<div class="hq-wbar" role="toolbar" aria-label="Pen tools"><div class="hq-wtool" role="group" aria-label="Tool"><button type="button" data-pad="pen" aria-pressed="true">Pen</button><button type="button" data-pad="erase" aria-pressed="false">Eraser</button></div><button type="button" class="hq-lk" data-pad="undo" disabled>Undo</button><button type="button" class="hq-lk" data-pad="clear">Clear</button><span class="grow"></span><span class="hq-wnote">Kept on this device</span><button type="button" class="hq-lk" data-pad="full">Full screen</button></div><div class="hq-wsheet"><canvas class="hq-padcv" aria-label="Working area: draw with a pen, mouse or finger"></canvas></div>`;
+    const cv = host.querySelector('canvas'), sheet = host.querySelector('.hq-wsheet'), undoB = host.querySelector('[data-pad="undo"]'), hist = []; let saveT = 0;
+    sheet.style.height = Math.max(280, Math.min(+saved.ih || 0, 6000)) + 'px';
+    const write = () => { let d = {}; try { d = JSON.parse(localStorage.getItem(KEY + id) || '{}') || {}; } catch {} d.w = S.strokes.map(s => ({ pts: s.pts })); d.ih = sheet.offsetHeight;
+      try { if ((d.q || []).length || d.w.length) localStorage.setItem(KEY + id, JSON.stringify(d)); else localStorage.removeItem(KEY + id); } catch { toast('Couldn’t keep your working: this device’s storage is full.'); } };
+    const save = () => { clearTimeout(saveT); saveT = setTimeout(write, 300); };
+    const changed = a => { hist.push(a); if (hist.length > 200) hist.shift(); undoB.disabled = false; save(); };
+    const S = Surface(cv, clean(saved.w), changed);
+    S.onDraw = y => { if (y > sheet.offsetHeight - 90){ sheet.style.height = (sheet.offsetHeight + 280) + 'px'; S.fit(); } };
+    requestAnimationFrame(() => S.fit());
+    const onClick = e => { const b = e.target.closest('[data-pad]'); if (!b) return; const a = b.dataset.pad;
+      if (a === 'pen' || a === 'erase'){ S.erasing = a === 'erase'; host.querySelectorAll('[data-pad="pen"],[data-pad="erase"]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pad === a))); }
+      else if (a === 'clear'){ if (!S.strokes.length) return; changed({ clear: [[S, S.strokes]] }); S.strokes = []; S.redraw(); }
+      else if (a === 'undo'){ const h = hist.pop(); if (!h) return; if (h.add){ S.strokes = S.strokes.filter(s => s !== h.add); S.redraw(); } else if (h.erase){ S.strokes = S.strokes.concat(h.erase); S.redraw(); } else if (h.clear){ S.strokes = h.clear[0][1]; S.redraw(); } undoB.disabled = !hist.length; save(); }
+      else if (a === 'full'){ closeInline(); open(q, html); } };
+    host.addEventListener('click', onClick);
+    const onResize = () => requestAnimationFrame(() => S.fit()); addEventListener('resize', onResize);
+    inl = { id, host, onToggle, flush: () => { clearTimeout(saveT); write(); }, off: () => { host.removeEventListener('click', onClick); removeEventListener('resize', onResize); } };
+    onToggle?.(true);
+  }
+  function closeInline(gone){ if (!inl) return; const u = inl; inl = null; u.flush(); u.off(); if (!gone){ u.host.hidden = true; u.host.innerHTML = ''; u.onToggle?.(false); } }
   function close(){
     if (!ui) return; const u = ui; ui = null; u.flush(); u.off(); document.body.classList.remove('hq-padding');
     u.root.classList.add('out'); setTimeout(() => u.root.remove(), hqStill() ? 0 : 160);
     const b = $(`#root .hq-q[data-id="${CSS.escape(u.id)}"] .hq-try`); if (b) b.classList.toggle('inked', hqInked(u.id));
   }
-  return { open, close, isOpen: () => !!ui };
+  return { open, close, isOpen: () => !!ui, inline, closeInline, inlineId: () => inl?.id || null };
 })();
 
 /* ===== Sidebar C (17 Dec 2026): five pages in the sidebar. Library holds Cards and Resources; Practice holds Papers,
