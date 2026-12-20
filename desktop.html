@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261221050209 min-shell:1.27.0 -->
+<!-- recall-build:20261221050837 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -21841,7 +21841,7 @@ const HQ_SUBJ = {
       const m = has(HQ_Y11) && has(HQ_Y12) ? ['Modules 1 to 8'] : has(HQ_Y11) && mods.length === 4 ? ['Year 11'] : has(HQ_Y12) && mods.length === 4 ? ['Year 12'] : mods.length ? [(mods.length > 1 ? 'Modules ' : 'Module ') + mods.map(x => x[1]).join(', ')] : [];
       return m.concat(c.includes('ws') ? ['WS'] : [], c.includes('old') ? ['Former syllabus'] : []).join(' + ') || 'No modules'; } }
 };
-const HQ_CHEM = { name: 'Chemistry', order: ['m1','m2','m3','m4','m5','m6','m7','m8'], alone: [], levels: true, types: true, maxLevel: 3, defaultC: HQ_Y12, defaultY: ['mc', 'sa'],
+const HQ_CHEM = { name: 'Chemistry', order: ['m1','m2','m3','m4','m5','m6','m7','m8'], alone: [], levels: true, types: true, noEssay: true, maxLevel: 3, defaultC: HQ_Y12, defaultY: ['mc', 'sa'],
   course: { m1: 'Module 1: Properties and Structure of Matter', m2: 'Module 2: Introduction to Quantitative Chemistry', m3: 'Module 3: Reactive Chemistry', m4: 'Module 4: Drivers of Reactions', m5: 'Module 5: Equilibrium and Acid Reactions', m6: 'Module 6: Acid/Base Reactions', m7: 'Module 7: Organic Chemistry', m8: 'Module 8: Applying Chemical Ideas' },
   short: { m1: 'Mod 1', m2: 'Mod 2', m3: 'Mod 3', m4: 'Mod 4', m5: 'Mod 5', m6: 'Mod 6', m7: 'Mod 7', m8: 'Mod 8' },
   groups: [['Year 11', HQ_Y11], ['Year 12', HQ_Y12]], courseTitle: 'Modules', kinds: { book: 'Booklets and more' },
@@ -21852,6 +21852,7 @@ HQ_SUBJ.economics = { name: 'Economics', order: ['t1','t2','t3','t4'], alone: []
   course: { t1: 'Topic 1: The Global Economy', t2: 'Topic 2: Australia’s Place in the Global Economy', t3: 'Topic 3: Economic Issues', t4: 'Topic 4: Economic Policies and Management' },
   short: { t1: 'Topic 1', t2: 'Topic 2', t3: 'Topic 3', t4: 'Topic 4' }, courseTitle: 'Topics', all: 'Topics 1 to 4', kinds: { trial: 'Trials and mock exams', book: 'Booklets and topic sets' },
   label: c => c.length === 4 ? 'Topics 1 to 4' : c.length ? (c.length > 1 ? 'Topics ' : 'Topic ') + c.map(x => x[1]).join(', ') : 'No topics' };
+{ const e = HQ_SUBJ.economics; delete HQ_SUBJ.economics; HQ_SUBJ.chemistry = HQ_CHEM; HQ_SUBJ.economics = e; }   // tabs: Maths, Physics, Chemistry, Economics
 const HQ_KINDS = [['hsc', 'HSC papers'], ['trial', 'Trials and tasks'], ['book', 'Textbooks and more']];
 const hqKindName = (k, l) => (HQ_SUBJ[hq.subj] && HQ_SUBJ[hq.subj].kinds && HQ_SUBJ[hq.subj].kinds[k]) || l;
 /* question types (Economics, Chemistry): multiple choice, short answer, extended response. Extended responses stay out of a set
@@ -22302,10 +22303,11 @@ function hqKindPop(){
   return hqPopHtml('k', 'Where from', HQ_KINDS.map(([k, l]) => hqRow('data-hqk', k, esc(hqKindName(k, l)), n.get(k) || 0, !p.k.length || p.k.includes(k))).join('') +
     (C.cog ? `<label class="hq-opt hq-optx"><input type="checkbox" data-hqcog="1"${hq.noCog ? ' checked' : ''}><span class="hq-optl">Leave out Cognito’s questions</span></label>` : ''));
 }
-function hqTypeLabel(){ const y = hqPick(hq.subj).y || []; if (!y.length || y.length === 3) return 'All types'; const L = { mc: 'MC', sa: 'short answer', essay: 'essays' }; if (y.length === 1) return { mc: 'Multiple choice', sa: 'Short answer', essay: 'Essays' }[y[0]]; const t = y.map(x => L[x]).join(' + '); return t[0].toUpperCase() + t.slice(1); }
+function hqTypeLabel(){ const y = hqPick(hq.subj).y || []; if (!y.length || y.length === hqTypeList().length) return 'All types'; const L = { mc: 'MC', sa: 'short answer', essay: 'essays' }; if (y.length === 1) return { mc: 'Multiple choice', sa: 'Short answer', essay: 'Essays' }[y[0]]; const t = y.map(x => L[x]).join(' + '); return t[0].toUpperCase() + t.slice(1); }
+const hqTypeList = () => HQ_TYPES.filter(([k]) => !(hqC().noEssay && k === 'essay'));
 function hqTypePop(){
   const n = hqCounts('y', hqType), p = hqPick(hq.subj);
-  return hqPopHtml('y', 'Question type', HQ_TYPES.map(([k, l]) => hqRow('data-hqy', k, esc(l) + (k === 'essay' ? '<span class="hq-desc">Essays, 20 marks. Left out unless you tick them.</span>' : ''), n.get(k) || 0, !p.y || !p.y.length || p.y.includes(k))).join(''));
+  return hqPopHtml('y', 'Question type', hqTypeList().map(([k, l]) => hqRow('data-hqy', k, esc(l) + (k === 'essay' ? '<span class="hq-desc">Essays, 20 marks. Left out unless you tick them.</span>' : ''), n.get(k) || 0, !p.y || !p.y.length || p.y.includes(k))).join(''));
 }
 function hqTally(){ const s = hq.subj, p = hqPick(s); let n = 0, tk = 0; for (const q of hqD().Q){ if (!hqPasses(s, q, p, '', null)) continue; if (hqDone(q.dup || q.id)) tk++; else n++; } return { n, tk }; }
 function hqMatchHtml(){ const { n, tk } = hqTally(); return `<p class="hq-match" role="status"><span class="hq-left"><b>${n.toLocaleString()}</b></span> question${n === 1 ? '' : 's'} match${tk ? ` · leaves out the <span id="hqtk">${tk.toLocaleString()}</span> you’ve ticked off` : ''}</p>`; }
@@ -22541,7 +22543,7 @@ document.addEventListener('change', e => {
   if (d.hqc){ hqSetCourses(s, p, hqAlone(s, p) ? [d.hqc] : hqToggleIn(p.c, hqAll(), d.hqc)); }
   else if (d.hqx){ hqSetCourses(s, p, i.checked ? [d.hqx] : []); }
   else if (d.hql){ p.l = hqToggleIn(p.l, Array.from({ length: hqC().maxLevel || 6 }, (_, i) => i + 1), +d.hql); }
-  else if (d.hqy){ p.y = hqToggleIn(p.y || [], HQ_TYPES.map(x => x[0]), d.hqy); }
+  else if (d.hqy){ p.y = hqToggleIn(p.y || [], hqTypeList().map(x => x[0]), d.hqy); }
   else if (d.hqt) hqToggleTopic(p, hqTree(s, hqD().Q, p), d.hqt);
   else if (d.hqs) hqToggleSub(p, hqTree(s, hqD().Q, p), d.hqs);
   else if (d.hqk) p.k = hqToggleIn(p.k, HQ_KINDS.map(x => x[0]), d.hqk);
