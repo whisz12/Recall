@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261218145556 min-shell:1.27.0 -->
+<!-- recall-build:20261221024721 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6335,8 +6335,8 @@ function saveLocal(){ if (S.mode !== 'local') return; try { localStorage.setItem
 async function initStore(){
   if (window.desktop){
     S.mode = 'desktop'; document.body.classList.add('desktop'); document.documentElement.classList.add('desktop'); if (ls.get('md-sidebar-hidden', false)) document.body.classList.add('sidebar-hidden'); window.desktop.onToggleSidebar?.(() => toggleSidebar()); if (window.desktop.platform === 'win32') winSetup(); window.desktop.onImportFile?.(p => startImport(new File([p.bytes], p.name))); window.desktop.onMenu?.(k => k === 'import' ? pickImportFile() : exportDialog(null)); window.desktop.onUndo?.(() => { if (isTyping(document.activeElement)) document.execCommand('undo'); else if (!cleanerOpen()){ undoTx = null; appUndo(); } }); window.desktop.onRedo?.(() => { if (isTyping(document.activeElement)) document.execCommand('redo'); else if (!cleanerOpen()){ undoTx = null; appRedo(); } });
-    window.desktop.onLibraryChanged?.(async () => { try { const d = await window.desktop.load(); const oN = S.nodes, oC = S.cards; S.nodes = d.nodes || {}; S.cards = d.cards || {}; cloudDiff(oN, oC); if (d.settings) S.settings = { ...S.settings, ...d.settings }; if (view.name === 'study' && study){ if (study.cur && !S.cards[study.cur]) nextCard(); renderStudy(); } else if (!dialogOpen()) render(); toast('Library updated'); } catch (e) { console.error(e); } });
-    try { const d = await window.desktop.load(); S.nodes = d.nodes || {}; S.cards = d.cards || {}; if (d.settings) S.settings = { ...S.settings, ...d.settings }; }
+    window.desktop.onLibraryChanged?.(async () => { try { const d = await window.desktop.load(); const oN = S.nodes, oC = S.cards; S.nodes = d.nodes || {}; S.cards = d.cards || {}; cloudDiff(oN, oC); if (d.settings){ S.settings = { ...S.settings, ...deskSettingsIn(d.settings) }; deskKeys = new Set(Object.keys(S.settings)); } if (view.name === 'study' && study){ if (study.cur && !S.cards[study.cur]) nextCard(); renderStudy(); } else if (!dialogOpen()) render(); toast('Library updated'); } catch (e) { console.error(e); } });
+    try { const d = await window.desktop.load(); S.nodes = d.nodes || {}; S.cards = d.cards || {}; if (d.settings) S.settings = { ...S.settings, ...deskSettingsIn(d.settings) }; deskKeys = new Set(Object.keys(S.settings || {})); }
     catch { toast('Could not open your library.', 5000); }
     S.ready = true; render(); return;
   }
@@ -6463,7 +6463,14 @@ async function dropImages(c){
     else if (im.id && S.assets){ try { await S.assets.delete(im.id); } catch {} }
   }
 }
-async function saveSettings(){ if (S.mode === 'db'){ try { await S.db.doc('meta/settings').set(S.settings); } catch (e) { writeFail(e); } } else if (S.mode === 'desktop'){ try { await window.desktop.settings(S.settings); } catch {} } else saveLocal(); }
+async function saveSettings(){ if (S.mode === 'db'){ try { await S.db.doc('meta/settings').set(S.settings); } catch (e) { writeFail(e); } } else if (S.mode === 'desktop'){ try { await window.desktop.settings(deskSettingsOut()); } catch {} } else saveLocal(); }
+/* The Mac/PC app's main process merges the settings it is sent into the library ({ ...old, ...new }), so a key deleted
+   here (a Memorise project, a to-do list) stayed in data.json and came back at the next launch, then synced back to every
+   device (found 21 Dec 2026: deleted Memorise projects kept reappearing). Without a new app shell: keys deleted since the
+   last save are sent as null, and nulls are dropped when the library is read. main.js now replaces instead (next shell). */
+let deskKeys = null;
+function deskSettingsOut(){ const s = { ...(S.settings || {}) }; if (deskKeys) for (const k of deskKeys) if (!(k in s)) s[k] = null; deskKeys = new Set(Object.keys(s).filter(k => s[k] !== null)); return s; }
+function deskSettingsIn(x){ const s = { ...(x || {}) }; for (const k of Object.keys(s)) if (s[k] === null) delete s[k]; return s; }
 const saveSettingsRaw0 = saveSettings;
 /* settings sync key by key: every save stamps the keys that changed (S.settings._t[key] = time), and the cloud copy is
    merged key by key (newest stamp wins; a key nobody has stamped keeps the cloud's value), so a device holding old

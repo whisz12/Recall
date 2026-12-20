@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261218145556";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261221024721";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -6391,6 +6391,13 @@ async function del(coll, id){
   if (S.mode === 'db'){ try { await S.db.collection(coll).doc(id).delete(); } catch (e) { writeFail(e); } } else saveLocal();
 }
 async function saveSettings(){ if (S.mode === 'db'){ try { await S.db.doc('meta/settings').set(S.settings); } catch (e) { writeFail(e); } } else saveLocal(); }
+/* The Mac/PC app's main process merges the settings it is sent into the library ({ ...old, ...new }), so a key deleted
+   here (a Memorise project, a to-do list) stayed in data.json and came back at the next launch, then synced back to every
+   device (found 21 Dec 2026: deleted Memorise projects kept reappearing). Without a new app shell: keys deleted since the
+   last save are sent as null, and nulls are dropped when the library is read. main.js now replaces instead (next shell). */
+let deskKeys = null;
+function deskSettingsOut(){ const s = { ...(S.settings || {}) }; if (deskKeys) for (const k of deskKeys) if (!(k in s)) s[k] = null; deskKeys = new Set(Object.keys(s).filter(k => s[k] !== null)); return s; }
+function deskSettingsIn(x){ const s = { ...(x || {}) }; for (const k of Object.keys(s)) if (s[k] === null) delete s[k]; return s; }
 const saveSettingsRaw0 = saveSettings;
 /* settings sync key by key: every save stamps the keys that changed (S.settings._t[key] = time), and the cloud copy is
    merged key by key (newest stamp wins; a key nobody has stamped keeps the cloud's value), so a device holding old
