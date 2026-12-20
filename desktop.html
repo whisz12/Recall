@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261221024721 min-shell:1.27.0 -->
+<!-- recall-build:20261221050209 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6166,6 +6166,15 @@ html.dk .hq-b img.hqu-line{filter:invert(1) hue-rotate(180deg) brightness(.92);m
 .hqu-comp .bform .seg{flex-wrap:wrap}
 @media (max-width:900px){ html body .hq-show{overflow-x:auto;scrollbar-width:none;justify-content:flex-start} html body .hq-show::-webkit-scrollbar{display:none} html body .hq-show button{flex:none} }
 
+/* ===== question bank: tap-to-check multiple choice, the directive verb (21 Dec 2026) */
+.hq-mcq .hq-pqh .hq-b ol.mq-choices>li,.hq-mcq .hq-pqh .hq-b table.mq-tab tr{cursor:pointer;border-radius:6px;transition:background-color .12s}
+@media (hover:hover){.hq-mcq:not(.mc-done) .hq-pqh .hq-b ol.mq-choices>li:hover,.hq-mcq:not(.mc-done) .hq-pqh .hq-b table.mq-tab tr:hover{background:rgba(var(--ovr),.06)}}
+.hq-mcq .mq-choices>li.mc-ok,.hq-mcq table.mq-tab tr.mc-ok{background:color-mix(in srgb,var(--good) 16%,transparent)}
+.hq-mcq .mq-choices>li.mc-no,.hq-mcq table.mq-tab tr.mc-no{background:color-mix(in srgb,var(--again) 14%,transparent)}
+.hq-mcq .mq-choices>li.mc-ok::after,.hq-mcq table.mq-tab tr.mc-ok>td:last-child::after{content:"  ✓ Answer";font:500 13px var(--ui);color:var(--fg-2);white-space:nowrap}
+.hq-mcq .mq-choices>li.mc-no::after,.hq-mcq table.mq-tab tr.mc-no>td:last-child::after{content:"  ✗ Your pick";font:500 13px var(--ui);color:var(--fg-2);white-space:nowrap}
+.hq-verb{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+@media (prefers-reduced-motion:reduce){.hq-mcq .hq-pqh .hq-b ol.mq-choices>li,.hq-mcq .hq-pqh .hq-b table.mq-tab tr{transition:none}}
 </style>
 
 <div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-m"><svg viewBox="0 0 32 32"><defs><linearGradient id="gxilg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#gxilg)"/><rect x=".5" y=".5" width="31" height="31" rx="7" fill="none" stroke="rgba(255,255,255,.12)"/></svg><svg class="gxi-r" viewBox="0 0 32 32"><path transform="translate(5.35 22.10) scale(0.01778 -0.01778)" d="M858 95C858 117 844 117 834 117C813 117 812 107 811 94C806 47 777 25 747 25C687 25 678 96 673 138C671 149 663 218 662 223C648 293 593 324 550 340C666 370 717 435 717 501C717 602 607 686 419 686H39V639H147V47H39V0C75 3 173 3 215 3C257 3 355 3 391 0V47H283V325H400C414 325 458 325 489 291C521 256 521 237 521 164C521 98 521 49 591 15C635 -7 697 -11 738 -11C845 -11 858 79 858 95ZM564 500C564 444 564 361 399 361H283V639H401C562 639 564 561 564 500Z" fill="#ececec"/></svg><svg class="gxi-cur" viewBox="0 0 32 32"><rect x="21.69" y="20.44" width="4.27" height="1.60" rx=".4" style="fill:var(--gxa)"/></svg></div></div>
@@ -21832,7 +21841,28 @@ const HQ_SUBJ = {
       const m = has(HQ_Y11) && has(HQ_Y12) ? ['Modules 1 to 8'] : has(HQ_Y11) && mods.length === 4 ? ['Year 11'] : has(HQ_Y12) && mods.length === 4 ? ['Year 12'] : mods.length ? [(mods.length > 1 ? 'Modules ' : 'Module ') + mods.map(x => x[1]).join(', ')] : [];
       return m.concat(c.includes('ws') ? ['WS'] : [], c.includes('old') ? ['Former syllabus'] : []).join(' + ') || 'No modules'; } }
 };
+const HQ_CHEM = { name: 'Chemistry', order: ['m1','m2','m3','m4','m5','m6','m7','m8'], alone: [], levels: true, types: true, maxLevel: 3, defaultC: HQ_Y12, defaultY: ['mc', 'sa'],
+  course: { m1: 'Module 1: Properties and Structure of Matter', m2: 'Module 2: Introduction to Quantitative Chemistry', m3: 'Module 3: Reactive Chemistry', m4: 'Module 4: Drivers of Reactions', m5: 'Module 5: Equilibrium and Acid Reactions', m6: 'Module 6: Acid/Base Reactions', m7: 'Module 7: Organic Chemistry', m8: 'Module 8: Applying Chemical Ideas' },
+  short: { m1: 'Mod 1', m2: 'Mod 2', m3: 'Mod 3', m4: 'Mod 4', m5: 'Mod 5', m6: 'Mod 6', m7: 'Mod 7', m8: 'Mod 8' },
+  groups: [['Year 11', HQ_Y11], ['Year 12', HQ_Y12]], courseTitle: 'Modules', kinds: { book: 'Booklets and more' },
+  label: c => { const has = a => a.every(x => c.includes(x)), mods = c.filter(x => /^m\d$/.test(x));
+    if (has(HQ_Y11) && has(HQ_Y12)) return 'Modules 1 to 8'; if (has(HQ_Y11) && mods.length === 4) return 'Year 11'; if (has(HQ_Y12) && mods.length === 4) return 'Year 12';
+    return mods.length ? (mods.length > 1 ? 'Modules ' : 'Module ') + mods.map(x => x[1]).join(', ') : 'No modules'; } };
+HQ_SUBJ.economics = { name: 'Economics', order: ['t1','t2','t3','t4'], alone: [], levels: true, types: true, maxLevel: 3, defaultY: ['mc', 'sa'],
+  course: { t1: 'Topic 1: The Global Economy', t2: 'Topic 2: Australia’s Place in the Global Economy', t3: 'Topic 3: Economic Issues', t4: 'Topic 4: Economic Policies and Management' },
+  short: { t1: 'Topic 1', t2: 'Topic 2', t3: 'Topic 3', t4: 'Topic 4' }, courseTitle: 'Topics', all: 'Topics 1 to 4', kinds: { trial: 'Trials and mock exams', book: 'Booklets and topic sets' },
+  label: c => c.length === 4 ? 'Topics 1 to 4' : c.length ? (c.length > 1 ? 'Topics ' : 'Topic ') + c.map(x => x[1]).join(', ') : 'No topics' };
 const HQ_KINDS = [['hsc', 'HSC papers'], ['trial', 'Trials and tasks'], ['book', 'Textbooks and more']];
+const hqKindName = (k, l) => (HQ_SUBJ[hq.subj] && HQ_SUBJ[hq.subj].kinds && HQ_SUBJ[hq.subj].kinds[k]) || l;
+/* question types (Economics, Chemistry): multiple choice, short answer, extended response. Extended responses stay out of a set
+   unless they're asked for, since nobody sits an essay casually. */
+const HQ_TYPES = [['mc', 'Multiple choice'], ['sa', 'Short answer'], ['essay', 'Extended response']];
+const hqType = q => q.shape === 'mc' ? 'mc' : q.shape === 'essay' ? 'essay' : 'sa';
+/* the NESA verbs, for the directive word in a written question */
+const HQ_VERBS = { account: 'Account: state reasons for, report on; give an account of, narrate a series of events or transactions', analyse: 'Analyse: identify components and the relationship between them; draw out and relate implications', apply: 'Apply: use, utilise, employ in a particular situation', assess: 'Assess: make a judgement of value, quality, outcomes, results or size', calculate: 'Calculate: ascertain or determine from given facts, figures or information', clarify: 'Clarify: make clear or plain', compare: 'Compare: show how things are similar or different', construct: 'Construct: make; build; put together items or arguments', contrast: 'Contrast: show how things are different or opposite', 'critically': 'Critically (analyse/evaluate): add a degree or level of accuracy, depth, knowledge and understanding, logic, questioning, reflection and quality to analyse/evaluate', deduce: 'Deduce: draw conclusions', define: 'Define: state meaning and identify essential qualities', demonstrate: 'Demonstrate: show by example', describe: 'Describe: provide characteristics and features', discuss: 'Discuss: identify issues and provide points for and/or against', distinguish: 'Distinguish: recognise or note/indicate as being distinct or different from; to note differences between', evaluate: 'Evaluate: make a judgement based on criteria; determine the value of', examine: 'Examine: inquire into', explain: 'Explain: relate cause and effect; make the relationships between things evident; provide why and/or how', extrapolate: 'Extrapolate: infer from what is known', identify: 'Identify: recognise and name', interpret: 'Interpret: draw meaning from', investigate: 'Investigate: plan, inquire into and draw conclusions about', justify: 'Justify: support an argument or conclusion', outline: 'Outline: sketch in general terms; indicate the main features of', predict: 'Predict: suggest what may happen based on available information', propose: 'Propose: put forward (for example a point of view, idea, argument, suggestion) for consideration or action', recall: 'Recall: present remembered ideas, facts or experiences', recommend: 'Recommend: provide reasons in favour', recount: 'Recount: retell a series of events', summarise: 'Summarise: express, concisely, the relevant details', synthesise: 'Synthesise: putting together various elements to make a whole', 'to what extent': 'To what extent: make a judgement of how far something is true (assess)' };
+function hqVerb(html){ const t = String(html || '').replace(/<[^>]+>/g, ' ').toLowerCase(); const m = t.match(/\b(to what extent|critically|account for|analyse|analyze|assess|calculate|compare|construct|contrast|define|demonstrate|describe|discuss|distinguish|evaluate|examine|explain|identify|interpret|investigate|justify|outline|predict|propose|recommend|summarise|synthesise|deduce|clarify|apply)\b/);
+  if (!m) return ''; const k = m[1] === 'analyze' ? 'analyse' : m[1] === 'account for' ? 'account' : m[1]; const d = HQ_VERBS[k]; if (!d) return ''; const w = d.split(':')[0];
+  return `<abbr class="hq-verb" title="${esc(d)}">${esc(w)}</abbr>`; }
 /* where a question comes from (worked out when the bank is packed): an HSC paper, a school's trial or task, or a textbook, workbook or course */
 const hqKind = q => q.kind;
 const hq = { R: new Map(), lim: 40, subj: ls.get('md-hq-subj', 'maths'), tab: 'pick', D: {}, P: {}, set: {}, open: null, query: '', exp: new Set(), tip: false, enter: false, cur: -1, err: {},
@@ -21873,6 +21903,7 @@ function hqPasses(s, q, p, skip, done){
   if (HQ_SUBJ[s].cog && hq.noCog && q.cog) return false;
   if (q.inv && !skip.includes('t') && !(p.s || []).includes(hqSK(q))) return false;
   if (!skip.includes('k') && p.k.length && !p.k.includes(hqKind(q))) return false;
+  if (HQ_SUBJ[s].types && !skip.includes('y') && p.y && p.y.length && !p.y.includes(hqType(q))) return false;
   const a = hqAlone(s, p);
   if (a) return q.course === a && (skip.includes('l') || !p.l.length || p.l.includes(q.level));
   if (HQ_SUBJ[s].alone.includes(q.course)) return false;
@@ -21936,7 +21967,8 @@ function hqPick(s){
   const t = ok && Array.isArray(v.t) && v.t.length ? v.t.filter(x => typeof x === 'string') : null;
   let c = arr(ok && v.c, x => typeof x === 'string' && !!HQ_SUBJ[s].course[x]); const a = c.find(x => HQ_SUBJ[s].alone.includes(x)); if (a) c = [a];
   if (!ok && HQ_SUBJ[s].defaultC) c = HQ_SUBJ[s].defaultC.slice();
-  return hq.P[s] = { c, t, s: t ? arr(v.s, x => typeof x === 'string') : [], l: arr(ok && v.l, x => Number.isInteger(x)), k: arr(ok && v.k, x => HQ_KINDS.some(k => k[0] === x)), n: ok && Number.isInteger(v.n) && v.n > 0 && v.n <= 50 ? v.n : 1 };
+  const y = ok && Array.isArray(v.y) ? arr(v.y, x => HQ_TYPES.some(k => k[0] === x)) : (HQ_SUBJ[s].defaultY || []).slice();
+  return hq.P[s] = { c, t, s: t ? arr(v.s, x => typeof x === 'string') : [], l: arr(ok && v.l, x => Number.isInteger(x)), k: arr(ok && v.k, x => HQ_KINDS.some(k => k[0] === x)), y, n: ok && Number.isInteger(v.n) && v.n > 0 && v.n <= 50 ? v.n : 1 };
 }
 const hqSavePick = () => ls.set('md-hq-pick-' + hq.subj, hqPick(hq.subj));
 function hqToggleIn(list, all, v){ const cur = list.length ? list.slice() : all.slice(), i = cur.indexOf(v); if (i >= 0) cur.splice(i, 1); else cur.push(v); return !cur.length ? list : cur.length === all.length ? [] : cur; }
@@ -22032,7 +22064,7 @@ const hqAll = () => hqC().order.filter(c => hqD().Q.some(q => q.course === c));
 const hqAloneAll = () => hqC().alone.filter(c => hqD().Q.some(q => q.course === c));
 function hqCourseLabel(){ const C = hqC(), p = hqPick(hq.subj), a = hqAlone(hq.subj, p); if (a) return C.course[a]; if (C.label) return C.label(p.c.length ? p.c : hqAll()); if (!p.c.length) return C.all; if (p.c.length === 1) return C.course[p.c[0]] || p.c[0]; return p.c.map(c => C.short[c] || c).join(' + '); }
 function hqLevelLabel(){ const l = hqPick(hq.subj).l.slice().sort(); return !l.length ? 'All levels' : (l.length === 1 ? 'Level ' : 'Levels ') + l.join(', '); }
-function hqLevelText(){ const p = hqPick(hq.subj), L = hqD().levels, a = hqAlone(hq.subj, p); return (a ? L[a] : L[p.c[0]] || L.adv || L.mx1 || L.mx2) || {}; }
+function hqLevelText(){ const p = hqPick(hq.subj), L = hqD().levels, a = hqAlone(hq.subj, p); return (a ? L[a] : L[p.c[0]] || L.adv || L.mx1 || L.mx2 || Object.values(L)[0]) || {}; }
 const hqRow = (attr, v, label, n, on, sub) => `<label class="hq-opt${sub ? ' hq-sub' : ''}"><input type="checkbox" ${attr}="${esc(v)}"${on ? ' checked' : ''}><span class="hq-optl">${label}</span><span class="hq-n">${n}</span></label>`;
 const hqPopHtml = (k, title, body, foot) => `<div class="hq-pop${k === 't' ? ' hq-popt' : ''}" id="hqpop" role="dialog" aria-label="${esc(title)}"><div class="hq-poph">${esc(title)}</div><div class="hq-popb">${body}</div><div class="hq-popf">${foot || ''}<span class="grow"></span><button type="button" class="btn sm" data-hq="done">Done</button></div></div>`;
 function hqCoursePop(){
@@ -22044,7 +22076,7 @@ function hqCoursePop(){
 }
 function hqLevelPop(){
   const n = hqCounts('l', q => q.level), L = hqLevelText(), p = hqPick(hq.subj);
-  return hqPopHtml('l', 'Level', [1,2,3,4,5,6].map(l => hqRow('data-hql', l, `Level ${l}${L[l] ? `<span class="hq-desc">${esc(L[l])}</span>` : ''}`, n.get(l) || 0, !p.l.length || p.l.includes(l))).join(''),
+  return hqPopHtml('l', 'Level', Array.from({ length: hqC().maxLevel || 6 }, (_, i) => i + 1).map(l => hqRow('data-hql', l, `Level ${l}${L[l] ? `<span class="hq-desc">${esc(L[l])}</span>` : ''}`, n.get(l) || 0, !p.l.length || p.l.includes(l))).join(''),
     `<button type="button" class="hq-link" data-hq="lall"${p.l.length ? '' : ' disabled'}>All levels</button>`);
 }
 function hqTopicTree(){
@@ -22156,7 +22188,7 @@ function hqDraw(){
   const wait = miss.length ? (hq.recErr ? '<div class="hq-err"><p>Couldn’t load these questions. Check your connection.</p><button class="btn" data-hq="reretry">Try again</button></div>' : '<div class="hq-list hq-wait" role="status" aria-label="Loading questions"><i class="mi-sk" style="width:30%"></i><i class="mi-sk" style="width:100%;height:96px"></i><i class="mi-sk" style="width:60%"></i></div>') : null;
   const more = n => n > hq.lim ? `<div class="hq-more"><button class="btn" data-hq="more">Show more</button><span>${hq.lim} of ${n.toLocaleString()}</span></div>` : '';
   let pane = '';
-  if (hq.tab === 'pick') pane = hqBarHtml() + (wait && set.length ? wait : set.length ? `<div class="hq-paper"><div class="hq-list">${set.map(hqPaperQ).join('')}</div>${hqSheetHtml(set)}</div>` : `<p class="hq-hello">Choose ${HQ_SUBJ[s].courseTitle === 'Modules' ? 'modules and dot points' : 'a course, topics and levels'}, then Make the set.<span class="hq-keysi"> Or press <kbd>G</kbd>.</span></p>`);
+  if (hq.tab === 'pick') pane = hqBarHtml() + (wait && set.length ? wait : set.length ? `<div class="hq-paper"><div class="hq-list">${set.map(hqPaperQ).join('')}</div>${hqSheetHtml(set)}</div>` : `<p class="hq-hello">Choose ${HQ_SUBJ[s].types ? (HQ_SUBJ[s].courseTitle === 'Modules' ? 'modules, question types and levels' : 'topics, question types and levels') : HQ_SUBJ[s].courseTitle === 'Modules' ? 'modules and dot points' : 'a course, topics and levels'}, then Make the set.<span class="hq-keysi"> Or press <kbd>G</kbd>.</span></p>`);
   else if (hq.tab === 'flag') pane = wait || hqListHtml(fl.slice(0, hq.lim), 'Nothing flagged. Flag a question to keep it here.') + more(fl.length);
   else if (hq.tab === 'u') pane = hquPaneHtml(wait);
   else if (hq.tab === 'rm') pane = wait || hqListHtml(rmd.slice(0, hq.lim), 'Nothing removed. The bin on a question removes it from the bank for everyone.') + more(rmd.length);
@@ -22264,11 +22296,16 @@ async function hqPreload(s, list){
 /* ---------- the set-up row (18 Dec 2026, "B3"): how many, course, topics, levels and where from as menus, then Make the set.
    Typing it out ("8 mx1 vectors level 3+ HSC only") is an option behind "Type it instead"; it fills in the same menus. ---------- */
 hq.typing = ls.get('md-hq-typing', false); hq.typed = ''; hq.typeMsg = '';
-function hqKindLabel(){ const k = hqPick(hq.subj).k; if (!k.length || k.length === 3) return 'All sources'; const L = { hsc: 'HSC', trial: 'trials', book: 'textbooks' }; const t = k.map(x => L[x]).join(' and '); return t[0].toUpperCase() + t.slice(1); }
+function hqKindLabel(){ const k = hqPick(hq.subj).k; if (!k.length || k.length === 3) return 'All sources'; const L = { hsc: 'HSC', trial: 'trials', book: hq.subj === 'maths' || hq.subj === 'physics' ? 'textbooks' : 'booklets' }; const t = k.map(x => L[x]).join(' and '); return t[0].toUpperCase() + t.slice(1); }
 function hqKindPop(){
   const n = hqCounts('k', q => hqKind(q)), p = hqPick(hq.subj), C = hqC();
-  return hqPopHtml('k', 'Where from', HQ_KINDS.map(([k, l]) => hqRow('data-hqk', k, esc(l), n.get(k) || 0, !p.k.length || p.k.includes(k))).join('') +
+  return hqPopHtml('k', 'Where from', HQ_KINDS.map(([k, l]) => hqRow('data-hqk', k, esc(hqKindName(k, l)), n.get(k) || 0, !p.k.length || p.k.includes(k))).join('') +
     (C.cog ? `<label class="hq-opt hq-optx"><input type="checkbox" data-hqcog="1"${hq.noCog ? ' checked' : ''}><span class="hq-optl">Leave out Cognito’s questions</span></label>` : ''));
+}
+function hqTypeLabel(){ const y = hqPick(hq.subj).y || []; if (!y.length || y.length === 3) return 'All types'; const L = { mc: 'MC', sa: 'short answer', essay: 'essays' }; if (y.length === 1) return { mc: 'Multiple choice', sa: 'Short answer', essay: 'Essays' }[y[0]]; const t = y.map(x => L[x]).join(' + '); return t[0].toUpperCase() + t.slice(1); }
+function hqTypePop(){
+  const n = hqCounts('y', hqType), p = hqPick(hq.subj);
+  return hqPopHtml('y', 'Question type', HQ_TYPES.map(([k, l]) => hqRow('data-hqy', k, esc(l) + (k === 'essay' ? '<span class="hq-desc">Essays, 20 marks. Left out unless you tick them.</span>' : ''), n.get(k) || 0, !p.y || !p.y.length || p.y.includes(k))).join(''));
 }
 function hqTally(){ const s = hq.subj, p = hqPick(s); let n = 0, tk = 0; for (const q of hqD().Q){ if (!hqPasses(s, q, p, '', null)) continue; if (hqDone(q.dup || q.id)) tk++; else n++; } return { n, tk }; }
 function hqMatchHtml(){ const { n, tk } = hqTally(); return `<p class="hq-match" role="status"><span class="hq-left"><b>${n.toLocaleString()}</b></span> question${n === 1 ? '' : 's'} match${tk ? ` · leaves out the <span id="hqtk">${tk.toLocaleString()}</span> you’ve ticked off` : ''}</p>`; }
@@ -22278,11 +22315,11 @@ function hqBarHtml(){
     `<button type="button" class="btn primary" data-hq="go" id="hqgo">Make the set</button><button type="button" class="hq-lk" data-hq="typeoff">Use the menus</button></div>` +
     `<p class="hq-match" role="status">${hq.typeMsg ? esc(hq.typeMsg) : `Say how many, the ${s === 'maths' ? 'course' : 'modules'}, topics, levels and where from, like “${s === 'maths' ? '8 mx1 vectors level 3+ HSC only' : '5 module 6 motors and generators, trials'}”. Anything you leave out stays as it is.`}</p>`;
   const lv = hqC().levels && Q.some(q => q.level), off = { t: !!a, l: a && !Q.some(q => q.course === a && q.level) };
-  const set = { c: !!p.c.length && !(hqC().defaultC && !a && hqC().defaultC.join() === p.c.join()), t: !!p.t, l: !!p.l.length, k: !!p.k.length };
-  const pop = k => k === 'c' ? hqCoursePop() : k === 't' ? hqTopicPop() : k === 'l' ? hqLevelPop() : hqKindPop();
+  const set = { c: !!p.c.length && !(hqC().defaultC && !a && hqC().defaultC.join() === p.c.join()), t: !!p.t, l: !!p.l.length, k: !!p.k.length, y: !!(p.y && p.y.length && p.y.join() !== (hqC().defaultY || []).join()) };
+  const pop = k => k === 'c' ? hqCoursePop() : k === 't' ? hqTopicPop() : k === 'l' ? hqLevelPop() : k === 'y' ? hqTypePop() : hqKindPop();
   const dd = (k, label) => `<div class="hq-dd"><button type="button" class="hq-ddb${!off[k] && set[k] ? ' set' : ''}" data-hq="dd" data-k="${k}" id="hqb${k}" aria-haspopup="dialog" aria-expanded="${hq.open === k}"${off[k] ? ' disabled' : ''}><span>${esc(label)}</span>${HQ_IC.down}</button>` + (hq.open === k ? pop(k) : '') + '</div>';
   return `<div class="hq-setup"><div class="hq-step" role="group" aria-label="How many questions"><button type="button" class="hq-pm" data-hq="minus" aria-label="Fewer"${p.n <= 1 ? ' disabled' : ''}>−</button><output id="hqn" aria-live="polite">${p.n}</output><button type="button" class="hq-pm" data-hq="plus" aria-label="More"${p.n >= 50 ? ' disabled' : ''}>+</button></div>` +
-    ((hqAll().length + hqAloneAll().length) > 1 ? dd('c', hqCourseLabel()) : '') + dd('t', off.t ? 'No topics' : hqTopicSummary(p, T)) + (lv ? dd('l', off.l ? 'No levels' : hqLevelLabel()) : '') + dd('k', hqKindLabel()) +
+    ((hqAll().length + hqAloneAll().length) > 1 ? dd('c', hqCourseLabel()) : '') + dd('t', off.t ? 'No topics' : hqTopicSummary(p, T)) + (hqC().types ? dd('y', hqTypeLabel()) : '') + (lv ? dd('l', off.l ? 'No levels' : hqLevelLabel()) : '') + dd('k', hqKindLabel()) +
     `<button type="button" class="btn primary" data-hq="go" id="hqgo">Make the set</button><span class="grow"></span><button type="button" class="hq-lk" data-hq="typeon">Type it instead</button></div>` + hqMatchHtml();
 }
 /* typing it out: picks out how many, courses or modules, levels and where from, and matches what's left against topic and subtopic names */
@@ -22304,6 +22341,15 @@ function hqParse(s, p, raw){
     take(/\b(?:working scientifically|ws)\b/g, () => cs.add('ws'));
     take(/\b(?:former|old) syllabus\b/g, () => cs.add('old'));
   }
+  if (s === 'economics'){
+    take(/\btopics? ?(\d(?:\s*(?:,|and|&|-|to)\s*\d)*)/g, m => { const xs = m[1].match(/\d/g).map(Number), range = /-|to/.test(m[1]) && xs.length === 2;
+      (range ? Array.from({ length: Math.abs(xs[1] - xs[0]) + 1 }, (_, i) => Math.min(xs[0], xs[1]) + i) : xs).forEach(x => { if (x >= 1 && x <= 4) cs.add('t' + x); }); });
+  }
+  if (C.types){ const ys = new Set();
+    take(/\b(?:mcqs?|multiple[- ]choice|multis?)\b/g, () => ys.add('mc'));
+    take(/\b(?:short[- ]answers?|sa|short)\b/g, () => ys.add('sa'));
+    take(/\b(?:essays?|extended responses?|long responses?)\b/g, () => ys.add('essay'));
+    if (ys.size) got.y = HQ_TYPES.map(x => x[0]).filter(k => ys.has(k)); }
   if (cs.size) got.c = C.order.filter(c => cs.has(c));
   if (C.levels) take(/\blevels? ?(\d)(?: ?(\+|and up|and above|or (?:more|higher|above|harder))| ?(?:-|to|or) ?(\d))?/g, m => { const a = +m[1], b = m[2] ? 6 : m[3] ? +m[3] : a; got.l = []; for (let x = Math.min(a, b); x <= Math.max(a, b); x++) if (x >= 1 && x <= 6) got.l.push(x); });
   const ks = new Set();
@@ -22330,17 +22376,20 @@ function hqParse(s, p, raw){
   if (tks.size){ p.t = [...tks]; p.s = [...sks]; }
   if (got.l) p.l = got.l.length === 6 ? [] : got.l;
   if (got.k) p.k = got.k;
+  if (got.y) p.y = got.y;
   if (got.n) p.n = got.n;
   hqSavePick();
-  return { miss, any: !!(got.c || tks.size || got.l || got.k || got.n) };
+  return { miss, any: !!(got.c || tks.size || got.l || got.k || got.n || got.y) };
 }
-const hqSetSummary = () => { const s = hq.subj, p = hqPick(s), T = hqTree(s, hqD().Q, p); return [p.n + (p.n === 1 ? ' question' : ' questions'), hqCourseLabel(), hqTopicSummary(p, T), hqC().levels ? hqLevelLabel() : '', hqKindLabel()].filter(Boolean).join(' · '); };
+const hqSetSummary = () => { const s = hq.subj, p = hqPick(s), T = hqTree(s, hqD().Q, p); return [p.n + (p.n === 1 ? ' question' : ' questions'), hqCourseLabel(), hqTopicSummary(p, T), hqC().types ? hqTypeLabel() : '', hqC().levels ? hqLevelLabel() : '', hqKindLabel()].filter(Boolean).join(' · '); };
 
 /* ---------- the set, laid out like a paper; the answer sheet beside it ---------- */
 function hqPaperQ(q, i){
   const id = q.dup || q.id, r = hqR(q), done = hqDone(id), fl = hqFlagged(id);
-  const meta = [hqSrcLine(q), q.level ? 'Level ' + q.level : '', q.oos ? 'Out of syllabus' : ''].filter(Boolean).join(' · ');
-  return `<article class="hq-q hq-pq${done ? ' hq-dn' : ''}${fl ? ' flag' : ''}" data-id="${esc(id)}">` +
+  const tv = hqC().types && q.shape !== 'mc' ? [hqVerb(r.body), q.marks ? 'about ' + Math.round(q.marks * 1.8) + ' min' : ''] : [];
+  const meta = [hqSrcLine(q), q.level ? 'Level ' + q.level : '', q.oos ? 'Out of syllabus' : '', ...tv].filter(Boolean).join(' · ');
+  const mcq = q.shape === 'mc' && /^[A-D]$/.test(r.ans || '') ? ` hq-mcq" data-ans="${r.ans}` : '';
+  return `<article class="hq-q hq-pq${done ? ' hq-dn' : ''}${fl ? ' flag' : ''}${mcq}" data-id="${esc(id)}">` +
     `<div class="hq-pqh"><span class="hq-pqn">${i + 1}.</span><div class="hq-b" title="Tap to work it out">${r.body || ''}</div><span class="hq-mk">${q.marks ? q.marks + ' mark' + (q.marks > 1 ? 's' : '') : ''}</span></div>` +
     `<div class="hq-pqm"><span class="hq-pqs">${meta}</span>` +
     `<button type="button" class="hq-lk hq-try${hqInked(id) ? ' inked' : ''}" data-hq="work" aria-expanded="false">Work it out</button>` +
@@ -22465,6 +22514,21 @@ document.addEventListener('click', e => {
   if (a === 'flag'){ const v = !hqFlagged(id); hqSetMark(id, 2, v); card.classList.toggle('flag', v); card.querySelector('.hq-flag')?.setAttribute('aria-pressed', String(v)); hqRefreshCounts(); if (!v && hq.tab === 'flag') hqLeave(card); return; }
   if (a === 'work') return hqWork(card);
 });
+/* multiple choice: tap an option to check it against the answer (the solution then opens) */
+document.addEventListener('click', e => {
+  if (view.name !== 'questions') return;
+  const card = e.target.closest('#root .hq-mcq'); if (!card || String(getSelection() || '').trim()) return;
+  const li = e.target.closest('.hq-pqh .hq-b ol.mq-choices > li, .hq-pqh .hq-b table.mq-tab tr'); if (!li || !card.contains(li)) return;
+  const rows = li.tagName === 'LI' ? [...li.parentElement.children] : [...li.closest('table').querySelectorAll('tr')].filter(tr => /^\(?[A-D]\)?$/.test((tr.cells[0]?.textContent || '').trim()));
+  const i = rows.indexOf(li); if (i < 0 || i > 3) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  const ans = 'ABCD'.indexOf(card.dataset.ans), ok = i === ans;
+  rows.forEach((r, j) => { r.classList.remove('mc-pick', 'mc-ok', 'mc-no'); if (j === ans) r.classList.add('mc-ok'); });
+  li.classList.add('mc-pick'); if (!ok) li.classList.add('mc-no');
+  card.classList.add('mc-done');
+  const sol = card.querySelector('.hq-solx'); if (sol && !ok) sol.open = true;
+  toast(ok ? 'Correct' : 'Not quite: it’s ' + card.dataset.ans, 1600);
+}, true);
 document.addEventListener('click', e => {
   if (view.name !== 'questions') return;
   const b = e.target.closest('#root .hq-paper .hq-pqh .hq-b'); if (!b || e.target.closest('a, button, summary, input, .hq-imgx') || String(getSelection() || '').trim()) return;
@@ -22476,7 +22540,8 @@ document.addEventListener('change', e => {
   const s = hq.subj, p = hqPick(s), d = i.dataset;
   if (d.hqc){ hqSetCourses(s, p, hqAlone(s, p) ? [d.hqc] : hqToggleIn(p.c, hqAll(), d.hqc)); }
   else if (d.hqx){ hqSetCourses(s, p, i.checked ? [d.hqx] : []); }
-  else if (d.hql){ p.l = hqToggleIn(p.l, [1,2,3,4,5,6], +d.hql); }
+  else if (d.hql){ p.l = hqToggleIn(p.l, Array.from({ length: hqC().maxLevel || 6 }, (_, i) => i + 1), +d.hql); }
+  else if (d.hqy){ p.y = hqToggleIn(p.y || [], HQ_TYPES.map(x => x[0]), d.hqy); }
   else if (d.hqt) hqToggleTopic(p, hqTree(s, hqD().Q, p), d.hqt);
   else if (d.hqs) hqToggleSub(p, hqTree(s, hqD().Q, p), d.hqs);
   else if (d.hqk) p.k = hqToggleIn(p.k, HQ_KINDS.map(x => x[0]), d.hqk);
