@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261221154937";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261221210156";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -22040,6 +22040,148 @@ async function hqaPic(file){
   } catch { toast('Couldn’t add that picture'); }
 }
 
+/* ---------- questions an admin edited (22 Dec 2026): the question's words (plain text, $maths$, | tables, (a) parts, [fig n])
+   and pictures, replacing the bank's version for everyone. Supabase table qbank_edits (supabase/qbank-edits.sql): anyone reads,
+   only admins write; deleting the row puts the bank's version back. hqEd holds qid -> { s, t, n, u } (IndexedDB 'ed|all'),
+   the pictures are fetched when the question is shown ('edf|qid|time'). ---------- */
+const hqEd = new Map(), hqEdFig = new Map();
+const hqEdFK = (id, E) => id + '|' + (Date.parse(E?.u || '') || 0);
+setTimeout(() => hqGet('ed|all').then(o => { if (o && !hqEd.size){ for (const k in o) hqEd.set(k, o[k]); if (hqEd.size && view.name === 'questions' && hqD() && !hq.open && !$('#layer .dialog')) hqRedraw(); } }), 0);
+const hqEdKeep = () => hqPut('ed|all', Object.fromEntries(hqEd));
+let hqEdAt = 0;
+async function hqEdLoad(force){
+  if (typeof cloud === 'undefined' || !cloud.sb || (!force && Date.now() - hqEdAt < 60000)) return; hqEdAt = Date.now();
+  try { const list = [];
+    for (let i = 0; i < 20; i++){ const { data, error } = await cloud.sb.from('qbank_edits').select('qid,updated_at').order('qid').range(i * 1000, i * 1000 + 999);
+      if (error) return; list.push(...(data || [])); if (!data || data.length < 1000) break; }
+    const now = new Set(list.map(r => r.qid)), need = list.filter(r => (Date.parse(hqEd.get(r.qid)?.u || '') || 0) !== Date.parse(r.updated_at)).map(r => r.qid), gone = [...hqEd.keys()].filter(k => !now.has(k));
+    if (!need.length && !gone.length) return;
+    for (let i = 0; i < need.length; i += 100){ const { data, error } = await cloud.sb.from('qbank_edits').select('qid,subject,body,nfigs,updated_at').in('qid', need.slice(i, i + 100)); if (error) return;
+      for (const r of data || []) hqEd.set(r.qid, { s: r.subject, t: r.body || '', n: r.nfigs || 0, u: r.updated_at }); }
+    gone.forEach(k => hqEd.delete(k)); hqEdKeep();
+    if (view.name === 'questions' && !hq.open && !$('#layer .dialog')){ await hqEdFigs((hqD()?.Q || []).filter(q => hqEd.has(q.id))).catch(() => {}); hqRedraw(); } } catch {}
+}
+async function hqEdFigs(list){
+  const want = list.filter(q => { const E = hqEd.get(q.id); return E && E.n && !hqEdFig.has(hqEdFK(q.id, E)); }); if (!want.length) return;
+  const need = [];
+  for (const q of want){ const k = hqEdFK(q.id, hqEd.get(q.id)), f = await hqGet('edf|' + k); if (f) hqEdFig.set(k, f); else need.push(q.id); }
+  if (!need.length || typeof cloud === 'undefined' || !cloud.sb) return;
+  for (let i = 0; i < need.length; i += 20){ const { data, error } = await cloud.sb.from('qbank_edits').select('qid,figs,updated_at').in('qid', need.slice(i, i + 20)); if (error) return;
+    for (const r of data || []){ const k = r.qid + '|' + Date.parse(r.updated_at), f = (Array.isArray(r.figs) ? r.figs : []).filter(hquFigOk); hqEdFig.set(k, f); hqPut('edf|' + k, f); } }
+}
+{ const o = hqRecs; hqRecs = async function(s, list){ await o(s, list); try { await hqEdFigs(list); } catch {} }; }
+const hqEdHtml = (t, figs) => hquHtml(t, figs, false).replace(/ ?\[(\d{1,2})\](?=\s*(?:<\/li>|<br|<\/ol>|$))/g, ' <span class="mq-mk">[$1]</span>');
+{ const o = hqRx; hqRx = function(q){ const r = o(q), E = q && hqEd.get(q.id); if (!E) return r;
+  const b = hqEdHtml(E.t, hqEdFig.get(hqEdFK(q.id, E)) || []); return b ? { ...r, body: b, edited: true } : r; }; }
+async function hqEdSave(s, q, v){   // v: { t, figs } or null to go back to the bank's version
+  if (!hqAdmin()){ toast('Only Recall’s admins can edit questions'); return false; }
+  const was = hqEd.get(q.id) || null, wasF = was ? hqEdFig.get(hqEdFK(q.id, was)) : null, u = new Date().toISOString();
+  const put = (e, f) => { if (e){ hqEd.set(q.id, e); if (f) hqEdFig.set(hqEdFK(q.id, e), f); } else hqEd.delete(q.id); hqEdKeep(); if (view.name === 'questions') hqRedraw(); };
+  const nw = v ? { s, t: v.t || '', n: v.figs.length, u } : null;
+  put(nw, v?.figs); if (nw && v.figs.length) hqPut('edf|' + hqEdFK(q.id, nw), v.figs);
+  try { const r = v ? cloud.sb.from('qbank_edits').upsert({ qid: q.id, subject: s, body: v.t || '', figs: v.figs, updated_by: cloud.user.id, updated_at: u }, { onConflict: 'qid' })
+      : cloud.sb.from('qbank_edits').delete().eq('qid', q.id);
+    const { error } = await r; if (error) throw error;
+  } catch (e){ put(was, wasF);
+    toast(/qbank_edits|relation|schema cache/i.test(e?.message || '') ? 'Editing questions needs qbank-edits.sql run in Supabase first' : /row-level|permission/i.test(e?.message || '') ? 'Only Recall’s admins can edit questions' : 'Couldn’t save that: ' + (e?.message || e), 4200); return false; }
+  return true;
+}
+/* the bank's question markup -> the plain text admins edit; pictures become [fig n] (returned as their pack locations or data URLs) */
+function hqPlainOf(html, s){
+  const money = s === 'economics' || s === 'chemistry', figs = [];
+  const src = String(html || '').replace(/<span class="mq-cur">\$<\/span>/g, '\u0003')
+    .replace(/([A-Za-z0-9()[\].]*)((?:<su[bp]>[^<]*<\/su[bp]>[A-Za-z0-9()[\]]*)+)/g, (m, a, b) => '\u0001' + a + b.replace(/<sub>([^<]*)<\/sub>/g, '_{$1}').replace(/<sup>([^<]*)<\/sup>/g, (x, y) => '^{' + y.replace(/[−–]/g, '-') + '}') + '\u0002');
+  const root = new DOMParser().parseFromString('<div>' + src + '</div>', 'text/html').body.firstChild;
+  const walk = n => {
+    if (n.nodeType === 3) return n.nodeValue.replace(/\s+/g, ' ');
+    if (n.nodeType !== 1) return '';
+    const el = n, tag = el.tagName, cl = el.classList, kids = () => [...el.childNodes].map(walk).join('');
+    if (tag === 'IMG'){ const loc = el.getAttribute('data-hqf'), d = el.getAttribute('src');
+      if (loc) figs.push({ loc }); else if (d && d.startsWith('data:image/')) figs.push({ d, w: +el.dataset.w || 0 }); else return '';
+      return `\n[fig ${figs.length}]\n`; }
+    if (tag === 'BR') return cl.contains('mq-pb') ? '\n\n' : '\n';
+    if (tag === 'SPAN' && cl.contains('mq-mk')) return ' ' + el.textContent.trim();
+    if (tag === 'TABLE'){ const rows = [...el.querySelectorAll('tr')]; let o = '\n';
+      rows.forEach((tr, i) => { const cells = [...tr.children].map(c => walk(c).replace(/\s*\n+\s*/g, '; ').replace(/\|/g, '/').trim());
+        o += '| ' + cells.join(' | ') + ' |\n'; if (i === 0 && tr.querySelector('th')) o += '|' + '---|'.repeat(cells.length) + '\n'; });
+      return o + '\n'; }
+    if (tag === 'LI'){ const ol = el.parentElement, i = ol ? [...ol.children].indexOf(el) : 0;
+      const mk = el.dataset.l || (ol?.classList.contains('mq-choices') ? '(' + 'ABCDEFGH'[i] + ')' : ol?.classList.contains('mq-sub') ? '(' + hqRoman(i + 1) + ')'
+        : ol?.classList.contains('mq-parts') ? '(' + 'abcdefgh'[i] + ')' : ol?.classList.contains('mq-bullets') || ol?.tagName === 'UL' ? '•' : '');
+      return '\n' + (mk ? mk + ' ' : '') + kids().trim() + '\n'; }
+    if (/^(P|DIV|OL|UL|H\d|FIGURE|SECTION)$/.test(tag)) return '\n' + kids() + '\n';
+    return kids();
+  };
+  let t = walk(root).split('\n').map(l => l.replace(/[ \t\u00a0]+/g, ' ').trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  t = t.replace(/\n\n(?=\((?:[a-hA-H]|i{1,3}|iv|vi{0,3}|ix|x)\) |• )/g, '\n');
+  t = t.replace(/\\\[([\s\S]*?)\\\]/g, (m, x) => '$$' + x.replace(/\s*\n\s*/g, ' ').trim() + '$$');
+  if (money){ let o = '', i = 0;   // a $ that doesn't open maths is money
+    while (i < t.length){ const c = t[i];
+      if (c === '\\' && t[i + 1] === '$'){ o += '\\$'; i += 2; continue; }
+      if (c === '$'){ if (t[i + 1] === '$'){ const j = t.indexOf('$$', i + 2); if (j > 0){ o += t.slice(i, j + 2); i = j + 2; continue; } }
+        const j = t.indexOf('$', i + 1), inner = j > 0 ? t.slice(i + 1, j) : '';
+        if (j > 0 && !inner.includes('\n') && /[\\^_{}=+×<>]/.test(inner)){ o += t.slice(i, j + 1); i = j + 1; continue; }
+        o += '\\$'; i++; continue; }
+      o += c; i++; }
+    t = o; }
+  t = t.replace(/\u0001/g, '$\\mathrm{').replace(/\u0002/g, '}$').replace(/\u0003/g, '\\$');
+  return { t, figs };
+}
+/* the edit window */
+let hqe = null;
+async function hqEdOpen(id){
+  if (!hqAdmin()) return toast('Only Recall’s admins can edit questions');
+  const s = hq.subj, q = hqQOf(id); if (!hqFixable(q)) return;
+  const E = hqEd.get(q.id); if (E?.n) await hqEdFigs([q]).catch(() => {});
+  hqe = { s, q, id, had: !!E, t: '', figs: [] };
+  if (E){ hqe.t = E.t; hqe.figs = (hqEdFig.get(hqEdFK(q.id, E)) || []).map(f => ({ ...f })); }
+  else { const p = hqPlainOf(hqR(q).body, s); hqe.t = p.t; hqe.base = p.t;
+    for (const f of p.figs){ if (f.d){ hqe.figs.push({ d: f.d, w: f.w || 0 }); continue; }
+      try { const u = await hqImgUrl(s, f.loc), b = await (await fetch(u)).blob(), d = await hquFileSrc(b); hqe.figs.push(hquFigOk({ d }) ? { d, w: 0 } : null); } catch { hqe.figs.push(null); } } }
+  openDialog(`<div class="dialog hq-fixd hq-ansd" role="dialog" aria-modal="true" aria-labelledby="hqeh" style="max-width:620px"><header><h2 id="hqeh">Edit the question</h2></header>
+    <div class="body"><p class="hq-fixq">${hqSrcLine(q) ? `<span>${hqSrcLine(q)}</span>` : ''}</p>
+      <div class="field"><label for="hqe-t">Question <span class="hint">· $…$ for maths, | for tables, (a) for parts, [2] for marks; can be empty if a picture has it all. Changes it for everyone</span></label>
+        <textarea class="in" id="hqe-t" rows="9" placeholder="The question (or leave empty and add a picture)">${esc(hqe.t)}</textarea>
+        <div class="hqu-figs" id="hqe-figs"></div><button type="button" class="link hqu-solpic" id="hqe-pic">Add a picture</button><input type="file" id="hqe-file" accept="image/*" hidden></div>
+      <div class="field"><span class="lbl">Preview</span><div class="hq-b hqa-prev tex2jax_ignore mathjax_ignore" id="hqe-prev"></div></div></div>
+    <footer>${E ? '<button type="button" class="btn sm" id="hqe-del">Back to the bank’s version</button>' : ''}<span class="grow"></span><button type="button" class="btn" id="hqe-no">Cancel</button><button type="button" class="btn primary" id="hqe-go">Save for everyone</button></footer></div>`, dlg => {
+    const ta = $('#hqe-t'); hqeFigsDraw(); hqePrev(); autoGrow?.(ta); ta.focus();
+    $('#hqe-no').onclick = hqFixClose;
+    ta.addEventListener('input', () => { hqe.t = ta.value; autoGrow?.(ta); hqePrev(); });
+    ta.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(x => /^image\//.test(x.type)); if (!f) return; e.preventDefault(); hqePic(f); });
+    $('#hqe-pic').onclick = () => $('#hqe-file').click();
+    $('#hqe-file').onchange = e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) hqePic(f); };
+    $('#hqe-figs').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; hqe.figs[i] = null; hqe.t = hqe.t.replace(new RegExp('\\s*\\[fig\\s*' + (i + 1) + '\\]', 'gi'), ''); ta.value = hqe.t; hqeFigsDraw(); hqePrev(); };
+    dlg.addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); hqFixClose(); } if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $('#hqe-go').click(); } });
+    $('#hqe-del') && ($('#hqe-del').onclick = async () => { const x = hqe, wasE = hqEd.get(x.q.id), wasF = wasE ? hqEdFig.get(hqEdFK(x.q.id, wasE)) || [] : [];
+      hqFixClose(); if (await hqEdSave(x.s, x.q, null)) hqToastUndo('Back to the bank’s version for everyone', () => hqEdSave(x.s, x.q, { t: wasE.t, figs: wasF })); });
+    $('#hqe-go').onclick = async () => { const x = hqe; x.t = ta.value;
+      const map = new Map(), figs = []; x.figs.forEach((f, i) => { if (f){ map.set(i + 1, figs.length + 1); figs.push({ d: f.d, w: f.w || 0 }); } });
+      const t = x.t.replace(/\[fig\s*(\d{1,2})\]/gi, (m, n) => map.has(+n) ? `[fig ${map.get(+n)}]` : '').trim();
+      if (!t && !figs.length) return toast('Write the question or add a picture');
+      if (figs.length > 12) return toast('At most 12 pictures in a question');
+      if (JSON.stringify(figs).length > 2900000) return toast('The pictures are too big. Remove one or use a smaller screenshot.');
+      if (!x.had && x.base != null && t === x.base.trim() && figs.length === x.figs.filter(Boolean).length && x.figs.every(f => f)) { hqFixClose(); return toast('Nothing changed'); }
+      const wasE = hqEd.get(x.q.id) || null, wasF = wasE ? hqEdFig.get(hqEdFK(x.q.id, wasE)) || [] : [];
+      hqFixClose();
+      if (await hqEdSave(x.s, x.q, { t, figs })) hqToastUndo('Question saved for everyone', () => hqEdSave(x.s, x.q, wasE ? { t: wasE.t, figs: wasF } : null)); };
+  });
+}
+function hqeFigsDraw(){ const el = $('#hqe-figs'); if (!el || !hqe) return;
+  el.innerHTML = hqe.figs.map((f, i) => f ? `<figure class="hqu-fig"><img src="${f.d}" alt=""><figcaption><b>[fig ${i + 1}]</b></figcaption><button type="button" class="hqu-figx" data-i="${i}" aria-label="Remove picture ${i + 1}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></figure>` : '').join(''); }
+let hqePT = 0;
+function hqePrev(){ clearTimeout(hqePT); hqePT = setTimeout(() => { const el = $('#hqe-prev'); if (!el || !hqe) return;
+  el.innerHTML = hqEdHtml(hqe.t, hqe.figs.map(f => f || { d: '' })) || '<p class="hq-hint">Nothing yet</p>'; hqTypeset(el); hqFigures(el); }, 150); }
+async function hqePic(file){
+  if (!hqe) return; if (hqe.figs.filter(Boolean).length >= 12) return toast('At most 12 pictures');
+  try { const src = await hquFileSrc(file), bm = await createImageBitmap(file), w0 = bm.width; bm.close?.();
+    const cv = await ocrCanvas(src), d = hquEncode(cv); if (!hquFigOk({ d })) throw new Error('big');
+    hqe.figs.push({ d, w: Math.min(680, Math.round(w0 > 1100 ? w0 / 2 : w0)) });
+    const ta = $('#hqe-t'), n = hqe.figs.length, at = ta.selectionStart ?? ta.value.length, ins = (at && !/\n$/.test(ta.value.slice(0, at)) ? '\n' : '') + `[fig ${n}]\n`;
+    ta.value = ta.value.slice(0, at) + ins + ta.value.slice(at); hqe.t = ta.value; hqeFigsDraw(); hqePrev();
+  } catch { toast('Couldn’t add that picture'); }
+}
+
 /* ---------- copy a question (21 Dec 2026): as text (maths as $LaTeX$, options and parts labelled) or as a picture, to paste
    into an AI chat or a message. The picture is the question redrawn through an SVG foreignObject with the styles inlined,
    KaTeX's fonts and the diagrams embedded, so it copies exactly what's on screen (without a checked answer). ---------- */
@@ -22403,6 +22545,7 @@ function hqQHtml(q, i){
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${hqDone(id)}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button>` +
     `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${hqFlagged(id)}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
     `<button type="button" class="hq-ic hq-copy" data-hq="copy" aria-haspopup="menu" aria-label="Copy" title="Copy as text or a picture">${HQ_IC.copy}</button>` +
+    (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="edq">Edit question</button>` : '') +
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) || hqR(q).solsrc != null ? 'Edit answer' : 'Add answer'}</button>` : '') +
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') + (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + (hqAdmin() ? (hqGone(q) ? `<button type="button" class="btn sm" data-hq="unrm">Put back</button>` : `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>`) : '') + `</header>` +
     `<div class="hq-b">${r.body || ''}</div>${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
@@ -22433,7 +22576,7 @@ function hqHeadHtml(){
 }
 function renderQuestions(){
   const root = $('#root'), s = hq.subj;
-  hqRmLoad(); hqFixLoad(); hqAnsLoad();
+  hqRmLoad(); hqFixLoad(); hqAnsLoad(); hqEdLoad();
   if (hq.D[s]) return hqDraw();
   root.innerHTML = `<div class="hq tex2jax_ignore mathjax_ignore">${hqHeadHtml()}` + (hq.err[s] ? `<div class="hq-err"><p>Couldn’t load the ${esc(HQ_SUBJ[s].name)} questions. Each question needs the internet the first time you see it, then works offline.</p><button class="btn" data-hq="retry">Try again</button></div>`
     : `<div class="hq-loading" role="status"><p>Getting the ${esc(HQ_SUBJ[s].name)} questions…</p><i class="mi-sk" style="width:62%"></i><i class="mi-sk" style="width:44%"></i><i class="mi-sk" style="width:100%;height:120px"></i><i class="mi-sk" style="width:80%"></i></div>`) + '</div>';
@@ -22658,6 +22801,7 @@ function hqPaperQ(q, i){
     `<div class="hq-pqh"><span class="hq-pqn">${i + 1}.</span><div class="hq-b" title="Tap to work it out">${r.body || ''}</div><span class="hq-mk">${q.marks ? q.marks + ' mark' + (q.marks > 1 ? 's' : '') : ''}</span></div>` +
     `<div class="hq-pqm"><span class="hq-pqs">${meta}</span>` +
     `<button type="button" class="hq-lk hq-try${hqInked(id) ? ' inked' : ''}" data-hq="work" aria-expanded="false">Work it out</button>` +
+    (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="edq">Edit question</button>` : '') +
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) || hqR(q).solsrc != null ? 'Edit answer' : 'Add answer'}</button>` : '') +
     `<button type="button" class="hq-ic hq-copy" data-hq="copy" aria-haspopup="menu" aria-label="Copy" title="Copy as text or a picture">${HQ_IC.copy}</button>` +
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') +
@@ -22781,6 +22925,7 @@ document.addEventListener('click', e => {
   if (a === 'rm'){ hqRemove(id, true); hqLeave(card); return hqToastUndo('Removed from the bank for everyone', () => { hqRemove(id, false); if (view.name === 'questions') hqRedraw(); }); }
   if (a === 'fix') return hqFixOpen(id);
   if (a === 'ans') return hqAnsOpen(id);
+  if (a === 'edq') return hqEdOpen(id);
   if (a === 'copy') return hqCopyMenu(t);
   if (a === 'akey'){ const q = hqQOf(id); if (!q) return; const A = hqAns.get(q.id), v = t.dataset.v;
     return hqAnsSave(hq.subj, q, { a: v, t: A?.t || '', figs: A?.n ? hqAnsFig.get(hqAnsFK(q.id, A)) || [] : [] }).then(ok => { if (ok) hqToastUndo('Answer ' + v + ' saved for everyone', () => hqAnsSave(hq.subj, q, A ? { a: A.a, t: A.t, figs: hqAnsFig.get(hqAnsFK(q.id, A)) || [] } : null)); }); }
@@ -23363,7 +23508,7 @@ document.addEventListener('paste', async e => {
 async function hquSend(){
   const c = hqu.c; if (!c || hqu.busy) return; hquSync();
   const C = HQ_SUBJ[c.s];
-  if (!c.body.trim()) { toast('Add the question first'); return $('#hqu-q').focus(); }
+  if (!c.body.trim() && !c.figs.some(f => !f.off && !f.s)) { toast('Add the question, or a picture of it'); return $('#hqu-q').focus(); }
   if (!c.topic){ toast('Choose a topic'); return $('#hqu-t').focus(); }
   if (C.levels && !c.level){ toast('Choose a level'); return $('#hqu-l').focus(); }
   // drop the diagrams taken out, and renumber the rest

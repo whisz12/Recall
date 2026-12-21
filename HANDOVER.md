@@ -915,3 +915,15 @@ Jeremy chose "code only, plus read the HSC scanned pages properly" to save usage
   (school "w. sol" papers with answers or marking notes written into the question; leak.py, ANNOTATED list in pack_eco.py: North Sydney Girls 2019 Chemistry).
 - Retyped by reading: HSC 2015 Economics pp14-21 and HSC 2015 Chemistry Section I Part B (current-syllabus questions only), plus the pilot (HSC 2021 Chemistry, Knox 2021 Economics). Plain sources in tools/qbank_sources/retyped/.
 - Banks: Economics 4131 questions, Chemistry 1372. rt_pack also removes the page-picture copies of questions retyped from a partly retyped paper (meta 'covers').
+
+## 22 Dec 2026: admins edit bank questions; picture-only questions; page furniture removed
+- "Edit question" (admins, every bank question): the question's words in the plain format ($maths$, | tables, (a) parts, [2] marks,
+  [fig n]) plus its pictures, saved to `qbank_edits` and shown to everyone instead of the bank's version; "Back to the bank's version"
+  deletes the row. The editor starts from the bank's HTML turned back into plain text (`hqPlainOf`; Economics/Chemistry money `$` → `\$`,
+  sub/superscripts → `$\mathrm{..}$`) and the bank's pictures as data URLs. Patch: tools/patch_qbank_edit.py. Test: tools/tests/ed_t.js.
+- "Add a question" accepts a question that is only a picture (no words). Test: tools/tests/hqupic_t.js (needs /tmp/hq/qimg.png, any picture).
+- supabase/qbank-edits.sql (run in Supabase): creates qbank_edits and lets qbank_added rows have an empty body when they have a picture.
+- Page furniture ("Question 24 continues over the page", "End of task", student number, section instructions…) is taken out of question
+  text (tools/qbank_sources/furniture.py, used by pack_eco.py; scrub_bank.py for maths/physics) and whited out of page pictures, along with
+  ruled/dotted writing lines, with the gaps closed up (build.clean_page_pic).
+- Known: some page pictures still show handwriting or answers from annotated school copies (e.g. Fort St 2011 Economics); admins can fix them with Edit question.
