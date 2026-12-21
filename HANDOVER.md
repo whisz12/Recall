@@ -910,7 +910,8 @@ Jeremy chose "code only, plus read the HSC scanned pages properly" to save usage
 - Extractor (qx.py): page junk removed (student/NESA/centre number, "continues on page", end of test, writing space, instructions);
   tables only when ruled or a clean grid; charges/superscripts fixed; lower-case MC option labels; fixed a regex that hung on long underscore lines.
 - Multi-part questions are split into separate questions when the parts don't depend on each other (splitq.py); the stem is carried only when a part refers to it.
-- Dropped instead of page-cropped: scanned/OCR questions, garbled Chemistry text, MC with unreadable option tables, and answer-leak questions
+- Scanned/OCR questions, garbled Chemistry text and MC with unreadable option tables stay in as page pictures (Jeremy asked to keep them; run_all with WITH_OCR=1).
+- Dropped: answer-leak questions
   (school "w. sol" papers with answers or marking notes written into the question; leak.py, ANNOTATED list in pack_eco.py: North Sydney Girls 2019 Chemistry).
 - Retyped by reading: HSC 2015 Economics pp14-21 and HSC 2015 Chemistry Section I Part B (current-syllabus questions only), plus the pilot (HSC 2021 Chemistry, Knox 2021 Economics). Plain sources in tools/qbank_sources/retyped/.
-- Banks: Economics 3367 questions, Chemistry 1212.
+- Banks: Economics 4131 questions, Chemistry 1372. rt_pack also removes the page-picture copies of questions retyped from a partly retyped paper (meta 'covers').
