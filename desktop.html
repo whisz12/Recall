@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261221141712 min-shell:1.27.0 -->
+<!-- recall-build:20261221144408 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6190,6 +6190,10 @@ html.dk .hq-b img.hqu-line{filter:invert(1) hue-rotate(180deg) brightness(.92);m
 .hqa-prev .hq-hint{margin:0;color:var(--fg-3)}
 .hq-ansd .hqu-solpic{margin-top:8px}
 @media (max-width:600px){.hq-akey{margin-left:0}}
+/* marking criteria tables in retyped answers (21 Dec 2026) */
+.hq-b table.mq-crit td:first-child{text-align:left}
+.hq-b table.mq-crit th:last-child,.hq-b table.mq-crit td:last-child{white-space:nowrap;width:1%;text-align:center}
+.hq-b table.mq-crit th:first-child{text-align:left}
 </style>
 
 <div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-m"><svg viewBox="0 0 32 32"><defs><linearGradient id="gxilg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#gxilg)"/><rect x=".5" y=".5" width="31" height="31" rx="7" fill="none" stroke="rgba(255,255,255,.12)"/></svg><svg class="gxi-r" viewBox="0 0 32 32"><path transform="translate(5.35 22.10) scale(0.01778 -0.01778)" d="M858 95C858 117 844 117 834 117C813 117 812 107 811 94C806 47 777 25 747 25C687 25 678 96 673 138C671 149 663 218 662 223C648 293 593 324 550 340C666 370 717 435 717 501C717 602 607 686 419 686H39V639H147V47H39V0C75 3 173 3 215 3C257 3 355 3 391 0V47H283V325H400C414 325 458 325 489 291C521 256 521 237 521 164C521 98 521 49 591 15C635 -7 697 -11 738 -11C845 -11 858 79 858 95ZM564 500C564 444 564 361 399 361H283V639H401C562 639 564 561 564 500Z" fill="#ececec"/></svg><svg class="gxi-cur" viewBox="0 0 32 32"><rect x="21.69" y="20.44" width="4.27" height="1.60" rx=".4" style="fill:var(--gxa)"/></svg></div></div>
@@ -22036,6 +22040,7 @@ function hqRx(q){
   const r = hqR(q), A = hqAns.get(q.id), own = r.ans || (q.shape === 'mc' ? hqAnsOf(r) : '');
   if (!A || (!A.a && !A.t && !A.n)) return own === (r.ans || '') ? r : { ...r, ans: own };
   const add = A.t || A.n ? hquHtml(A.t, hqAnsFig.get(hqAnsFK(q.id, A)) || [], true) : '', fix = A.a && own && A.a !== own;
+  if (r.solsrc != null && add){ const L = A.a || own; return { ...r, ans: L, sol: (L && q.shape === 'mc' ? `<p class="hq-ansk"><b>Answer: ${L}</b>${fix ? ' (corrected)' : ''}</p>` : '') + add, added: true }; }   // retyped: the admin's version replaces the bank's
   const key = A.a && (fix || !own) ? `<p class="hq-ansk"><b>Answer: ${A.a}</b>${fix ? ' (corrected)' : ''}</p>` : '';
   const sol = r.sol && add ? r.sol + '<p class="hq-ansh">Added answer</p>' + add : (r.sol || add);
   return { ...r, ans: A.a || own, sol: key + sol, added: true };
@@ -22063,11 +22068,16 @@ async function hqAnsOpen(id){
   const A = hqAns.get(q.id); if (A?.n) await hqAnsFigs([q]).catch(() => {});
   const r = hqR(q), own = r.ans || (q.shape === 'mc' ? hqAnsOf(r) : ''), mc = q.shape === 'mc';
   hqa = { s, q, id, mc, a: A?.a || '', t: A?.t || '', figs: (A?.n ? hqAnsFig.get(hqAnsFK(q.id, A)) || [] : []).map(f => ({ ...f })), had: !!A, own };
+  if (!A && r.solsrc != null){   // retyped: start from the bank's answer, its pictures turned back into data so they can be kept
+    hqa.t = r.solsrc; hqa.base = r.solsrc;
+    for (const [n, loc] of Object.entries(r.solfig || {})){ try { const u = await hqImgUrl(s, loc), b = await (await fetch(u)).blob(); hqa.figs[+n - 1] = { d: await hquFileSrc(b), w: 0, s: 1 }; } catch {} }
+    for (let i = 0; i < hqa.figs.length; i++) if (!hqa.figs[i]) hqa.figs[i] = null;
+  }
   const words = String(r.body || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), ltrs = /\(E\)/.test(words) ? 'ABCDE' : 'ABCD';
-  openDialog(`<div class="dialog hq-fixd hq-ansd" role="dialog" aria-modal="true" aria-labelledby="hqah" style="max-width:560px"><header><h2 id="hqah">${A ? 'Edit the added answer' : 'Add an answer'}</h2></header>
+  openDialog(`<div class="dialog hq-fixd hq-ansd" role="dialog" aria-modal="true" aria-labelledby="hqah" style="max-width:560px"><header><h2 id="hqah">${A || r.solsrc != null ? 'Edit the answer' : 'Add an answer'}</h2></header>
     <div class="body"><p class="hq-fixq">${esc(words.length > 160 ? words.slice(0, 159) + '…' : words)}${hqSrcLine(q) ? ` <span>${hqSrcLine(q)}</span>` : ''}</p>
       ${mc ? `<div class="field"><span class="lbl">Correct option${own ? ` <span class="hint">· the bank says ${own}</span>` : ''}</span><div class="seg" id="hqa-a" role="group" aria-label="Correct option">${[...ltrs].map(l => `<button type="button" data-v="${l}" aria-pressed="${(hqa.a || own) === l}">${l}</button>`).join('')}</div></div>` : ''}
-      <div class="field"><label for="hqa-t">${mc ? 'Working' : 'Answer'} <span class="hint">· ${mc ? 'optional, ' : ''}$…$ for maths, paste or add a picture${r.sol ? ', shows under the bank’s solution' : ''}</span></label>
+      <div class="field"><label for="hqa-t">${mc ? 'Working' : 'Answer'} <span class="hint">· ${mc ? 'optional, ' : ''}$…$ for maths, | for tables, paste or add a picture${r.solsrc != null ? ', replaces the answer for everyone' : r.sol ? ', shows under the bank’s solution' : ''}</span></label>
         <textarea class="in" id="hqa-t" rows="${mc ? 4 : 7}" placeholder="${mc ? 'Why it’s that option' : 'A sample answer or worked solution'}">${esc(hqa.t)}</textarea>
         <div class="hqu-figs" id="hqa-figs"></div><button type="button" class="link hqu-solpic" id="hqa-pic">Add a picture</button><input type="file" id="hqa-file" accept="image/*" hidden></div>
       <div class="field"><span class="lbl">Preview</span><div class="hq-b hqa-prev tex2jax_ignore mathjax_ignore" id="hqa-prev"></div></div></div>
@@ -22088,6 +22098,7 @@ async function hqAnsOpen(id){
       const t = x.t.replace(/\[fig\s*(\d{1,2})\]/gi, (m, n) => map.has(+n) ? `[fig ${map.get(+n)}]` : '').trim();
       const a = x.mc && x.a && x.a !== x.own ? x.a : (x.mc && x.a && x.had && hqAns.get(x.q.id)?.a ? x.a : '');
       if (!a && !t && !figs.length){ if (!x.had){ hqFixClose(); return toast(x.mc ? 'Choose the correct option or add working' : 'Write an answer or add a picture'); } $('#hqa-del')?.click(); return; }
+      if (!x.had && x.base != null && x.t.trim() === x.base.trim() && !a){ hqFixClose(); return toast('Nothing changed'); }
       const wasA = hqAns.get(x.q.id) || null, wasF = wasA ? hqAnsFig.get(hqAnsFK(x.q.id, wasA)) || [] : [];
       hqFixClose();
       if (await hqAnsSave(x.s, x.q, { a, t, figs })){ hqOpenSol(x.id); hqToastUndo('Answer saved for everyone', () => hqAnsSave(x.s, x.q, wasA ? { a: wasA.a, t: wasA.t, figs: wasF } : null)); } };
@@ -22471,7 +22482,7 @@ function hqQHtml(q, i){
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${hqDone(id)}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button>` +
     `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${hqFlagged(id)}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
     `<button type="button" class="hq-ic hq-copy" data-hq="copy" aria-haspopup="menu" aria-label="Copy" title="Copy as text or a picture">${HQ_IC.copy}</button>` +
-    (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) ? 'Edit answer' : 'Add answer'}</button>` : '') +
+    (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) || hqR(q).solsrc != null ? 'Edit answer' : 'Add answer'}</button>` : '') +
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') + (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + (hqAdmin() ? (hqGone(q) ? `<button type="button" class="btn sm" data-hq="unrm">Put back</button>` : `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>`) : '') + `</header>` +
     `<div class="hq-b">${r.body || ''}</div>${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
     `${hqSrcLine(q) ? `<p class="hq-src">${hqSrcLine(q)}</p>` : ''}<p class="hq-cat">${hqCatLine(q)}</p></article>`;
@@ -22726,7 +22737,7 @@ function hqPaperQ(q, i){
     `<div class="hq-pqh"><span class="hq-pqn">${i + 1}.</span><div class="hq-b" title="Tap to work it out">${r.body || ''}</div><span class="hq-mk">${q.marks ? q.marks + ' mark' + (q.marks > 1 ? 's' : '') : ''}</span></div>` +
     `<div class="hq-pqm"><span class="hq-pqs">${meta}</span>` +
     `<button type="button" class="hq-lk hq-try${hqInked(id) ? ' inked' : ''}" data-hq="work" aria-expanded="false">Work it out</button>` +
-    (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) ? 'Edit answer' : 'Add answer'}</button>` : '') +
+    (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) || hqR(q).solsrc != null ? 'Edit answer' : 'Add answer'}</button>` : '') +
     `<button type="button" class="hq-ic hq-copy" data-hq="copy" aria-haspopup="menu" aria-label="Copy" title="Copy as text or a picture">${HQ_IC.copy}</button>` +
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') +
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + 
@@ -23153,13 +23164,29 @@ function hquHtml(text, figs, sol){
   const F = (Array.isArray(figs) ? figs : []).map(f => hquFigOk(f) ? f : null), used = new Set();
   const fig = i => { const f = F[i]; if (!f) return ''; used.add(i); const w = Math.max(24, Math.min(900, Math.round(+f.w) || 0));
     return f.alt ? `<img class="hqu-line" src="${f.d}"${f.w ? ` data-w="${w}"` : ''} alt="${esc(f.alt)}">` : `<div class="mq-c"><p class="mq-img"><img src="${f.d}"${f.w ? ` data-w="${w}"` : ''} alt="Diagram"></p></div>`; };
-  const inl = t => esc(t).replace(/\[fig\s*(\d{1,2})\]/gi, (m, n) => fig(+n - 1));
-  const st = []; let h = '', ch = false, gap = false, fresh = true;
+  const cur = t => { let o = '', inm = false; for (let i = 0; i < t.length; i++){ if (t[i] === '\\' && t[i + 1] === '$'){ o += inm ? '\\$' : '\ue000'; i++; continue; } if (t[i] === '$') inm = !inm; o += t[i]; } return o; };   // \$ outside maths: a dollar sign
+  const inl = t => esc(cur(t)).replace(/\ue000/g, '<span class="mq-cur">$</span>').replace(/\[fig\s*(\d{1,2})\]/gi, (m, n) => fig(+n - 1));
+  const st = []; let h = '', ch = false, gap = false, fresh = true, bul = false;
   const pop = () => { h += '</li></ol>'; st.pop(); };
   const endCh = () => { if (ch){ h += '</li></ol>'; ch = false; } };
-  for (const raw of String(text || '').replace(/\r\n?/g, '\n').split('\n')){
-    const ln = raw.trim(); if (!ln){ gap = true; continue; }
+  const endBul = () => { if (bul){ h += '</li></ol>'; bul = false; fresh = true; } };
+  const LS = String(text || '').replace(/\$\$([\s\S]+?)\$\$/g, (m, x) => '\\[' + x + '\\]').replace(/\r\n?/g, '\n').split('\n');
+  const cellsOf = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  for (let li = 0; li < LS.length; li++){
+    const ln = LS[li].trim(); if (!ln){ gap = true; continue; }
     let m;
+    if (ln.startsWith('|')){   // a table: | a | b |, a |---| row after the first makes it the header; rows starting (A) are options
+      const rows = [ln]; while (li + 1 < LS.length && LS[li + 1].trim().startsWith('|')) rows.push(LS[++li].trim());
+      endBul(); if (ch && gap) endCh();
+      let cells = rows.map(cellsOf), head = null;
+      if (cells.length > 1 && cells[1].every(c => /^:?-{2,}:?$/.test(c) || !c) && cells[1].some(Boolean)){ head = cells[0]; cells = cells.slice(2); }
+      const n = Math.max(...[head || [], ...cells].map(r => r.length)), pad = r => r.concat(Array(n - r.length).fill(''));
+      const cell = c => inl(c).replace(/; • /g, '<br>• ').replace(/ OR • /g, '<br>OR<br>• ');
+      h += `<div class="mq-c"><table class="mq-tab${head && /^criteria$/i.test(head[0]) ? ' mq-crit' : ''}">` + (head ? '<tr>' + pad(head).map(c => `<th>${cell(c)}</th>`).join('') + '</tr>' : '') +
+        cells.map(r => '<tr>' + pad(r).map(c => `<td>${cell(c)}</td>`).join('') + '</tr>').join('') + '</table></div>';
+      fresh = true; gap = false; continue; }
+    if ((m = /^[•·▪]\s*(.*)$/.exec(ln))){ endCh(); h += bul ? '</li><li>' : '<ol class="mq-bullets"><li>'; bul = true; h += inl(m[1]); fresh = gap = false; continue; }
+    if (bul) endBul();
     if ((m = /^\(([A-E])\)\s*(.*)$/.exec(ln))){ h += ch ? '</li><li>' : '<ol class="mq-choices"><li>'; ch = true; h += inl(m[2]); fresh = gap = false; continue; }
     if ((m = /^\(([a-h])\)\s*(.*)$/.exec(ln))){ endCh(); while (st.length && st[st.length - 1] === 's') pop();
       h += (st.length ? '</li>' : '<ol class="mq-parts">') + `<li class="mq-l" data-l="(${m[1]})">`; if (!st.length) st.push('p'); h += inl(m[2]); fresh = !m[2]; gap = false; continue; }
@@ -23169,9 +23196,9 @@ function hquHtml(text, figs, sol){
     if (ch && gap) endCh();
     const solo = /^\[fig\s*\d{1,2}\]$/i.test(ln);
     if (!fresh && !solo) h += gap ? '<br class="mq-pb">' : '<br>';
-    h += inl(ln); fresh = solo; gap = false;
+    h += /^(Sample answers?|Answers could include|Marking criteria|Sample response|Answer):?$/.test(ln) ? `<b>${esc(ln)}</b>` : inl(ln); fresh = solo; gap = false;
   }
-  endCh(); while (st.length) pop();
+  endCh(); endBul(); while (st.length) pop();
   F.forEach((f, i) => { if (f && !used.has(i) && !!f.s === !!sol) h += fig(i); });
   return h;
 }
