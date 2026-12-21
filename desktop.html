@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261221140048 min-shell:1.27.0 -->
+<!-- recall-build:20261221141712 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6044,7 +6044,7 @@ body:not(.desktop) .hq-gen{top:max(0px, var(--tbh, 0px))}
 .hq-wnote{color:var(--fg-3)}
 .hq-wsheet{position:relative;border:1px solid var(--border);border-radius:10px;background-color:#fdfdfd;background-image:radial-gradient(#d5dadf 1px, transparent 1px);background-size:22px 22px;overflow:hidden}
 .hq-wsheet .hq-padcv{height:100%}
-.hq-sheet{position:sticky;top:76px;flex:0 0 260px;display:flex;flex-direction:column;gap:10px;padding-top:20px}
+aside.hq-sheet{min-width:0;position:sticky;top:76px;flex:0 0 260px;display:flex;flex-direction:column;gap:10px;padding-top:20px}
 .hq-shh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
 .hq-shh b{font:500 15px var(--ui);color:var(--fg)}
 .hq-shh span{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
@@ -6062,14 +6062,14 @@ body:not(.desktop) .hq-gen{top:max(0px, var(--tbh, 0px))}
 .hq-shd:hover{border-color:var(--fg-3);color:var(--fg-3)}
 .hq-shd[aria-pressed="true"]{background:var(--accent-btn);border-color:var(--accent-btn);color:var(--btn-fg)}
 .hq-shf svg,.hq-shd svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hq-sheet .btn{width:100%;justify-content:center}
+aside.hq-sheet .btn{width:100%;justify-content:center}
 .hq-shk{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--fg-3)}
 .hq-shk .hq-keysi{display:block;margin-top:6px}
 .hq-match .hq-left{display:inline}
 .hq-optx{border-top:1px solid var(--border);margin-top:4px;padding-top:8px}
 .hq-prnote{margin:0 0 12px;font-size:13px;color:var(--fg-2)}
 @media (min-width:1101px){ .hq-paper .hq-pqm .hq-flag,.hq-paper .hq-pqm .hq-done{display:none} }
-@media (max-width:1100px){ .hq-paper{flex-direction:column;gap:8px} .hq-paper .hq-list{max-width:none;width:100%} .hq-sheet{position:static;flex:none;width:100%;max-width:520px;padding-top:8px;border-top:1px solid var(--border)} }
+@media (max-width:1100px){ .hq-paper{flex-direction:column;gap:8px} .hq-paper .hq-list{max-width:none;width:100%} aside.hq-sheet{position:static;flex:none;width:100%;max-width:520px;padding-top:8px;border-top:1px solid var(--border)} }
 @media (max-width:700px){
   .hq-show{gap:16px}
   .hq-setup .hq-dd{flex:1 1 calc(50% - 4px);min-width:0}.hq-setup .hq-ddb{width:100%;max-width:none;justify-content:space-between}
@@ -6181,6 +6181,15 @@ html.dk .hq-b img.hqu-line{filter:invert(1) hue-rotate(180deg) brightness(.92);m
 .hq-fixq{margin:0;font-size:13px;line-height:1.45;color:var(--fg-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hq-fixq span{color:var(--fg-3)}
 .hq-fixd .seg{flex-wrap:wrap}
+/* copy a question; admin answers (21 Dec 2026) */
+.hq-akey{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0 calc(2em + 16px);font-size:12px;color:var(--fg-3)}
+.hq-akey .btn.sm{min-width:36px}
+.hq-ansk{margin:0 0 8px}
+.hq-ansh{margin:16px 0 6px;padding-top:12px;border-top:1px solid var(--border);font:500 12px var(--ui);color:var(--fg-3)}
+.hqa-prev{max-height:280px;overflow:auto;padding:12px;border:1px solid var(--border);border-radius:6px;font-size:14px}
+.hqa-prev .hq-hint{margin:0;color:var(--fg-3)}
+.hq-ansd .hqu-solpic{margin-top:8px}
+@media (max-width:600px){.hq-akey{margin-left:0}}
 </style>
 
 <div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-m"><svg viewBox="0 0 32 32"><defs><linearGradient id="gxilg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#gxilg)"/><rect x=".5" y=".5" width="31" height="31" rx="7" fill="none" stroke="rgba(255,255,255,.12)"/></svg><svg class="gxi-r" viewBox="0 0 32 32"><path transform="translate(5.35 22.10) scale(0.01778 -0.01778)" d="M858 95C858 117 844 117 834 117C813 117 812 107 811 94C806 47 777 25 747 25C687 25 678 96 673 138C671 149 663 218 662 223C648 293 593 324 550 340C666 370 717 435 717 501C717 602 607 686 419 686H39V639H147V47H39V0C75 3 173 3 215 3C257 3 355 3 391 0V47H283V325H400C414 325 458 325 489 291C521 256 521 237 521 164C521 98 521 49 591 15C635 -7 697 -11 738 -11C845 -11 858 79 858 95ZM564 500C564 444 564 361 399 361H283V639H401C562 639 564 561 564 500Z" fill="#ececec"/></svg><svg class="gxi-cur" viewBox="0 0 32 32"><rect x="21.69" y="20.44" width="4.27" height="1.60" rx=".4" style="fill:var(--gxa)"/></svg></div></div>
@@ -21992,6 +22001,227 @@ function hqFixOpen(id){
   });
 }
 
+/* ---------- answers an admin added (21 Dec 2026): the multiple-choice letter and/or a worked or sample answer (text with
+   $maths$ and pictures), for everyone. Supabase table qbank_answers (supabase/qbank-fixes.sql): anyone reads, only admins
+   write. hqAns holds qid -> { s, a: letter, t: text, n: pictures, u: updated_at } (IndexedDB 'ans|all'); the pictures are
+   fetched when the question is shown and kept as 'ansf|qid|time'. hqRx(q) is the question's record with them laid over. ---------- */
+const hqAns = new Map(), hqAnsFig = new Map();
+const hqAnsT = A => Date.parse(A?.u || '') || 0, hqAnsFK = (id, A) => id + '|' + hqAnsT(A);
+setTimeout(() => hqGet('ans|all').then(o => { if (o && !hqAns.size){ for (const k in o) hqAns.set(k, o[k]); if (hqAns.size && view.name === 'questions' && hqD() && !hq.open && !$('#layer .dialog')) hqRedraw(); } }), 0);   // after the whole script has run (hqDb is further down)
+const hqAnsKeep = () => hqPut('ans|all', Object.fromEntries(hqAns));
+let hqAnsAt = 0;
+async function hqAnsLoad(force){
+  if (typeof cloud === 'undefined' || !cloud.sb || (!force && Date.now() - hqAnsAt < 60000)) return; hqAnsAt = Date.now();
+  try { const list = [];
+    for (let i = 0; i < 20; i++){ const { data, error } = await cloud.sb.from('qbank_answers').select('qid,updated_at').order('qid').range(i * 1000, i * 1000 + 999);
+      if (error) return; list.push(...(data || [])); if (!data || data.length < 1000) break; }
+    const now = new Set(list.map(r => r.qid)), need = list.filter(r => hqAnsT(hqAns.get(r.qid)) !== Date.parse(r.updated_at)).map(r => r.qid), gone = [...hqAns.keys()].filter(k => !now.has(k));
+    if (!need.length && !gone.length) return;
+    for (let i = 0; i < need.length; i += 100){ const { data, error } = await cloud.sb.from('qbank_answers').select('qid,subject,ans,sol,nfigs,updated_at').in('qid', need.slice(i, i + 100)); if (error) return;
+      for (const r of data || []) hqAns.set(r.qid, { s: r.subject, a: r.ans || '', t: r.sol || '', n: r.nfigs || 0, u: r.updated_at }); }
+    gone.forEach(k => hqAns.delete(k)); hqAnsKeep();
+    if (view.name === 'questions' && !hq.open && !$('#layer .dialog')) hqRedraw(); } catch {}
+}
+async function hqAnsFigs(list){
+  const want = list.filter(q => { const A = hqAns.get(q.id); return A && A.n && !hqAnsFig.has(hqAnsFK(q.id, A)); }); if (!want.length) return;
+  const need = [];
+  for (const q of want){ const k = hqAnsFK(q.id, hqAns.get(q.id)), f = await hqGet('ansf|' + k); if (f) hqAnsFig.set(k, f); else need.push(q.id); }
+  if (!need.length || typeof cloud === 'undefined' || !cloud.sb) return;
+  const { data, error } = await cloud.sb.from('qbank_answers').select('qid,figs,updated_at').in('qid', need); if (error) return;
+  for (const r of data || []){ const k = r.qid + '|' + Date.parse(r.updated_at), f = (Array.isArray(r.figs) ? r.figs : []).filter(hquFigOk); hqAnsFig.set(k, f); hqPut('ansf|' + k, f); }
+}
+{ const o = hqRecs; hqRecs = async function(s, list){ await o(s, list); try { await hqAnsFigs(list); } catch {} }; }
+const hqAnsOf = r => { const m = /^(?:\s|<[^>]+>)*Answer\s*:?\s*(?:<[^>]+>)*\s*\(?([A-E])\)?(?![A-Za-z])/.exec(r.sol || ''); return m ? m[1] : ''; };
+function hqRx(q){
+  const r = hqR(q), A = hqAns.get(q.id), own = r.ans || (q.shape === 'mc' ? hqAnsOf(r) : '');
+  if (!A || (!A.a && !A.t && !A.n)) return own === (r.ans || '') ? r : { ...r, ans: own };
+  const add = A.t || A.n ? hquHtml(A.t, hqAnsFig.get(hqAnsFK(q.id, A)) || [], true) : '', fix = A.a && own && A.a !== own;
+  const key = A.a && (fix || !own) ? `<p class="hq-ansk"><b>Answer: ${A.a}</b>${fix ? ' (corrected)' : ''}</p>` : '';
+  const sol = r.sol && add ? r.sol + '<p class="hq-ansh">Added answer</p>' + add : (r.sol || add);
+  return { ...r, ans: A.a || own, sol: key + sol, added: true };
+}
+async function hqAnsSave(s, q, v){   // v: { a, t, figs } or null to delete
+  if (!hqAdmin()){ toast('Only Recall’s admins can add answers'); return false; }
+  const was = hqAns.get(q.id) || null, wasF = was ? hqAnsFig.get(hqAnsFK(q.id, was)) : null, u = new Date().toISOString();
+  const put = (e, f) => { if (e){ hqAns.set(q.id, e); if (f) hqAnsFig.set(hqAnsFK(q.id, e), f); } else hqAns.delete(q.id); hqAnsKeep(); if (view.name === 'questions') hqRedraw(); };
+  const nw = v ? { s, a: v.a || '', t: v.t || '', n: v.figs.length, u } : null;
+  put(nw, v?.figs); if (nw && v.figs.length) hqPut('ansf|' + hqAnsFK(q.id, nw), v.figs);
+  try { const r = v ? cloud.sb.from('qbank_answers').upsert({ qid: q.id, subject: s, ans: v.a || null, sol: v.t || '', figs: v.figs, updated_by: cloud.user.id, updated_at: u }, { onConflict: 'qid' })
+      : cloud.sb.from('qbank_answers').delete().eq('qid', q.id);
+    const { error } = await r; if (error) throw error;
+  } catch (e){ put(was, wasF);
+    toast(/qbank_answers|relation|schema cache/i.test(e?.message || '') ? 'Adding answers needs qbank-fixes.sql run in Supabase first' : /row-level|permission/i.test(e?.message || '') ? 'Only Recall’s admins can add answers' : 'Couldn’t save that: ' + (e?.message || e), 4200); return false; }
+  return true;
+}
+const hqQOf = id => { const d = hqD(); return d && (d.byId.get(id) || d.Q.find(x => x.dup === id)); };
+const hqOpenSol = id => { const c = $(`#root .hq-q[data-id="${CSS.escape(id)}"]`); const d = c && (c.querySelector('.hq-solx') || [...c.querySelectorAll('.hq-sol')].pop()); if (d) d.open = true; };
+/* the answer window */
+let hqa = null;
+async function hqAnsOpen(id){
+  if (!hqAdmin()) return toast('Only Recall’s admins can add answers');
+  const s = hq.subj, q = hqQOf(id); if (!hqFixable(q)) return;
+  const A = hqAns.get(q.id); if (A?.n) await hqAnsFigs([q]).catch(() => {});
+  const r = hqR(q), own = r.ans || (q.shape === 'mc' ? hqAnsOf(r) : ''), mc = q.shape === 'mc';
+  hqa = { s, q, id, mc, a: A?.a || '', t: A?.t || '', figs: (A?.n ? hqAnsFig.get(hqAnsFK(q.id, A)) || [] : []).map(f => ({ ...f })), had: !!A, own };
+  const words = String(r.body || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), ltrs = /\(E\)/.test(words) ? 'ABCDE' : 'ABCD';
+  openDialog(`<div class="dialog hq-fixd hq-ansd" role="dialog" aria-modal="true" aria-labelledby="hqah" style="max-width:560px"><header><h2 id="hqah">${A ? 'Edit the added answer' : 'Add an answer'}</h2></header>
+    <div class="body"><p class="hq-fixq">${esc(words.length > 160 ? words.slice(0, 159) + '…' : words)}${hqSrcLine(q) ? ` <span>${hqSrcLine(q)}</span>` : ''}</p>
+      ${mc ? `<div class="field"><span class="lbl">Correct option${own ? ` <span class="hint">· the bank says ${own}</span>` : ''}</span><div class="seg" id="hqa-a" role="group" aria-label="Correct option">${[...ltrs].map(l => `<button type="button" data-v="${l}" aria-pressed="${(hqa.a || own) === l}">${l}</button>`).join('')}</div></div>` : ''}
+      <div class="field"><label for="hqa-t">${mc ? 'Working' : 'Answer'} <span class="hint">· ${mc ? 'optional, ' : ''}$…$ for maths, paste or add a picture${r.sol ? ', shows under the bank’s solution' : ''}</span></label>
+        <textarea class="in" id="hqa-t" rows="${mc ? 4 : 7}" placeholder="${mc ? 'Why it’s that option' : 'A sample answer or worked solution'}">${esc(hqa.t)}</textarea>
+        <div class="hqu-figs" id="hqa-figs"></div><button type="button" class="link hqu-solpic" id="hqa-pic">Add a picture</button><input type="file" id="hqa-file" accept="image/*" hidden></div>
+      <div class="field"><span class="lbl">Preview</span><div class="hq-b hqa-prev tex2jax_ignore mathjax_ignore" id="hqa-prev"></div></div></div>
+    <footer>${A ? '<button type="button" class="btn sm" id="hqa-del">Delete added answer</button>' : ''}<span class="grow"></span><button type="button" class="btn" id="hqa-no">Cancel</button><button type="button" class="btn primary" id="hqa-go">Save for everyone</button></footer></div>`, dlg => {
+    const ta = $('#hqa-t'); hqaFigsDraw(); hqaPrev(); autoGrow?.(ta); (mc ? $('#hqa-a button') : ta)?.focus();
+    $('#hqa-no').onclick = hqFixClose;
+    $('#hqa-a') && ($('#hqa-a').onclick = e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; hqa.a = on ? b.dataset.v : ''; $('#hqa-a').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(on && x === b))); });
+    ta.addEventListener('input', () => { hqa.t = ta.value; autoGrow?.(ta); hqaPrev(); });
+    ta.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(x => /^image\//.test(x.type)); if (!f) return; e.preventDefault(); hqaPic(f); });
+    $('#hqa-pic').onclick = () => $('#hqa-file').click();
+    $('#hqa-file').onchange = e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) hqaPic(f); };
+    $('#hqa-figs').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; hqa.figs[i] = null; hqa.t = hqa.t.replace(new RegExp('\\s*\\[fig\\s*' + (i + 1) + '\\]', 'gi'), ''); ta.value = hqa.t; hqaFigsDraw(); hqaPrev(); };
+    dlg.addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); hqFixClose(); } if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $('#hqa-go').click(); } });
+    $('#hqa-del') && ($('#hqa-del').onclick = async () => { const x = hqa, wasA = hqAns.get(x.q.id), wasF = wasA ? hqAnsFig.get(hqAnsFK(x.q.id, wasA)) || [] : [];
+      hqFixClose(); if (await hqAnsSave(x.s, x.q, null)) hqToastUndo('Added answer deleted for everyone', () => hqAnsSave(x.s, x.q, { a: wasA.a, t: wasA.t, figs: wasF })); });
+    $('#hqa-go').onclick = async () => { const x = hqa; x.t = ta.value;
+      const map = new Map(), figs = []; x.figs.forEach((f, i) => { if (f){ map.set(i + 1, figs.length + 1); figs.push({ d: f.d, w: f.w || 0, s: 1 }); } });
+      const t = x.t.replace(/\[fig\s*(\d{1,2})\]/gi, (m, n) => map.has(+n) ? `[fig ${map.get(+n)}]` : '').trim();
+      const a = x.mc && x.a && x.a !== x.own ? x.a : (x.mc && x.a && x.had && hqAns.get(x.q.id)?.a ? x.a : '');
+      if (!a && !t && !figs.length){ if (!x.had){ hqFixClose(); return toast(x.mc ? 'Choose the correct option or add working' : 'Write an answer or add a picture'); } $('#hqa-del')?.click(); return; }
+      const wasA = hqAns.get(x.q.id) || null, wasF = wasA ? hqAnsFig.get(hqAnsFK(x.q.id, wasA)) || [] : [];
+      hqFixClose();
+      if (await hqAnsSave(x.s, x.q, { a, t, figs })){ hqOpenSol(x.id); hqToastUndo('Answer saved for everyone', () => hqAnsSave(x.s, x.q, wasA ? { a: wasA.a, t: wasA.t, figs: wasF } : null)); } };
+  });
+}
+function hqaFigsDraw(){ const el = $('#hqa-figs'); if (!el || !hqa) return;
+  el.innerHTML = hqa.figs.map((f, i) => f ? `<figure class="hqu-fig"><img src="${f.d}" alt=""><figcaption><b>[fig ${i + 1}]</b></figcaption><button type="button" class="hqu-figx" data-i="${i}" aria-label="Remove picture ${i + 1}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></figure>` : '').join(''); }
+let hqaPT = 0;
+function hqaPrev(){ clearTimeout(hqaPT); hqaPT = setTimeout(() => { const el = $('#hqa-prev'); if (!el || !hqa) return; const figs = hqa.figs.map(f => f || { d: '' });
+  el.innerHTML = (hqa.mc && hqa.a ? `<p class="hq-ansk"><b>Answer: ${hqa.a}</b></p>` : '') + (hquHtml(hqa.t, figs, true) || '<p class="hq-hint">Nothing yet</p>'); hqTypeset(el); hqFigures(el); }, 150); }
+async function hqaPic(file){
+  if (!hqa) return; if (hqa.figs.filter(Boolean).length >= 8) return toast('At most 8 pictures');
+  try { const src = await hquFileSrc(file), bm = await createImageBitmap(file), w0 = bm.width; bm.close?.();
+    const cv = await ocrCanvas(src), d = hquEncode(cv); if (!hquFigOk({ d })) throw new Error('big');
+    hqa.figs.push({ d, w: Math.min(680, Math.round(w0 > 1100 ? w0 / 2 : w0)), s: 1 });
+    const ta = $('#hqa-t'), n = hqa.figs.length, at = ta.selectionStart ?? ta.value.length, ins = (at && !/\n$/.test(ta.value.slice(0, at)) ? '\n' : '') + `[fig ${n}]\n`;
+    ta.value = ta.value.slice(0, at) + ins + ta.value.slice(at); hqa.t = ta.value; hqaFigsDraw(); hqaPrev();
+  } catch { toast('Couldn’t add that picture'); }
+}
+
+/* ---------- copy a question (21 Dec 2026): as text (maths as $LaTeX$, options and parts labelled) or as a picture, to paste
+   into an AI chat or a message. The picture is the question redrawn through an SVG foreignObject with the styles inlined,
+   KaTeX's fonts and the diagrams embedded, so it copies exactly what's on screen (without a checked answer). ---------- */
+const hqRoman = n => ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'][n - 1] || String(n);
+function hqMarker(li){
+  const ol = li.parentElement, i = ol ? [...ol.children].indexOf(li) : 0;
+  if (li.dataset.l) return li.dataset.l;
+  if (ol?.classList.contains('mq-choices')) return '(' + 'ABCDEFGH'[i] + ')';
+  if (ol?.classList.contains('mq-sub')) return '(' + hqRoman(i + 1) + ')';
+  if (ol?.classList.contains('mq-bullets') || ol?.tagName === 'UL') return '•';
+  return ol?.tagName === 'OL' ? (i + 1) + '.' : '';
+}
+function hqTextOf(root){
+  let out = '';
+  const walk = n => {
+    if (n.nodeType === 3){ out += n.nodeValue.replace(/\s+/g, ' '); return; }
+    if (n.nodeType !== 1) return;
+    const el = n, cl = el.classList, tag = el.tagName;
+    if (cl.contains('katex-display') || cl.contains('katex')){ const tex = el.querySelector('annotation[encoding="application/x-tex"]')?.textContent;
+      if (tex != null){ out += cl.contains('katex-display') ? '\n$$' + tex.trim() + '$$\n' : '$' + tex.trim() + '$'; return; } }
+    if (cl.contains('katex-mathml') || tag === 'BUTTON' || tag === 'SCRIPT' || tag === 'STYLE') return;
+    if (tag === 'IMG'){ out += el.alt && !/^(diagram|picture)$/i.test(el.alt) ? el.alt : ' [diagram] '; return; }
+    if (tag === 'BR'){ out += '\n'; return; }
+    if (tag === 'TABLE'){ out += '\n'; for (const tr of el.rows) out += [...tr.cells].map(c => hqTextOf(c).replace(/\s*\n\s*/g, ' ')).join(' | ') + '\n'; return; }
+    if (tag === 'LI'){ const mk = hqMarker(el); out += '\n' + (mk ? mk + ' ' : ''); el.childNodes.forEach(walk); out += '\n'; return; }
+    const block = /^(P|DIV|OL|UL|H\d|FIGURE|SECTION|BLOCKQUOTE)$/.test(tag);
+    if (block) out += '\n'; el.childNodes.forEach(walk); if (block) out += '\n';
+  };
+  walk(root);
+  return out.replace(/[ \t\u00a0]+\n/g, '\n').replace(/\n[ \t\u00a0]+/g, '\n').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+}
+const hqCopyBody = card => card.querySelector('.hq-pqh .hq-b') || card.querySelector('.hq-b');
+function hqCopyText(card){
+  const q = hqQOf(card.dataset.id), el = hqCopyBody(card); if (!el) return;
+  const src = q ? hqSrcLine(q).replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, '’').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>') : '';
+  const txt = hqTextOf(el) + (q?.marks ? `\n\n(${q.marks} mark${q.marks > 1 ? 's' : ''})` : '') + (src ? `\nSource: ${src}` : '');
+  const done = () => toast('Question copied as text', 1600);
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done, () => toast('Couldn’t copy. Select the text and copy it.')); else toast('Couldn’t copy. Select the text and copy it.');
+}
+const HQ_SNAP_P = ['display', 'position', 'top', 'left', 'right', 'bottom', 'float', 'clear', 'box-sizing', 'width', 'height', 'min-width', 'min-height', 'max-width', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
+  'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'border-top', 'border-right', 'border-bottom', 'border-left', 'border-collapse', 'border-spacing', 'border-radius', 'font-family', 'font-size', 'font-weight',
+  'font-style', 'font-variant', 'line-height', 'letter-spacing', 'word-spacing', 'text-align', 'text-indent', 'text-transform', 'text-decoration', 'white-space', 'vertical-align', 'color', 'background-color', 'list-style-type',
+  'transform', 'transform-origin', 'overflow', 'flex-direction', 'flex-wrap', 'flex', 'justify-content', 'align-items', 'column-gap', 'row-gap', 'grid-template-columns', 'table-layout', 'opacity', 'direction', 'fill', 'stroke'];
+const hqBlobUrl = src => fetch(src).then(r => { if (!r.ok) throw new Error('fetch'); return r.blob(); }).then(b => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = rej; f.readAsDataURL(b); }));
+let hqKxCss = null; const hqFontData = new Map();
+async function hqKxFaces(fams){
+  if (!fams.size) return '';
+  try { hqKxCss = hqKxCss || await (await fetch(HQ_KX + 'katex.min.css')).text(); } catch { return ''; }
+  const out = [];
+  for (const m of hqKxCss.matchAll(/@font-face\{([^}]*)\}/g)){
+    const b = m[1], fam = /font-family:\s*([^;]+)/.exec(b)?.[1].trim().replace(/['"]/g, ''); if (!fam || !fams.has(fam)) continue;
+    const u = /url\(([^)]+?\.woff2)\)/.exec(b)?.[1].replace(/['"]/g, ''); if (!u) continue;
+    const abs = new URL(u, HQ_KX).href; if (!hqFontData.has(abs)) hqFontData.set(abs, hqBlobUrl(abs).catch(() => ''));
+    const d = await hqFontData.get(abs); if (!d) continue;
+    out.push(`@font-face{font-family:${fam};src:url(${d}) format("woff2");font-weight:${/font-weight:\s*([^;]+)/.exec(b)?.[1] || 'normal'};font-style:${/font-style:\s*([^;]+)/.exec(b)?.[1] || 'normal'}}`);
+  }
+  return out.join('');
+}
+async function hqSnap(src){
+  const fams = new Set(), imgs = [];
+  const style = (cs, el, noBg) => { let st = ''; for (const p of HQ_SNAP_P){ if (noBg && p === 'background-color') continue; const v = cs.getPropertyValue(p); if (v !== '') st += p + ':' + v + ';'; } el.setAttribute('style', st);
+    if (/KaTeX/.test(cs.fontFamily)) cs.fontFamily.split(',').forEach(x => fams.add(x.trim().replace(/['"]/g, ''))); };
+  const pseudo = (a, which) => { const cs = getComputedStyle(a, which), c = cs.content; if (!c || c === 'none' || c === 'normal') return null;
+    let t = ''; if (which === '::before' && a.tagName === 'LI') t = hqMarker(a); else if (/^"/.test(c) && !a.matches('.mc-ok, .mc-no, .mc-ok *, .mc-no *')) t = c.slice(1, -1).replace(/\\"/g, '"');
+    if (!t) return null; const sp = document.createElement('span'); style(cs, sp); sp.textContent = t; return sp; };
+  const build = a => {
+    if (a.nodeType === 3) return document.createTextNode(a.nodeValue);
+    if (a.nodeType !== 1 || a.classList.contains('katex-mathml') || a.tagName === 'BUTTON') return null;
+    const cs = getComputedStyle(a); if (cs.display === 'none' || cs.visibility === 'hidden') return null;
+    if (a instanceof SVGElement){ const b = a.cloneNode(true); b.setAttribute('style', (b.getAttribute('style') || '') + ';width:' + cs.width + ';height:' + cs.height + ';vertical-align:' + cs.verticalAlign + ';display:' + cs.display + ';fill:' + cs.fill + ';stroke:' + cs.stroke); return b; }
+    const b = a.cloneNode(false); b.removeAttribute('id'); b.removeAttribute('class'); b.removeAttribute('title'); style(cs, b, a.matches('.mc-ok, .mc-no'));
+    if (a.tagName === 'IMG'){ b.removeAttribute('srcset'); const s = a.currentSrc || a.src; if (!s) return null; imgs.push(hqBlobUrl(s).then(d => b.setAttribute('src', d), () => b.remove())); return b; }
+    const be = pseudo(a, '::before'); if (be) b.appendChild(be);
+    a.childNodes.forEach(n => { const c = build(n); if (c) b.appendChild(c); });
+    const af = pseudo(a, '::after'); if (af) b.appendChild(af);
+    return b;
+  };
+  const r = src.getBoundingClientRect(), W = Math.ceil(r.width), H = Math.ceil(r.height), pad = 20;
+  let bg = ''; for (let e = src; e && !bg; e = e.parentElement){ const c = getComputedStyle(e).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) bg = c; }
+  const wrap = document.createElement('div');
+  wrap.setAttribute('style', `width:${W}px;height:${H}px;padding:${pad}px;background:${bg || '#fff'};box-sizing:content-box;overflow:hidden`);
+  const body = build(src); if (!body) throw new Error('empty'); body.style.margin = '0';
+  await Promise.all(imgs); const css = await hqKxFaces(fams);
+  if (css){ const st = document.createElement('style'); st.textContent = css; wrap.appendChild(st); }
+  wrap.appendChild(body);
+  const w = W + 2 * pad, hh = H + 2 * pad;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hh}"><foreignObject x="0" y="0" width="${w}" height="${hh}">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode().catch(() => new Promise((res, rej) => { img.onload = res; img.onerror = rej; }));
+  const k = Math.min(3, Math.max(2, devicePixelRatio || 1)), cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(hh * k);
+  const x = cv.getContext('2d'); x.scale(k, k); x.drawImage(img, 0, 0); await new Promise(res => setTimeout(res, 60)); x.clearRect(0, 0, w, hh); x.drawImage(img, 0, 0);   // twice: Safari sometimes draws before the fonts are in
+  return await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('png')), 'image/png'));
+}
+function hqCopyPic(card){
+  const el = card.querySelector('.hq-pqh') || hqCopyBody(card); if (!el) return;
+  const p = hqSnap(el);
+  const save = () => p.then(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'Question.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Saved the question as a picture', 2000); }, () => toast('Couldn’t make a picture of this question'));
+  try {
+    if (!navigator.clipboard?.write || !window.ClipboardItem) throw new Error('no clipboard');
+    // the PNG is handed over as a promise so Safari still counts it as part of the tap
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': p })]).then(() => toast('Question copied as a picture', 1600), () => save());
+  } catch { save(); }
+}
+function hqCopyMenu(btn){
+  const r = btn.getBoundingClientRect();
+  menuAt(`<button data-hqm="text" data-id="${esc(btn.closest('.hq-q').dataset.id)}">Copy as text</button><button data-hqm="pic" data-id="${esc(btn.closest('.hq-q').dataset.id)}">Copy as picture</button>`, { x: r.left, y: r.bottom + 4 });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('#menu [data-hqm]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); closeMenu();
+  const card = $(`#root .hq-q[data-id="${CSS.escape(b.dataset.id)}"]`); if (!card) return;
+  if (b.dataset.hqm === 'text') hqCopyText(card); else hqCopyPic(card);
+}, true);
+
 /* ---------- the selection (a port of the site's select.js; alone = courses never mixed with the others, like H3) ---------- */
 const hqTK = q => q.course + '|' + q.topic, hqSK = q => q.course + '|' + q.topic + '|' + (q.subtopic || ''), hqPar = sk => sk.split('|').slice(0, 2).join('|');
 const hqAlone = (s, p) => p.c.length === 1 && HQ_SUBJ[s].alone.includes(p.c[0]) ? p.c[0] : null;
@@ -22156,7 +22386,7 @@ function hqKatex(){
 }
 
 /* ---------- the page ---------- */
-const HQ_IC = { sort: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h8M3.5 10h6M3.5 14.5h4M14.5 4.5v11M12 13l2.5 2.5L17 13"/></svg>', bin: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4.5h4V6M5.5 6l.8 10h7.4l.8-10M8.5 9v4.5M11.5 9v4.5"/></svg>', pen: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16l-4 1 1-4z"/></svg>', tick: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>', flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="flf" d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5"/></svg>', down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>' };
+const HQ_IC = { copy: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="1.5"/><path d="M13.5 6.5V4.5a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h2"/></svg>', sort: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h8M3.5 10h6M3.5 14.5h4M14.5 4.5v11M12 13l2.5 2.5L17 13"/></svg>', bin: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4.5h4V6M5.5 6l.8 10h7.4l.8-10M8.5 9v4.5M11.5 9v4.5"/></svg>', pen: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16l-4 1 1-4z"/></svg>', tick: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>', flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="flf" d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5"/></svg>', down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>' };
 const hqD = () => hq.D[hq.subj], hqC = () => HQ_SUBJ[hq.subj];
 const hqPool = () => { const d = hqD(), p = hqPick(hq.subj); return d.Q.filter(q => hqPasses(hq.subj, q, p, '', hqDone)); };
 function hqCounts(skip, keyOf){ const m = new Map(), p = hqPick(hq.subj); for (const q of hqD().Q){ if (!hqPasses(hq.subj, q, p, skip, hqDone)) continue; const k = keyOf(q); if (k != null) m.set(k, (m.get(k) || 0) + 1); } return m; }
@@ -22235,11 +22465,13 @@ function hqSrcLine(q){ q = hqR(q); const s = q.source ? (q.source === 'HSC' ? 'H
 const hqCatLine = q => { const C = HQ_SUBJ[hq.subj]; return [...new Set([C.course[q.course] || String(q.course).toUpperCase(), q.topic, q.subtopic, q.level ? 'Level ' + q.level : ''].filter(Boolean))].map(esc).join(' · '); };
 const hqInked = id => !!localStorage.getItem('md-hq-ink.' + id);
 function hqQHtml(q, i){
-  const id = q.dup || q.id, r = hqR(q);
+  const id = q.dup || q.id, r = hqRx(q);
   return `<article class="hq-q${hqDone(id) ? ' hq-dn' : ''}${hqFlagged(id) ? ' flag' : ''}" data-id="${esc(id)}"><header class="hq-qh"><h3>${esc(q.title || 'Question')} ${i + 1}</h3>${q.marks ? `<span class="hq-mk">${q.marks} mark${q.marks > 1 ? 's' : ''}</span>` : ''}${q.oos ? '<span class="hq-oos">Out of syllabus</span>' : ''}<span class="grow"></span>` +
     `<button type="button" class="hq-try${hqInked(id) ? ' inked' : ''}" data-hq="try" title="Work it out by hand">${HQ_IC.pen}Try</button>` +
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${hqDone(id)}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button>` +
     `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${hqFlagged(id)}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
+    `<button type="button" class="hq-ic hq-copy" data-hq="copy" aria-haspopup="menu" aria-label="Copy" title="Copy as text or a picture">${HQ_IC.copy}</button>` +
+    (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) ? 'Edit answer' : 'Add answer'}</button>` : '') +
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') + (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + (hqAdmin() ? (hqGone(q) ? `<button type="button" class="btn sm" data-hq="unrm">Put back</button>` : `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>`) : '') + `</header>` +
     `<div class="hq-b">${r.body || ''}</div>${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
     `${hqSrcLine(q) ? `<p class="hq-src">${hqSrcLine(q)}</p>` : ''}<p class="hq-cat">${hqCatLine(q)}</p></article>`;
@@ -22269,7 +22501,7 @@ function hqHeadHtml(){
 }
 function renderQuestions(){
   const root = $('#root'), s = hq.subj;
-  hqRmLoad(); hqFixLoad();
+  hqRmLoad(); hqFixLoad(); hqAnsLoad();
   if (hq.D[s]) return hqDraw();
   root.innerHTML = `<div class="hq tex2jax_ignore mathjax_ignore">${hqHeadHtml()}` + (hq.err[s] ? `<div class="hq-err"><p>Couldn’t load the ${esc(HQ_SUBJ[s].name)} questions. Each question needs the internet the first time you see it, then works offline.</p><button class="btn" data-hq="retry">Try again</button></div>`
     : `<div class="hq-loading" role="status"><p>Getting the ${esc(HQ_SUBJ[s].name)} questions…</p><i class="mi-sk" style="width:62%"></i><i class="mi-sk" style="width:44%"></i><i class="mi-sk" style="width:100%;height:120px"></i><i class="mi-sk" style="width:80%"></i></div>`) + '</div>';
@@ -22486,7 +22718,7 @@ const hqSetSummary = () => { const s = hq.subj, p = hqPick(s), T = hqTree(s, hqD
 
 /* ---------- the set, laid out like a paper; the answer sheet beside it ---------- */
 function hqPaperQ(q, i){
-  const id = q.dup || q.id, r = hqR(q), done = hqDone(id), fl = hqFlagged(id);
+  const id = q.dup || q.id, r = hqRx(q), done = hqDone(id), fl = hqFlagged(id);
   const tv = hqC().types && q.shape !== 'mc' ? [hqVerb(r.body), q.marks ? 'about ' + Math.round(q.marks * 1.8) + ' min' : ''] : [];
   const meta = [hqSrcLine(q), q.level ? 'Level ' + q.level : '', q.oos ? 'Out of syllabus' : '', ...tv].filter(Boolean).join(' · ');
   const mcq = q.shape === 'mc' && /^[A-D]$/.test(r.ans || '') ? ` hq-mcq" data-ans="${r.ans}` : '';
@@ -22494,16 +22726,19 @@ function hqPaperQ(q, i){
     `<div class="hq-pqh"><span class="hq-pqn">${i + 1}.</span><div class="hq-b" title="Tap to work it out">${r.body || ''}</div><span class="hq-mk">${q.marks ? q.marks + ' mark' + (q.marks > 1 ? 's' : '') : ''}</span></div>` +
     `<div class="hq-pqm"><span class="hq-pqs">${meta}</span>` +
     `<button type="button" class="hq-lk hq-try${hqInked(id) ? ' inked' : ''}" data-hq="work" aria-expanded="false">Work it out</button>` +
+    (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) ? 'Edit answer' : 'Add answer'}</button>` : '') +
+    `<button type="button" class="hq-ic hq-copy" data-hq="copy" aria-haspopup="menu" aria-label="Copy" title="Copy as text or a picture">${HQ_IC.copy}</button>` +
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') +
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + 
     (hqAdmin() ? `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>` : '') +
     `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${fl}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${done}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button></div>` +
+    (hqAdmin() && hqFixable(q) && q.shape === 'mc' && !r.ans ? `<div class="hq-akey" role="group" aria-label="Set the answer for everyone (admin)"><span>No answer yet. Set it for everyone:</span>${[...'ABCD'].map(l => `<button type="button" class="btn sm" data-hq="akey" data-v="${l}">${l}</button>`).join('')}</div>` : '') +
     `${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol hq-solx"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
     `<div class="hq-work" hidden></div></article>`;
 }
 function hqSheetHtml(set){
-  const done = set.filter(q => hqDone(q.dup || q.id)).length, marks = set.reduce((a, q) => a + (+q.marks || 0), 0), sols = set.some(q => hqR(q).sol);
+  const done = set.filter(q => hqDone(q.dup || q.id)).length, marks = set.reduce((a, q) => a + (+q.marks || 0), 0), sols = set.some(q => hqRx(q).sol);
   return `<aside class="hq-sheet" aria-label="This set"><div class="hq-shh"><b>This set</b><span>${done} of ${set.length} done${marks ? ' · ' + marks + ' marks' : ''}</span></div><ol class="hq-shl">` +
     set.map((q, i) => { const id = q.dup || q.id, d = hqDone(id), f = hqFlagged(id);
       return `<li class="${d ? 'hq-dn' : ''}"><button type="button" class="hq-shj" data-hq="jump" data-k="${esc(id)}"><span class="hq-shn">${i + 1}</span><span class="hq-sht">${esc(q.subtopic || q.topic || 'Question')}</span></button>` +
@@ -22526,7 +22761,7 @@ function hqWork(card){
    source on top if you like, solutions at the back. The printed copy is the one on screen, maths and diagrams included. ---------- */
 function hqPrint(){
   const set = hqCurSet(); if (!set.length) return;
-  const o = { meta: true, ans: false, mix: false, ...ls.get('md-print', {}) }, hasSol = set.some(q => hqR(q).sol);
+  const o = { meta: true, ans: false, mix: false, ...ls.get('md-print', {}) }, hasSol = set.some(q => hqRx(q).sol);
   openDialog(`<div class="dialog prdlg" role="dialog" aria-modal="true" aria-labelledby="hqprh" style="max-width:520px"><header><h2 id="hqprh">Print this set</h2><span class="prwhere">${set.length} question${set.length === 1 ? '' : 's'}</span></header>
     <div class="body"><p class="hq-prnote">Each question goes at the top of its own page, with the rest of the page left for working.</p><div class="propts">
       <label class="grsw"><input type="checkbox" data-hqpr="meta" ${o.meta ? 'checked' : ''}><span>Question number and source at the top of each page</span></label>
@@ -22613,6 +22848,10 @@ document.addEventListener('click', e => {
     toast(v ? 'Ticked off · ⌘Z to undo' : 'Back in the bank'); return; }
   if (a === 'rm'){ hqRemove(id, true); hqLeave(card); return hqToastUndo('Removed from the bank for everyone', () => { hqRemove(id, false); if (view.name === 'questions') hqRedraw(); }); }
   if (a === 'fix') return hqFixOpen(id);
+  if (a === 'ans') return hqAnsOpen(id);
+  if (a === 'copy') return hqCopyMenu(t);
+  if (a === 'akey'){ const q = hqQOf(id); if (!q) return; const A = hqAns.get(q.id), v = t.dataset.v;
+    return hqAnsSave(hq.subj, q, { a: v, t: A?.t || '', figs: A?.n ? hqAnsFig.get(hqAnsFK(q.id, A)) || [] : [] }).then(ok => { if (ok) hqToastUndo('Answer ' + v + ' saved for everyone', () => hqAnsSave(hq.subj, q, A ? { a: A.a, t: A.t, figs: hqAnsFig.get(hqAnsFK(q.id, A)) || [] } : null)); }); }
   if (a === 'unrm'){ hqRemove(id, false); hqLeave(card); return toast('Back in the bank'); }
   if (a === 'flag'){ const v = !hqFlagged(id); hqSetMark(id, 2, v); card.classList.toggle('flag', v); card.querySelector('.hq-flag')?.setAttribute('aria-pressed', String(v)); hqRefreshCounts(); if (!v && hq.tab === 'flag') hqLeave(card); return; }
   if (a === 'work') return hqWork(card);
