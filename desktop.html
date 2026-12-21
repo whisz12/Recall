@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261221050837 min-shell:1.27.0 -->
+<!-- recall-build:20261221140048 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6175,6 +6175,12 @@ html.dk .hq-b img.hqu-line{filter:invert(1) hue-rotate(180deg) brightness(.92);m
 .hq-mcq .mq-choices>li.mc-no::after,.hq-mcq table.mq-tab tr.mc-no>td:last-child::after{content:"  ✗ Your pick";font:500 13px var(--ui);color:var(--fg-2);white-space:nowrap}
 .hq-verb{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 @media (prefers-reduced-motion:reduce){.hq-mcq .hq-pqh .hq-b ol.mq-choices>li,.hq-mcq .hq-pqh .hq-b table.mq-tab tr{transition:none}}
+/* admin re-sort (21 Dec 2026) */
+.hq-fix.on{color:var(--fg-2)}
+.hq-fixd .body{display:grid;gap:12px}
+.hq-fixq{margin:0;font-size:13px;line-height:1.45;color:var(--fg-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hq-fixq span{color:var(--fg-3)}
+.hq-fixd .seg{flex-wrap:wrap}
 </style>
 
 <div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-m"><svg viewBox="0 0 32 32"><defs><linearGradient id="gxilg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#gxilg)"/><rect x=".5" y=".5" width="31" height="31" rx="7" fill="none" stroke="rgba(255,255,255,.12)"/></svg><svg class="gxi-r" viewBox="0 0 32 32"><path transform="translate(5.35 22.10) scale(0.01778 -0.01778)" d="M858 95C858 117 844 117 834 117C813 117 812 107 811 94C806 47 777 25 747 25C687 25 678 96 673 138C671 149 663 218 662 223C648 293 593 324 550 340C666 370 717 435 717 501C717 602 607 686 419 686H39V639H147V47H39V0C75 3 173 3 215 3C257 3 355 3 391 0V47H283V325H400C414 325 458 325 489 291C521 256 521 237 521 164C521 98 521 49 591 15C635 -7 697 -11 738 -11C845 -11 858 79 858 95ZM564 500C564 444 564 361 399 361H283V639H401C562 639 564 561 564 500Z" fill="#ececec"/></svg><svg class="gxi-cur" viewBox="0 0 32 32"><rect x="21.69" y="20.44" width="4.27" height="1.60" rx=".4" style="fill:var(--gxa)"/></svg></div></div>
@@ -21894,6 +21900,98 @@ async function hqRemove(id, on){
   hqRefreshCounts();
 }
 
+/* ---------- questions an admin re-sorted (21 Dec 2026): a different course/module/topic, subtopic, level or type, for
+   everyone. Supabase table qbank_fixes (supabase/qbank-fixes.sql): anyone reads it, only admins write; the database checks
+   that. Kept on the device too (ls md-hq-fix) so it holds offline. A fix holds the question's new place in full;
+   "Put back where it was" deletes the row. q.o0 keeps where the bank had it. ---------- */
+const hqFix = new Map(Object.entries(ls.get('md-hq-fix', {}) || {}));
+const hqFixSave = () => ls.set('md-hq-fix', Object.fromEntries(hqFix));
+const HQ_SHAPE_NAME = { mc: 'Multiple choice', short: 'Short answer', multi: 'Parts', long: 'Long answer', essay: 'Extended response', exp: 'Experiment' };
+const hqFixShapes = (s, cur) => { const L = s === 'economics' ? ['mc', 'short', 'multi', 'essay'] : ['mc', 'short', 'multi', 'long']; if (cur && HQ_SHAPE_NAME[cur] && !L.includes(cur)) L.push(cur); return L; };
+const hqFixable = q => !!q && !String(q.id).startsWith('u:');
+function hqFixApply(s){
+  const d = hq.D[s], C = HQ_SUBJ[s]; if (!d || !C) return;
+  for (const q of d.Q){ if (!hqFixable(q)) continue;
+    if (!q.o0) q.o0 = { course: q.course, topic: q.topic, subtopic: q.subtopic, level: q.level, shape: q.shape };
+    Object.assign(q, q.o0); q.fixed = false;
+    const f = hqFix.get(q.id); if (!f || f.s !== s || !C.course[f.c] || !f.t) continue;
+    q.course = f.c; q.topic = f.t; q.subtopic = f.st || ''; if (f.l) q.level = f.l; if (f.y && HQ_SHAPE_NAME[f.y]) q.shape = f.y; q.fixed = true; }
+}
+const hqFixAll = () => { for (const s in hq.D) hqFixApply(s); };
+const hqFixKey = m => JSON.stringify([...m].sort((a, b) => a[0] < b[0] ? -1 : 1));
+let hqFixAt = 0;
+async function hqFixLoad(force){
+  if (typeof cloud === 'undefined' || !cloud.sb || (!force && Date.now() - hqFixAt < 60000)) return; hqFixAt = Date.now();
+  try { const rows = [];
+    for (let i = 0; i < 20; i++){ const { data, error } = await cloud.sb.from('qbank_fixes').select('qid,subject,course,topic,subtopic,level,shape').order('qid').range(i * 1000, i * 1000 + 999);
+      if (error) return; rows.push(...(data || [])); if (!data || data.length < 1000) break; }
+    const nw = new Map(rows.map(r => [r.qid, { s: r.subject, c: r.course, t: r.topic, st: r.subtopic || '', l: r.level || 0, y: r.shape || '' }]));
+    if (hqFixKey(nw) === hqFixKey(hqFix)) return;
+    hqFix.clear(); nw.forEach((v, k) => hqFix.set(k, v)); hqFixSave(); hqFixAll(); if (view.name === 'questions' && !hq.open && !$('#layer .hq-fixd')) hqRedraw(); } catch {}
+}
+async function hqFixSet(s, q, f){   // f null: back to where the bank had it
+  if (!hqAdmin()) { toast('Only Recall’s admins can re-sort questions'); return false; }
+  const was = hqFix.get(q.id) || null;
+  const put = v => { if (v) hqFix.set(q.id, v); else hqFix.delete(q.id); hqFixSave(); hqFixApply(s); if (view.name === 'questions'){ hqRedraw(); hqRefreshCounts(); } };
+  put(f);
+  try { const r = f ? cloud.sb.from('qbank_fixes').upsert({ qid: q.id, subject: s, course: f.c, topic: f.t, subtopic: f.st || '', level: f.l || null, shape: f.y || null, fixed_by: cloud.user.id, fixed_at: new Date().toISOString() }, { onConflict: 'qid' })
+      : cloud.sb.from('qbank_fixes').delete().eq('qid', q.id);
+    const { error } = await r; if (error) throw error;
+  } catch (e){ put(was);
+    toast(/qbank_fixes|relation|schema cache/i.test(e?.message || '') ? 'Re-sorting questions needs qbank-fixes.sql run in Supabase first' : /row-level|permission/i.test(e?.message || '') ? 'Only Recall’s admins can re-sort questions' : 'Couldn’t save that: ' + (e?.message || e), 4200); return false; }
+  return true;
+}
+const hqFixPlace = (s, f) => { const C = HQ_SUBJ[s]; return [C.short?.[f.c] || C.course[f.c], f.t, f.st, f.l && C.levels ? 'Level ' + f.l : '', HQ_SHAPE_NAME[f.y] || ''].filter(Boolean).join(' › '); };
+const hqFixTitle = q => 'Re-sort for everyone (admin). Now: ' + hqFixPlace(hq.subj, { c: q.course, t: q.topic, st: q.subtopic, l: q.level, y: q.shape });
+/* the window: where the question is now, and where it should be */
+let hqfx = null;
+function hqFixTopics(s, c){ const m = new Map(); for (const q of hq.D[s].Q){ if (q.course !== c || !q.topic || !hqFixable(q)) continue; if (!m.has(q.topic)) m.set(q.topic, new Set()); if (q.subtopic) m.get(q.topic).add(q.subtopic); } return m; }
+function hqFixFormHtml(){
+  const x = hqfx, s = x.s, C = HQ_SUBJ[s], T = hqFixTopics(s, x.c), subs = [...(T.get(x.t) || [])], L = hq.D[s].levels?.[x.c] || {}, eco = s === 'economics';
+  if (x.t && !T.has(x.t)) T.set(x.t, new Set()); if (x.st && !subs.includes(x.st)) subs.push(x.st);
+  const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+  const cl = C.courseTitle === 'Modules' ? 'Module' : C.courseTitle === 'Topics' ? 'Topic' : 'Course', tl = eco ? 'Focus area' : 'Topic', sl = eco ? 'Dot point' : 'Subtopic';
+  const r = hqR(x.q), words = String(r.body || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return `<p class="hq-fixq">${esc(words.length > 160 ? words.slice(0, 159) + '…' : words)}${hqSrcLine(x.q) ? ` <span>${hqSrcLine(x.q)}</span>` : ''}</p>
+    <div class="field"><label for="hqfx-c">${cl}</label><select class="in" id="hqfx-c">${C.order.map(k => opt(k, C.course[k], x.c)).join('')}</select></div>
+    <div class="field"><label for="hqfx-t">${tl}</label>${x.newT ? `<input class="in" id="hqfx-tn" maxlength="160" value="${esc(x.t)}" placeholder="Name of the new ${tl.toLowerCase()}">` :
+      `<select class="in" id="hqfx-t">${opt('', 'Choose', x.t)}${[...T.keys()].map(t => opt(t, t, x.t)).join('')}${opt('__new__', 'New ' + tl.toLowerCase() + '…', '')}</select>`}</div>
+    <div class="field"><label for="hqfx-st">${sl} <span class="hint">· optional</span></label>${x.newSt ? `<input class="in" id="hqfx-stn" maxlength="160" value="${esc(x.st)}" placeholder="Name of the new ${sl.toLowerCase()}">` :
+      `<select class="in" id="hqfx-st"${x.t ? '' : ' disabled'}>${opt('', 'None', x.st)}${subs.map(t => opt(t, t, x.st)).join('')}${x.t ? opt('__new__', 'New ' + sl.toLowerCase() + '…', '') : ''}</select>`}</div>
+    ${C.levels ? `<div class="field"><label for="hqfx-l">Level</label><select class="in" id="hqfx-l">${opt('', 'No level', String(x.l || ''))}${Array.from({ length: C.maxLevel || 6 }, (_, i) => i + 1).map(l => opt(String(l), `Level ${l}${L[l] ? ' · ' + L[l].split(':')[0] : ''}`, String(x.l || ''))).join('')}</select></div>` : ''}
+    <div class="field"><span class="lbl">Type</span><div class="seg" id="hqfx-y" role="group" aria-label="Type">${hqFixShapes(s, x.y).map(k => `<button type="button" data-v="${k}" aria-pressed="${x.y === k}">${HQ_SHAPE_NAME[k]}</button>`).join('')}</div></div>`;
+}
+function hqFixSync(){ const x = hqfx; if (!x) return; const v = id => $('#' + id)?.value;
+  if (v('hqfx-tn') != null) x.t = v('hqfx-tn').trim(); if (v('hqfx-stn') != null) x.st = v('hqfx-stn').trim(); if (v('hqfx-l') != null) x.l = +v('hqfx-l') || 0; }
+function hqFixDraw(focus){ const b = $('#hqfxb'); if (!b) return; b.innerHTML = hqFixFormHtml();
+  $('#hqfx-c').onchange = e => { hqFixSync(); hqfx.c = e.target.value; hqfx.t = ''; hqfx.st = ''; hqfx.newT = hqfx.newSt = false; hqFixDraw('hqfx-t'); };
+  const t = $('#hqfx-t'); if (t) t.onchange = e => { hqFixSync(); if (e.target.value === '__new__'){ hqfx.newT = true; hqfx.t = ''; hqfx.st = ''; hqfx.newSt = true; hqFixDraw('hqfx-tn'); return; } hqfx.t = e.target.value; hqfx.st = ''; hqFixDraw('hqfx-st'); };
+  const st = $('#hqfx-st'); if (st) st.onchange = e => { hqFixSync(); if (e.target.value === '__new__'){ hqfx.newSt = true; hqfx.st = ''; hqFixDraw('hqfx-stn'); return; } hqfx.st = e.target.value; };
+  $('#hqfx-y').onclick = e => { const k = e.target.closest('button')?.dataset.v; if (!k) return; hqfx.y = k; $('#hqfx-y').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === k))); };
+  if (focus) $('#' + focus)?.focus(); }
+const hqFixClose = () => { $('#layer').innerHTML = ''; hqfx = null; };
+function hqFixOpen(id){
+  if (!hqAdmin()) return toast('Only Recall’s admins can re-sort questions');
+  const s = hq.subj, d = hqD(), q = d && (d.byId.get(id) || d.Q.find(x => x.dup === id)); if (!hqFixable(q)) return;
+  hqfx = { s, q, c: q.course, t: q.topic || '', st: q.subtopic || '', l: q.level || 0, y: q.shape, newT: false, newSt: false };
+  openDialog(`<div class="dialog hq-fixd" role="dialog" aria-modal="true" aria-labelledby="hqfxh" style="max-width:480px"><header><h2 id="hqfxh">Re-sort this question</h2></header>
+    <div class="body" id="hqfxb"></div>
+    <footer>${q.fixed ? '<button type="button" class="btn sm" id="hqfx-back">Put back where it was</button>' : ''}<span class="grow"></span><button type="button" class="btn" id="hqfx-no">Cancel</button><button type="button" class="btn primary" id="hqfx-go">Save for everyone</button></footer></div>`, dlg => {
+    hqFixDraw(); $('#hqfx-c').focus();
+    $('#hqfx-no').onclick = hqFixClose;
+    dlg.addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); hqFixClose(); } if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $('#hqfx-go').click(); } });
+    $('#hqfx-back') && ($('#hqfx-back').onclick = async () => { const was = hqFix.get(q.id) || null; hqFixClose(); if (await hqFixSet(s, q, null)) hqToastUndo('Back where the bank had it, for everyone', () => hqFixSet(s, q, was)); });
+    $('#hqfx-go').onclick = async () => { hqFixSync(); const x = hqfx;
+      if (!x.t){ toast('Choose where it goes'); return $('#hqfx-t, #hqfx-tn')?.focus(); }
+      const f = { s, c: x.c, t: x.t, st: x.st, l: x.l, y: x.y }, o = q.o0 || {}, cur = { c: q.course, t: q.topic, st: q.subtopic || '', l: q.level || 0, y: q.shape };
+      const same = (a, b) => a.c === b.c && a.t === b.t && (a.st || '') === (b.st || '') && (a.l || 0) === (b.l || 0) && a.y === b.y;
+      if (same(f, cur)){ hqFixClose(); return toast('Nothing changed'); }
+      const was = hqFix.get(q.id) || null, back = same(f, { c: o.course, t: o.topic, st: o.subtopic, l: o.level, y: o.shape });
+      hqFixClose();
+      if (await hqFixSet(s, q, back ? null : f)) hqToastUndo((back ? 'Back where the bank had it' : 'Moved to ' + hqFixPlace(s, f)) + ', for everyone', () => hqFixSet(s, q, was)); };
+  });
+}
+
 /* ---------- the selection (a port of the site's select.js; alone = courses never mixed with the others, like H3) ---------- */
 const hqTK = q => q.course + '|' + q.topic, hqSK = q => q.course + '|' + q.topic + '|' + (q.subtopic || ''), hqPar = sk => sk.split('|').slice(0, 2).join('|');
 const hqAlone = (s, p) => p.c.length === 1 && HQ_SUBJ[s].alone.includes(p.c[0]) ? p.c[0] : null;
@@ -22011,6 +22109,7 @@ function hqUse(s, ix){
     const q = { id, course, topic: T[t], subtopic: T[st] || '', level, marks, shape, kind: HQ_KIND[k] || 'book', oos: !!(f & 1), cog: !!(f & 2), inv: !!(f & 4), dup: dup || '', title: title || '', o, n };
     Q.push(q); byId.set(id, q); }
   hq.D[s] = { Q, byId, levels: ix.levels || {}, v: ix.v, text: ix.text, packs: ix.packs || [] };
+  hqFixApply(s);
 }
 function hqData(s){
   if (hq.D[s]) return Promise.resolve(hq.D[s]);
@@ -22057,7 +22156,7 @@ function hqKatex(){
 }
 
 /* ---------- the page ---------- */
-const HQ_IC = { bin: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4.5h4V6M5.5 6l.8 10h7.4l.8-10M8.5 9v4.5M11.5 9v4.5"/></svg>', pen: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16l-4 1 1-4z"/></svg>', tick: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>', flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="flf" d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5"/></svg>', down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>' };
+const HQ_IC = { sort: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h8M3.5 10h6M3.5 14.5h4M14.5 4.5v11M12 13l2.5 2.5L17 13"/></svg>', bin: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4.5h4V6M5.5 6l.8 10h7.4l.8-10M8.5 9v4.5M11.5 9v4.5"/></svg>', pen: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16l-4 1 1-4z"/></svg>', tick: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>', flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="flf" d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5"/></svg>', down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>' };
 const hqD = () => hq.D[hq.subj], hqC = () => HQ_SUBJ[hq.subj];
 const hqPool = () => { const d = hqD(), p = hqPick(hq.subj); return d.Q.filter(q => hqPasses(hq.subj, q, p, '', hqDone)); };
 function hqCounts(skip, keyOf){ const m = new Map(), p = hqPick(hq.subj); for (const q of hqD().Q){ if (!hqPasses(hq.subj, q, p, skip, hqDone)) continue; const k = keyOf(q); if (k != null) m.set(k, (m.get(k) || 0) + 1); } return m; }
@@ -22141,7 +22240,7 @@ function hqQHtml(q, i){
     `<button type="button" class="hq-try${hqInked(id) ? ' inked' : ''}" data-hq="try" title="Work it out by hand">${HQ_IC.pen}Try</button>` +
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${hqDone(id)}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button>` +
     `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${hqFlagged(id)}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
-    (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') + (hqAdmin() ? (hqGone(q) ? `<button type="button" class="btn sm" data-hq="unrm">Put back</button>` : `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>`) : '') + `</header>` +
+    (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') + (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + (hqAdmin() ? (hqGone(q) ? `<button type="button" class="btn sm" data-hq="unrm">Put back</button>` : `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>`) : '') + `</header>` +
     `<div class="hq-b">${r.body || ''}</div>${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
     `${hqSrcLine(q) ? `<p class="hq-src">${hqSrcLine(q)}</p>` : ''}<p class="hq-cat">${hqCatLine(q)}</p></article>`;
 }
@@ -22170,7 +22269,7 @@ function hqHeadHtml(){
 }
 function renderQuestions(){
   const root = $('#root'), s = hq.subj;
-  hqRmLoad();
+  hqRmLoad(); hqFixLoad();
   if (hq.D[s]) return hqDraw();
   root.innerHTML = `<div class="hq tex2jax_ignore mathjax_ignore">${hqHeadHtml()}` + (hq.err[s] ? `<div class="hq-err"><p>Couldn’t load the ${esc(HQ_SUBJ[s].name)} questions. Each question needs the internet the first time you see it, then works offline.</p><button class="btn" data-hq="retry">Try again</button></div>`
     : `<div class="hq-loading" role="status"><p>Getting the ${esc(HQ_SUBJ[s].name)} questions…</p><i class="mi-sk" style="width:62%"></i><i class="mi-sk" style="width:44%"></i><i class="mi-sk" style="width:100%;height:120px"></i><i class="mi-sk" style="width:80%"></i></div>`) + '</div>';
@@ -22396,6 +22495,7 @@ function hqPaperQ(q, i){
     `<div class="hq-pqm"><span class="hq-pqs">${meta}</span>` +
     `<button type="button" class="hq-lk hq-try${hqInked(id) ? ' inked' : ''}" data-hq="work" aria-expanded="false">Work it out</button>` +
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') +
+    (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + 
     (hqAdmin() ? `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>` : '') +
     `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${fl}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${done}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button></div>` +
@@ -22512,6 +22612,7 @@ document.addEventListener('click', e => {
     card.querySelector('.hq-done')?.setAttribute('aria-pressed', String(v));
     toast(v ? 'Ticked off · ⌘Z to undo' : 'Back in the bank'); return; }
   if (a === 'rm'){ hqRemove(id, true); hqLeave(card); return hqToastUndo('Removed from the bank for everyone', () => { hqRemove(id, false); if (view.name === 'questions') hqRedraw(); }); }
+  if (a === 'fix') return hqFixOpen(id);
   if (a === 'unrm'){ hqRemove(id, false); hqLeave(card); return toast('Back in the bank'); }
   if (a === 'flag'){ const v = !hqFlagged(id); hqSetMark(id, 2, v); card.classList.toggle('flag', v); card.querySelector('.hq-flag')?.setAttribute('aria-pressed', String(v)); hqRefreshCounts(); if (!v && hq.tab === 'flag') hqLeave(card); return; }
   if (a === 'work') return hqWork(card);
