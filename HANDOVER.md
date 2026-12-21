@@ -927,3 +927,7 @@ Jeremy chose "code only, plus read the HSC scanned pages properly" to save usage
   text (tools/qbank_sources/furniture.py, used by pack_eco.py; scrub_bank.py for maths/physics) and whited out of page pictures, along with
   ruled/dotted writing lines, with the gaps closed up (build.clean_page_pic).
 - Known: some page pictures still show handwriting or answers from annotated school copies (e.g. Fort St 2011 Economics); admins can fix them with Edit question.
+- Fix (22 Dec, evening): "Couldn't load these questions" after a bank update. The app kept a subject's index for a day and read the new
+  .bin with the old offsets. Now data requests carry `?v=<version>`, the index is re-checked every 30 minutes, and a record that doesn't
+  parse or match makes the app fetch the new index (`hqStale`) and retry once. Patch: tools/patch_qbank_stale.py. Test: tools/tests/stale_t.js.
+  Rule for the future: after pushing a new bank, nothing else is needed; old copies of the app heal themselves.

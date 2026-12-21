@@ -22390,32 +22390,45 @@ function hqData(s){
   if (hq.D[s]) return Promise.resolve(hq.D[s]);
   return hq['L' + s] || (hq['L' + s] = (async () => {
     ppDelPdf('hq:' + s);   // the whole bank kept by the first version of this page (up to 11 MB)
-    const fresh = async () => { const ix = JSON.parse(await hqFetch(s + '.json')); ix.at = Date.now(); const old = await hqGet('ix|' + s); if (!old || old.v !== ix.v) await hqClear(s); hqPut('ix|' + s, ix); return ix; };
     const got = await hqGet('ix|' + s);
     if (got?.Q){ hqUse(s, got);
-      if (Date.now() - (got.at || 0) > DAY) fresh().then(ix => { if (ix.v === got.v) return; hq.R.clear(); hqUse(s, ix); hq.set[s] = []; if (view.name === 'questions' && hq.subj === s && !hq.open) hqDraw(); }).catch(() => {});
+      if (Date.now() - (got.at || 0) > 30 * 60000) hqStale(s).then(ch => { if (ch && view.name === 'questions' && hq.subj === s && !hq.open) hqDraw(); }).catch(() => {});
       return hq.D[s]; }
-    hqUse(s, await fresh()); return hq.D[s];
+    hqUse(s, await hqIxFresh(s)); return hq.D[s];
   })().catch(e => { hq['L' + s] = null; throw e; }));
+}
+async function hqIxFresh(s){ const ix = JSON.parse(await hqFetch(s + '.json')); ix.at = Date.now(); const old = await hqGet('ix|' + s); if (!old || old.v !== ix.v) await hqClear(s); hqPut('ix|' + s, ix); return ix; }
+/* the bank was updated since this index was kept: take the new one (true if it changed). Questions keep their ids, so a set survives. */
+const hqStaleP = {};
+function hqStale(s){
+  return hqStaleP[s] || (hqStaleP[s] = (async () => { const was = hq.D[s]?.v, ix = await hqIxFresh(s); if (ix.v === was) return false;
+    const set = hq.set[s]; hq.R.clear(); hqImgP.clear(); hqUse(s, ix);
+    if (set) hq.set[s] = set.map(q => hq.D[s].byId.get(q.id)).filter(Boolean);
+    return true; })().finally(() => { setTimeout(() => { hqStaleP[s] = null; }, 5000); }));
 }
 /* a question's words: memory, then IndexedDB, then neighbouring records fetched together in one range */
 const hqR = q => hq.R.get(q.id) || {};
-async function hqRecs(s, list){
+async function hqRecs(s, list, again){
+  try { await hqRecs1(s, list); }
+  catch (e){ if (again || !(await hqStale(s).catch(() => false))) throw e;
+    const d = hq.D[s]; await hqRecs1(s, list.map(q => d.byId.get(q.id)).filter(Boolean)); if (view.name === 'questions' && hq.subj === s) setTimeout(() => hqRedraw(), 0); }
+}
+async function hqRecs1(s, list){
   const d = hq.D[s], need = [];
   for (const q of list){ if (hq.R.has(q.id)) continue; const r = await hqGet(`${s}|${d.v}|q|${q.id}`); if (r) hq.R.set(q.id, r); else need.push(q); }
   if (!need.length) return;
   need.sort((a, b) => a.o - b.o);
   const runs = []; for (const q of need){ const r = runs[runs.length - 1]; if (r && q.o - r.e < 16384 && q.o + q.n - r.s < 400000){ r.qs.push(q); r.e = Math.max(r.e, q.o + q.n); } else runs.push({ s: q.o, e: q.o + q.n, qs: [q] }); }
   const dec = new TextDecoder();
-  await Promise.all(runs.map(async r => { const buf = await hqFetch(d.text, [r.s, r.e]);
-    for (const q of r.qs){ const rec = JSON.parse(dec.decode(buf.subarray(q.o - r.s, q.o - r.s + q.n))); if (rec.id !== q.id) throw new Error('stale'); hq.R.set(q.id, rec); hqPut(`${s}|${d.v}|q|${q.id}`, rec); } }));
+  await Promise.all(runs.map(async r => { const buf = await hqFetch(d.text + '?v=' + d.v, [r.s, r.e]);
+    for (const q of r.qs){ let rec; try { rec = JSON.parse(dec.decode(buf.subarray(q.o - r.s, q.o - r.s + q.n))); } catch { throw new Error('stale'); } if (rec.id !== q.id) throw new Error('stale'); hq.R.set(q.id, rec); hqPut(`${s}|${d.v}|q|${q.id}`, rec); } }));
 }
 /* a picture: <img data-hqf="pack,offset,length,mime"> gets a blob: URL, kept as bytes in IndexedDB */
 const hqImgP = new Map();
 function hqImgUrl(s, loc){
   const d = hq.D[s], key = `${s}|${d.v}|f|${loc}`;
   if (!hqImgP.has(key)) hqImgP.set(key, (async () => { const [p, o, n, mime] = loc.split(','); let b = await hqGet(key);
-    if (!b){ b = (await hqFetch(d.packs[+p], [+o, +o + +n])).slice(); hqPut(key, b); }
+    if (!b){ b = (await hqFetch(d.packs[+p] + '?v=' + d.v, [+o, +o + +n])).slice(); hqPut(key, b); }
     return URL.createObjectURL(new Blob([b], { type: mime })); })().catch(e => { hqImgP.delete(key); throw e; }));
   return hqImgP.get(key);
 }
