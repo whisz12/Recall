@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261222174157";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261222234755";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -6251,6 +6251,95 @@ html.dk .hq-b img.hqu-line{filter:invert(1) hue-rotate(180deg) brightness(.92);m
 .hq-b table.mq-crit th:last-child,.hq-b table.mq-crit td:last-child{white-space:nowrap;width:1%;text-align:center}
 .hq-b table.mq-crit th:first-child{text-align:left}
 
+/* ===== the learning loop (23 Dec 2026): marking questions, the end of a set, results, notes, phone bar and capture ===== */
+.ll-row{margin:16px 0 0 calc(2em + 16px);display:flex;flex-direction:column;gap:12px;font-family:var(--ui)}
+.ll-mark{display:flex;gap:8px;flex-wrap:wrap}
+.ll-mark .btn{gap:8px}
+.ll-mark svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ll-mark .btn[aria-pressed="true"]{background:color-mix(in srgb, var(--fg) 10%, var(--surface));font-weight:600}
+.ll-ok[aria-pressed="true"] svg{color:var(--good)}.ll-no[aria-pressed="true"] svg{color:var(--again)}
+.hq-pq.hq-dn .ll-row{opacity:1}
+.ll-nosol{margin:0;font-size:13px;color:var(--fg-3)}
+.ll-strip{max-width:560px;display:flex;flex-direction:column;gap:8px}
+.ll-strip p{margin:0;font-size:13px;color:var(--fg-2)}.ll-strip b{font-weight:500;color:var(--fg)}
+.ll-strip .hq-lk{margin-left:8px}
+.ll-strip .in{width:100%;box-sizing:border-box}
+.ll-foot{display:flex;align-items:flex-start;gap:16px}.ll-foot .hqc{flex:1;min-width:0}.ll-foot>.hq-lk{flex:none;margin:12px 0 0 auto}
+.hq-shd.no{border-color:var(--again);color:var(--again)}
+.ll-sum{margin:24px 0 8px;padding:24px;border-radius:12px;background:var(--surface);font-family:var(--ui)}
+.ll-sum[hidden]{display:none}
+.ll-sum:has(>.ll-left){padding:0;background:none}.ll-left{margin:0;font-size:13px;color:var(--fg-3)}
+.ll-sum h2{margin:0 0 4px;font:600 24px var(--ui);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ll-sum>p{margin:0;font-size:14px;line-height:1.5;color:var(--fg-2)}.ll-sum>p b{font-weight:500;color:var(--fg)}
+.ll-by,.ll-topics ul{list-style:none;margin:16px 0 0;padding:0}
+.ll-by li{display:grid;grid-template-columns:minmax(0,1fr) 120px 56px;gap:16px;align-items:center;padding:8px 0;border-top:1px solid var(--border);font-size:13px}
+.ll-by b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.ll-bar{display:block;height:4px;background:var(--border-2)}.ll-bar i{display:block;height:4px;background:var(--fg-2)}
+.ll-go{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.ll-first{display:flex;align-items:flex-start;gap:24px;padding-bottom:16px;border-bottom:1px solid var(--border);font-family:var(--ui)}
+.ll-first>div{flex:1}.ll-first h2{margin:0 0 4px;font:600 20px var(--ui);letter-spacing:-.01em}.ll-first p{margin:0;max-width:60ch;font-size:14px;line-height:1.5;color:var(--fg-2)}
+.ll-res .h7ppsubj{margin-bottom:24px}.ll-redo{margin:24px 0 32px}.hq-shk .hq-keysi{line-height:2;white-space:normal}.hq-shk kbd{white-space:nowrap}
+.ll-topics h2{margin:0;font:600 14px var(--ui)}
+.ll-topics li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px) 104px auto;gap:20px;align-items:center;min-height:52px;border-top:1px solid var(--border);font-size:13px}
+.ll-tn b{display:block;font-weight:500;font-size:14px}.ll-tn small{font-size:12px;color:var(--fg-3)}.ll-tk{text-align:right;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.ll-why2{display:flex;flex-direction:column}.ll-why2 label{display:flex;align-items:center;gap:12px;min-height:40px;font-size:14px;cursor:pointer}
+.ll-notes{margin-bottom:32px;font-family:var(--ui)}
+.ll-note{padding:16px 0 20px;border-top:1px solid var(--border)}
+.ll-note header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;color:var(--fg-3)}.ll-note header b{font-weight:600;color:var(--fg)}
+.ll-nq{margin:12px 0;font-size:16px}.ll-nb{margin:12px 0;padding:12px 16px;border-radius:10px;background:var(--surface);font-size:16px}.ll-nb p:last-child{margin-bottom:0}
+.ll-note footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ll-nw{flex:1 1 200px;max-width:320px}
+.h7empty .ll-have{margin:24px 0 0;font-size:14px;color:var(--fg-2)}
+.banner{display:flex;align-items:center;gap:16px}.banner>span{flex:1}
+.ll-pwl{align-self:flex-start;margin-top:-4px}
+.rich table.rt,.rt{border-collapse:collapse;margin:8px 0;font-size:.92em}.rt td,.rt th{border:1px solid var(--border-2);padding:6px 10px;text-align:left;vertical-align:top}.rt th{font-weight:600}
+/* capture */
+.llqd{max-width:480px}.llq-t{display:flex;flex-wrap:wrap;gap:8px}
+.llq-t figure{position:relative;margin:0;width:96px;height:96px}.llq-t img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+.llq-t figure button{position:absolute;top:0;right:0;width:36px;height:36px;padding:0;border:0;background:none;display:grid;place-items:center;color:#fff}.llq-t figure svg{width:22px;height:22px;padding:4px;box-sizing:border-box;border-radius:50%;background:rgba(0,0,0,.65)}
+.llq-a{width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border-2);border-radius:8px;background:var(--surface-2);color:var(--fg-2);font:500 13px var(--ui)}
+.llq-a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}.llq-w{width:96px;height:96px;margin:0;border-radius:8px}
+#menu.ll-sheet{position:fixed;left:8px;right:8px;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;padding:8px;border-radius:12px;z-index:60}
+#menu.ll-sheet button{display:flex;align-items:center;gap:16px;width:100%;min-height:52px;padding:0 16px;font:400 16px var(--ui);text-align:left}
+#menu.ll-sheet .ni{width:22px;height:22px;flex:none;color:var(--fg-2)}#menu.ll-sheet span{flex:1}#menu.ll-sheet small{font-size:13px;color:var(--fg-3)}
+#menu.ll-sheet [aria-current="true"]{background:rgba(var(--ovr),.08)}
+@media (max-width:700px){
+  .ll-row{margin-left:0}.ll-mark .btn{flex:1}.ll-mark .btn,.ll-go .btn,.ll-note .btn{min-height:44px}.ll-go .btn{flex:1 1 auto}
+  .ll-sum{padding:20px 16px;scroll-margin-bottom:80px}.ll-by li{grid-template-columns:minmax(0,1fr) 56px 52px;gap:12px}
+  .ll-first{flex-direction:column;gap:8px}
+  .ll-topics li{grid-template-columns:minmax(0,1fr) auto auto;gap:12px;min-height:60px}.ll-topics .ll-bar{display:none}
+  .hrsswitch{display:flex}html .hrsswitch [role="tab"]{flex:1 1 auto;padding:0 6px;white-space:nowrap}
+  .banner{flex-wrap:wrap;gap:0 8px}.banner>span{flex:1 1 100%}.banner .link:first-of-type{margin-left:-8px}
+  .ll-first .link{margin-left:-8px}.ll-strip .hq-lk{margin-left:0}
+  /* five tabs */
+  html:root body:not(.desktop) .toolbar nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;padding-left:4px;padding-right:4px}
+  html:root body:not(.desktop) .toolbar nav button{display:none !important;min-width:0;height:52px}
+  html:root body:not(.desktop) .toolbar nav :is([data-nav="decks"],[data-nav="practice"],[data-nav="add"],[data-nav="library"],.navmore){display:flex !important}
+  html:root body:not(.desktop) .toolbar nav [data-nav="decks"]{order:1}html:root body:not(.desktop) .toolbar nav [data-nav="practice"]{order:2}html:root body:not(.desktop) .toolbar nav [data-nav="add"]{order:3}html:root body:not(.desktop) .toolbar nav [data-nav="library"]{order:4}html:root body:not(.desktop) .toolbar nav .navmore{order:5}
+  #hubin{display:flex;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}
+  #hubin .hubtabs{gap:0}#hubin .hubtabs button{height:44px;padding:0 12px;font-size:15px}
+  #hubin~* .hq-h1,#hubin~.hq .hq-h1,#hubin~* .mmtop>h1{display:none}
+  #hubin~.mmp .mmtop{justify-content:flex-end;padding:0 0 8px}
+}
+/* phones: everything you tap is at least 44px tall (23 Dec 2026). Text buttons keep their small look and grow only their tap area. */
+@media (max-width:700px){
+  html body:not(.desktop) :is(#root,#layer) :is(.btn,.btn.sm,.stab,.hq-lk,.hqb-yr button,.hrsswitch [role="tab"],.hrsmode button,.h7ppsubj button,.h7pptabs button,.h7ppshow button,.tdtabs button,.mmtabs button,.seg button,.hqb-os button,.hqb-step button,.mkxtabs button,select.in,select,.in:not(textarea)){min-height:44px}
+  html body:not(.desktop) :is(#root,#layer) :is(.link,.hq-lk){min-height:44px}
+  html body:not(.desktop) :is(p,.sub,li>span) > .link{min-height:0;padding-top:12px;padding-bottom:12px;margin-top:-12px;margin-bottom:-12px}
+  html body:not(.desktop) #root :is(.pptog,.h7ppby button,.h7sttabs button,.stscope button,.settabs button,.rschip,.rslink,.mkxchip,.tdfbtn,.h7ppfh,.brdeck,.cloudpill,.dnt,.dnin,.syyear button,.symaths button,.sysb,.syop,.thsw,.ppcredit a){min-height:44px}
+  html body:not(.desktop) #root :is([role="tab"],[role="radio"],.h7cal button,.mkamore,.dnarr){min-height:44px}
+  html body:not(.desktop) #root :is(.h7settabs button,.sylvl button,.calmg button,.brsearch,.creset){min-height:44px}
+  html body:not(.desktop) #root .rslist-s,html body:not(.desktop) #root :is(.rssearch,label:has(>input[type="search"])){min-height:44px}
+  html body:not(.desktop) #root :is(.mkamore,.creset){min-width:44px}
+  html body:not(.desktop) #root .swrow{gap:10px}html body:not(.desktop) #root .swrow .sw:not(.sm){width:40px;height:40px}
+  html body:not(.desktop) #root .scrow{flex-wrap:wrap}html body:not(.desktop) #root .scdots{display:flex;flex-wrap:wrap;gap:10px;flex-basis:100%;padding:4px 0 8px}html body:not(.desktop) #root .scdots .sw.sm{width:36px;height:36px}html body:not(.desktop) #root .scdots .cpick{width:36px;height:36px}
+  html body:not(.desktop) #layer .rtebar{flex-wrap:wrap}html body:not(.desktop) #layer .rtebar button{min-width:40px;min-height:44px}
+  html body:not(.desktop) #layer :is(.bback,.whyx,.mktb button,.rtb button){min-width:44px;min-height:44px}
+  html body:not(.desktop) #root :is(.hq-ic,.icon,.abi,.iconbtn){min-width:44px;min-height:44px}
+}
+@media (max-width:700px){ .mmp .mmtabs button{padding:0 4px;font-size:13px} .h7exam .h7cdhide{margin-top:-8px} }
+#menu.ll-sheet .ni{display:block}
+html:not(#mi-x) .rschip[aria-selected="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+
 /* iPad / browser tweaks */
 html.hosted body.desktop .toolbar{padding-top:max(22px, var(--sat))}
 html.hosted body.desktop::after{display:none}
@@ -6352,7 +6441,8 @@ run(el, false);
 
 <script>
 window.MathJax = {
-  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true,
+    macros: { ut: ['\\underset{\\sim}{#1}', 1], vect: ['\\underset{\\sim}{#1}', 1], undertilde: ['\\underset{\\sim}{#1}', 1], ihat: '\\underset{\\sim}{i}', jhat: '\\underset{\\sim}{j}', khat: '\\underset{\\sim}{k}', cis: '\\operatorname{cis}', Arg: '\\operatorname{Arg}', nCr: ['\\binom{#1}{#2}', 2], abs: ['\\left|#1\\right|', 1], vecc: ['\\overrightarrow{#1}', 1], vectwo: ['\\begin{pmatrix}#1\\\\#2\\end{pmatrix}', 2], vecthree: ['\\begin{pmatrix}#1\\\\#2\\\\#3\\end{pmatrix}', 3], R: '\\mathbb{R}', Q: '\\mathbb{Q}', SI: ['#1\\,\\mathrm{#2}', 2], si: ['\\mathrm{#1}', 1], num: ['#1', 1], degree: '^\\circ', ang: ['#1^\\circ', 1] } },
   svg: { fontCache: 'global' }, options: { enableMenu: false },
   startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => { window.__mj = true; typeset(document.getElementById('root')); }); } }
 };
@@ -6787,10 +6877,10 @@ document.addEventListener('keydown', e => {
 function render(){
   if (ppFull && view.name !== 'ppmark') ppFullSet(false, true);
   renderSideSubjects(); h7NavCounts(); try { mmRenderHook(); } catch {}
-  $('.navmore')?.setAttribute('aria-current', String(['browse', 'papers', 'ppmark', 'questions', 'resources', 'mistakes', 'memo', 'stats', 'exam', 'themes'].includes(view.name)));
+  $('.navmore')?.setAttribute('aria-current', String(['todo', 'cal', 'group', 'stats', 'hours', 'tasks', 'ppres', 'qres', 'themes'].includes(view.name)));
   document.querySelector('.sideset')?.setAttribute('aria-current', String(view.name === 'themes'));
   { const h = hubOf(view.name); if (h && hubTop()) ls.set('md-hub-' + h, view.name); }
-  document.querySelectorAll('nav [data-nav]').forEach(b => b.setAttribute('aria-current', String(b.dataset.nav === view.name || (b.dataset.nav === 'library' && hubOf(view.name) === 'library') || (b.dataset.nav === 'practice' && (hubOf(view.name) === 'practice' || view.name === 'ppmark' || view.name === 'exam')) || (b.dataset.nav === 'stats' && (view.name === 'hours' || view.name === 'tasks' || view.name === 'ppres')) || (b.dataset.nav === 'papers' && (view.name === 'ppmark' || (view.name === 'study' && study?.tag === 'Paper mistakes'))) || (b.dataset.nav === 'decks' && (view.name === 'overview' || (view.name === 'study' && study?.tag !== 'Paper mistakes'))))));
+  document.querySelectorAll('nav [data-nav]').forEach(b => b.setAttribute('aria-current', String(b.dataset.nav === view.name || (b.dataset.nav === 'library' && hubOf(view.name) === 'library') || (b.dataset.nav === 'practice' && (hubOf(view.name) === 'practice' || view.name === 'ppmark' || view.name === 'exam')) || (b.dataset.nav === 'stats' && (view.name === 'hours' || view.name === 'tasks' || view.name === 'ppres' || view.name === 'qres')) || (b.dataset.nav === 'papers' && (view.name === 'ppmark' || (view.name === 'study' && study?.tag === 'Paper mistakes'))) || (b.dataset.nav === 'decks' && (view.name === 'overview' || (view.name === 'study' && study?.tag !== 'Paper mistakes'))))));
   applyTheme();
   const root = $('#root');
   if (!S.ready){ root.innerHTML = '<div class="loading mi-skhome" role="status" aria-label="Loading your collection"><div class="mi-skrow"><i class="mi-sk" style="width:84px"></i><i class="mi-sk" style="width:72px"></i><i class="mi-sk" style="width:88px"></i></div><div class="mi-skhero"><i class="mi-sk mi-skbig"></i><div class="mi-skcol"><i class="mi-sk" style="width:160px;height:18px"></i><i class="mi-sk" style="width:220px"></i></div></div><i class="mi-sk" style="width:128px;height:34px;border-radius:8px"></i><div class="mi-sklist"><i class="mi-sk"></i><i class="mi-sk"></i><i class="mi-sk"></i></div></div>'; return; }
@@ -6810,6 +6900,7 @@ function render(){
   else if (view.name === 'hours') renderHours();
   else if (view.name === 'tasks') renderTasksDone();
   else if (view.name === 'ppres') renderPPRes();
+  else if (view.name === 'qres') renderQRes();
   else if (view.name === 'themes') renderThemes();
   else if (view.name === 'papers') renderPapers();
   else if (view.name === 'ppmark') renderPPMark();
@@ -6878,7 +6969,7 @@ function dayWord(t){ const d = Math.round((today0() - (new Date(t).setHours(0,0,
 function forgotIn(id){ return cardsIn(id).filter(c => failCount(c) > 0).sort((a, b) => failCount(b) - failCount(a) || lastMissed(b) - lastMissed(a)); }
 function renderDecks(){
   const subjects = kids(null), all = counts(null);
-  const banner = S.mode === 'local' && !cloudOn() ? (cloudConfigured() ? '<div class="banner">Sign in to bring in your cards from your Mac and keep both in sync. <button class="link" data-act="cloud">Sign in</button></div>' : '<div class="banner">Cards are saved in this browser only. Open this page from claude.ai while signed in to keep them across devices.</div>') : '';
+  const banner = S.mode === 'local' && !cloudOn() ? (cloudConfigured() ? (Object.keys(S.cards).length && !ls.get('md-nobanner', 0) ? '<div class="banner"><span>Your cards are only on this device. Make an account to back them up and use them on your other ones.</span><button class="link" data-act="cloud">Sign in or make an account</button><button class="link" data-ll="bannerx">Not now</button></div>' : '') : '<div class="banner">Cards are saved in this browser only. Open this page from claude.ai while signed in to keep them across devices.</div>') : '';
   const foot = `<div class="hfoot"><button class="link" data-act="new-deck">New subject</button><button class="link" data-act="pdf-import">Cards from a PDF…</button><button class="link" data-act="cd-edit">${cdManual() && cdOn() && !cdGet()?.auto ? 'Edit the countdown…' : 'Exam countdown…'}</button><button class="link" data-act="import">Import…</button><button class="link" data-act="export-all">Export all…</button><button class="link" data-act="options">Options</button><button class="link hfkeys" data-act="keys">Keyboard shortcuts</button></div>`;
   if (!subjects.length){
     $('#root').innerHTML = `<div class="narrow home dkhome">${banner}<div class="dkempty"><h1>Start with a subject</h1><p>Make a subject such as Maths or Physics, then add topics inside it and the mistakes you want to stop making.</p><button class="btn primary big" data-act="new-deck">New subject</button></div>${foot}</div>`;
@@ -7043,7 +7134,7 @@ function renderAppbar(){
   else if (view.name === 'mistakes'){ title = `<b>Mistakes</b><span class="abmeta">${mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : 'What keeps costing you marks'}</span>`; act = `<button class="btn primary" data-act="mkl-new">Log a mistake<kbd>L</kbd></button>`; }
   else if (view.name === 'setup') title = '<b>Set up decks</b>';
   else if (view.name === 'group') title = '<b>Group study</b>';
-  else if (view.name === 'hours' || view.name === 'tasks') title = '<b>Progress</b>';
+  else if (view.name === 'hours' || view.name === 'tasks' || view.name === 'qres') title = '<b>Progress</b>';
   else if (view.name === 'ppres'){ title = '<b>Progress</b><span class="abmeta">Past paper results</span>'; act = `<button class="btn" data-nav="papers">Past papers</button>`; }
   else if (view.name === 'todo') title = '<b>Plan</b>';
   else if (view.name === 'cal') title = '<b>Calendar</b>';
@@ -9368,7 +9459,7 @@ async function cloudBoot(){
     cloud.sb = lib.createClient(CLOUD_URL, CLOUD_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'recall-auth' } });
     const { data } = await cloud.sb.auth.getSession();
     if (data?.session?.user) await cloudStart(data.session.user);
-    else { cloudStatus('off'); if (window.RECALL_HOSTED && !Object.keys(S.cards).length) setTimeout(() => !dialogOpen() && cloudDialog(), 400); }
+    else cloudStatus('off');
     cloud.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') cloudStop(); });
   } catch (e) { console.error(e); cloudStatus('error', 'Could not reach the sync service.'); }
   window.addEventListener('focus', () => cloudSoon());
@@ -9539,10 +9630,10 @@ function cloudDialog(up){
       <footer><button class="btn sm" data-act="cloud-out">Sign out</button><span class="grow"></span><button class="btn primary" data-act="cloud-now">Sync now</button></footer></div>`, () => unMe(true).then(() => { const r = $('#unrow'); if (r) r.innerHTML = unRow(); }));
   }
   openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="cdh" style="max-width:440px"><header><h2 id="cdh">${up ? 'Create an account' : 'Sync your cards'}</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
-    <div class="body"><p style="margin:0;color:var(--fg-2)">Sign in with the same account on your Mac and iPad to keep one library on both. ${window.desktop ? 'Everything already in this app is uploaded the first time.' : ''}</p>
+    <div class="body"><p style="margin:0;color:var(--fg-2)">One account backs up your cards and keeps every device the same. ${window.desktop ? 'Everything already in this app is uploaded the first time.' : ''}</p>
       ${up ? `<div class="field"><label for="cun">Username</label><input class="in" id="cun" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" data-enter="#cgo"><span class="hint">${UN_HINT}</span></div>` : ''}
       <div class="field"><label for="cem">Email</label><input class="in" id="cem" type="email" autocomplete="username" data-enter="#cgo"></div>
-      <div class="field"><label for="cpw">Password</label><input class="in" id="cpw" type="password" autocomplete="current-password" data-enter="#cgo"></div>
+      <div class="field"><label for="cpw">Password</label><input class="in" id="cpw" type="password" autocomplete="${up ? 'new' : 'current'}-password" data-enter="#cgo"></div>${up ? '' : '<button type="button" class="link ll-pwl" data-ll="forgot">Forgot your password?</button>'}
       <p class="sub" id="cerr" style="margin:0;color:var(--again)" hidden></p></div>
     <footer>${up ? '<button class="btn" data-act="cloud-tosignin">I have an account</button><span class="grow"></span><button class="btn primary" id="cgo" data-act="cloud-up">Create account</button>' : '<button class="btn" data-act="cloud-tosignup">Create account</button><span class="grow"></span><button class="btn primary" id="cgo" data-act="cloud-in">Sign in</button>'}</footer></div>`, () => $(up ? '#cun' : '#cem').focus());
 }
@@ -9638,7 +9729,11 @@ function rich(src){
   const lines = String(src || '').replace(/\r/g, '').split('\n'); let out = ''; const stack = []; let inQ = false;
   const closeTo = d => { while (stack.length > d) out += `</li></${stack.pop()}>`; };
   const closeQ = () => { if (inQ){ out = out.replace(/(<br>)+$/, '') + '</blockquote>'; inQ = false; } };
-  for (const raw0 of lines){
+  const isRow = l => /^\s*\|.*\|\s*$/.test(l || ''), cells = l => l.trim().slice(1, -1).split('|').map(c => mdInline(c.trim()));
+  for (let i = 0; i < lines.length; i++){ const raw0 = lines[i];
+    if (isRow(raw0) && isRow(lines[i + 1])){   // a table: | a | b |, with |---|---| under a heading row
+      closeTo(0); closeQ(); const rows = []; while (isRow(lines[i])) rows.push(lines[i++]); i--; const hd = /^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(rows[1]);
+      out += '<table class="rt">' + rows.filter((r, j) => !(hd && j === 1)).map((r, j) => `<tr>${cells(r).map(c => hd && !j ? `<th>${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('') + '</table>'; continue; }
     const qm = raw0.match(/^>\s?(.*)$/);
     if (qm){ if (!inQ){ closeTo(0); out += '<blockquote class="callout">'; inQ = true; } } else closeQ();
     const raw = qm ? qm[1] : raw0;
@@ -9700,6 +9795,7 @@ function html2md(root){
       flush();
       if (c.tagName === 'UL' || c.tagName === 'OL') listOut(c, 0);
       else if (c.tagName === 'BLOCKQUOTE'){ const sub = html2md(c); sub.split('\n').forEach(l => lines.push('> ' + l)); }
+      else if (c.tagName === 'TABLE') [...c.rows].forEach((r, j) => { lines.push('| ' + [...r.cells].map(x => inline(x).replace(/\s*\n\s*/g, ' ').replace(/\|/g, '/').trim()).join(' | ') + ' |'); if (!j && r.querySelector('th')) lines.push('|' + '---|'.repeat(r.cells.length)); });
       else if (/^H[1-6]$/.test(c.tagName)) lines.push('## ' + inline(c).replace(/\n/g, ' ').trim());
       else if ([...c.childNodes].some(isBlock)) walk(c);
       else inline(c).replace(/\n$/, '').split('\n').forEach(l => lines.push(l));
@@ -14799,10 +14895,10 @@ function h7CardRow(c, meta){
 }
 function renderDecks(){
   const subjects = kids(null);
-  const banner = S.mode === 'local' && !cloudOn() ? (cloudConfigured() ? '<div class="banner">Sign in to bring in your cards from your Mac and keep both in sync. <button class="link" data-act="cloud">Sign in</button></div>' : '<div class="banner">Cards are saved in this browser only. Open this page from claude.ai while signed in to keep them across devices.</div>') : '';
+  const banner = S.mode === 'local' && !cloudOn() ? (cloudConfigured() ? (Object.keys(S.cards).length && !ls.get('md-nobanner', 0) ? '<div class="banner"><span>Your cards are only on this device. Make an account to back them up and use them on your other ones.</span><button class="link" data-act="cloud">Sign in or make an account</button><button class="link" data-ll="bannerx">Not now</button></div>' : '') : '<div class="banner">Cards are saved in this browser only. Open this page from claude.ai while signed in to keep them across devices.</div>') : '';
   const foot = `<div class="hfoot h7foot"><button class="link" data-act="sy-open">Set up decks</button><button class="link" data-act="new-deck">New subject</button><button class="link" data-act="pdf-import">Cards from a PDF</button>${S.settings.cdHide ? '<button class="link h7cdshow" data-act="cd-show">Show exam countdown</button>' : `<button class="link" data-act="cd-edit">${cdManual() && cdOn() && !cdGet()?.auto ? 'Edit the exam countdown' : 'Exam countdown'}</button>`}<button class="link" data-act="import">Import</button><button class="link" data-act="export-all">Export all</button><button class="link" data-act="options">Options</button><button class="link hfkeys" data-act="keys">Keyboard shortcuts</button></div>`;
   if (!subjects.length){
-    $('#root').innerHTML = `<div class="h7home">${banner}<div class="h7empty"><h1>Start with your subjects</h1><p>Tick the subjects you take for the HSC and Recall makes a deck for each, with its NESA syllabus topics inside. Then add the mistakes you want to stop making.</p><div class="h7go"><button class="btn primary big" data-act="sy-open">Set up decks</button><button class="link" data-act="new-deck">Make my own subject</button><button class="link" data-act="import">Import from Anki</button></div></div>${foot}</div>`;
+    $('#root').innerHTML = `<div class="h7home">${banner}<div class="h7empty"><h1>What are you studying?</h1><p>Tick your subjects and Recall sets up the topics. Then try five questions: any you miss become your first cards, and keep coming back until you know them.</p><div class="h7go"><button class="btn primary big" data-act="sy-open">Choose my subjects</button><button class="link" data-act="new-deck">Make my own subject</button><button class="link" data-act="import">Import from Anki</button></div>${cloudConfigured() && !cloudOn() ? '<p class="ll-have">Used Recall before? <button class="link" data-act="cloud">Sign in to get your cards</button></p>' : ''}</div></div>`;
     return;
   }
   const subj = curSubj(), c = counts(subj.id), cs = cardsIn(subj.id), n = cs.length, due = toStudy(c), known = h7Known(cs);
@@ -15552,6 +15648,7 @@ function renderSetup(){
 }
 async function syGo(){
   const plan = syPlan(); if (!plan.length) return;
+  const first0 = !kids(null).length && !Object.keys(S.cards).length;
   undoTx = null; undoLabel = 'set up decks';
   let made = 0, first = null;
   for (const p of plan){
@@ -15560,6 +15657,7 @@ async function syGo(){
   }
   ls.set('md-sy-year', sy.year); sy = null;
   if (first) ls.set('md-subj', first);
+  if (first0 && await llFirst(new Set(plan.map(p => p.id)))) return;
   go('decks'); toast(made ? `Added ${made} deck${made === 1 ? '' : 's'} and topic${made === 1 ? '' : 's'}` : 'Nothing new to add', 2600);
 }
 
@@ -16184,7 +16282,7 @@ function hrsPlanner(d){
   return `<div class="hplanner" role="img" aria-label="When you studied on ${hrsDate(d.key, { weekday: 'long', day: 'numeric', month: 'long' })}"><div class="hpcol">${rows.slice(0, 12).join('')}</div><div class="hpcol">${rows.slice(12).join('')}</div></div>`;
 }
 function hrsSwitch(){
-  return `<div class="hrsswitch" role="tablist" aria-label="Progress"><button role="tab" data-act="hrs-cards" aria-selected="${view.name === 'stats'}">Cards</button><button role="tab" data-act="hrs-open" aria-selected="${view.name === 'hours'}">Study time</button><button role="tab" data-act="tsk-open" aria-selected="${view.name === 'tasks'}">Tasks</button><button role="tab" data-act="prs-open" aria-selected="${view.name === 'ppres'}">Papers</button></div>`;
+  return `<div class="hrsswitch" role="tablist" aria-label="Progress"><button role="tab" data-act="hrs-cards" aria-selected="${view.name === 'stats'}">Cards</button><button role="tab" data-act="hrs-open" aria-selected="${view.name === 'hours'}">Study time</button><button role="tab" data-act="tsk-open" aria-selected="${view.name === 'tasks'}">Tasks</button><button role="tab" data-act="prs-open" aria-selected="${view.name === 'ppres'}">Papers</button><button role="tab" data-ll="res-open" aria-selected="${view.name === 'qres'}">Questions</button></div>`;
 }
 function renderHours(){
   const today = fDay();
@@ -17367,7 +17465,7 @@ function ppSit(k){
 
 /* ---------- ⌘K: go anywhere or do anything ---------- */
 let ck = null;
-const CK_PAGES = [['Today', 'decks'], ['Plan', 'todo'], ['Cards', 'browse'], ['Papers', 'papers'], ['Questions', 'questions'], ['Resources', 'resources'], ['Mistakes', 'mistakes'], ['Progress', 'stats'], ['Study time', 'hours'], ['Tasks done', 'tasks'], ['Paper results', 'ppres'], ['Group study', 'group'], ['Exam timer', 'exam'], ['Settings', 'themes']];
+const CK_PAGES = [['Today', 'decks'], ['Plan', 'todo'], ['Cards', 'browse'], ['Papers', 'papers'], ['Questions', 'questions'], ['Resources', 'resources'], ['Mistakes', 'mistakes'], ['Progress', 'stats'], ['Study time', 'hours'], ['Tasks done', 'tasks'], ['Paper results', 'ppres'], ['Question results', 'qres'], ['Group study', 'group'], ['Exam timer', 'exam'], ['Settings', 'themes']];
 function ckActions(){
   const s = curSubj(), fs = focus.state, mac = /Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl ';
   return [
@@ -18353,7 +18451,7 @@ function mmPanelHtml(p, sheet){
     <button class="btn primary mmstart" data-act="mm-start" ${blocked || !idx.length ? 'disabled' : ''}>Start ${esc(cur.n.toLowerCase())}</button>`;
 }
 function mmRenderEmpty(root, phone){
-  root.innerHTML = `${document.body.classList.contains('desktop') ? '' : mmTopbar()}<div class="mmempty"><h2>Learn a piece by heart</h2><p>Paste an essay, a speech or a set of quotes. Practise a paragraph or the whole thing in ten ways, from reading it with gaps to typing it from memory, and Recall brings each paragraph back when it’s due.</p>
+  root.innerHTML = `${document.body.classList.contains('desktop') ? '' : phone ? `<div class="mmp">${mmTabs()}</div>` : mmTopbar()}<div class="mmempty"><h2>Learn a piece by heart</h2><p>Paste an essay, a speech or a set of quotes. Practise a paragraph or the whole thing in ten ways, from reading it with gaps to typing it from memory, and Recall brings each paragraph back when it’s due.</p>
     <div class="mmerow"><button class="btn primary" data-act="mm-new">New project</button><button class="btn" data-act="mm-tab" data-v="guide">Open the rubric guide</button></div><p class="mmhint">The rubric guide has Mod C exemplars you can memorise straight away.</p></div>`;
 }
 /* phone */
@@ -22173,7 +22271,8 @@ async function hqAnsFigs(list){
   for (const r of data || []){ const k = r.qid + '|' + Date.parse(r.updated_at), f = (Array.isArray(r.figs) ? r.figs : []).filter(hquFigOk); hqAnsFig.set(k, f); hqPut('ansf|' + k, f); }
 }
 { const o = hqRecs; hqRecs = async function(s, list){ await o(s, list); try { await hqAnsFigs(list); } catch {} }; }
-const hqAnsOf = r => { const m = /^(?:\s|<[^>]+>)*Answer\s*:?\s*(?:<[^>]+>)*\s*\(?([A-E])\)?(?![A-Za-z])/.exec(r.sol || ''); return m ? m[1] : ''; };
+const HQ_ANS1 = /^(?:\s|<[^>]+>)*(?:\(([A-E])\)|([A-E]))(?:\s*$|\s*<|[.)]|\)?\s*(?:<[^>]+>\s*)*$)/, HQ_ANSX = /^(?:\s|<[^>]+>)*\(?[A-E]\)?[.)]?(?:\s|<[^>]+>)*(?:and\b|or\b|,|\/|&|true\b|false\b|\(?[A-E]\)?[.:)\s])/i;
+const hqAnsOf = r => { const t = r.sol || '', m = /^(?:\s|<[^>]+>)*Answer\s*:?\s*(?:<[^>]+>)*\s*\(?([A-E])\)?(?![A-Za-z])/.exec(t); if (m) return m[1]; const x = HQ_ANSX.test(t) ? null : HQ_ANS1.exec(t); return x ? x[1] || x[2] : ''; };
 function hqRx(q){
   const r = hqR(q), A = hqAns.get(q.id), own = r.ans || (q.shape === 'mc' ? hqAnsOf(r) : '');
   if (!A || (!A.a && !A.t && !A.n)) return own === (r.ans || '') ? r : { ...r, ans: own };
@@ -22825,7 +22924,7 @@ function hqDraw(){
   const wait = miss.length ? (hq.recErr ? '<div class="hq-err"><p>Couldn’t load these questions. Check your connection.</p><button class="btn" data-hq="reretry">Try again</button></div>' : '<div class="hq-list hq-wait" role="status" aria-label="Loading questions"><i class="mi-sk" style="width:30%"></i><i class="mi-sk" style="width:100%;height:96px"></i><i class="mi-sk" style="width:60%"></i></div>') : null;
   const more = n => n > hq.lim ? `<div class="hq-more"><button class="btn" data-hq="more">Show more</button><span>${hq.lim} of ${n.toLocaleString()}</span></div>` : '';
   let pane = '';
-  if (hq.tab === 'pick') pane = hqbShowing() ? (hq.typing ? hqBarHtml() : hqbHtml()) : hqbSetBar() + (wait || `<div class="hq-paper"><div class="hq-list">${set.map(hqPaperQ).join('')}</div>${hqSheetHtml(set)}</div>`);
+  if (hq.tab === 'pick') pane = hq.wait ? LL_WAIT : hqbShowing() ? (hq.typing ? hqBarHtml() : hqbHtml()) : (hq.first === s ? llFirstBar(s) : hqbSetBar()) + (wait || `<div class="hq-paper"><div class="hq-list">${set.map(hqPaperQ).join('')}<section class="ll-sum" aria-label="How you went" aria-live="polite"${llSum(set) ? '' : ' hidden'}>${llSum(set)}</section></div>${hqSheetHtml(set)}</div>`);
   else if (hq.tab === 'flag') pane = wait || hqListHtml(fl.slice(0, hq.lim), 'Nothing flagged. Flag a question to keep it here.') + more(fl.length);
   else if (hq.tab === 'u') pane = hquPaneHtml(wait);
   else if (hq.tab === 'rm') pane = wait || hqListHtml(rmd.slice(0, hq.lim), 'Nothing removed. The bin on a question removes it from the bank for everyone.') + more(rmd.length);
@@ -22926,8 +23025,8 @@ function hqRefreshCounts(){
 }
 /* a new set: its words first (a few KB each), then on computers its pictures during a short pause (at most 2.5 s) */
 async function hqPreload(s, list){
-  $('#hqgo')?.classList.add('mi-busy');
-  try { await hqRecs(s, list); } catch { hq.recErr = 1; return; }
+  $('#hqgo')?.classList.add('mi-busy'); const slow = setTimeout(() => { if (view.name !== 'questions' || hq.tab !== 'pick' || hq.subj !== s) return; hq.wait = true; hqDraw(); scrollTo(0, 0); }, 250);
+  try { await hqRecs(s, list); } catch { hq.recErr = 1; return; } finally { clearTimeout(slow); }
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   const locs = [...new Set(list.flatMap(q => [...(hqR(q).body || '').matchAll(/data-hqf="([^"]+)"/g)].map(m => m[1])))];
   await Promise.race([Promise.all(locs.map(l => hqImgUrl(s, l).catch(() => {}))), new Promise(r => setTimeout(r, 2500))]);
@@ -22983,11 +23082,12 @@ function hqbAdd(s, k, d){
   hqbSave(s);
 }
 /* the paper: subtopics first, then whole topics, never the same question twice */
+const llMine = (s, cs) => { if (s !== 'maths') return cs; const ns = Object.values(S.nodes), m = cs.filter(c => ns.some(n => LL_COURSE[c].test(n.name) && (/math/i.test(n.name) || pathOf(n.id).some(p => /math/i.test(p.name))))); return m.length ? m : cs; };
 function hqbMake(s){
   const p = hqbAny(hqPick(s)), T = hqbTree(s), ch = hqbChosen(s, T), b = hqB(s), Q = hq.D[s].Q.filter(q => hqPasses(s, q, p, '', hqDone));
   if (hq.mixOf[s]) return hqMix(Q.filter(q => q.course === hq.mixOf[s]), p, b.m);
   if (ch.mix) return hqMix(hqbMixPool(s, ch.out), { ...p, t: ch.out.map(x => hqPar(x.k)) }, ch.total);
-  if (!ch.total){ const cs = hqbGroups(s).find(g => g[0] === b.g)[2]; return hqMix(Q.filter(q => cs.includes(q.course)), p, b.m); }
+  if (!ch.total){ const cs = llMine(s, hqbGroups(s).find(g => g[0] === b.g)[2]); return hqMix(Q.filter(q => cs.includes(q.course)), p, b.m); }
   const used = new Set(), out = [];
   for (const { k, n } of ch.out){ const sub = k !== hqPar(k), got = hqMix(Q.filter(q => (sub ? hqSK(q) : hqTK(q)) === k && !used.has(q.dup || q.id)), { ...p, t: [k] }, n); got.forEach(q => used.add(q.dup || q.id)); out.push(...got); }
   return out;
@@ -23001,12 +23101,12 @@ function hqbYears(){
 /* the line shown when you hover, focus or hold an option: what the level means, and how many questions it would give */
 function hqbTips(s, key, cs){ const p = hqbAny(hqPick(s)), of = key === 'y' ? hqType : key === 'l' ? q => q.level : hqKind, n = new Map(); for (const q of hq.D[s].Q) if (cs.includes(q.course) && hqPasses(s, q, p, key, hqDone)) n.set(of(q), (n.get(of(q)) || 0) + 1); return n; }
 function hqbPanel(s, T, ch, cur){
-  const p = hqPick(s), C = HQ_SUBJ[s], b = hqB(s), G = hqbGroups(s), g = G.find(x => x[0] === b.g), fit = g[2].reduce((a, c) => a + (T.n.get(c) || 0), 0), Q = hq.D[s].Q, LT = hqD().levels[cur] || hqLevelText();
+  const p = hqPick(s), C = HQ_SUBJ[s], b = hqB(s), G = hqbGroups(s), g = G.find(x => x[0] === b.g), fit = (ch.total ? g[2] : llMine(s, g[2])).reduce((a, c) => a + (T.n.get(c) || 0), 0), Q = hq.D[s].Q, LT = hqD().levels[cur] || hqLevelText();
   const row = (name, key, sel, opts) => { const n = hqbTips(s, key, g[2]); return `<span class="hqb-ol">${name}</span><div class="hqb-os${opts.length > 3 && key === 'k' ? ' wrap' : ''}" role="group" aria-label="${name}">${opts.map(([k, l]) => { const c = (n.get(k) || 0).toLocaleString() + ' question' + (n.get(k) === 1 ? '' : 's'), tip = key === 'l' ? `Level ${k}${LT[k] ? ': ' + LT[k] : ''} · ${c}` : k === 'comm' && !n.get(k) ? 'Questions people have sent in. None here yet.' : `${l} · ${c}`;
     return `<button type="button" data-hq="b-opt" data-k="${key}:${k}" data-tip="${esc(tip)}" aria-label="${esc(tip)}" aria-pressed="${!sel.length || sel.includes(k)}">${l}</button>`; }).join('')}</div>`; };
   const kinds = [['hsc', 'HSC'], ['trial', 'Trials'], ['book', C.types ? 'Booklets' : 'Textbooks'], ['comm', 'Community']].filter(([k]) => hqbKinds().includes(k)), ty = hqTypeList(), step = !ch.total || ch.mix || b.x;
   let at = 0;
-  return `<aside class="hqb-panel" id="hqbpanel" aria-label="Your paper"><div><div class="hqb-h">${ch.total ? hqbN(ch.total) : 'Nothing chosen yet'}</div><p class="hqb-sub" role="status">${ch.total ? '' : 'Tap topics to choose, or take a mix. '}${fit.toLocaleString()}${g[1] ? ' ' + g[1] : ''} question${fit === 1 ? ' fits' : 's fit'}${T.ticked ? `, leaving out <span id="hqtk">${T.ticked.toLocaleString()}</span> you’ve ticked off` : ''}.</p></div>` +
+  return `<aside class="hqb-panel" id="hqbpanel" aria-label="Your paper"><div><div class="hqb-h">${ch.total ? hqbN(ch.total) : 'Nothing chosen yet'}</div><p class="hqb-sub" role="status">${ch.total ? '' : 'Tap topics to choose, or take a mix. '}${fit.toLocaleString()}${g[1] ? ' ' + g[1] : !ch.total && llMine(s, g[2]).length < g[2].length ? ' ' + llMine(s, g[2]).map(c => C.course[c]).join(' and ') : ''} question${fit === 1 ? ' fits' : 's fit'}${T.ticked ? `, leaving out <span id="hqtk">${T.ticked.toLocaleString()}</span> you’ve ticked off` : ''}.</p></div>` +
     (ch.out.length ? `<ol class="hqb-lines">${ch.out.map(x => { const a = at + 1; at += x.n; return `<li>${ch.mix ? '' : `<span>${x.n > 1 ? a + '–' + at : a}</span>`}<span>${esc(x.name)}</span></li>`; }).join('')}</ol>` : '') +
     `<div class="hqb-opts">${ch.out.length ? `<span class="hqb-ol">Split</span><div class="hqb-os" role="group" aria-label="How to split the paper"><button type="button" data-hq="b-x" data-k="0" aria-pressed="${!b.x}" data-tip="You set how many questions each topic gets">As tapped</button><button type="button" data-hq="b-x" data-k="1" aria-pressed="${b.x}" data-tip="Pick a total, drawn at random across these topics">Random mix</button></div>` : ''}` +
     (step ? `<span class="hqb-ol">${ch.out.length ? 'Total' : 'Mix'}</span><div class="hqb-step" role="group" aria-label="How many questions"><button type="button" data-hq="b-m" data-k="-" aria-label="Fewer"${b.m <= 1 ? ' disabled' : ''}>−</button><output id="hqbm" aria-live="polite">${b.m}</output><button type="button" data-hq="b-m" data-k="+" aria-label="More"${b.m >= HQB_MAX ? ' disabled' : ''}>+</button></div>` : '') +
@@ -23403,22 +23503,21 @@ function hqPaperQ(q, i){
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') +
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + 
     (hqAdmin() ? `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>` : '') +
-    `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${fl}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
-    `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${done}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button></div>` +
+    `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${fl}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button></div>` +
     (hqAdmin() && hqFixable(q) && q.shape === 'mc' && !r.ans ? `<div class="hq-akey" role="group" aria-label="Set the answer for everyone (admin)"><span>No answer yet. Set it for everyone:</span>${[...'ABCD'].map(l => `<button type="button" class="btn sm" data-hq="akey" data-v="${l}">${l}</button>`).join('')}</div>` : '') +
     `${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol hq-solx"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
-    `<div class="hq-work" hidden></div>${hqcWrap(q, id)}</article>`;
+    `<div class="hq-work" hidden></div>${llRow(q, r)}<div class="ll-foot">${hqcWrap(q, id)}${llnOn() && !hqAdmin() ? `<button type="button" class="hq-lk" data-ll="report" data-id="${esc(id)}">Report a problem</button>` : ''}</div></article>`;
 }
 function hqSheetHtml(set){
-  const done = set.filter(q => hqDone(q.dup || q.id)).length, marks = set.reduce((a, q) => a + (+q.marks || 0), 0), sols = set.some(q => hqRx(q).sol);
-  return `<aside class="hq-sheet" aria-label="This set"><div class="hq-shh"><b>This set</b><span>${done} of ${set.length} done${marks ? ' · ' + marks + ' marks' : ''}</span></div><ol class="hq-shl">` +
-    set.map((q, i) => { const id = q.dup || q.id, d = hqDone(id), f = hqFlagged(id);
+  const done = set.filter(q => llRes(llQid(q)) || hqDone(llQid(q))).length, right = set.filter(q => llRes(llQid(q)) === 1).length, marks = set.reduce((a, q) => a + (+q.marks || 0), 0), sols = set.some(q => hqRx(q).sol);
+  return `<aside class="hq-sheet" aria-label="This set"><div class="hq-shh"><b>This set</b><span>${done} of ${set.length} done${done ? ' · ' + right + ' right' : marks ? ' · ' + marks + ' marks' : ''}</span></div><ol class="hq-shl">` +
+    set.map((q, i) => { const id = q.dup || q.id, d = hqDone(id), f = hqFlagged(id), no = llRes(id) === 2;
       return `<li class="${d ? 'hq-dn' : ''}"><button type="button" class="hq-shj" data-hq="jump" data-k="${esc(id)}"><span class="hq-shn">${i + 1}</span><span class="hq-sht">${esc(q.subtopic || q.topic || 'Question')}</span></button>` +
         `<button type="button" class="hq-shf" data-hq="rflag" data-k="${esc(id)}" aria-pressed="${f}" aria-label="Flag question ${i + 1}">${HQ_IC.flag}</button>` +
-        `<button type="button" class="hq-shd" data-hq="rtick" data-k="${esc(id)}" aria-pressed="${d}" aria-label="Tick off question ${i + 1}">${HQ_IC.tick}</button></li>`; }).join('') + '</ol>' +
+        `<button type="button" class="hq-shd${no ? ' no' : ''}" data-hq="rtick" data-k="${esc(id)}" aria-pressed="${d}" aria-label="Question ${i + 1}: ${no ? 'got it wrong' : 'got it'}">${no ? LL_IC.x : HQ_IC.tick}</button></li>`; }).join('') + '</ol>' +
     (sols ? `<button type="button" class="btn" data-hq="sols">${hq.solsOpen ? 'Hide all solutions' : 'Show all solutions'}</button>` : '') +
     `<button type="button" class="btn" data-hq="print">Print this set</button>` +
-    `<p class="hq-shk">Tap a question to work it out. Ticked questions don’t come back in later sets.<span class="hq-keysi"> <kbd>J</kbd> <kbd>K</kbd> move, <kbd>T</kbd> tick, <kbd>F</kbd> flag, <kbd>G</kbd> new set.</span></p></aside>`;
+    `<p class="hq-shk">Tap a question to work it out. Ones you got right don’t come back in later sets.<span class="hq-keysi"> <kbd>J</kbd> <kbd>K</kbd> move, <kbd>T</kbd> got it, <kbd>X</kbd> wrong, <kbd>F</kbd> flag, <kbd>G</kbd> new set.</span></p></aside>`;
 }
 const hqCurSet = () => { const s = hq.subj, d = hqD(); return d ? (hq.set[s] || []).filter(q => d.byId.has(q.id) && !hqGone(q)) : []; };
 function hqSheetRefresh(){ const a = $('#root .hq-sheet'); if (!a) return; const t = document.createElement('div'); t.innerHTML = hqSheetHtml(hqCurSet()); a.replaceWith(t.firstChild); }
@@ -23515,7 +23614,7 @@ document.addEventListener('click', e => {
   const drawn = a !== 'go' ? null : hq.byType[s] ? hqMix(hqPool(), p, p.n) : hqbMake(s);
   if (a === 'go' && !drawn.length){ hq.open = null; hqRedraw(); return toast('No questions match. Choose more topics, levels or sources.', 3200); }
   if (a === 'go'){ hq.open = null; hq.solsOpen = false; const set = drawn; hq.enter = true;
-    hq.recErr = 0; return hqPreload(s, set).then(() => { hq.set[s] = set; hq.building[s] = false; if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); scrollTo(0, 0); }); }
+    hq.recErr = 0; return hqPreload(s, set).then(() => { hq.wait = false; hq.first = null; hq.at[s] = Date.now(); hq.set[s] = set; hq.building[s] = false; if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); scrollTo(0, 0); }); }
   const card = t.closest('.hq-q'); if (!card) return; const id = card.dataset.id;
   if (a === 'try') return hqPad.open(hqD().byId.get(id) || hqD().Q.find(q => q.dup === id), card.querySelector('.hq-b')?.innerHTML || '');
   if (a === 'tick'){ const v = !hqDone(id); hqSetMark(id, 1, v); card.classList.toggle('hq-dn', v); t.setAttribute('aria-pressed', String(v)); hqRefreshCounts();
@@ -23546,7 +23645,7 @@ document.addEventListener('click', e => {
   li.classList.add('mc-pick'); if (!ok) li.classList.add('mc-no');
   card.classList.add('mc-done');
   const sol = card.querySelector('.hq-solx'); if (sol && !ok) sol.open = true;
-  toast(ok ? 'Correct' : 'Not quite: it’s ' + card.dataset.ans, 1600);
+  const say = ok ? 'Correct' : 'Not quite: it’s ' + card.dataset.ans; if (card.closest('.hq-paper') && !llRes(card.dataset.id)) llMark(card.dataset.id, ok ? 1 : 2, { keep: true, say }); else toast(say, 1600);
 }, true);
 document.addEventListener('click', e => {
   if (view.name !== 'questions') return;
@@ -23589,14 +23688,14 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Escape' && hq.open){ e.preventDefault(); e.stopImmediatePropagation(); return hqClose(); }
   if (e.key === 'Escape' && hq.tip){ e.preventDefault(); e.stopImmediatePropagation(); hq.tip = false; const tp = $('.hq-tip'); if (tp) tp.hidden = true; return; }
   if (e.metaKey || e.ctrlKey || e.altKey || hq.open || dialogOpen() || $('#menu') || $('.lightbox') || isTyping(document.activeElement) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-  const k = e.key.toLowerCase(); if (!['g', 'j', 'k', 't', 'f'].includes(k) || !hqD()) return;
+  const k = e.key.toLowerCase(); if (!['g', 'j', 'k', 't', 'f', 'x'].includes(k) || !hqD()) return;
   const qs = [...document.querySelectorAll('#root .hq-list .hq-q')];
   if (k === 'g'){ if (hq.tab !== 'pick') return; const b = $('#hqgo'); if (b && !b.disabled){ e.preventDefault(); e.stopImmediatePropagation(); b.click(); } return; }
   if (!qs.length){ if (k === 't') return; return; }
   e.preventDefault(); e.stopImmediatePropagation();
   if (hq.cur < 0 || hq.cur >= qs.length || !qs[hq.cur].isConnected){ const top = qs.findIndex(q => q.getBoundingClientRect().bottom > 90); hq.cur = top < 0 ? 0 : top; if (k === 'j' || k === 'k') return hqFocusQ(qs, hq.cur); }
   if (k === 'j' || k === 'k'){ hq.cur = Math.max(0, Math.min(qs.length - 1, hq.cur + (k === 'j' ? 1 : -1))); return hqFocusQ(qs, hq.cur); }
-  qs[hq.cur].querySelector(k === 't' ? '.hq-done' : '.hq-flag')?.click();
+  qs[hq.cur].querySelector(k === 't' ? '.hq-done' : k === 'x' ? '.ll-no' : '.hq-flag')?.click();
 }, true);
 function hqFocusQ(qs, i){ const q = qs[i]; if (!q) return; qs.forEach(x => x.classList.toggle('hq-cur', x === q)); q.tabIndex = -1; q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'start', behavior: hqStill() ? 'auto' : 'smooth' }); }
 
@@ -24162,7 +24261,7 @@ async function hquList(force){
   } catch (e){ hqu.listErr = /qbank_added|relation|schema cache/i.test(e?.message || '') ? 'Suggestions need qbank-added.sql run in Supabase first.' : 'Couldn’t load suggestions.'; hqu.list = hqu.list || []; }
 }
 const hquListQ = () => (hqu.list || []).filter(r => HQ_SUBJ[r.subject]).map(hquQ);
-const hquCount = () => hqAdmin() ? (hqu.list || []).length : (hqu.list || []).filter(r => r.status === 'pending').length;
+let hquCount = () => hqAdmin() ? (hqu.list || []).length : (hqu.list || []).filter(r => r.status === 'pending').length;
 function hquPaneHtml(wait){
   const admin = hqAdmin(), qs = hquListQ().slice(0, hq.lim);
   const head = `<div class="hqu-bar"><p>${admin ? 'Questions people have sent in, from every subject. Tick one to show it in Community questions, or hold the cross to turn it down.' : 'Questions you’ve sent in. An admin checks each one before it shows in Community questions.'}</p></div>`;
@@ -24279,6 +24378,383 @@ function hquFromCard(c){
   const imgs = qImgsOf(c).map(imgSrc).filter(Boolean);
   hquOpen({ subject: s, path, body: c.qText || '', marks: +c.marks || 0, source: c.label || '', imgs, from: 'card' });
 }
+
+
+/* ===================== the learning loop (23 Dec 2026) =====================
+   Prefix ll. A question in the bank is marked Got it / Got it wrong. Wrong makes a card from it (question, solution, marks, source,
+   in the matching topic), and a finished set shows a score, the weakest topic and "Redo". Also here: question results in Progress,
+   suggested solutions and problem reports (supabase/question-notes.sql), the first run, Forgot password, the phone's More sheet and
+   photo capture.
+   S.settings.hqr = { question id: [1 right | 2 wrong, time, subject] } holds the latest mark for each question, synced like hqm. */
+const LL_IC = { x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>' };
+const llAll = () => S.settings.hqr || {};
+hq.at = {};   // when the set on screen was made: marks older than that belong to an earlier sitting
+const llRes = id => { const x = llAll()[id]; return x && x[1] >= (hq.at[hq.subj] || Infinity) ? x[0] : 0; };
+const llQid = q => q.dup || q.id;
+const llCardOf = id => Object.values(S.cards).find(c => c.hq === id) || null;
+const llDecode = s => { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; };
+const llPlural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const llPhone = () => !document.body.classList.contains('desktop') && matchMedia('(max-width:700px)').matches;
+
+/* ---------- which of your decks a question belongs in ---------- */
+const LL_AREA = { adv: [[/differentiation|calculus/i, 'Calculus'], [/exponential|logarithm/i, 'Exponential and logarithmic functions'], [/trigonometr/i, 'Trigonometric functions'], [/probability|random/i, 'Statistical analysis'], [/sequence/i, 'Sequences and series'], [/financial/i, 'Financial mathematics'], [/function|graph/i, 'Functions']],
+  mx1: [[/binomial distribution/i, 'Statistical analysis'], [/permutation|binomial theorem/i, 'Combinatorics'], [/induction/i, 'Proof'], [/vector/i, 'Vectors'], [/calculus/i, 'Calculus'], [/trigonometr/i, 'Trigonometric functions'], [/function|polynomial/i, 'Functions']],
+  mx2: [[/mechanics/i, 'Mechanics'], [/proof/i, 'Proof'], [/vector/i, 'Vectors'], [/complex/i, 'Complex numbers'], [/integration/i, 'Calculus']] };
+const LL_COURSE = { adv: /\badv(anced)?\b|\b2u\b/i, mx1: /ext(ension)?\.?\s*1|\bmx1\b|\b3u\b/i, mx2: /ext(ension)?\.?\s*2|\bmx2\b|\b4u\b/i };
+const LL_DECK = { maths: /math/i, physics: /physic/i, chemistry: /chem/i, economics: /econ/i };
+const llArea = q => (LL_AREA[q.course] || []).find(x => x[0].test(q.topic))?.[1] || '';
+function llUnder(id){ const out = [], go = p => kids(p).forEach(n => { out.push(n); go(n.id); }); go(id); return out; }
+/* { node } when one of your decks fits, else { path } to make */
+function llPlace(s, q){
+  const tops = kids(null), name = HQ_SUBJ[s].name, mine = tops.filter(n => LL_DECK[s].test(n.name));
+  const wide = mine.find(n => syKey(n.name) === syKey(name)) || mine[0] || null;
+  const mod = (/^(Module|Topic) (\d+)/.exec(HQ_SUBJ[s].course[q.course] || '') || []), full = HQ_SUBJ[s].course[q.course] || '';
+  const isCourse = n => s === 'maths' ? LL_COURSE[q.course].test(n.name) : (mod[2] && new RegExp(`\\b(${mod[1]}|mod|m|t)\\.?\\s*${mod[2]}\\b`, 'i').test(n.name)) || syKey(full).endsWith(': ' + syKey(n.name));
+  if (!wide) return { path: s === 'maths' ? [name, HQ_SUBJ.maths.course[q.course], llArea(q)].filter(Boolean) : [name, full.replace(': ', ' – ')] };
+  let at = mine.find(isCourse) || llUnder(wide.id).find(isCourse) || null; const base = at || wide, inside = llUnder(base.id);
+  for (const want of [q.subtopic, q.topic, s === 'maths' ? llArea(q) : '']){ if (!want) continue; const hit = inside.find(n => syKey(n.name) === syKey(want)); if (hit) return { node: hit.id }; }
+  return { node: base.id };
+}
+
+/* ---------- a card from a question ---------- */
+function llWords(html, s){
+  const { t, figs } = hqPlainOf(html, s); let k = 0;
+  return { t: t.replace(/\n?\[fig (\d+)\]\n?/g, () => { k++; return figs.length > 1 ? `\n(diagram ${k})\n` : '\n'; }).replace(/\n{3,}/g, '\n\n').trim(), figs };
+}
+async function llPics(s, figs){
+  const out = [];
+  for (const f of figs){ try { const b = await (await fetch(f.loc ? await hqImgUrl(s, f.loc) : f.d)).blob(); out.push(await storeImage(new File([b], 'question.' + (b.type.split('/')[1] || 'png'), { type: b.type || 'image/png' }))); } catch {} }
+  return out;
+}
+const llQuiet = async (id, change) => { const c = S.cards[id]; if (!c) return; const um = undoMute; undoMute = true; try { const n = { ...c }; change(n); n.updatedAt = Date.now(); await put('cards', n); } finally { undoMute = um; } };
+async function llMakeCard(s, q){
+  const id = llQid(q), had = llCardOf(id);
+  if (had){ if (had.srs?.due > Date.now()) await put('cards', { ...had, srs: { ...had.srs, due: Date.now() } }); return had; }   // already a card: it's due again now
+  const r = hqRx(q), body = llWords(r.body, s), sol = llWords(r.sol || '', s), to = llPlace(s, q);
+  const nodeId = to.node || (await ensurePath(to.path.join('::'))).id;
+  const c = { id: uid('c'), nodeId, label: llDecode(hqSrcLine(q)).slice(0, 80), qText: body.t || (body.figs.length ? '' : 'Question'), qImg: null, mistake: '', solText: sol.t, solImgs: [], createdAt: Date.now(), updatedAt: Date.now(), order: Date.now(), srs: { ...freshSrs(), state: 'learn', step: 1, due: Date.now() }, hq: id };   // due now, ahead of the day's new-card limit
+  if (q.marks) c.marks = q.marks;
+  await put('cards', c);
+  if (body.figs.length || sol.figs.length) (async () => {   // pictures follow, so marking never waits for them
+    const a = await llPics(s, body.figs), b = await llPics(s, sol.figs); if (a.length || b.length) await llQuiet(c.id, n => { setQImgs(n, a); n.solImgs = b; });
+  })();
+  return c;
+}
+const llFresh = c => c && !(c.srs?.reps > 0) && !c.mistake;
+
+/* ---------- marking ---------- */
+async function llMark(id, r, opt = {}){
+  const s = hq.subj, q = hqQOf(id); if (!q) return;
+  const was = llRes(id), v = was === r && !opt.keep ? 0 : r; if (v === was && opt.keep) return;
+  const R = { ...llAll() }, M = { ...hqM() };
+  if (v) R[id] = [v, Date.now(), s]; else delete R[id];
+  const bits = v === 1 ? hqMark(id) | 1 : hqMark(id) & ~1; if (bits) M[id] = [bits, Date.now()]; else delete M[id];
+  undoTx = null; undoLabel = 'mark'; S.settings = { ...S.settings, hqr: R, hqm: M }; saveSettings();
+  let msg = v === 1 ? 'Got it' : 'Mark taken off';
+  if (v === 2){ const had = !!llCardOf(id), c = await llMakeCard(s, q); msg = had ? 'Its card is due again' : 'Card added to ' + refLabel(c.nodeId); }
+  else if (was === 2){ const c = llCardOf(id); if (llFresh(c)){ await del('cards', c.id); msg += ', card removed'; } }
+  llPaint(id); renderSideSubjects(); h7NavCounts();
+  toast((opt.say ? opt.say + '. ' : '') + msg + ' · ⌘Z to undo');
+  const set = hqCurSet(); if (v && hq.tab === 'pick' && set.length && llDone(set)) $('#root .ll-sum')?.scrollIntoView({ block: 'center', behavior: hqStill() ? 'auto' : 'smooth' });
+}
+const llDone = set => set.every(q => llRes(llQid(q)) || hqDone(llQid(q)));
+function llRow(q, r){
+  const id = llQid(q), v = llRes(id);
+  const none = r.sol || r.ans ? '' : `<p class="ll-nosol">No solution yet.${llnOn() && hqFixable(q) && !hqAdmin() ? ` <button type="button" class="hq-lk" data-ll="suggest" data-id="${esc(id)}">Suggest one</button>` : ''}</p>`;
+  return `<div class="ll-row">${none}<div class="ll-mark" role="group" aria-label="How did you go?">` +
+    `<button type="button" class="btn hq-done ll-ok" data-ll="right" data-id="${esc(id)}" aria-pressed="${v === 1}" title="Got it: won’t come back in later sets (T)">${HQ_IC.tick}Got it</button>` +
+    `<button type="button" class="btn ll-no" data-ll="wrong" data-id="${esc(id)}" aria-pressed="${v === 2}" title="Got it wrong: makes a card (X)">${LL_IC.x}Got it wrong</button></div>${v === 2 ? llStrip(id) : ''}</div>`;
+}
+function llStrip(id){
+  const c = llCardOf(id); if (!c) return '';
+  return `<div class="ll-strip"><p>In your cards: <b>${esc(refLabel(c.nodeId))}</b> <button type="button" class="hq-lk" data-act="edit" data-id="${esc(c.id)}">Edit card</button></p>` +
+    `<input class="in ll-why" data-id="${esc(c.id)}" maxlength="300" value="${esc(c.mistake || '')}" placeholder="What went wrong? One line is enough" aria-label="What went wrong?"></div>`;
+}
+function llPaint(id){
+  const card = $(`#root .hq-paper .hq-q[data-id="${CSS.escape(id)}"]`), q = hqQOf(id); if (!card || !q) return;
+  card.classList.toggle('hq-dn', hqDone(id));
+  const row = card.querySelector('.ll-row'); if (row){ const t = document.createElement('div'), f = document.activeElement?.dataset?.ll; t.innerHTML = llRow(q, hqRx(q)); const n = t.firstChild, inside = row.contains(document.activeElement); row.replaceWith(n); if (inside && f) n.querySelector(`[data-ll="${f}"]`)?.focus({ preventScroll: true }); }
+  hqRefreshCounts(); llSumDraw();
+}
+/* what went wrong: onto the card, and into Mistakes with a link to the card */
+async function llWhy(cid, text){
+  const c = S.cards[cid]; if (!c || (c.mistake || '') === text) return;
+  undoTx = null; undoLabel = 'note'; await put('cards', { ...c, mistake: text, updatedAt: Date.now() });
+  const sid = mklSubjFor(c.nodeId) || pathOf(c.nodeId)[0]?.id; if (!sid) return; const list = mlogOf(sid), x = list.find(e => e.c === cid);
+  const next = !text ? list.filter(e => e !== x) : x ? list.map(e => e === x ? { ...x, t: text } : e) : [{ id: uid('m'), t: text, at: Date.now(), w: c.label || '', c: cid }, ...list];
+  const tx = undoTx; mlogPut(sid, next, 'note'); if (tx && undoStack[undoStack.length - 1] !== tx){ const b = undoStack.pop(); b.ops.forEach((v, k) => { if (!tx.ops.has(k)) tx.ops.set(k, v); }); undoTx = tx; }   // one undo for both
+  toast('Saved to the card and to Mistakes', 1800);
+}
+
+/* ---------- the end of a set ---------- */
+function llSum(set){
+  const rs = set.map(q => ({ q, r: llRes(llQid(q)) })), right = rs.filter(x => x.r === 1).length, wrong = rs.filter(x => x.r === 2), n = right + wrong.length;
+  if (!n) return '';
+  if (!llDone(set)) return `<p class="ll-left">${n} of ${set.length} marked. Mark the rest to see how you went.</p>`;
+  const by = new Map(); for (const x of rs){ if (!x.r) continue; const k = x.q.topic || 'Other', t = by.get(k) || { k, n: 0, ok: 0 }; t.n++; if (x.r === 1) t.ok++; by.set(k, t); }
+  const T = [...by.values()].sort((a, b) => a.ok / a.n - b.ok / b.n || b.n - a.n), weak = wrong.length ? T[0] : null, first = hq.first === hq.subj;
+  return `<h2>${right} of ${n} right</h2><p>${weak ? `Weakest here: <b>${esc(weak.k)}</b>, ${weak.ok} of ${weak.n}. ${wrong.length === 1 ? 'The one you missed is a card now, due today.' : `The ${wrong.length} you missed are cards now, due today.`}` : 'Nothing missed.'}</p>` +
+    (T.length > 1 ? `<ul class="ll-by">${T.map(t => `<li><span>${esc(t.k)}</span><span class="ll-bar" aria-hidden="true"><i style="width:${t.ok / t.n * 100}%"></i></span><b>${t.ok} of ${t.n}</b></li>`).join('')}</ul>` : '') +
+    `<div class="ll-go">${first ? `<button type="button" class="btn primary" data-ll="home">Go to Today</button>${wrong.length ? '<button type="button" class="btn" data-ll="redo">Redo the ones I missed</button>' : ''}`
+      : wrong.length ? `<button type="button" class="btn primary" data-ll="redo">Redo the ${wrong.length === 1 ? 'one' : wrong.length} I missed</button><button type="button" class="btn" data-ll="again">New set</button>` : '<button type="button" class="btn primary" data-ll="again">New set</button>'}</div>`;
+}
+function llSumDraw(){ const el = $('#root .ll-sum'); if (!el) return; el.innerHTML = llSum(hqCurSet()); el.hidden = !el.innerHTML; }
+function llSetTo(s, qs, keepFirst){ hq.set[s] = qs; hq.at[s] = Date.now(); hq.building[s] = false; hq.solsOpen = false; hq.recErr = 0; hq.byType[s] = false; if (!keepFirst) hq.first = null; }
+
+/* ---------- results in Progress ---------- */
+let llSub = ls.get('md-ll-sub', '');
+function renderQRes(){
+  const by = {}; for (const [id, x] of Object.entries(llAll())) if (HQ_SUBJ[x[2]]) (by[x[2]] = by[x[2]] || []).push([id, x[0], x[1]]);
+  const subs = Object.keys(HQ_SUBJ).filter(s => by[s]), root = $('#root'), wrap = h => { root.innerHTML = `<div class="hrs ll-res">${hrsSwitch()}${h}</div>`; };
+  if (!subs.length) return wrap(`<div class="prsempty"><h2>No questions marked yet</h2><p>Mark a question Got it or Got it wrong in Questions, and how you’re going in each topic shows up here.</p><button class="btn primary" data-nav="questions">Open Questions</button></div>`);
+  const s = subs.includes(llSub) ? llSub : subs[0], rows = by[s], d = hq.D[s];
+  const tabs = subs.length > 1 ? `<div class="h7ppsubj" role="group" aria-label="Subject">${subs.map(k => `<button type="button" data-ll="res-sub" data-id="${k}" aria-pressed="${k === s}">${HQ_SUBJ[k].name}</button>`).join('')}</div>` : '';
+  if (!d){ wrap(tabs + '<div class="hq-loading" role="status" aria-label="Loading your results"><i class="mi-sk" style="width:40%"></i><i class="mi-sk" style="width:100%;height:96px"></i></div>');
+    hqData(s).then(() => { if (view.name === 'qres') renderQRes(); }, () => { if (view.name === 'qres') wrap(tabs + '<p class="hrsnone">Couldn’t load the topics. Check your connection.</p>'); }); return; }
+  const T = new Map(); let ok = 0, n = 0;
+  for (const [id, r] of rows){ const q = d.byId.get(id); if (!q) continue; const k = hqTK(q), t = T.get(k) || { k, name: q.topic || 'Other', c: hqbLabel(s, q.course), n: 0, ok: 0 }; t.n++; n++; if (r === 1){ t.ok++; ok++; } T.set(k, t); }
+  const L = [...T.values()].sort((a, b) => a.ok / a.n - b.ok / b.n || b.n - a.n), wk = rows.filter(x => x[2] > Date.now() - 7 * DAY).length, miss = rows.filter(x => x[1] === 2 && d.byId.has(x[0]) && !hqGone(d.byId.get(x[0]))).length;
+  wrap(`${tabs}<div class="hrstop"><div class="hrsbig"><b>${n ? Math.round(ok / n * 100) : 0}<small>%</small></b><span class="hdelta">right, going by your latest try at each question</span></div>
+    <dl class="hrsfacts"><div><dt>Questions marked</dt><dd>${n}</dd></div><div><dt>Last 7 days</dt><dd>${wk}</dd></div><div><dt>Still wrong</dt><dd>${miss}</dd></div></dl></div>
+    ${miss ? `<button type="button" class="btn primary ll-redo" data-ll="res-redo" data-id="${s}">Redo ${miss > 20 ? '20 of the ' + miss : miss === 1 ? 'the one' : 'the ' + miss} I got wrong</button>` : ''}
+    <section class="ll-topics"><h2>By topic, weakest first</h2><ul>${L.map(t => `<li><span class="ll-tn"><b>${esc(t.name)}</b>${t.c !== t.name ? `<small>${esc(t.c)}</small>` : ''}</span><span class="ll-bar" aria-hidden="true"><i style="width:${t.ok / t.n * 100}%"></i></span><span class="ll-tk">${t.ok} of ${t.n} right</span><button type="button" class="link" data-ll="res-prac" data-id="${esc(t.k)}" data-s="${s}" aria-label="Practise ${esc(t.name)}">Practise</button></li>`).join('')}</ul></section>`);
+}
+function llPractise(s, k){
+  const c = k.split('|')[0], b = hqB(s), g = hqbGroups(s).find(x => x[2].includes(c)); if (g) b.g = g[0]; b.at = { ...b.at, [b.g]: c };
+  b.x = false; b.q = { [k]: 5 }; hqbSave(s); hq.subj = s; ls.set('md-hq-subj', s); hq.tab = 'pick'; hq.building[s] = true; hq.first = null; go('questions');
+}
+
+/* ---------- first run: subjects, then five questions, and the ones missed are the first cards ---------- */
+const LL_START = { physics: 'm5', chemistry: 'm5', economics: 't1' };
+async function llFirst(ids){
+  const s = [['phys', 'physics'], ['chem', 'chemistry'], ['eco', 'economics'], ['maths', 'maths']].find(x => ids.has(x[0]))?.[1]; if (!s) return false;
+  hq.subj = s; ls.set('md-hq-subj', s); hq.tab = 'pick'; hq.first = s; hq.wait = true; go('questions');
+  try {
+    await hqData(s); const Q = hq.D[s].Q.filter(q => !hqGone(q) && !hqIsAdded(q) && (!q.level || q.level <= 2) && (s === 'maths' ? q.course === 'adv' && q.level === 1 && q.shape === 'short' : q.course === LL_START[s] && q.shape === 'mc'));
+    const pool = hqDrawN(Q, { t: null }, 40); await hqRecs(s, pool);
+    const good = pool.filter(q => (s === 'maths' || /^[A-D]$/.test(hqRx(q).ans || '')) && !/data-hqf|<table/.test(hqR(q).body || '')), five = [...good, ...pool.filter(q => !good.includes(q))].slice(0, 5); if (five.length < 3) throw 0;
+    llSetTo(s, five, true); hq.wait = false; if (view.name === 'questions' && hq.subj === s) hqDraw();
+  } catch { hq.wait = false; hq.first = null; if (view.name === 'questions') go('decks'); toast('Your subjects are ready. Questions need the internet the first time.', 3600); }
+  return true;
+}
+const hqIsAdded = q => hquIsU(q.id);
+const llFirstBar = s => `<div class="ll-first"><div><h2>Five questions to start</h2><p>${s === 'maths' ? 'Work each one out, then mark yourself.' : 'Tap an answer to check it.'} Any you miss becomes a card, so it comes back until you know it.</p></div><button type="button" class="link" data-ll="home">Skip to Today</button></div>`;
+const LL_WAIT = '<div class="hq-loading" role="status"><p>Getting your questions…</p><i class="mi-sk" style="width:62%"></i><i class="mi-sk" style="width:100%;height:96px"></i><i class="mi-sk" style="width:44%"></i><i class="mi-sk" style="width:100%;height:96px"></i></div>';
+
+/* ---------- suggested solutions and problem reports (table question_notes, supabase/question-notes.sql). Nothing shows until that
+   file has been run. Anyone signed in sends one; only admins see them all, in the Inbox. A solution goes live only when an admin approves it. ---------- */
+const lln = { on: ls.get('md-lln', false), at: 0, list: null, listAt: 0, edit: null };
+const llnOn = () => !!lln.on;
+const LLN_WHY = [['answer', 'The answer is wrong'], ['text', 'Words or maths are missing or wrong'], ['picture', 'The picture is wrong or missing'], ['topic', 'Wrong topic or level'], ['other', 'Something else']];
+const llnGone = e => /question_notes/.test(e?.message || '') && /schema cache|does not exist|could not find/i.test(e.message);
+async function llnProbe(){
+  const sb = hquSb(); if (!sb || Date.now() - lln.at < 60000) return; lln.at = Date.now();
+  try { const { error } = await sb.from('question_notes').select('id').limit(1); const on = !error ? true : llnGone(error) ? false : lln.on; if (on === lln.on) return; lln.on = on; ls.set('md-lln', on); if (view.name === 'questions' && !hq.open && !$('#layer .dialog')) hqRedraw(); } catch {}
+}
+async function llnLoad(force){
+  const sb = hquSb(); if (!sb || !cloud.user || !llnOn()){ lln.list = null; return; } if (!force && lln.list && Date.now() - lln.listAt < 60000) return; lln.listAt = Date.now();
+  try { let q = sb.from('question_notes').select('*'); q = hqAdmin() ? q.eq('status', 'pending') : q.eq('created_by', cloud.user.id); const { data, error } = await q; if (error) throw error;
+    lln.list = (data || []).filter(r => HQ_SUBJ[r.subject]).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))); } catch { lln.list = lln.list || []; }
+}
+const llnCount = () => (lln.list || []).filter(r => r.status === 'pending').length;
+const llnSignIn = () => { toast('Sign in first, so an admin can get back to you', 2600); cloudDialog(); };
+function llnReport(id){
+  if (!hquSigned()) return llnSignIn(); const q = hqQOf(id); if (!q) return;
+  openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="llrh" style="max-width:440px"><header><h2 id="llrh">Report a problem</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
+    <div class="body"><p style="margin:0;color:var(--fg-2)">${hqSrcLine(q) || esc(q.topic)}</p><div class="ll-why2" role="radiogroup" aria-label="What’s wrong?">${LLN_WHY.map(([k, l], i) => `<label><input type="radio" name="llw" value="${k}"${i ? '' : ' checked'}><span>${l}</span></label>`).join('')}</div>
+      <div class="field"><label for="llrt">Details <span class="hint">· optional</span></label><textarea class="in" id="llrt" rows="3" maxlength="1000" placeholder="What it should say"></textarea></div></div>
+    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-ll="report-send" data-id="${esc(id)}">Send</button></footer></div>`);
+}
+async function llnSend(row){
+  try { const { error } = await hquSb().from('question_notes').insert(row); if (error) throw error; }
+  catch (e){ const m = e?.message || String(e); toast(/duplicate|unique/i.test(m) ? 'You’ve already sent one about this question' : /waiting/.test(m) ? m : 'Couldn’t send it: ' + m, 3600); return false; }
+  $('#layer').innerHTML = ''; hqa = null; toast('Sent. An admin will check it. Follow it under My submissions.', 3200); await llnLoad(true); if (view.name === 'questions') hqRedraw(); return true;
+}
+/* the answer window, without the admin parts */
+function llnSuggest(id){
+  if (!hquSigned()) return llnSignIn(); const q = hqQOf(id); if (!q || !hqFixable(q)) return;
+  const mc = q.shape === 'mc'; hqa = { s: hq.subj, q, id, mc, a: '', t: '', figs: [], had: false, own: '' };
+  openDialog(`<div class="dialog hq-fixd hq-ansd" role="dialog" aria-modal="true" aria-labelledby="llsh" style="max-width:560px"><header><h2 id="llsh">Suggest a solution</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
+    <div class="body"><p class="hq-fixq">${hqSrcLine(q) || esc(q.topic)}</p>
+      ${mc ? `<div class="field"><span class="lbl">Correct option</span><div class="seg" id="hqa-a" role="group" aria-label="Correct option">${[...'ABCD'].map(l => `<button type="button" data-v="${l}" aria-pressed="false">${l}</button>`).join('')}</div></div>` : ''}
+      <div class="field"><label for="hqa-t">Working <span class="hint">· type it with $…$ for maths, or add a photo of it</span></label><textarea class="in" id="hqa-t" rows="5" maxlength="20000"></textarea><div class="hqu-figs" id="hqa-figs"></div><button type="button" class="btn" id="hqa-pic">Add a photo</button><input type="file" id="hqa-file" accept="image/*" hidden></div>
+      <div class="field"><span class="lbl">Preview</span><div class="hq-b hqa-prev tex2jax_ignore mathjax_ignore" id="hqa-prev"></div></div></div>
+    <footer><span class="grow"></span><button type="button" class="btn" data-act="close">Cancel</button><button type="button" class="btn primary" data-ll="suggest-send">Send to be checked</button></footer></div>`, () => {
+    const ta = $('#hqa-t'); hqaPrev(); if (!llPhone()) ta.focus();
+    if (mc) $('#hqa-a').onclick = e => { const b = e.target.closest('button'); if (!b) return; hqa.a = b.dataset.v; $('#hqa-a').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); hqaPrev(); };
+    ta.addEventListener('input', () => { hqa.t = ta.value; autoGrow?.(ta); hqaPrev(); });
+    ta.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(x => /^image\//.test(x.type)); if (!f) return; e.preventDefault(); hqaPic(f); });
+    $('#hqa-pic').onclick = () => $('#hqa-file').click(); $('#hqa-file').onchange = e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) hqaPic(f); };
+    $('#hqa-figs').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; hqa.figs[i] = null; hqa.t = ta.value = ta.value.replace(new RegExp('\\s*\\[fig\\s*' + (i + 1) + '\\]', 'gi'), ''); hqaFigsDraw(); hqaPrev(); };
+  });
+}
+function llnSuggestSend(b){
+  const x = hqa; if (!x) return; const map = new Map(), figs = []; x.figs.forEach((f, i) => { if (f){ map.set(i + 1, figs.length + 1); figs.push({ d: f.d, w: f.w || 0, s: 1 }); } });
+  const body = x.t.replace(/\[fig\s*(\d{1,2})\]/gi, (m, n) => map.has(+n) ? `[fig ${map.get(+n)}]` : '').trim();
+  if (!body && !figs.length && !x.a) return toast(x.mc ? 'Choose the option, or add working' : 'Type the working or add a photo');
+  if (JSON.stringify(figs).length > 1900000) return toast('The photos are too big. Take one off.');
+  b.disabled = true; llnSend({ qid: x.q.id, subject: x.s, kind: 'solution', ans: x.a || null, body, figs }).then(ok => { if (!ok) b.disabled = false; });
+}
+/* in the Inbox (admins) and My submissions (everyone else), above the questions */
+function llnPane(){
+  const L = lln.list || []; if (!L.length) return ''; const admin = hqAdmin();
+  return `<div class="hqu-bar"><p>${admin ? 'Solutions and problems people have sent in.' : 'Solutions and problems you’ve sent in.'}</p></div><div class="ll-notes">${L.slice(0, 40).map(r => { const sol = r.kind === 'solution', when = hqcWhen(r.created_at);
+    const st = r.status === 'approved' ? `<span class="hqu-pill ok">${sol ? 'Added' : 'Fixed'}</span>` : r.status === 'denied' ? '<span class="hqu-pill no">Not used</span>' : '<span class="hqu-pill">Waiting</span>';
+    const acts = !admin ? (r.status === 'pending' ? `<button type="button" class="btn" data-ll="n-back" data-id="${r.id}">Withdraw</button>` : '')
+      : sol ? `<button type="button" class="btn" data-ll="n-no" data-id="${r.id}">Turn down</button><button type="button" class="btn" data-ll="n-edit" data-id="${r.id}">Edit first</button><button type="button" class="btn primary" data-ll="n-ok" data-id="${r.id}">Approve</button>`
+      : `<button type="button" class="btn" data-ll="n-no" data-id="${r.id}">Not a problem</button><button type="button" class="btn" data-ll="n-open" data-id="${r.id}">Open the question</button><button type="button" class="btn primary" data-ll="n-ok" data-id="${r.id}">Fixed</button>`;
+    return `<article class="ll-note" data-id="${r.id}"><header><b>${sol ? 'Suggested solution' : esc(LLN_WHY.find(x => x[0] === r.reason)?.[1] || 'Problem')}</b><span>${esc(HQ_SUBJ[r.subject].name)}</span>${admin ? `<span>${unSpan(r.created_by)}</span>` : st}<span>${when}</span></header>
+      <div class="hq-b ll-nq" data-s="${r.subject}" data-q="${esc(r.qid)}"><i class="mi-sk" style="width:80%"></i></div>${r.body || r.ans || r.figs?.length ? `<div class="hq-b ll-nb">${r.ans ? `<p class="hq-ansk"><b>Answer: ${esc(r.ans)}</b></p>` : ''}${sol ? hquHtml(r.body, (r.figs || []).map(f => hquFigOk(f) ? f : { d: '' }), true) : `<p>${esc(r.body)}</p>`}</div>` : ''}
+      <footer>${!admin && r.note ? `<span class="hqu-note">${esc(r.note)}</span>` : ''}${admin ? '<input class="in ll-nw" maxlength="300" placeholder="Reply (optional)" aria-label="Reply to the sender, optional">' : ''}<span class="grow"></span>${acts}</footer></article>`; }).join('')}</div>`;
+}
+async function llnFill(){
+  document.querySelectorAll('#root .ll-nb').forEach(e => { hqTypeset(e); hqFigures(e); });
+  for (const el of document.querySelectorAll('#root .ll-nq')){ const s = el.dataset.s; try { const d = await hqData(s), q = d.byId.get(el.dataset.q); if (!q){ el.innerHTML = '<p>This question isn’t in the bank any more.</p>'; continue; } await hqRecs(s, [q]); if (!el.isConnected) return;
+      el.innerHTML = hqRx(q).body || ''; hqTypeset(el); el.querySelectorAll('img[data-hqf]:not([src])').forEach(i => hqImgUrl(s, i.dataset.hqf).then(u => { i.src = u; hqFigures(el); }).catch(() => {})); } catch { el.innerHTML = '<p>Couldn’t load the question.</p>'; } }
+}
+async function llnSet(r, status, note){ const { data, error } = await hquSb().from('question_notes').update({ status, note: note || '' }).eq('id', r.id).select('id'); if (error || !data?.length){ toast('Couldn’t do that: ' + (error?.message || 'try again'), 3600); return false; } return true; }
+async function llnAct(a, id){
+  const r = (lln.list || []).find(x => x.id === id), sb = hquSb(); if (!r || !sb) return; const card = $(`.ll-note[data-id="${CSS.escape(id)}"]`), note = card?.querySelector('.ll-nw')?.value.trim() || '';
+  const again = async () => { await llnLoad(true); if (view.name === 'questions' && hq.tab === 'u') hqRedraw(); };
+  if (a === 'n-back'){ const { error } = await sb.from('question_notes').delete().eq('id', id); toast(error ? 'Couldn’t do that: ' + error.message : 'Withdrawn'); return again(); }
+  if (!hqAdmin()) return;
+  if (a === 'n-open' || a === 'n-edit'){ const s = r.subject; await hqData(s); const q = hq.D[s].byId.get(r.qid); if (!q) return toast('That question isn’t in the bank any more'); await hqRecs(s, [q]);
+    hq.subj = s;
+    if (a === 'n-open'){ hq.tab = 'pick'; llSetTo(s, [q]); hqDraw(); return scrollTo(0, 0); }
+    await hqAnsOpen(llQid(q)); if (!hqa) return; lln.edit = r; hqa.t = r.body || ''; hqa.figs = (r.figs || []).filter(hquFigOk).map(f => ({ ...f })); $('#hqa-t').value = hqa.t; if (r.ans && hqa.a !== r.ans) $(`#hqa-a [data-v="${r.ans}"][aria-pressed="false"]`)?.click(); hqaFigsDraw(); hqaPrev(); return; }
+  let was = null, q = null;
+  if (a === 'n-ok' && r.kind === 'solution'){
+    await hqData(r.subject); q = hq.D[r.subject].byId.get(r.qid); if (!q) return toast('That question isn’t in the bank any more');
+    const A = hqAns.get(q.id); if (A && (A.t || A.n) && !confirm('This question already has an added answer. Replace it?')) return;
+    if (A?.n) await hqAnsFigs([q]); was = A ? { a: A.a, t: A.t, figs: hqAnsFig.get(hqAnsFK(q.id, A)) || [] } : null;
+    if (!await hqAnsSave(r.subject, q, { a: r.ans || '', t: r.body || '', figs: (r.figs || []).filter(hquFigOk) })) return;
+  }
+  if (!await llnSet(r, a === 'n-ok' ? 'approved' : 'denied', note)) return;
+  hqToastUndo(a !== 'n-ok' ? 'Turned down' : r.kind === 'solution' ? 'Added for everyone' : 'Marked as fixed', async () => { if (q) await hqAnsSave(r.subject, q, was); await llnSet(r, 'pending', ''); again(); });
+  await again();
+}
+{ const o = hqAnsSave; hqAnsSave = async function(s, q, v){ const r = lln.edit; lln.edit = null; const ok = await o(s, q, v); if (ok && v && r && r.qid === q.id){ await llnSet(r, 'approved', ''); await llnLoad(true); } return ok; }; }
+{ const o = hqAnsOpen; hqAnsOpen = function(id){ lln.edit = null; return o(id); }; }
+{ const o = hquCount; hquCount = () => o() + llnCount(); }
+{ const o = hquPaneHtml; hquPaneHtml = w => { const n = llnPane(); return n + (n && !(hqu.list || []).length ? '' : o(w)); }; }
+{ const o = renderQuestions; renderQuestions = function(){ llnProbe().then(() => llnLoad()).then(() => { if (view.name === 'questions' && hq.tab === 'u' && !hq.open && !$('#layer .dialog')) hqRedraw(); else if (view.name === 'questions') hqRefreshCounts(); }); return o(); }; }
+{ const o = hqDraw; hqDraw = function(){ o(); if (hq.tab === 'u' && view.name === 'questions') llnFill(); }; }
+
+/* ---------- forgot password. The email's link opens the web app with a one-off key after the #; it's used once, in a client of its
+   own, so whoever is signed in on this device (and their cards) isn't touched. Needs an email sender set up in Supabase. ---------- */
+const LL_WEB = 'https://whisz12.github.io/Recall/';
+function llForgot(msg){
+  const had = $('#cem')?.value || '';
+  openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="llfh" style="max-width:440px"><header><h2 id="llfh">Reset your password</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
+    <div class="body"><p style="margin:0;color:var(--fg-2)" id="llfm">${esc(msg || 'We’ll email you a link to choose a new one. Your cards aren’t affected.')}</p><div class="field"><label for="llfe">Email</label><input class="in" id="llfe" type="email" autocomplete="username" value="${esc(had)}" data-enter="#llfg"></div><p class="sub" id="llfx" role="alert" style="margin:0;color:var(--again)" hidden></p></div>
+    <footer><button class="btn" data-act="cloud-tosignin">Back to sign in</button><span class="grow"></span><button class="btn primary" id="llfg" data-ll="forgot-send">Email me a link</button></footer></div>`, () => $('#llfe').focus());
+}
+async function llForgotSend(b){
+  const e = $('#llfe').value.trim(), x = $('#llfx'), say = t => { x.hidden = false; x.textContent = t; b.disabled = false; }; if (!/^\S+@\S+\.\S+$/.test(e)) return say('Enter the email you signed up with.');
+  b.disabled = true; let error; try { ({ error } = await cloud.sb.auth.resetPasswordForEmail(e, { redirectTo: LL_WEB })); } catch (z){ error = z; }
+  if (error) return say(/not authorized|sending|smtp/i.test(error.message || '') ? 'Recall can’t send emails yet. Ask Recall’s admin to reset it for you.' : /rate|seconds|too many/i.test(error.message || '') ? 'Too many tries. Wait a few minutes and try again.' : error.message || 'Couldn’t send it. Check your connection.');
+  $('#llfm').textContent = `If ${e} has a Recall account, a link is on its way. Open it, choose a new password, then sign in here. Check your spam folder too.`; $('#llfe').closest('.field').remove(); x.hidden = true; b.remove();
+}
+let llKey = null;
+function llNewPass(){
+  openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="llph" style="max-width:440px"><header><h2 id="llph">Choose a new password</h2></header>
+    <div class="body"><div class="field"><label for="llp1">New password</label><input class="in" id="llp1" type="password" autocomplete="new-password" data-enter="#llpg"><span class="hint">At least 6 characters.</span></div><p class="sub" id="llpx" role="alert" style="margin:0;color:var(--again)" hidden></p></div>
+    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" id="llpg" data-ll="pass-save">Save password</button></footer></div>`, () => $('#llp1').focus());
+}
+async function llPassSave(b){
+  const p = $('#llp1').value, x = $('#llpx'), say = t => { x.hidden = false; x.textContent = t; b.disabled = false; }; if (p.length < 6) return say('Use at least 6 characters.'); if (!llKey) return say('That link has been used. Ask for another.');
+  b.disabled = true;
+  try { const lib = await loadLib('supabase'), sb = lib.createClient(CLOUD_URL, CLOUD_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'recall-reset' } });
+    const a = await sb.auth.setSession(llKey); if (a.error) throw a.error; const u = await sb.auth.updateUser({ password: p }); if (u.error) throw u.error;
+    const mail = u.data?.user?.email || ''; llKey = null; await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+    if (cloudOn()){ $('#layer').innerHTML = ''; return toast('Password changed', 2600); }
+    cloudDialog(); if ($('#cem')) $('#cem').value = mail; toast('Password changed. Sign in with the new one.', 3600);
+  } catch (e){ say(/expired|invalid|missing|session/i.test(e.message || '') ? 'That link has expired. Close this and ask for another.' : e.message || 'Couldn’t save it. Check your connection.'); }
+}
+{ const h = window.desktop ? '' : location.hash.slice(1); if (/(^|&)(type=recovery|error_code=)/.test(h)){ const p = new URLSearchParams(h); history.replaceState(null, '', location.pathname);
+  const bad = !p.get('access_token'); if (!bad) llKey = { access_token: p.get('access_token'), refresh_token: p.get('refresh_token') };
+  const t = setInterval(() => { if (!S.ready || (bad && !cloud.sb)) return; clearInterval(t); bad ? llForgot('That link has expired or was already used. We can send you another.') : llNewPass(); }, 150); } }
+
+/* ---------- phone: Today, Practice, Add, Library, More ---------- */
+function llSheet(rows, label){
+  if ($('#menu')) return closeMenu(); closeMenu(); const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu ll-sheet'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', label); m.innerHTML = rows; document.body.appendChild(m);
+}
+function llMore(){
+  const ic = k => document.querySelector(`.toolbar nav [data-nav="${k}"] .ni`)?.outerHTML || '', plan = todoTasks(todoList(null, 'today')).length;
+  llSheet([['todo', 'Plan', plan ? plan + ' today' : ''], ['stats', 'Progress'], ['group', 'Group study'], ['exam', 'Exam timer'], ['themes', 'Settings']].map(([k, l, n]) => `<button role="menuitem" data-nav="${k}" ${view.name === k ? 'aria-current="true"' : ''}>${ic(k)}<span>${l}</span>${n ? `<small>${n}</small>` : ''}</button>`).join('') +
+    (cloudConfigured() && !cloudOn() ? `<button role="menuitem" data-act="cloud"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 15.5a3.7 3.7 0 0 1-.3-7.4 4.6 4.6 0 0 1 8.9 1.1 3.2 3.2 0 0 1-.4 6.3z"/></svg><span>Sign in to back up your cards</span></button>` : ''), 'More');
+}
+/* photo capture: the photo, its topic, save. The full card builder is one tap away. */
+let llq = null;
+const llFile = (cam) => { const id = cam ? 'llcam' : 'llpick'; let i = $('#' + id); if (!i){ i = document.createElement('input'); i.type = 'file'; i.id = id; i.accept = 'image/*'; if (cam) i.setAttribute('capture', 'environment'); else i.multiple = true; i.hidden = true; document.body.appendChild(i); i.onchange = () => { const f = [...i.files]; i.value = ''; llTake(f); }; } return i; };
+let llTo = 'q';
+function llAdd(){
+  const ic = p => `<svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; llFile(true); llFile(false);
+  llSheet(`<button role="menuitem" data-ll="cam">${ic('<path d="M3 6.5h3l1.3-2h5.4l1.3 2h3v9.5H3z"/><circle cx="10" cy="11" r="3"/>')}<span>Take a photo of a question</span></button><button role="menuitem" data-ll="pick">${ic('<path d="M3.5 4h13v12h-13z"/><path d="M3.5 13l3.6-3.6 3.2 3.2 2.2-2.2 4 4"/>')}<span>Choose a photo</span></button><button role="menuitem" data-ll="type">${ic('<path d="M4 5h12M4 10h12M4 15h7"/>')}<span>Type a card</span></button><button role="menuitem" data-act="mkl-new">${ic('<path d="M4.5 3.2h8.3l2.7 2.7v10.9H4.5zM7.6 8.4l4.8 4.8M12.4 8.4l-4.8 4.8"/>')}<span>Log a mistake</span></button>`, 'Add');
+}
+async function llTake(files){
+  if (!files.length) return; const open = !!$('#layer .llqd'); if (!open || !llq){ llq = { q: [], s: [], busy: 0, node: '', why: '' }; llTo = 'q'; llqDraw(); } const x = llq, to = llTo; x.busy += files.length; llqThumbs();
+  for (const f of files){ try { x[to].push(await storeImage(await normaliseFile(f))); } catch (e){ toast(String(e?.message) === 'heic' ? 'That photo is in Apple’s HEIC format. Take it with the camera button, or save it as JPEG first.' : 'Couldn’t read that photo', 3600); } x.busy--; if (llq === x) llqThumbs(); }
+}
+function llqTree(){
+  const last = ls.get('md-last-node', ''), cur = nodeOf(view.node) && !String(view.node).includes('::') ? view.node : S.nodes[last] ? last : curSubj()?.id || '';
+  const opt = (n, d) => `<option value="${esc(n.id)}"${n.id === cur ? ' selected' : ''}>${'\u2003'.repeat(d)}${esc(n.name)}</option>` + kids(n.id).map(k => opt(k, d + 1)).join('');
+  return kids(null).map(s => `<optgroup label="${esc(s.name)}"><option value="${esc(s.id)}"${s.id === cur ? ' selected' : ''}>${esc(s.name)}, no topic</option>${kids(s.id).map(k => opt(k, 0)).join('')}</optgroup>`).join('');
+}
+function llqDraw(){
+  openDialog(`<div class="dialog llqd" role="dialog" aria-modal="true" aria-labelledby="llqh"><header><h2 id="llqh">New card</h2><button class="icon" data-ll="q-close" aria-label="Close">${I.x}</button></header>
+    <div class="body"><div class="field"><span class="lbl">Question</span><div class="llq-t" id="llqq"></div></div><div class="field"><span class="lbl">Answer <span class="hint">· optional, add it now or later</span></span><div class="llq-t" id="llqs"></div></div>
+      ${kids(null).length ? `<div class="field"><label for="llqn">Topic</label><select class="in" id="llqn">${llqTree()}</select></div>` : ''}<div class="field"><label for="llqw">What went wrong? <span class="hint">· optional</span></label><input class="in" id="llqw" maxlength="300" placeholder="One line is enough"></div></div>
+    <footer><button class="btn" data-ll="q-more">Save and take another</button><button class="btn primary" data-ll="q-save">Save</button></footer></div>`); llqThumbs();
+}
+function llqThumbs(){
+  if (!llq || !$('#llqq')) return; const cam = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.3-2h5.4l1.3 2h3v9.5H3z"/><circle cx="10" cy="11" r="3"/></svg>';
+  for (const [k, el] of [['q', $('#llqq')], ['s', $('#llqs')]]) el.innerHTML = llq[k].map((im, i) => `<figure><img src="${esc(imgSrc(im))}" alt="${k === 'q' ? 'Question' : 'Answer'} photo ${i + 1}"><button type="button" data-ll="q-rm" data-k="${k}" data-i="${i}" aria-label="Remove photo ${i + 1}">${I.x}</button></figure>`).join('') + (llq.busy && llTo === k ? '<i class="mi-sk llq-w" role="status" aria-label="Adding the photo"></i>' : '') + `<button type="button" class="llq-a" data-ll="q-add" data-k="${k}">${cam}<span>${llq[k].length ? 'Another' : 'Photo'}</span></button>`;
+}
+async function llqSave(more){
+  const x = llq; if (!x) return; if (x.busy) return toast('Still adding the photo…'); if (!x.q.length) return toast('Add a photo of the question');
+  const nid = $('#llqn')?.value, why = $('#llqw').value.trim(); llq = null; if (more){ llTo = 'q'; llFile(true).click(); }   // the camera has to open during the tap
+  const node = nid || (await ensurePath('My cards')).id, c = { id: uid('c'), nodeId: node, label: '', qText: '', qImg: null, mistake: why, solText: '', solImgs: x.s, createdAt: Date.now(), updatedAt: Date.now(), order: Date.now(), srs: freshSrs() };
+  setQImgs(c, x.q); ls.set('md-last-node', node); if (!await put('cards', c)) return; if (!more || !llq) $('#layer').innerHTML = ''; render(); toast('Added to ' + refLabel(node) + ' · ⌘Z to undo');
+}
+
+/* the Library and Practice tabs sit inside the page on phones and iPad, and a page that redrew itself (Papers, once its list arrived) lost them */
+const llTabs = f => function(){ const r = f.apply(this, arguments); if (hubOf(view.name) && !$('#hubin')) hubIn(); return r; };
+renderPapers = llTabs(renderPapers); renderMistakes = llTabs(renderMistakes); renderResources = llTabs(renderResources); renderMemo = llTabs(renderMemo); renderBrowse = llTabs(renderBrowse);
+
+/* ---------- taps ---------- */
+document.addEventListener('click', e => {
+  const n = e.target.closest?.('.toolbar nav [data-nav="add"]'); if (n && llPhone()){ e.preventDefault(); e.stopPropagation(); return llAdd(); }
+  const m = e.target.closest?.('[data-act="nav-more"]'); if (m && llPhone()){ e.preventDefault(); e.stopPropagation(); return llMore(); }
+  const b = e.target.closest?.('[data-ll]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const a = b.dataset.ll, id = b.dataset.id, s = hq.subj;
+  if (a === 'right' || a === 'wrong') return void llMark(id, a === 'right' ? 1 : 2);
+  if (a === 'redo'){ const miss = hqCurSet().filter(q => llRes(llQid(q)) === 2); llSetTo(s, miss, true); hqDraw(); return scrollTo(0, 0); }
+  if (a === 'again'){ $('#hqgo')?.click(); return; }
+  if (a === 'home'){ hq.first = null; hq.set[s] = []; const n = kids(null).find(x => LL_DECK[s].test(x.name)); if (n) ls.set('md-subj', n.id); return go('decks'); }
+  if (a === 'res-sub'){ llSub = id; ls.set('md-ll-sub', id); return renderQRes(); }
+  if (a === 'res-open') return go('qres');
+  if (a === 'res-prac') return llPractise(b.dataset.s, id);
+  if (a === 'res-redo'){ const d = hq.D[id], R = llAll(), L = Object.keys(R).filter(k => R[k][0] === 2 && R[k][2] === id && d?.byId.has(k) && !hqGone(d.byId.get(k))).sort((x, y) => R[x][1] - R[y][1]).slice(0, 20).map(k => d.byId.get(k)); if (!L.length) return; hq.subj = id; ls.set('md-hq-subj', id); hq.tab = 'pick'; llSetTo(id, L); return go('questions'); }
+  if (a === 'report') return llnReport(id);
+  if (a === 'report-send'){ b.disabled = true; return void llnSend({ qid: id, subject: s, kind: 'problem', reason: $('input[name="llw"]:checked')?.value || 'other', body: $('#llrt').value.trim(), figs: [] }).then(ok => { if (!ok) b.disabled = false; }); }
+  if (a === 'suggest') return llnSuggest(id);
+  if (a === 'suggest-send') return llnSuggestSend(b);
+  if (a.startsWith('n-')) return void llnAct(a, id);
+  if (a === 'forgot') return llForgot();
+  if (a === 'forgot-send') return void llForgotSend(b);
+  if (a === 'pass-save') return void llPassSave(b);
+  if (a === 'cam' || a === 'pick'){ llTo = 'q'; llq = null; llFile(a === 'cam').click(); return closeMenu(); }
+  if (a === 'type'){ closeMenu(); return editor(null, nodeOf(view.node) ? view.node : brRef()); }
+  if (a === 'q-add'){ llTo = b.dataset.k; return llFile(true).click(); }
+  if (a === 'q-rm'){ llq?.[b.dataset.k].splice(+b.dataset.i, 1); return llqThumbs(); }
+  if (a === 'q-save' || a === 'q-more') return void llqSave(a === 'q-more');
+  if (a === 'q-close'){ if (llq && (llq.q.length || llq.s.length) && !confirm('Leave without saving this card?')) return; llq = null; $('#layer').innerHTML = ''; return; }
+  if (a === 'bannerx'){ ls.set('md-nobanner', 1); return render(); }
+}, true);
+document.addEventListener('change', e => { if (e.target.classList?.contains('ll-why')) llWhy(e.target.dataset.id, e.target.value.trim()); });
+document.addEventListener('keydown', e => { if (e.target.classList?.contains('ll-why') && e.key === 'Enter'){ e.preventDefault(); e.target.blur(); } });
+/* the sidebar and tab counts follow each rating, so the last card's "1" doesn't hang around on the finish screen */
+{ const o = renderStudy; renderStudy = function(){ const r = o.apply(this, arguments); renderSideSubjects(); h7NavCounts(); return r; }; }
 
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
