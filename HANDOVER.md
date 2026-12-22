@@ -942,3 +942,26 @@ Jeremy chose "code only, plus read the HSC scanned pages properly" to save usage
   Today only takes it out of Today; in its own list it deletes it from both. Deleting a list keeps tasks that are also in the other one.
 - Not changed: a task scheduled for a day still *moves* into Today when the day comes (`calRoll`), and the dialog says so.
 - Patch: `tools/patch_todo_today.py`. Test: `tools/tests/pz_todo_today_steps.js` (with `pz.js`, desktop and WEB=1 MOBILE=1).
+
+## 22 Dec 2026 (later): community questions
+- Anyone signed in uses the same **Add a question** window. An admin's goes straight into the bank; anyone else's waits in the admins' **Inbox** tab
+  (every subject together), with a tick, a cross (optional reason, shown to the sender) and Edit. Both have Undo. Senders follow theirs in **My submissions**.
+- Approved ones are the fourth source, **Community questions** (`hqKind` = `comm`; the Where from menu has "Only community questions"), and show "Submitted by <name> · <date>".
+  They count as community only, whatever paper they came from, and are part of All sources.
+- `supabase/community.sql` (see the next section) adds `community`, set by the database when the sender isn't an admin. The sender's username is looked up live from `created_by`.
+  `author` is the old admin-only hint and is wiped on approval: never show it publicly, it's often half an email.
+- Approve/deny only applies to the version on screen (`.eq('updated_at', …)`), so a sender can't swap the text after you've read it. The old deny used `prompt()`, which Electron doesn't have.
+- The cross must be held for 0.7 s (`HQU_HOLD`), it fills as you hold; a tap only says to hold. Keyboard and screen readers get a confirm instead.
+- Fixed: `.hq-b svg{height:auto}` squashed KaTeX's root signs, so every √ in the bank was invisible.
+- Patch: `tools/patch_qbank_community.py`. Test: `tools/tests/comm_t.js` (needs web/qbank and HQ_SITE, like hqu_t.js). hqu_t.js's wording was updated but not rerun (it needs tesseract and a test picture).
+
+## 22 Dec 2026 (later still): usernames and comments
+- **`supabase/community.sql`** must be run in Supabase (after announcements.sql and qbank-added.sql). It covers community questions, usernames and comments; safe to rerun.
+- **Usernames** (`usernames`): one per synced account, unique ignoring capitals, 3 to 20 of `A-Z a-z 0-9 _ .`, two changes in any rolling 7 days (the first choice isn't a change).
+  Only `set_username()` writes; `my_username()` says how many changes are left; `username_problem()` is checked before an account is made. A few names (admin, recall…) are reserved for admins.
+  Chosen in Create account; older accounts are asked the first time they comment or send a question in (`unNeed`), or from the Sync window. Study-group names (`profiles.name`) are separate.
+  No profile pictures: `unSpan` puts the same silhouette (`UN_AV`) before every username.
+  Show one with `unSpan(uid)` and call `unFill()`; never store the name, so renames show everywhere.
+- **Comments** (`question_comments`) sit under every bank question, folded until opened. "Hide comments" beside the match count takes them off every question (`S.settings.hqcHide`).
+  Senders delete their own, admins any (database policy). 1000 characters, 5 a minute, 100 a day, text and $maths$ only. You can edit your own (marked "edited"; nobody else can, admins included): needs `supabase/comment-edits.sql`, and Edit stays hidden until it's run. There is no word filter or report button.
+- Patch: `tools/patch_usernames_comments.py` (after patch_qbank_community.py). Test: `tools/tests/comm_t.js`.

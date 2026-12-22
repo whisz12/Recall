@@ -6070,8 +6070,39 @@ html:root body .toolbar nav button.navspoke{display:none}
 .hqu-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font:400 12px var(--ui);color:var(--fg-3);font-variant-numeric:tabular-nums}
 .hqu-pill{padding:2px 8px;border-radius:4px;background:var(--surface-2);color:var(--fg-2);font-weight:500}
 .hqu-note{flex-basis:100%;color:var(--fg-2);font-size:13px}
+.hq-b .katex svg{max-width:none;height:inherit}
 .hqu-bcheck{margin-top:4px}
-@media (max-width:700px){ .hq-top .hqu-add{order:3} .hqu-bar{flex-direction:column;align-items:stretch} .hqu-foot .btn{flex:1} }
+.unrow{display:flex;align-items:center;gap:12px}
+.unav{width:18px;height:18px;flex:none;vertical-align:-4px;margin-right:6px}
+.unav-b{fill:var(--border-2)}
+.unav-p{fill:var(--surface)}
+.unrow .unav{width:32px;height:32px;margin:0}
+.hqc-h .unav{width:24px;height:24px;margin-right:8px;vertical-align:middle}
+.hqc-t{padding-left:32px}
+.hqc{margin-top:8px;font:400 14px/1.5 var(--ui);color:var(--fg)}
+.hqc .hqc-b{padding-left:0}
+@media (min-width:701px){.hq-pq .hqc{padding-left:40px}}
+.hqc-l{list-style:none;margin:8px 0 0;padding:0}
+.hqc-l li{padding:8px 0;border-top:1px solid var(--border)}
+.hqc-h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg-3)}
+.hqc-h b{font-weight:500;font-size:13px;color:var(--fg-2)}
+.hqc-t{overflow-wrap:anywhere}
+.hqc-f{display:flex;align-items:flex-end;gap:8px;margin-top:8px}
+.hqc-f textarea{flex:1;min-width:0;font-size:14px;resize:vertical}
+.hqc-ef{padding-left:32px;margin-top:4px}
+.hqc-n{margin:8px 0 0;font-size:13px;color:var(--fg-3)}
+@media (max-width:700px){.hqc-f textarea{font-size:16px}.hqc-f .btn{min-height:44px}.hqc .hq-lk{min-height:44px}}
+@media print{.hqc{display:none}}
+.hqu-foot .hqu-yn{width:40px;padding:0;display:inline-grid;place-items:center}
+.hqu-foot .hqu-yn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hqu-foot [data-hqu="deny"]{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hqu-foot [data-hqu="deny"]::before{content:"";position:absolute;inset:0;background:var(--again);opacity:.45;transform:scaleX(0);transform-origin:left;transition:transform .15s}
+.hqu-foot [data-hqu="deny"].holding::before{transform:scaleX(1);transition:transform .7s linear}
+.hqu-foot [data-hqu="deny"] svg{position:relative}
+.hqu-foot .hqu-why{flex:0 1 240px;min-width:0;height:30px;font-size:13px}
+.hq-cat.hqu-by{color:var(--fg-2)}
+.hq-pop .hqu-only{display:block;margin:4px 8px 8px}
+@media (max-width:700px){ .hq-top .hqu-add{order:3} .hqu-bar{flex-direction:column;align-items:stretch} .hqu-foot .btn{flex:1;min-height:44px} .hqu-foot .hqu-why{flex:1 0 100%;order:-1;height:44px;font-size:16px} }
 /* a line read as a picture (maths it couldn't type out) sits in the text like a line, not a centred diagram */
 .hq-b img.hqu-line{display:block;max-width:100%;height:auto;margin:0 0 .2em;mix-blend-mode:multiply}
 html.dk .hq-b img.hqu-line{filter:invert(1) hue-rotate(180deg) brightness(.92);mix-blend-mode:screen}
@@ -9378,36 +9409,93 @@ async function cloudUploadBlob(blob, ext){
   const { error } = await cloud.sb.storage.from('images').upload(cloudPath(f), blob, { contentType: blob.type || extMime(f) });
   if (error) throw error; cloud.urls[f] = URL.createObjectURL(blob); return { file: f };
 }
-function cloudDialog(){
+function cloudDialog(up){
   if (!cloudConfigured()) return;
   if (cloudOn()){
     const n = cloud.dirty.size, when = cloud.lastSync ? new Date(cloud.lastSync).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'not yet';
     return openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="cdh" style="max-width:460px"><header><h2 id="cdh">Sync</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
       <div class="body"><div class="cloudhero st-${cloud.status}">${cloudPill().replace('id="cloudpill"', '').replace('data-act="cloud"', 'tabindex="-1"')}</div>
-        <p style="margin:0">Signed in as <b>${esc(cloud.user.email)}</b>. Your cards, progress, images and theme sync between every device you sign in on.</p>
+        <p style="margin:0">Signed in as <b>${esc(cloud.user.email)}</b>.</p><div id="unrow" class="unrow">${unRow()}</div><p style="margin:0">Your cards, progress, images and theme sync between every device you sign in on.</p>
         <p class="sub" style="margin:0">Last synced ${esc(when)}${n ? ` · ${n} change${n === 1 ? '' : 's'} waiting` : ''}${cloud.msg ? '<br>' + esc(cloud.msg) : ''}</p>
         ${window.desktop ? '' : `<p class="sub" style="margin:0">Tip: in Safari, tap Share → <b>Add to Home Screen</b> to use Recall like an app.</p>`}</div>
-      <footer><button class="btn sm" data-act="cloud-out">Sign out</button><span class="grow"></span><button class="btn primary" data-act="cloud-now">Sync now</button></footer></div>`);
+      <footer><button class="btn sm" data-act="cloud-out">Sign out</button><span class="grow"></span><button class="btn primary" data-act="cloud-now">Sync now</button></footer></div>`, () => unMe(true).then(() => { const r = $('#unrow'); if (r) r.innerHTML = unRow(); }));
   }
-  openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="cdh" style="max-width:440px"><header><h2 id="cdh">Sync your cards</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
+  openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="cdh" style="max-width:440px"><header><h2 id="cdh">${up ? 'Create an account' : 'Sync your cards'}</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
     <div class="body"><p style="margin:0;color:var(--fg-2)">Sign in with the same account on your Mac and iPad to keep one library on both. ${window.desktop ? 'Everything already in this app is uploaded the first time.' : ''}</p>
+      ${up ? `<div class="field"><label for="cun">Username</label><input class="in" id="cun" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" data-enter="#cgo"><span class="hint">${UN_HINT}</span></div>` : ''}
       <div class="field"><label for="cem">Email</label><input class="in" id="cem" type="email" autocomplete="username" data-enter="#cgo"></div>
       <div class="field"><label for="cpw">Password</label><input class="in" id="cpw" type="password" autocomplete="current-password" data-enter="#cgo"></div>
       <p class="sub" id="cerr" style="margin:0;color:var(--again)" hidden></p></div>
-    <footer><button class="btn" data-act="cloud-up">Create account</button><span class="grow"></span><button class="btn primary" id="cgo" data-act="cloud-in">Sign in</button></footer></div>`, () => $('#cem').focus());
+    <footer>${up ? '<button class="btn" data-act="cloud-tosignin">I have an account</button><span class="grow"></span><button class="btn primary" id="cgo" data-act="cloud-up">Create account</button>' : '<button class="btn" data-act="cloud-tosignup">Create account</button><span class="grow"></span><button class="btn primary" id="cgo" data-act="cloud-in">Sign in</button>'}</footer></div>`, () => $(up ? '#cun' : '#cem').focus());
 }
 async function cloudAuth(kind){
   const email = $('#cem')?.value.trim(), password = $('#cpw')?.value || '', err = $('#cerr');
   const show = m => { err.hidden = false; err.textContent = m; };
   if (!email || password.length < 6) return show('Enter your email and a password of at least 6 characters.');
+  const uname = ($('#cun')?.value || '').trim(); if (kind === 'up' && !UN_RE.test(uname)) return show('Username: ' + UN_BAD);
   const btns = document.querySelectorAll('#layer footer .btn'); btns.forEach(b => b.disabled = true);
   try {
+    if (kind === 'up'){ const { data: bad, error: e } = await cloud.sb.rpc('username_problem', { p_name: uname }); if (e && !unMissing(e)) throw e; if (bad) throw new Error(bad); }
     const { data, error } = kind === 'up' ? await cloud.sb.auth.signUp({ email, password }) : await cloud.sb.auth.signInWithPassword({ email, password });
     if (error) throw error;
     if (!data.session) throw new Error('Check your email to confirm the account, then sign in.');
     closeDialog(); toast(kind === 'up' ? 'Account created · syncing…' : 'Signed in · syncing…', 3000);
-    await cloudStart(data.session.user); toast('Synced', 2000);
+    const named = kind === 'up' ? await cloud.sb.rpc('set_username', { p_name: uname }).then(r => r.error, e => e) : null;
+    await cloudStart(data.session.user); await unMe(true);
+    if (named && !unMissing(named)) unDialog(null, 'Your account is ready, but that username didn’t save: ' + (named.message || named)); else toast('Synced', 2000);
   } catch (e) { show(e.message || String(e)); btns.forEach(b => b.disabled = false); }
+}
+
+/* ---------- usernames: one per synced account, shown on community questions and comments. Supabase table usernames
+   (supabase/community.sql): unique, 3 to 20 characters, two changes in any 7 days, all enforced by the database.
+   Shown with unSpan(user id); unFill() looks up the ones on screen, so a rename shows everywhere. ---------- */
+const UN_RE = /^[A-Za-z0-9_.]{3,20}$/, UN_BAD = 'use 3 to 20 letters, numbers, _ or full stops, with no spaces.';
+const UN_HINT = 'Everyone sees it on your questions and comments. 3 to 20 letters, numbers, _ or full stops. You can change it twice in any 7 days.';
+const un = { me: null, uid: null, names: new Map(Object.entries(ls.get('md-un', {}) || {})), at: new Map(), after: null };
+const unMissing = e => /usernames|username_problem|my_username|set_username|question_comments/.test(e?.message || '') && /find|exist|schema cache/i.test(e.message);
+async function unMe(force){
+  if (!cloud.sb || !cloud.user) return un.me = null;
+  if (!force && un.me && un.uid === cloud.user.id) return un.me;
+  const uid = cloud.user.id, { data, error } = await cloud.sb.rpc('my_username'); if (cloud.user?.id !== uid) return null;
+  if (error) return un.uid === uid ? un.me : (un.me = null, unMissing(error) ? { off: true } : null);
+  un.uid = uid; un.me = data?.[0] || null; if (un.me) un.names.set(uid, un.me.username); return un.me;
+}
+const unMine = () => cloud.user && un.uid === cloud.user.id ? un.me : null;
+const unRow = () => { const m = unMine(); return m ? `${UN_AV}<span>Username <b>${esc(m.username)}</b></span><button class="btn sm" data-act="un-edit">Change</button>` : `<span>No username yet</span><button class="btn sm" data-act="un-edit">Choose one</button>`; };
+/* everyone has the same plain silhouette; there are no profile pictures */
+const UN_AV = '<svg class="unav" viewBox="0 0 32 32" aria-hidden="true"><circle class="unav-b" cx="16" cy="16" r="16"/><path class="unav-p" d="M16 7.2a5.4 5.4 0 1 1 0 10.8 5.4 5.4 0 0 1 0-10.8ZM5.6 28.2C6.6 23.2 10.8 20.4 16 20.4s9.4 2.8 10.4 7.8A16 16 0 0 1 16 32a16 16 0 0 1-10.4-3.8Z"/></svg>';
+const unSpan = (uid, fb) => `${UN_AV}<span data-un="${esc(uid || '')}"${fb ? ` data-fb="${esc(fb)}"` : ''}>${esc(un.names.get(uid) || fb || 'a Recall user')}</span>`;
+async function unFill(root){
+  const els = [...(root || document).querySelectorAll('[data-un]')], now = Date.now(), ids = [...new Set(els.map(e => e.dataset.un))].filter(x => x && now - (un.at.get(x) || 0) > 300000);
+  if (!ids.length || !cloud.sb) return; ids.forEach(x => un.at.set(x, now));
+  try { for (let i = 0; i < ids.length; i += 50){ const part = ids.slice(i, i + 50), { data, error } = await cloud.sb.from('usernames').select('user_id,username').in('user_id', part); if (error) throw error;
+      part.forEach(x => un.names.delete(x)); (data || []).forEach(r => un.names.set(r.user_id, r.username)); }
+    ls.set('md-un', Object.fromEntries([...un.names].slice(-500)));
+    document.querySelectorAll('[data-un]').forEach(e => { e.textContent = un.names.get(e.dataset.un) || e.dataset.fb || 'a Recall user'; });
+  } catch { ids.forEach(x => un.at.delete(x)); }
+}
+/* true if you have a username; otherwise asks for one first and then carries on with fn */
+async function unNeed(fn, why){
+  let m = null; try { m = await unMe(); } catch {} if (m) return true;
+  unDialog(fn, why); return false;
+}
+function unDialog(after, msg){
+  if (!cloud.user) return; const m = unMine(); un.after = after || null;
+  const nx = m && !m.changes_left && m.next_change ? new Date(m.next_change).toLocaleString(undefined, { weekday: 'long', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+  openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="unh" style="max-width:440px"><header><h2 id="unh">${m ? 'Change your username' : 'Choose a username'}</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
+    <div class="body">${msg ? `<p style="margin:0;color:var(--fg-2)">${esc(msg)}</p>` : ''}<div class="field"><label for="unin">Username</label><input class="in" id="unin" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(m?.username || '')}" data-enter="#ungo"${nx ? ' disabled' : ''}><span class="hint">${UN_HINT}</span></div>
+      ${m ? `<p class="sub" style="margin:0">${nx ? `You’ve changed it twice this week. You can change it again on ${esc(nx)}.` : `${m.changes_left} change${m.changes_left === 1 ? '' : 's'} left this week.`}</p>` : ''}
+      <p class="sub" id="unerr" role="alert" style="margin:0;color:var(--again)" hidden></p></div>
+    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" id="ungo" data-act="un-save"${nx ? ' disabled' : ''}>Save</button></footer></div>`, () => $('#unin').focus());
+}
+async function unSave(){
+  const v = ($('#unin')?.value || '').trim(), err = $('#unerr'), go = $('#ungo'), show = t => { err.hidden = false; err.textContent = t; };
+  if (!UN_RE.test(v)) return show('U' + UN_BAD.slice(1)); go.disabled = true;
+  let error; try { ({ error } = await cloud.sb.rpc('set_username', { p_name: v })); } catch (e){ error = e; }
+  if (error){ go.disabled = false; return show(unMissing(error) ? 'Usernames aren’t switched on yet.' : error.message || 'Couldn’t save it. Check your connection.'); }
+  await unMe(true); ls.set('md-un', Object.fromEntries([...un.names].slice(-500))); const fn = un.after; un.after = null; closeDialog(); toast(`You’re ${v} now`, 2000);
+  document.querySelectorAll(`[data-un="${CSS.escape(cloud.user.id)}"]`).forEach(e => { e.textContent = v; });
+  if (fn) fn(); else if (view.name === 'questions') hqRedraw();
 }
 
 /* the Mac app reloads data.json if it changes on disk; anything that changed that way still needs to go up */
@@ -12325,6 +12413,9 @@ document.addEventListener('click', async e => {
     case 'side-go': { const q = $('#sidesq'); q.value = ''; sideSearch(''); study = null; return go('overview', id); }
     case 'side-card': { const q = $('#sidesq'); q.value = ''; sideSearch(''); const c = S.cards[id]; if (!c) return; return startStudy(c.nodeId, true, id); }
     case 'side-cards': { const q = $('#sidesq'), v = q.value.trim(); q.value = ''; sideSearch(''); browse.node = null; browse.q = v; browse.status = 'all'; browse.rate = 0; study = null; return go('browse'); }
+    case 'cloud-tosignup': case 'cloud-tosignin': { const e = $('#cem')?.value || '', w = $('#cpw')?.value || ''; cloudDialog(act === 'cloud-tosignup'); $('#cem').value = e; $('#cpw').value = w; return; }
+    case 'un-edit': return unDialog();
+    case 'un-save': return unSave();
     case 'cloud-in': return cloudAuth('in');
     case 'cloud-up': return cloudAuth('up');
     case 'cloud-out': { await cloud.sb?.auth.signOut(); cloudStop(); closeDialog(); return toast('Signed out. Your cards stay on this device.'); }
@@ -21801,7 +21892,7 @@ HQ_SUBJ.economics = { name: 'Economics', order: ['t1','t2','t3','t4'], alone: []
   short: { t1: 'Topic 1', t2: 'Topic 2', t3: 'Topic 3', t4: 'Topic 4' }, courseTitle: 'Topics', all: 'Topics 1 to 4', kinds: { trial: 'Trials and mock exams', book: 'Booklets and topic sets' },
   label: c => c.length === 4 ? 'Topics 1 to 4' : c.length ? (c.length > 1 ? 'Topics ' : 'Topic ') + c.map(x => x[1]).join(', ') : 'No topics' };
 { const e = HQ_SUBJ.economics; delete HQ_SUBJ.economics; HQ_SUBJ.chemistry = HQ_CHEM; HQ_SUBJ.economics = e; }   // tabs: Maths, Physics, Chemistry, Economics
-const HQ_KINDS = [['hsc', 'HSC papers'], ['trial', 'Trials and tasks'], ['book', 'Textbooks and more']];
+const HQ_KINDS = [['hsc', 'HSC papers'], ['trial', 'Trials and tasks'], ['book', 'Textbooks and more'], ['comm', 'Community questions']];
 const hqKindName = (k, l) => (HQ_SUBJ[hq.subj] && HQ_SUBJ[hq.subj].kinds && HQ_SUBJ[hq.subj].kinds[k]) || l;
 /* question types (Economics, Chemistry): multiple choice, short answer, extended response. Extended responses stay out of a set
    unless they're asked for, since nobody sits an essay casually. */
@@ -21813,7 +21904,7 @@ function hqVerb(html){ const t = String(html || '').replace(/<[^>]+>/g, ' ').toL
   if (!m) return ''; const k = m[1] === 'analyze' ? 'analyse' : m[1] === 'account for' ? 'account' : m[1]; const d = HQ_VERBS[k]; if (!d) return ''; const w = d.split(':')[0];
   return `<abbr class="hq-verb" title="${esc(d)}">${esc(w)}</abbr>`; }
 /* where a question comes from (worked out when the bank is packed): an HSC paper, a school's trial or task, or a textbook, workbook or course */
-const hqKind = q => q.kind;
+const hqKind = q => q.comm ? 'comm' : q.kind;   // a community question counts as community only, whatever paper it came from
 const hq = { R: new Map(), lim: 40, subj: ls.get('md-hq-subj', 'maths'), tab: 'pick', D: {}, P: {}, set: {}, open: null, query: '', exp: new Set(), tip: false, enter: false, cur: -1, err: {},
   group: ls.get('md-hq-group', 'none'), src: ls.get('md-hq-src', true), noCog: ls.get('md-hq-nocog', false) };
 if (!HQ_SUBJ[hq.subj]) hq.subj = 'maths';
@@ -22557,7 +22648,7 @@ function hqProgHtml(){
   return `<div class="hq-prog"><div class="hq-bar" role="progressbar" aria-label="Ticked off in this selection" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${done}"><span style="transform:scaleX(${(all ? done / all : 0).toFixed(4)})"></span></div><span class="hq-progl">${done.toLocaleString()} of ${all.toLocaleString()} ticked off</span></div>`;
 }
 function hqSrcLine(q){ q = hqR(q); const s = q.source ? (q.source === 'HSC' ? 'HSC ' + (q.ref || '') : q.source + (q.ref ? ', ' + q.ref : '')) : ''; return s ? esc(s.replace(/\\(?=[#&%_$])/g, '')) : ''; }
-const hqCatLine = q => { const C = HQ_SUBJ[hq.subj]; return [...new Set([C.course[q.course] || String(q.course).toUpperCase(), q.topic, q.subtopic, q.level ? 'Level ' + q.level : ''].filter(Boolean))].map(esc).join(' · '); };
+const hqCatLine = q => { const us = hq.tab === 'u' && q.u?.subject, C = HQ_SUBJ[us] || HQ_SUBJ[hq.subj]; return [...new Set([us ? C.name : '', C.course[q.course] || String(q.course).toUpperCase(), q.topic, q.subtopic, q.level ? 'Level ' + q.level : ''].filter(Boolean))].map(esc).join(' · '); };
 const hqInked = id => !!localStorage.getItem('md-hq-ink.' + id);
 function hqQHtml(q, i){
   const id = q.dup || q.id, r = hqRx(q);
@@ -22570,7 +22661,7 @@ function hqQHtml(q, i){
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) || hqR(q).solsrc != null ? 'Edit answer' : 'Add answer'}</button>` : '') +
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') + (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + (hqAdmin() ? (hqGone(q) ? `<button type="button" class="btn sm" data-hq="unrm">Put back</button>` : `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>`) : '') + `</header>` +
     `<div class="hq-b">${r.body || ''}</div>${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
-    `${hqSrcLine(q) ? `<p class="hq-src">${hqSrcLine(q)}</p>` : ''}<p class="hq-cat">${hqCatLine(q)}</p></article>`;
+    `${hqSrcLine(q) ? `<p class="hq-src">${hqSrcLine(q)}</p>` : ''}${hquBy(q) ? `<p class="hq-cat hqu-by">${hquBy(q)}</p>` : ''}<p class="hq-cat">${hqCatLine(q)}</p>${hqcWrap(q, id)}</article>`;
 }
 const hqTopicKey = (q, many) => (many ? (HQ_SUBJ[hq.subj].course[q.course] || q.course) + ' · ' : '') + (q.topic || 'Other');
 function hqGroupBar(list){
@@ -22592,8 +22683,8 @@ function hqListHtml(list, empty){
 function hqHeadHtml(){
   const subj = Object.entries(HQ_SUBJ).map(([k, c]) => `<button type="button" data-hq="subj" data-k="${k}" aria-pressed="${hq.subj === k}">${c.name}</button>`).join('');
   const d = hqD(), fl = d ? d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length : 0, dn = d ? d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length : 0, rmN = d ? d.Q.filter(hqGone).length : 0;
-  const tabs = d ? `<div class="hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn], ...(hqAdmin() ? [['rm', 'Removed', rmN]] : []), ...(hquTabOn() ? [['u', hqAdmin() ? 'Review' : 'Suggested', hquCount()]] : [])].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
-  return `<div class="hq-top"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div><span class="grow"></span><button type="button" class="hq-lk hqu-add" data-hqu="add">${hqAdmin() ? 'Add a question' : 'Suggest a question'}</button>${tabs}</div>`;
+  const tabs = d ? `<div class="hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn], ...(hqAdmin() ? [['rm', 'Removed', rmN]] : []), ...(hquTabOn() ? [['u', hqAdmin() ? 'Inbox' : 'My submissions', hquCount()]] : [])].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
+  return `<div class="hq-top"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div><span class="grow"></span><button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button>${tabs}</div>`;
 }
 function renderQuestions(){
   const root = $('#root'), s = hq.subj;
@@ -22628,7 +22719,7 @@ function hqDraw(){
   document.body.classList.toggle('hq-sheet', !!hq.open);
   const list = root.querySelector('.hq-list:not(.hq-wait)'); if (list){ hqTypeset(list); hqImgs(list); hqFigures(list); hqWide(list); }
   if (hq.enter){ hq.enter = false; hqFadeIn(); }
-  hubIn();
+  hubIn(); unFill(root); hqcDrawn();
 }
 function hqRedraw(){
   hqSavePick();
@@ -22724,10 +22815,11 @@ async function hqPreload(s, list){
 /* ---------- the set-up row (18 Dec 2026, "B3"): how many, course, topics, levels and where from as menus, then Make the set.
    Typing it out ("8 mx1 vectors level 3+ HSC only") is an option behind "Type it instead"; it fills in the same menus. ---------- */
 hq.typing = ls.get('md-hq-typing', false); hq.typed = ''; hq.typeMsg = '';
-function hqKindLabel(){ const k = hqPick(hq.subj).k; if (!k.length || k.length === 3) return 'All sources'; const L = { hsc: 'HSC', trial: 'trials', book: hq.subj === 'maths' || hq.subj === 'physics' ? 'textbooks' : 'booklets' }; const t = k.map(x => L[x]).join(' and '); return t[0].toUpperCase() + t.slice(1); }
+function hqKindLabel(){ const k = hqPick(hq.subj).k; if (!k.length || k.length === HQ_KINDS.length) return 'All sources'; if (k.join() === 'comm') return 'Community questions'; const L = { comm: 'community', hsc: 'HSC', trial: 'trials', book: hq.subj === 'maths' || hq.subj === 'physics' ? 'textbooks' : 'booklets' }; const t = k.map(x => L[x]).join(' and '); return t[0].toUpperCase() + t.slice(1); }
 function hqKindPop(){
   const n = hqCounts('k', q => hqKind(q)), p = hqPick(hq.subj), C = hqC();
   return hqPopHtml('k', 'Where from', HQ_KINDS.map(([k, l]) => hqRow('data-hqk', k, esc(hqKindName(k, l)), n.get(k) || 0, !p.k.length || p.k.includes(k))).join('') +
+    `<button type="button" class="hq-lk hqu-only" data-hq="commonly">${p.k.join() === 'comm' ? 'Show every source' : 'Only community questions'}</button>` +
     (C.cog ? `<label class="hq-opt hq-optx"><input type="checkbox" data-hqcog="1"${hq.noCog ? ' checked' : ''}><span class="hq-optl">Leave out Cognito’s questions</span></label>` : ''));
 }
 function hqTypeLabel(){ const y = hqPick(hq.subj).y || []; if (!y.length || y.length === hqTypeList().length) return 'All types'; const L = { mc: 'MC', sa: 'short answer', essay: 'essays' }; if (y.length === 1) return { mc: 'Multiple choice', sa: 'Short answer', essay: 'Essays' }[y[0]]; const t = y.map(x => L[x]).join(' + '); return t[0].toUpperCase() + t.slice(1); }
@@ -22737,7 +22829,7 @@ function hqTypePop(){
   return hqPopHtml('y', 'Question type', hqTypeList().map(([k, l]) => hqRow('data-hqy', k, esc(l) + (k === 'essay' ? '<span class="hq-desc">Essays, 20 marks. Left out unless you tick them.</span>' : ''), n.get(k) || 0, !p.y || !p.y.length || p.y.includes(k))).join(''));
 }
 function hqTally(){ const s = hq.subj, p = hqPick(s); let n = 0, tk = 0; for (const q of hqD().Q){ if (!hqPasses(s, q, p, '', null)) continue; if (hqDone(q.dup || q.id)) tk++; else n++; } return { n, tk }; }
-function hqMatchHtml(){ const { n, tk } = hqTally(); return `<p class="hq-match" role="status"><span class="hq-left"><b>${n.toLocaleString()}</b></span> question${n === 1 ? '' : 's'} match${tk ? ` · leaves out the <span id="hqtk">${tk.toLocaleString()}</span> you’ve ticked off` : ''}</p>`; }
+function hqMatchHtml(){ const { n, tk } = hqTally(); return `<p class="hq-match" role="status"><span class="hq-left"><b>${n.toLocaleString()}</b></span> question${n === 1 ? '' : 's'} match${tk ? ` · leaves out the <span id="hqtk">${tk.toLocaleString()}</span> you’ve ticked off` : ''}${hqc.off ? '' : ` · <button type="button" class="hq-lk hqc-tog" data-cm="hide">${hqcHid() ? 'Show comments' : 'Hide comments'}</button>`}</p>`; }
 function hqBarHtml(){
   const s = hq.subj, p = hqPick(s), Q = hqD().Q, T = hqTree(s, Q, p), a = hqAlone(s, p);
   if (hq.typing) return `<div class="hq-setup hq-typebar"><label class="hq-vh" for="hqtype">Describe the set you want</label><input id="hqtype" type="text" class="in" value="${esc(hq.typed)}" placeholder="${s === 'maths' ? '5 ext 2 complex numbers and proof, levels 2 to 4, HSC and trials' : '6 module 7 light, HSC only'}" autocomplete="off" spellcheck="false">` +
@@ -22785,8 +22877,9 @@ function hqParse(s, p, raw){
   take(/\bhsc(?: papers?| exams?| questions?)?\b/g, () => ks.add('hsc'));
   take(/\b(?:trials?|tasks?|school papers?|assessments?)\b/g, () => ks.add('trial'));
   take(/\b(?:text ?books?|cambridge|books?)\b/g, () => ks.add('book'));
-  take(/\b(?:all sources|anywhere|everywhere)\b/g, () => { ks.add('hsc'); ks.add('trial'); ks.add('book'); });
-  if (ks.size) got.k = ks.size === 3 ? [] : HQ_KINDS.map(k => k[0]).filter(k => ks.has(k));
+  take(/\b(?:all sources|anywhere|everywhere)\b/g, () => { HQ_KINDS.forEach(k => ks.add(k[0])); });
+  take(/\bcommunity\b/g, () => ks.add('comm'));
+  if (ks.size) got.k = ks.size === HQ_KINDS.length ? [] : HQ_KINDS.map(k => k[0]).filter(k => ks.has(k));
   take(/(?:^|\s)(\d{1,2})(?=\s)(?! ?marks?)/, m => { const n = +m[1]; if (n >= 1 && n <= 50) got.n = n; });
   // what's left names topics: each phrase becomes the topic or subtopic whose name its words fit best
   const courses = got.c || (p.c.length ? p.c : hqAll()), names = new Map();
@@ -22816,7 +22909,7 @@ const hqSetSummary = () => { const s = hq.subj, p = hqPick(s), T = hqTree(s, hqD
 function hqPaperQ(q, i){
   const id = q.dup || q.id, r = hqRx(q), done = hqDone(id), fl = hqFlagged(id);
   const tv = hqC().types && q.shape !== 'mc' ? [hqVerb(r.body), q.marks ? 'about ' + Math.round(q.marks * 1.8) + ' min' : ''] : [];
-  const meta = [hqSrcLine(q), q.level ? 'Level ' + q.level : '', q.oos ? 'Out of syllabus' : '', ...tv].filter(Boolean).join(' · ');
+  const meta = [hquBy(q), hqSrcLine(q), q.level ? 'Level ' + q.level : '', q.oos ? 'Out of syllabus' : '', ...tv].filter(Boolean).join(' · ');
   const mcq = q.shape === 'mc' && /^[A-D]$/.test(r.ans || '') ? ` hq-mcq" data-ans="${r.ans}` : '';
   return `<article class="hq-q hq-pq${done ? ' hq-dn' : ''}${fl ? ' flag' : ''}${mcq}" data-id="${esc(id)}">` +
     `<div class="hq-pqh"><span class="hq-pqn">${i + 1}.</span><div class="hq-b" title="Tap to work it out">${r.body || ''}</div><span class="hq-mk">${q.marks ? q.marks + ' mark' + (q.marks > 1 ? 's' : '') : ''}</span></div>` +
@@ -22832,7 +22925,7 @@ function hqPaperQ(q, i){
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${done}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button></div>` +
     (hqAdmin() && hqFixable(q) && q.shape === 'mc' && !r.ans ? `<div class="hq-akey" role="group" aria-label="Set the answer for everyone (admin)"><span>No answer yet. Set it for everyone:</span>${[...'ABCD'].map(l => `<button type="button" class="btn sm" data-hq="akey" data-v="${l}">${l}</button>`).join('')}</div>` : '') +
     `${r.data ? `<details class="hq-sol"><summary>Sample data</summary><div class="hq-b">${r.data}</div></details>` : ''}${r.sol ? `<details class="hq-sol hq-solx"><summary>Solution</summary><div class="hq-b">${r.sol}</div></details>` : ''}` +
-    `<div class="hq-work" hidden></div></article>`;
+    `<div class="hq-work" hidden></div>${hqcWrap(q, id)}</article>`;
 }
 function hqSheetHtml(set){
   const done = set.filter(q => hqDone(q.dup || q.id)).length, marks = set.reduce((a, q) => a + (+q.marks || 0), 0), sols = set.some(q => hqRx(q).sol);
@@ -22913,6 +23006,7 @@ document.addEventListener('click', e => {
   if (a === 'chip'){ const C = hqC(); if (C.alone.includes(k)) hqSetCourses(s, p, hqAlone(s, p) === k ? [] : [k]); else hqSetCourses(s, p, hqAlone(s, p) ? [k] : hqToggleIn(p.c, hqAll(), k)); return hqRedraw(); }
   if (a === 'grp'){ const g = hqC().chips.find(x => x.k === k), all = hqAll(), eff = p.c.length && !hqAlone(s, p) ? p.c.slice() : all.slice(), on = g.c.every(c => eff.includes(c));
     let nc = on ? eff.filter(c => !g.c.includes(c)) : [...new Set(eff.concat(g.c))]; if (!nc.length) return; nc = all.filter(c => nc.includes(c)); hqSetCourses(s, p, nc.length === all.length ? [] : nc); return hqRedraw(); }
+  if (a === 'commonly'){ p.k = p.k.join() === 'comm' ? [] : ['comm']; return hqRedraw(); }
   if (a === 'kind'){ p.k = hqToggleIn(p.k, HQ_KINDS.map(x => x[0]), k); return hqRedraw(); }
   if (a === 'cog'){ hq.noCog = !hq.noCog; ls.set('md-hq-nocog', hq.noCog); return hqRedraw(); }
   if (a === 'src'){ hq.src = !hq.src; ls.set('md-hq-src', hq.src); $('#root .hq')?.classList.toggle('hq-nosrc', !hq.src); t.setAttribute('aria-pressed', String(hq.src)); return; }
@@ -23214,8 +23308,14 @@ document.addEventListener('click', e => {
    with ink (diagrams, and lines it can't read, like fractions) is cut out as a picture. Unsure lines can be switched to text.
    The approved list (no bodies) is kept in ls md-hq-u-<subject> and merged into the subject's questions; each body is fetched
    when first shown and kept in IndexedDB like the packed ones. ===== */
-const HQU_IX = 'id,subject,course,topic,subtopic,level,marks,shape,kind,source,ref,status,updated_at';
-const HQU_LIST = HQU_IX + ',note,author,created_by,created_at';
+const HQU_IX0 = 'id,subject,course,topic,subtopic,level,marks,shape,kind,source,ref,status,updated_at', HQU_IX = HQU_IX0 + ',community,created_by,created_at';
+const HQU_LIST0 = HQU_IX0 + ',note,author,created_by,created_at', HQU_LIST = HQU_LIST0 + ',community';
+/* until community.sql has been run the new column isn't there: ask again without it */
+const hquNoCol = e => !!e && (e.code === '42703' || e.code === 'PGRST204' || /column/i.test(e.message || '')) && /community/.test(e.message || '');
+async function hquAsk(run, cols, old){ const r = await run(cols); return hquNoCol(r.error) ? run(old) : r; }
+const hquDay = t => { const d = new Date(t || NaN); return isNaN(d) ? '' : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); };
+/* "Submitted by sam_t · 22 Dec 2026" on a community question */
+const hquBy = q => { if (!q.comm || q.u?.status !== 'approved') return ''; const d = hquDay(q.u.created_at); return `Submitted by ${unSpan(q.u.created_by)}${d ? ' · ' + d : ''}`; };
 const HQU_KINDS = [['hsc', 'HSC paper'], ['trial', 'Trial or task'], ['book', 'Textbook or other']];
 const HQU_SHAPES = [['mc', 'Multiple choice'], ['short', 'Short'], ['multi', 'Parts'], ['long', 'Long']];
 const hqu = { at: {}, list: null, listAt: 0, listErr: '', c: null, busy: false };
@@ -23225,7 +23325,7 @@ const hquIsU = id => typeof id === 'string' && id.startsWith('u:');
 const hquFigOk = f => !!f && typeof f.d === 'string' && f.d.length < 1600000 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(f.d);
 const hquQ = r => ({ id: 'u:' + r.id, course: r.course, topic: r.topic, subtopic: r.subtopic || '', level: r.level || 0, marks: r.marks || 0,
   shape: HQ_SHARES[r.shape] != null ? r.shape : 'short', kind: HQ_KINDS.some(k => k[0] === r.kind) ? r.kind : 'book',
-  oos: false, cog: false, inv: false, dup: '', title: '', o: 0, n: 0, u: r });
+  oos: false, cog: false, inv: false, dup: '', title: '', o: 0, n: 0, comm: !!r.community, u: r });
 
 /* ---------- the approved ones, merged into the subject's questions ---------- */
 function hquMerge(s){
@@ -23240,7 +23340,7 @@ function hquMerge(s){
 { const o = hqUse; hqUse = function(s, ix){ o(s, ix); hquMerge(s); }; }
 async function hquLoad(s, force){
   const sb = hquSb(); if (!sb || (!force && Date.now() - (hqu.at[s] || 0) < 60000)) return; hqu.at[s] = Date.now();
-  try { const { data, error } = await sb.from('qbank_added').select(HQU_IX).eq('subject', s).eq('status', 'approved'); if (error) return;
+  try { const { data, error } = await hquAsk(c => sb.from('qbank_added').select(c).eq('subject', s).eq('status', 'approved'), HQU_IX, HQU_IX0); if (error) return;
     const rows = data || []; if (JSON.stringify(rows) === JSON.stringify(ls.get('md-hq-u-' + s, []))) return;
     ls.set('md-hq-u-' + s, rows); hquMerge(s);
     if (view.name === 'questions' && hq.subj === s && !hq.open && !$('#layer .hqu-comp')) hqRedraw(); } catch {}
@@ -23402,7 +23502,8 @@ function hquGuessPlace(s, path){
 /* ---------- the add / suggest window ---------- */
 const hquMode = () => hqAdmin() ? 'admin' : 'user';
 async function hquOpen(pre){
-  if (!hquSigned()) return toast(hqAdmin() ? 'Sign in first' : 'Turn on sync in Settings to suggest questions for the bank', 3200);
+  if (!hquSigned()) return toast(hqAdmin() ? 'Sign in first' : 'Turn on sync in Settings to add questions', 3200);
+  if (hquMode() !== 'admin' && !(await unNeed(() => hquOpen(pre), 'It shows on questions you send in.'))) return;
   const s = pre?.subject && HQ_SUBJ[pre.subject] ? pre.subject : hq.subj;
   try { await hqData(s); } catch { return toast('Couldn’t load the question bank. Check your connection.'); }
   const c = { id: pre?.id || null, status: pre?.status || '', s, course: pre?.course || '', topic: pre?.topic || '', subtopic: pre?.subtopic || '', level: pre?.level || 0, marks: pre?.marks || 0,
@@ -23411,11 +23512,11 @@ async function hquOpen(pre){
   if (!c.kind) c.kind = hquGuessKind((c.source || '') + ' ' + (pre?.path || ''));
   hqu.c = c; ed = null;
   const admin = hquMode() === 'admin', edit = !!c.id;
-  const title = edit ? 'Edit question' : admin ? 'Add a question' : 'Suggest a question';
+  const title = edit ? 'Edit question' : 'Add a question';
   const go = edit ? 'Save' : admin ? 'Add to the bank' : 'Send for review';
   openDialog(`<div class="dialog builder hqu-comp" role="dialog" aria-modal="true" aria-labelledby="hquh" tabindex="-1">
     <header class="bhead"><button class="icon bback" data-act="close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <h2 id="hquh">${title}</h2><span class="bwhere">${admin ? 'Shows for everyone once added' : 'An admin checks it before it’s added'}</span><span class="grow"></span>
+      <h2 id="hquh">${title}</h2><span class="bwhere">${admin ? 'Shows for everyone once added' : 'An admin checks it, then it shows in Community questions with your username'}</span><span class="grow"></span>
       ${edit && admin ? '<button class="btn danger" data-hqu="cdel">Delete</button><span class="bsep"></span>' : ''}
       <button class="btn" data-act="close">Cancel</button><button class="btn primary" data-hqu="send">${go}<kbd>⌘↵</kbd></button></header>
     <div class="bcols"><div class="bform" id="hquf"></div>
@@ -23541,7 +23642,7 @@ async function hquSend(){
   const admin = hquMode() === 'admin';
   const row = { subject: c.s, course: c.course, topic: c.topic, subtopic: c.subtopic || '', level: C.levels ? c.level : null, marks: c.marks || null, shape: c.shape || hquGuessShape(c.body, c.marks), kind: c.kind || 'book',
     source: c.source, ref: c.ref, body: ren(c.body).trim(), sol: ren(c.sol).trim(), figs };
-  if (!c.id){ row.status = admin ? 'approved' : 'pending'; row.author = String(cloud.user?.user_metadata?.name || cloud.user?.email?.split('@')[0] || '').slice(0, 60); }
+  if (!c.id){ row.status = admin ? 'approved' : 'pending'; }
   hqu.busy = true; const btn = $('[data-hqu="send"]'); if (btn) btn.disabled = true;
   try {
     const sb = hquSb(); const q = c.id ? sb.from('qbank_added').update(row).eq('id', c.id) : sb.from('qbank_added').insert(row);
@@ -23551,7 +23652,7 @@ async function hquSend(){
     return toast(/qbank_added|relation|schema cache/i.test(m) ? 'Adding questions needs qbank-added.sql run in Supabase first' : /20 questions waiting/.test(m) ? m : /row-level|permission/i.test(m) ? 'You need to be signed in to sync to do that' : 'Couldn’t send it: ' + m, 4200); }
   hqu.busy = false; hqu.c = null; $('#layer').innerHTML = '';
   ls.set('md-hq-subj', c.s); hq.subj = c.s; hqu.at[c.s] = 0; hqu.listAt = 0;
-  toast(c.id ? 'Saved' : admin ? 'Added to the question bank' : 'Sent. An admin will check it, and you’ll see what happens under Suggested.', 3600);
+  toast(c.id ? 'Saved' : admin ? 'Added to the question bank' : 'Sent. An admin will check it. Follow it under My submissions.', 3600);
   await hquLoad(c.s, true); await hquList(true);
   if (view.name === 'questions') hqRedraw(); else if (!c.id && !admin){ /* stay where you were */ }
 }
@@ -23571,53 +23672,121 @@ const hquTabOn = () => hquSigned();
 async function hquList(force){
   const sb = hquSb(); if (!sb || !cloud.user){ hqu.list = null; return; }
   if (!force && hqu.list && Date.now() - hqu.listAt < 60000) return; hqu.listAt = Date.now();
-  try { let q = sb.from('qbank_added').select(HQU_LIST);
-    q = hqAdmin() ? q.eq('status', 'pending') : q.eq('created_by', cloud.user.id);
-    const { data, error } = await q; if (error) throw error;
+  try { const { data, error } = await hquAsk(c => { const q = sb.from('qbank_added').select(c); return hqAdmin() ? q.eq('status', 'pending') : q.eq('created_by', cloud.user.id); }, HQU_LIST, HQU_LIST0); if (error) throw error;
     hqu.list = (data || []).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))); hqu.listErr = '';
   } catch (e){ hqu.listErr = /qbank_added|relation|schema cache/i.test(e?.message || '') ? 'Suggestions need qbank-added.sql run in Supabase first.' : 'Couldn’t load suggestions.'; hqu.list = hqu.list || []; }
 }
-const hquListQ = () => (hqu.list || []).filter(r => r.subject === hq.subj).map(hquQ);
+const hquListQ = () => (hqu.list || []).filter(r => HQ_SUBJ[r.subject]).map(hquQ);
 const hquCount = () => hqAdmin() ? (hqu.list || []).length : (hqu.list || []).filter(r => r.status === 'pending').length;
 function hquPaneHtml(wait){
-  const admin = hqAdmin(), qs = hquListQ(), other = (hqu.list || []).filter(r => r.subject !== hq.subj).length;
-  const head = `<div class="hqu-bar"><p>${admin ? 'Questions people have suggested. Approve adds one to the bank for everyone.' : 'Questions you’ve suggested for the bank. An admin checks each one first.'}</p></div>`;
+  const admin = hqAdmin(), qs = hquListQ().slice(0, hq.lim);
+  const head = `<div class="hqu-bar"><p>${admin ? 'Questions people have sent in, from every subject. Tick one to show it in Community questions, or hold the cross to turn it down.' : 'Questions you’ve sent in. An admin checks each one before it shows in Community questions.'}</p></div>`;
   if (hqu.listErr) return head + `<p class="hq-empty">${esc(hqu.listErr)}</p>`;
   if (!hqu.list) return head + '<div class="hq-list hq-wait" role="status"><i class="mi-sk" style="width:100%;height:96px"></i></div>';
-  if (!qs.length) return head + `<p class="hq-empty">${admin ? 'Nothing waiting.' : 'Nothing suggested yet.'}${other ? ` ${other} in ${HQ_SUBJ[hq.subj === 'maths' ? 'physics' : 'maths'].name}.` : ''}</p>`;
+  if (!qs.length) return head + `<p class="hq-empty">${admin ? 'Nothing waiting.' : 'Nothing sent in yet.'}</p>`;
   if (wait) return head + wait;
   return head + `<div class="hq-list">` + qs.map((q, i) => { const r = q.u, when = new Date(r.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
     const st = r.status === 'approved' ? '<span class="hqu-pill ok">Added</span>' : r.status === 'denied' ? '<span class="hqu-pill no">Not added</span>' : '<span class="hqu-pill">Waiting for review</span>';
-    const acts = admin ? `<button type="button" class="btn" data-hqu="deny" data-id="${r.id}">Turn down</button><button type="button" class="btn" data-hqu="edit" data-id="${r.id}">Edit</button><button type="button" class="btn primary" data-hqu="approve" data-id="${r.id}">Approve</button>`
+    const acts = admin ? `<input class="in hqu-why" maxlength="500" placeholder="Reason if you cross it (optional)" aria-label="Reason for turning it down, optional"><button type="button" class="btn" data-hqu="edit" data-id="${r.id}">Edit</button><button type="button" class="btn hqu-yn" data-hqu="deny" data-id="${r.id}" title="Hold to turn down" aria-label="Turn down">${I.x}</button><button type="button" class="btn primary hqu-yn" data-hqu="approve" data-id="${r.id}" title="Approve" aria-label="Approve">${HQ_IC.tick}</button>`
       : r.status === 'pending' ? `<button type="button" class="btn" data-hqu="withdraw" data-id="${r.id}">Withdraw</button><button type="button" class="btn" data-hqu="edit" data-id="${r.id}">Edit</button>` : r.status === 'denied' ? `<button type="button" class="btn" data-hqu="withdraw" data-id="${r.id}">Remove</button>` : '';
-    return hqQHtml(q, i).replace(/<span class="grow"><\/span>[^]*?<\/header>/, '<span class="grow"></span></header>').replace(/<\/article>$/, `<footer class="hqu-foot">${admin ? `<span>${esc(r.author || 'Someone')} · ${when}</span>` : `${st}<span>${when}</span>`}${!admin && r.note ? `<span class="hqu-note">${esc(r.note)}</span>` : ''}<span class="grow"></span>${acts}</footer></article>`); }).join('') + '</div>';
+    return hqQHtml(q, i).replace(/<span class="grow"><\/span>[^]*?<\/header>/, '<span class="grow"></span></header>').replace(/<\/article>$/, `<footer class="hqu-foot">${admin ? `<span>${unSpan(r.created_by, r.author)} · ${when}</span>` : `${st}<span>${when}</span>`}${!admin && r.note ? `<span class="hqu-note">${esc(r.note)}</span>` : ''}<span class="grow"></span>${acts}</footer></article>`); }).join('') + '</div>' + ((hqu.list || []).length > hq.lim ? `<div class="hq-more"><button class="btn" data-hq="more">Show more</button><span>${hq.lim} of ${hqu.list.length}</span></div>` : '');
 }
 async function hquAct(a, id){
   const sb = hquSb(); if (!sb) return;
   if (a === 'add') return hquOpen();
   if (a === 'edit') return hquEdit(id);
-  let q, msg;
-  if (a === 'approve'){ q = sb.from('qbank_added').update({ status: 'approved' }).eq('id', id); msg = 'Approved. It’s in the bank for everyone.'; }
-  else if (a === 'deny'){ const note = prompt('Turn it down. A short reason for them (optional):', ''); if (note === null) return; q = sb.from('qbank_added').update({ status: 'denied', note: note.slice(0, 500) }).eq('id', id); msg = 'Turned down'; }
-  else if (a === 'withdraw'){ q = sb.from('qbank_added').delete().eq('id', id); msg = 'Removed'; }
-  else return;
-  const card = document.querySelector(`.hq-q[data-id="u:${CSS.escape(id)}"]`); if (card) hqLeave(card);
-  const { error } = await q; if (error) return toast('Couldn’t do that: ' + error.message, 3600);
-  toast(msg, 2600); const s = (hqu.list || []).find(r => r.id === id)?.subject || hq.subj; hqu.at[s] = 0;
-  await Promise.all([hquList(true), hquLoad(s, true)]); if (view.name === 'questions' && hq.tab === 'u') hqRedraw();
+  const card = document.querySelector(`.hq-q[data-id="u:${CSS.escape(id)}"]`), r = (hqu.list || []).find(x => x.id === id), s = r?.subject || hq.subj, tb = () => sb.from('qbank_added');
+  const again = async () => { hqu.at[s] = 0; await Promise.all([hquList(true), hquLoad(s, true)]); if (view.name === 'questions' && hq.tab === 'u') hqRedraw(); };
+  if (a === 'withdraw'){ if (card) hqLeave(card); const { error } = await tb().delete().eq('id', id); toast(error ? 'Couldn’t do that: ' + error.message : 'Removed', error ? 3600 : 2600); return again(); }
+  if ((a !== 'approve' && a !== 'deny') || !r) return;
+  /* only the version on screen gets approved: if its sender changed it since, nothing matches and you look again */
+  const note = (card?.querySelector('.hqu-why')?.value || '').trim().slice(0, 500), ok = a === 'approve'; if (card) hqLeave(card);
+  const { data, error } = await tb().update(ok ? { status: 'approved', note: '' } : { status: 'denied', note }).eq('id', id).eq('updated_at', r.updated_at).select('id');
+  if (error) toast('Couldn’t do that: ' + error.message, 3600);
+  else if (!data?.length) toast('It changed since you opened it. Have another look.', 3600);
+  else hqToastUndo(ok ? 'Approved. It’s in Community questions now.' : 'Turned down', async () => { const { error } = await tb().update({ status: 'pending', note: '' }).eq('id', id); if (error) toast('Couldn’t undo that: ' + error.message, 3600); await again(); });
+  await again();
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('#root .hq [data-hqu], #root .hq-top [data-hqu]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   if (b.dataset.hqu === 'uedit'){ const id = b.closest('.hq-q')?.dataset.id || ''; return hquIsU(id) ? hquEdit(id.slice(2)) : null; }
+  if (b.dataset.hqu === 'deny' && e.detail) return hquHeld ? (hquHeld = false) : toast('Hold the cross to turn it down', 1600);
+  if (b.dataset.hqu === 'deny' && !confirm('Turn this question down?')) return;
   hquAct(b.dataset.hqu, b.dataset.id);
 }, true);
+const HQU_HOLD = 700; let hquHold = null, hquHeld = false;
+const hquHoldEnd = () => { if (!hquHold) return; clearTimeout(hquHold.t); hquHold.b.classList.remove('holding'); hquHold = null; };
+document.addEventListener('pointerdown', e => {
+  hquHoldEnd(); hquHeld = false; const b = e.target.closest?.('#root [data-hqu="deny"]'); if (!b || e.button !== 0) return;
+  b.classList.add('holding'); hquHold = { b, t: setTimeout(() => { const ok = b.isConnected; hquHoldEnd(); if (!ok) return; hquHeld = true; navigator.vibrate?.(8); hquAct('deny', b.dataset.id); }, HQU_HOLD) };
+}, true);
+document.addEventListener('pointermove', e => { if (!hquHold) return; const r = hquHold.b.getBoundingClientRect(); if (e.clientX < r.left - 8 || e.clientX > r.right + 8 || e.clientY < r.top - 8 || e.clientY > r.bottom + 8) hquHoldEnd(); }, true);
+['pointerup', 'pointercancel', 'blur'].forEach(k => window.addEventListener(k, hquHoldEnd, true));
+document.addEventListener('contextmenu', e => { if (e.target.closest?.('#root [data-hqu="deny"]')) e.preventDefault(); }, true);
 { const o = renderQuestions; renderQuestions = function(){ hquLoad(hq.subj); if (hquSigned()) hquList().then(() => { if (view.name === 'questions' && hq.D[hq.subj] && !hq.open) hqRedraw(); }); return o(); }; }
+
+/* ---------- comments under questions (supabase/community.sql, question_comments). Folded until you open them, so nothing is spoiled;
+   "Hide comments" takes them off every question (S.settings.hqcHide, synced). Your own can be deleted by you, any by an admin. ---------- */
+const hqc = { m: new Map(), at: new Map(), open: new Set(), draft: new Map(), off: false, busy: false, ed: null, noEd: false };   // ed: the comment you're editing { id, qid, v }; noEd: comment-edits.sql not run yet
+const hqcHid = () => !!S.settings.hqcHide;
+const hqcWrap = (q, id) => hq.tab === 'u' || hqc.off || hqcHid() || !hqD()?.byId.has(q.id) ? '' : `<div class="hqc" data-qid="${esc(id)}">${hqcHtml(id)}</div>`;
+const hqcWhen = t => { const m = Math.max(0, (Date.now() - new Date(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? Math.floor(m) + 'm ago' : m < 1440 ? Math.floor(m / 60) + 'h ago' : hquDay(t); };
+function hqcHtml(id){
+  const L = hqc.m.get(id) || [], open = hqc.open.has(id);
+  const btn = `<button type="button" class="hq-lk hqc-b" data-cm="open" aria-expanded="${open}">${L.length ? `${L.length} comment${L.length === 1 ? '' : 's'}` : 'Comment'}</button>`; if (!open) return btn;
+  return btn + (L.length ? `<ul class="hqc-l">${L.map(c => `<li><div class="hqc-h"><b>${unSpan(c.user_id)}</b><span>${hqcWhen(c.created_at)}${c.edited_at ? ' · edited' : ''}</span><span class="grow"></span>${cloud.user && c.user_id === cloud.user.id && !hqc.noEd && hqc.ed?.id !== c.id ? `<button type="button" class="hq-lk" data-cm="edit" data-id="${esc(c.id)}">Edit</button>` : ''}${cloud.user && (c.user_id === cloud.user.id || hqAdmin()) ? `<button type="button" class="hq-lk" data-cm="del" data-id="${esc(c.id)}">Delete</button>` : ''}</div>${hqc.ed?.id === c.id ? `<div class="hqc-f hqc-ef"><textarea class="in" id="hqce" rows="2" maxlength="1000" aria-label="Edit your comment">${esc(hqc.ed.v)}</textarea><button type="button" class="btn" data-cm="cancel">Cancel</button><button type="button" class="btn primary" data-cm="save">Save</button></div>` : `<div class="hqc-t">${esc(c.body).replace(/\n/g, '<br>')}</div>`}</li>`).join('')}</ul>` : '') +
+    (hquSigned() ? `<div class="hqc-f"><textarea class="in" id="hqct-${esc(id)}" rows="2" maxlength="1000" placeholder="Your thoughts, with $…$ for maths" aria-label="Write a comment">${esc(hqc.draft.get(id) || '')}</textarea><button type="button" class="btn" data-cm="post">Post</button></div>` : '<p class="hqc-n">Sign in to sync to comment.</p>');
+}
+function hqcShow(id){ document.querySelectorAll('#root .hqc').forEach(el => { if (el.dataset.qid !== id) return; const f = el.contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA' && document.activeElement, at = f && f.selectionStart;
+  el.innerHTML = hqcHtml(id); el.querySelectorAll('.hqc-t').forEach(hqTypeset); if (f){ const t = document.getElementById(f.id); if (t){ t.focus({ preventScroll: true }); t.setSelectionRange(at, at); } } }); }
+async function hqcLoad(ids, force){
+  const sb = hquSb(), now = Date.now(); if (!sb || hqc.off || hqcHid()) return;
+  ids = [...new Set(ids)].filter(x => force || now - (hqc.at.get(x) || 0) > 60000); ids.forEach(x => hqc.at.set(x, now));
+  for (let i = 0; i < ids.length; i += 40){ const part = ids.slice(i, i + 40);
+    let data, error; const ask = c => sb.from('question_comments').select(c).in('qid', part).order('created_at', { ascending: false }).limit(part.length === 1 ? 300 : 1000), base = 'id,qid,user_id,body,created_at';
+    try { ({ data, error } = await ask(base + ',edited_at')); if (/edited_at/.test(error?.message || '')){ hqc.noEd = true; ({ data, error } = await ask(base)); } else if (!error) hqc.noEd = false; } catch (e){ error = e; }
+    if (error){ part.forEach(x => hqc.at.delete(x)); if (unMissing(error)){ hqc.off = true; document.querySelectorAll('#root .hqc, #root .hqc-tog').forEach(e => e.remove()); } return; }
+    for (const x of part){ const L = (data || []).filter(c => c.qid === x).reverse(), was = JSON.stringify(hqc.m.get(x) || []); hqc.m.set(x, L); if (JSON.stringify(L) !== was) hqcShow(x); } }
+  unFill($('#root'));
+}
+function hqcDrawn(){ document.querySelectorAll('#root .hqc-t').forEach(hqTypeset); hqcLoad([...document.querySelectorAll('#root .hqc')].map(e => e.dataset.qid)); }
+async function hqcPost(id){
+  const body = (hqc.draft.get(id) || '').trim(); if (!body || hqc.busy) return;
+  if (!(await unNeed(() => hqcPost(id), 'It shows next to your comments.'))) return;
+  hqc.busy = true; let error; try { ({ error } = await hquSb().from('question_comments').insert({ qid: id, body })); } catch (e){ error = e; } hqc.busy = false;
+  if (error) return toast('Couldn’t post it: ' + (error.message || 'check your connection'), 3600);
+  hqc.draft.delete(id); const t = document.getElementById('hqct-' + id); if (t) t.value = ''; await hqcLoad([id], true);
+}
+async function hqcSave(){
+  const x = hqc.ed; if (!x || hqc.busy) return; const body = x.v.trim(); if (!body) return toast('Write something, or delete the comment instead', 2400);
+  if (body === (hqc.m.get(x.qid) || []).find(c => c.id === x.id)?.body){ hqc.ed = null; return hqcShow(x.qid); }
+  hqc.busy = true; let data, error; try { ({ data, error } = await hquSb().from('question_comments').update({ body }).eq('id', x.id).select('id')); } catch (e){ error = e; } hqc.busy = false;
+  if (error) return toast('Couldn’t save it: ' + (error.message || 'check your connection'), 3600);
+  hqc.ed = null; hqcShow(x.qid); toast(data?.length ? 'Comment updated' : 'That comment has been deleted', 1800); await hqcLoad([x.qid], true);
+}
+document.addEventListener('input', e => { const t = e.target; if (t.id === 'hqce' && hqc.ed) hqc.ed.v = t.value; if (t.id?.startsWith('hqct-')) hqc.draft.set(t.closest('.hqc').dataset.qid, t.value); });
+document.addEventListener('keydown', e => { if (e.target.id === 'hqce'){ e.stopPropagation(); if ((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); hqcSave(); } else if (e.key === 'Escape'){ e.preventDefault(); const q = hqc.ed?.qid; hqc.ed = null; hqcShow(q); } return; }
+  if (!e.target.id?.startsWith?.('hqct-')) return; if ((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); hqcPost(e.target.closest('.hqc').dataset.qid); } else if (e.key !== 'Escape') e.stopPropagation(); }, true);
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('#root [data-cm]'); if (!b) return; const a = b.dataset.cm; if (!['open', 'post', 'del', 'hide', 'edit', 'save', 'cancel'].includes(a) || b.tagName !== 'BUTTON') return;
+  e.preventDefault(); e.stopPropagation(); const id = b.closest('.hqc')?.dataset.qid;
+  if (a === 'hide'){ const v = !hqcHid(); S.settings = { ...S.settings, hqcHide: v }; saveSettings(); hqRedraw(); return toast(v ? 'Comments hidden on every question' : 'Comments are back', 1800); }
+  if (a === 'open'){ hqc.open.has(id) ? hqc.open.delete(id) : hqc.open.add(id); hqcShow(id); if (hqc.open.has(id)) hqcLoad([id], true); return; }
+  if (a === 'post') return hqcPost(id);
+  if (a === 'save') return hqcSave();
+  if (a === 'cancel'){ hqc.ed = null; return hqcShow(id); }
+  if (a === 'edit'){ const c = (hqc.m.get(id) || []).find(x => x.id === b.dataset.id), was = hqc.ed?.qid; if (!c) return; hqc.ed = { id: c.id, qid: id, v: c.body }; if (was && was !== id) hqcShow(was); hqcShow(id);
+    const t = $('#hqce'); if (t){ t.focus(); t.setSelectionRange(t.value.length, t.value.length); } return; }
+  if (!confirm('Delete this comment? This can’t be undone.')) return;
+  const { error } = await hquSb().from('question_comments').delete().eq('id', b.dataset.id); if (error) return toast('Couldn’t delete it: ' + error.message, 3600);
+  toast('Comment deleted', 1600); hqcLoad([id], true);
+}, true);
 
 /* ---------- from the card builder: "Also add this question to the bank" ---------- */
 function hquBuilderRow(){
   if (!hquSigned()) return '';
-  return `<label class="check hqu-bcheck"><input type="checkbox" id="eqbank"> ${hqAdmin() ? 'Also add the question to the question bank (everyone sees it)' : 'Also suggest the question for the question bank'}</label>`;
+  return `<label class="check hqu-bcheck"><input type="checkbox" id="eqbank"> ${hqAdmin() ? 'Also add the question to the question bank (everyone sees it)' : 'Also send the question to Community questions'}</label>`;
 }
 function hquFromCard(c){
   if (!c) return;
