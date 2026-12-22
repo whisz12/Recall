@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261222234755 min-shell:1.27.0 -->
+<!-- recall-build:20261223001938 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9697,7 +9697,7 @@ function cloudDialog(up){
     const n = cloud.dirty.size, when = cloud.lastSync ? new Date(cloud.lastSync).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'not yet';
     return openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="cdh" style="max-width:460px"><header><h2 id="cdh">Sync</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
       <div class="body"><div class="cloudhero st-${cloud.status}">${cloudPill().replace('id="cloudpill"', '').replace('data-act="cloud"', 'tabindex="-1"')}</div>
-        <p style="margin:0">Signed in as <b>${esc(cloud.user.email)}</b>.</p><div id="unrow" class="unrow">${unRow()}</div><p style="margin:0">Your cards, progress, images and theme sync between every device you sign in on.</p>
+        <p style="margin:0">Signed in as <b>${esc(cloud.user.email)}</b>. <button type="button" class="link" data-ll="change">Change password</button></p><div id="unrow" class="unrow">${unRow()}</div><p style="margin:0">Your cards, progress, images and theme sync between every device you sign in on.</p>
         <p class="sub" style="margin:0">Last synced ${esc(when)}${n ? ` · ${n} change${n === 1 ? '' : 's'} waiting` : ''}${cloud.msg ? '<br>' + esc(cloud.msg) : ''}</p>
         ${window.desktop ? '' : `<p class="sub" style="margin:0">Tip: in Safari, tap Share → <b>Add to Home Screen</b> to use Recall like an app.</p>`}</div>
       <footer><button class="btn sm" data-act="cloud-out">Sign out</button><span class="grow"></span><button class="btn primary" data-act="cloud-now">Sync now</button></footer></div>`, () => unMe(true).then(() => { const r = $('#unrow'); if (r) r.innerHTML = unRow(); }));
@@ -24725,14 +24725,30 @@ const LL_WEB = 'https://whisz12.github.io/Recall/';
 function llForgot(msg){
   const had = $('#cem')?.value || '';
   openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="llfh" style="max-width:440px"><header><h2 id="llfh">Reset your password</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
-    <div class="body"><p style="margin:0;color:var(--fg-2)" id="llfm">${esc(msg || 'We’ll email you a link to choose a new one. Your cards aren’t affected.')}</p><div class="field"><label for="llfe">Email</label><input class="in" id="llfe" type="email" autocomplete="username" value="${esc(had)}" data-enter="#llfg"></div><p class="sub" id="llfx" role="alert" style="margin:0;color:var(--again)" hidden></p></div>
+    <div class="body"><p style="margin:0;color:var(--fg-2)" id="llfm">${esc(msg || 'Still signed in on another device? Open Sync there and choose Change password. Otherwise we can email you a link. Your cards aren’t affected.')}</p><div class="field"><label for="llfe">Email</label><input class="in" id="llfe" type="email" autocomplete="username" value="${esc(had)}" data-enter="#llfg"></div><p class="sub" id="llfx" role="alert" style="margin:0;color:var(--again)" hidden></p></div>
     <footer><button class="btn" data-act="cloud-tosignin">Back to sign in</button><span class="grow"></span><button class="btn primary" id="llfg" data-ll="forgot-send">Email me a link</button></footer></div>`, () => $('#llfe').focus());
 }
 async function llForgotSend(b){
   const e = $('#llfe').value.trim(), x = $('#llfx'), say = t => { x.hidden = false; x.textContent = t; b.disabled = false; }; if (!/^\S+@\S+\.\S+$/.test(e)) return say('Enter the email you signed up with.');
   b.disabled = true; let error; try { ({ error } = await cloud.sb.auth.resetPasswordForEmail(e, { redirectTo: LL_WEB })); } catch (z){ error = z; }
-  if (error) return say(/not authorized|sending|smtp/i.test(error.message || '') ? 'Recall can’t send emails yet. Ask Recall’s admin to reset it for you.' : /rate|seconds|too many/i.test(error.message || '') ? 'Too many tries. Wait a few minutes and try again.' : error.message || 'Couldn’t send it. Check your connection.');
+  if (error) return say(/not authorized|sending|smtp/i.test(error.message || '') ? 'Recall can’t send emails yet. Change it on a device you’re still signed in on, or ask Recall’s admin.' : /rate|seconds|too many/i.test(error.message || '') ? 'Too many tries. Wait a few minutes and try again.' : error.message || 'Couldn’t send it. Check your connection.');
   $('#llfm').textContent = `If ${e} has a Recall account, a link is on its way. Open it, choose a new password, then sign in here. Check your spam folder too.`; $('#llfe').closest('.field').remove(); x.hidden = true; b.remove();
+}
+/* change it while signed in (Sync window). The old one isn't asked for: this is mostly for people who have forgotten it and are still
+   signed in here. Supabase signs the account's other devices out when it changes. */
+function llChange(){
+  if (!cloudOn()) return cloudDialog();
+  openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="llch" style="max-width:440px"><header><h2 id="llch">Change your password</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
+    <div class="body"><p style="margin:0;color:var(--fg-2)">For <b>${esc(cloud.user.email || 'your account')}</b>. Your other devices will need the new one to sync again.</p><input type="email" value="${esc(cloud.user.email || '')}" autocomplete="username" hidden>
+      <div class="field"><label for="llc1">New password</label><input class="in" id="llc1" type="password" autocomplete="new-password" data-enter="#llcg"><span class="hint">At least 6 characters.</span></div><div class="field"><label for="llc2">Type it again</label><input class="in" id="llc2" type="password" autocomplete="new-password" data-enter="#llcg"></div><p class="sub" id="llcx" role="alert" style="margin:0;color:var(--again)" hidden></p></div>
+    <footer><span class="grow"></span><button class="btn" data-act="cloud">Cancel</button><button class="btn primary" id="llcg" data-ll="change-save">Change password</button></footer></div>`, () => $('#llc1').focus());
+}
+async function llChangeSave(b){
+  const p = $('#llc1').value, x = $('#llcx'), say = t => { x.hidden = false; x.textContent = t; b.disabled = false; };
+  if (p.length < 6) return say('Use at least 6 characters.'); if (p !== $('#llc2').value) return say('Those two don’t match.');
+  b.disabled = true; let error; try { ({ error } = await cloud.sb.auth.updateUser({ password: p })); } catch (e){ error = e; }
+  if (error) return say(/reauth|recent/i.test(error.code + ' ' + error.message) ? 'You’ve been signed in here too long to change it. Ask Recall’s admin.' : /different from the old|same_password/i.test(error.code + ' ' + error.message) ? 'That’s already your password.' : /session|jwt|not authenticated/i.test(error.message || '') ? 'You’ve been signed out here, so it can’t be changed on this device.' : error.message || 'Couldn’t change it. Check your connection.');
+  $('#layer').innerHTML = ''; toast('Password changed. Use the new one on your other devices.', 3600);
 }
 let llKey = null;
 function llNewPass(){
@@ -24822,6 +24838,8 @@ document.addEventListener('click', e => {
   if (a === 'forgot') return llForgot();
   if (a === 'forgot-send') return void llForgotSend(b);
   if (a === 'pass-save') return void llPassSave(b);
+  if (a === 'change') return llChange();
+  if (a === 'change-save') return void llChangeSave(b);
   if (a === 'cam' || a === 'pick'){ llTo = 'q'; llq = null; llFile(a === 'cam').click(); return closeMenu(); }
   if (a === 'type'){ closeMenu(); return editor(null, nodeOf(view.node) ? view.node : brRef()); }
   if (a === 'q-add'){ llTo = b.dataset.k; return llFile(true).click(); }
