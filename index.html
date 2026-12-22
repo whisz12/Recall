@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261221213018";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261222143449";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -2464,6 +2464,7 @@ html:not(.dk) .cdcard{box-shadow:0 1px 1px rgba(20,20,40,.04),0 8px 18px -12px r
 /* round 14: repeating tasks */
 .tdrepbtn{flex:none;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--fg-3);font:500 12px var(--ui);cursor:pointer;white-space:nowrap}
 .tdrepbtn svg,.tdrep svg{width:13px;height:13px}
+.tdalso{flex:none;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg-3);font:400 12px var(--ui)}
 /* to-do headings (At school, After school…) and blank spaces between groups */
 .tdl > .tdr.tdh{min-height:40px;padding-top:16px;padding-bottom:8px;padding-left:16px;border-top-color:transparent}
 .tdl > .tdr.tdh:first-child{padding-top:8px}
@@ -11110,7 +11111,37 @@ function todoWipMenu(anchor){
   document.body.appendChild(m); const r = anchor.getBoundingClientRect();
   m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left)) + 'px'; m.style.top = Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6) + 'px'; m.querySelector('button').focus();
 }
-const todoIn = (x, tab) => todoL(x) === tab;
+/* a task can also show in Today while it stays in its own list: td: 1, with to = its place in Today. It is one task in two lists,
+   so ticking or editing it in either is the same tick. Clearing or removing it from one list leaves it in the other. */
+const todoAlso = x => !!x.td && !todoHid().includes('today') && todoL(x) !== 'today';
+const todoIn = (x, tab) => todoL(x) === tab || (tab === 'today' && todoAlso(x));
+const todoNoTd = ({ td, to, ...y }) => y;
+/* taken out of its own list: it lives in Today only */
+const todoOnlyToday = x => { const y = { ...todoNoTd(x), l: 'today' }; if (x.to != null) y.o = x.to; return y; };
+/* a real move to list l. Moved while looking at Today, it leaves Today; moved from its own list, it keeps its place in Today */
+function todoPlace(x, l, from = todoTab){
+  if (l === 'today') return todoAlso(x) ? todoOnlyToday(x) : { ...todoNoTd(x), l };
+  const y = todoAlso(x) && from !== 'today' ? { ...x } : todoNoTd(x); if (l === 'all') delete y.l; else y.l = l; return y;
+}
+/* show these in Today too; they stay where they are */
+function todoAddToday(ids){
+  const set = new Set(ids), xs = todoAll().filter(x => set.has(x.id) && !todoIn(x, 'today')), nm = todoTabName('today'); closeMenu();
+  if (!xs.length){ todoRefresh(); return toast(`Already in ${nm}`, 1600); }
+  const at = new Map(xs.sort((a, b) => todoOrd(a) - todoOrd(b)).map((x, i) => [x.id, Date.now() + i])), one = xs.length === 1;
+  todoSave(todoAll().map(x => at.has(x.id) ? { ...x, td: 1, to: at.get(x.id) } : x), one ? 'add to Today' : 'add tasks to Today');
+  todoSel.clear(); todoRefresh(); toast(one ? `Added to ${nm} · still in ${todoTabName(todoL(xs[0]))}` : `Added ${xs.length} to ${nm} · they stay in their lists too`, 2200);
+}
+function todoOffToday(id){
+  const x = todoAll().find(z => z.id === id); closeMenu(); if (!x || !todoAlso(x)) return;
+  todoSave(todoAll().map(z => z.id === id ? todoNoTd(z) : z), 'remove from Today'); todoRefresh(); toast(`Removed from ${todoTabName('today')} · still in ${todoTabName(todoL(x))}`, 2000);
+}
+/* swipe, Delete key and the selection's Delete: in Today, a task that lives in another list only leaves Today */
+function todoRemove(ids){
+  const set = new Set(ids), off = new Set(todoTab === 'today' ? todoAll().filter(x => set.has(x.id) && todoAlso(x)).map(x => x.id) : []), n = set.size, nd = n - off.size;
+  todoSave(todoAll().filter(x => !set.has(x.id) || off.has(x.id)).map(x => off.has(x.id) ? todoNoTd(x) : x), nd ? 'delete tasks' : 'remove from Today');
+  todoSel.clear(); todoRefresh();
+  toast(`${nd ? (n === 1 ? 'Task deleted' : `Deleted ${nd}`) : ''}${nd && off.size ? ', ' : ''}${off.size ? `${nd ? 'removed' : 'Removed'} ${n === 1 ? '' : off.size + ' '}from ${todoTabName('today')} only` : ''} · ⌘Z to undo`, 2200);
+}
 function todoSave(list, label){ undoTx = null; undoLabel = label || 'to-do'; undoRecordSettings(); S.settings = { ...S.settings, todos: list }; saveSettings(); }
 const todoDay = d => { if (!d) return ''; const t = new Date(d + 'T00:00'), n = Math.round((t - today0()) / DAY); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : n > 1 && n < 7 ? t.toLocaleDateString(undefined, { weekday: 'short' }) : t.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); };
 const todoLate = () => false;
@@ -11136,10 +11167,10 @@ function todoSetTime(id, n){
   todoSave(todoAll().map(z => z.id === id ? (n ? { ...z, m: n } : (({ m, ...rest }) => rest)(z)) : z), n ? 'set time' : 'clear time'); todoRefresh();
 }
 /* a task's place in its list: where you dragged it, or when it was added */
-const todoOrd = x => x.o ?? x.at;
+const todoOrd = (x, tab = todoTab) => tab === 'today' && x.to != null && todoAlso(x) ? x.to : x.o ?? x.at;
 /* headings (k: 'h') and blank spaces (k: 'gap') sit in the list like tasks, with no subject; they never count as tasks */
 function todoList(subj, tab = todoTab){
-  const f = todoEff(subj), l = todoAll().filter(x => !x.done && todoIn(x, tab) && (x.k || todoMatch(x, f))).sort((a, b) => todoOrd(a) - todoOrd(b));
+  const f = todoEff(subj), l = todoAll().filter(x => !x.done && todoIn(x, tab) && (x.k || todoMatch(x, f))).sort((a, b) => todoOrd(a, tab) - todoOrd(b, tab));
   return f ? todoTidy(l) : l;
 }
 /* showing one subject: leave out headings with none of its tasks under them, and spaces at the ends or doubled up */
@@ -11153,7 +11184,7 @@ const todoTasks = l => l.filter(x => !x.k && !x.done);
 /* what the list shows: open tasks plus the ones ticked off today, each left where it was so you can see the day's work.
    Anything finished before today goes down to Finished. (21 Nov 2026) */
 function todoListShow(subj, tab = todoTab){
-  const f = todoEff(subj), t0 = today0(), l = todoAll().filter(x => (!x.done || (!x.k && x.done >= t0)) && todoIn(x, tab) && (x.k || todoMatch(x, f))).sort((a, b) => todoOrd(a) - todoOrd(b));
+  const f = todoEff(subj), t0 = today0(), l = todoAll().filter(x => (!x.done || (!x.k && x.done >= t0)) && todoIn(x, tab) && (x.k || todoMatch(x, f))).sort((a, b) => todoOrd(a, tab) - todoOrd(b, tab));
   return f ? todoTidy(l) : l;
 }
 function todoDoneList(subj, tab = todoTab){
@@ -11180,7 +11211,7 @@ function todoRow(x, i){
     ${x.done ? '<span class="tdselb ghost" aria-hidden="true"></span>' : `<button class="tdselb" data-act="todo-sel" data-id="${x.id}" role="checkbox" aria-checked="${todoSel.has(x.id)}" aria-label="Select ${esc(x.t || 'blank space')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.3 6.8 11 12 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}<button class="tdck" data-act="todo-tick" data-id="${x.id}" role="checkbox" aria-checked="${!!x.done}" aria-label="${x.done ? 'Untick' : 'Tick off'}: ${esc(x.t)}"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="tdcr" cx="11" cy="11" r="9"/><path class="tdcv" d="M6.6 11.4 9.6 14.3 15.6 8"/></svg><span class="tdburst" aria-hidden="true">${'<i></i>'.repeat(8)}</span></button>
     <span class="tdt" data-tedit="${x.id}" title="Click to edit"><span class="tdtx">${esc(x.t)}</span></span>${x.pp ? `<button class="tdpp" data-act="pp-open" data-k="${esc(x.pp)}" title="Open the paper" aria-label="Open the paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.2L12 5.3v8.2H4z M9.2 2.5v2.8H12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button>` : ''}
     ${x.r && todoRule(x.r) ? `<span class="tdrep" title="Repeats every ${esc(repWords(todoRule(x.r).days))}">${REP_IC}${esc(repShort(todoRule(x.r).days))}</span>` : ''}
-    ${late ? `<span class="tdodue late">From ${todoDay(x.due).toLowerCase()}</span>` : ''}${x.day && !x.done ? `<button class="tdday ${x.day < dayKey() ? 'late' : ''}" data-act="cal-edit" data-id="${x.id}" title="On the calendar · click to change the day">${x.day < dayKey() ? 'From ' : ''}${esc(todoDay(x.day))}</button>` : ''}
+    ${todoAlso(x) ? `<span class="tdalso" title="${todoTab === 'today' ? 'Also in ' + esc(todoTabName(todoL(x))) + '. Ticking it here ticks it there' : 'Also in ' + esc(todoTabName('today'))}">${todoTab === 'today' ? esc(todoTabName(todoL(x))) : 'In ' + esc(todoTabName('today'))}</span>` : ''}${late ? `<span class="tdodue late">From ${todoDay(x.due).toLowerCase()}</span>` : ''}${x.day && !x.done ? `<button class="tdday ${x.day < dayKey() ? 'late' : ''}" data-act="cal-edit" data-id="${x.id}" title="On the calendar · click to change the day">${x.day < dayKey() ? 'From ' : ''}${esc(todoDay(x.day))}</button>` : ''}
     <span class="tdmeta">${x.done ? (tag ? `<span class="tdsub"><span class="sdot2" style="--sc:${tag.c}"></span><span class="tdsubn">${esc(tag.n)}</span></span>` : '') : `<button class="tdsub ${tag ? '' : 'empty'}" data-act="todo-subjmenu" data-id="${x.id}" title="Change the subject" aria-haspopup="true" aria-label="${tag ? 'Subject: ' + esc(tag.n) + ', change' : 'Set a subject'}">${tag ? `<span class="sdot2" style="--sc:${tag.c}"></span><span class="tdsubn">${esc(tag.n)}</span>` : `<span class="sdot2" style="--sc:var(--fg-3)"></span><span class="tdsubn">Subject</span>`}</button>`}<button class="tdtime ${x.m ? 'set' : ''}" data-act="todo-time" data-id="${x.id}" title="${x.m ? 'About ' + fmtMin(x.m) + ' · change' : 'Set how long it will take'}" aria-label="${x.m ? 'Time: about ' + fmtMin(x.m) : 'Set time'}" aria-haspopup="true">${x.m ? fmtMin(x.m) : CLOCK_IC}</button></span>
     ${x.done ? '' : tdMoreBtn(x, x.t)}
   </div>`;
@@ -11222,7 +11253,7 @@ function todoSection(subj, page){
       <div class="tdtabs" role="tablist" aria-label="Which list">${todoTabs().map(([k, l]) => { const n = nOf(k), own = !TODO_TABS0.some(t => t[0] === k);
         if (todoTabRen === k) return `<input class="tdtabin" data-ren="${k}" maxlength="40" value="${esc(l)}" aria-label="Rename list" size="${Math.max(6, l.length + 1)}">`;
         return `<button type="button" role="tab" data-act="todo-tab" data-v="${k}" aria-selected="${todoTab === k}" class="${k === 'doing' && over ? 'over' : ''}" data-own="1" aria-haspopup="true" title="${todoTab === k ? 'Rename, move or delete this list' : esc(l)}">${esc(l)}${n ? `<b>${n}</b>` : ''}${todoTab === k ? '<svg class="tdtabm" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</button>`; }).join('')}${todoTabNew ? `<input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="12">` : `<button type="button" class="tdtabadd" data-act="todo-tabnew" title="New list, like Assignments" aria-label="New list">${'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}</button>`}</div>
-      ${nSel ? `<div class="tdselbar" role="toolbar" aria-label="Selected tasks"><b>${nSel} selected</b><button type="button" data-act="todo-bmove" aria-haspopup="true">Move to…</button><button type="button" data-act="todo-bsubj" aria-haspopup="true">Subject…</button><button type="button" data-act="todo-btick">Tick off</button><button type="button" class="danger" data-act="todo-bdel">Delete</button><span class="grow"></span><span class="tdselhint">Drag any of them to move them all</span><button type="button" data-act="todo-selclear" aria-label="Clear the selection">${I.x}</button></div>` : ''}
+      ${nSel ? `<div class="tdselbar" role="toolbar" aria-label="Selected tasks"><b>${nSel} selected</b><button type="button" data-act="todo-bmove" aria-haspopup="true">Move to…</button><button type="button" data-act="todo-bsubj" aria-haspopup="true">Subject…</button><button type="button" data-act="todo-btick">Tick off</button><button type="button" class="danger" data-act="todo-bdel">Delete</button><span class="grow"></span><span class="tdselhint">Drag any of them to bring them all</span><button type="button" data-act="todo-selclear" aria-label="Clear the selection">${I.x}</button></div>` : ''}
       ${shown.length + done.length ? `<div class="tdl">${shown.map(todoRow).join('')}${done.length ? todoDoneHead(done.length) + done.map((x, i) => todoRow(x, shown.length + 1 + i)).join('') : ''}</div>` : ''}
       <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : todoTab === 'doing' ? 'Something you’re working on now' : todoTab === 'hw' ? 'New homework' : 'New task'}${anName && todoNewKind !== 'h' && todoTab !== 'doing' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
       ${todoRepOpen && todoNewKind !== 'h' ? `<div class="tdrepdays" role="group" aria-label="Repeat on"><span>Every</span>${REP_DAYS.map(([d, l]) => `<button type="button" data-act="todo-repday" data-d="${d}" aria-pressed="${todoRepDays.has(d)}" title="${REP_NAMES[d]}">${l}</button>`).join('')}<span class="grow"></span><span class="tdrephint">${todoRepDays.size ? 'It shows up in Today on those days' : 'Pick the days it should show up'}</span></div>` : ''}
@@ -11369,7 +11400,7 @@ document.addEventListener('click', e => {
 }, true);
 function todoBMenu(kind, anchor){
   closeMenu(); const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
-  m.innerHTML = kind === 'move' ? `<div class="mlabel">Move ${todoSel.size} to</div>` + todoTabs().map(([k, l]) => `<button data-act="todo-bmoveto" data-l="${k}">${esc(l)}</button>`).join('')
+  m.innerHTML = kind === 'move' ? (todoTab !== 'today' && !todoHid().includes('today') ? `<button data-act="todo-baddtoday">Add to ${esc(todoTabName('today'))}</button><hr>` : '') + `<div class="mlabel">Move ${todoSel.size} to</div>` + todoTabs().filter(([k]) => k !== todoTab).map(([k, l]) => `<button data-act="todo-bmoveto" data-l="${k}">${esc(l)}</button>`).join('')
     : `<div class="mlabel">Subject for ${todoSel.size}</div>` + todoSubjOpts(null, 'data-act="todo-bsubjto"') + `<button class="tdsubm" data-act="todo-bsubjto" data-s=""><span class="sdot2" style="--sc:var(--fg-3)"></span>No subject</button>`;
   document.body.appendChild(m); const r = anchor.getBoundingClientRect();
   m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left)) + 'px'; m.style.top = Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6) + 'px'; m.querySelector('button')?.focus();
@@ -11379,7 +11410,8 @@ function todoBatchAct(act, a){
   if (act === 'todo-bmove') return $('#menu') ? closeMenu() : todoBMenu('move', a);
   if (act === 'todo-bsubj') return $('#menu') ? closeMenu() : todoBMenu('subj', a);
   closeMenu();
-  if (act === 'todo-bmoveto'){ const l = a.dataset.l; todoSave(todoAll().map(z => { if (!ids.has(z.id)) return z; const y = { ...z }; if (l === 'all') delete y.l; else y.l = l; return y; }), 'move tasks'); todoSel.clear(); todoRefresh(); toast(`Moved ${n} to ${todoTabName(l)}`, 1600); if (l === 'doing') todoWipWarn(); return; }
+  if (act === 'todo-baddtoday') return todoAddToday([...ids]);
+  if (act === 'todo-bmoveto'){ const l = a.dataset.l; todoSave(todoAll().map(z => { return ids.has(z.id) ? todoPlace(z, l) : z; }), 'move tasks'); todoSel.clear(); todoRefresh(); toast(`Moved ${n} to ${todoTabName(l)}`, 1600); if (l === 'doing') todoWipWarn(); return; }
   if (act === 'todo-bsubjto'){ const sv = a.dataset.s || ''; todoSave(todoAll().map(z => ids.has(z.id) && !z.k ? todoSubjApply(z, sv) : z), 'change subject'); todoRefresh(); return toast(sv ? `Now in ${todoFName(sv)}` : 'No subject now', 1400); }
   if (act === 'todo-btick'){
     const now = Date.now(), xs = todoAll().filter(z => ids.has(z.id) && !z.k && !z.done); if (!xs.length) return toast('Headings and spaces can’t be ticked', 1600);
@@ -11388,7 +11420,7 @@ function todoBatchAct(act, a){
     xs.forEach(x => { if (x.pp) ppTodoTicked(x, true); });
     todoSel.clear(); todoSelMode = false; todoRefresh(); return toast(`Ticked off ${xs.length} · ⌘Z to undo`, 1800);
   }
-  if (act === 'todo-bdel'){ todoSave(todoAll().filter(z => !ids.has(z.id)), 'delete tasks'); todoSel.clear(); todoRefresh(); return toast(`Deleted ${n} · ⌘Z to undo`, 1800); }
+  if (act === 'todo-bdel')return todoRemove([...ids]);
 }
 /* Esc clears the selection, Delete removes it, ⌘A selects everything showing */
 document.addEventListener('keydown', e => {
@@ -11444,7 +11476,8 @@ function tdDragEnd(){
   const carried = d.carry && d.carry.length > 1;
   tdDragEndAt = Date.now();
   if (tab){ const l = tab.dataset.v, ids = new Set(carried ? d.carry : [d.row.dataset.tid]);
-    todoSave(todoAll().map(z => { if (!ids.has(z.id)) return z; const y = { ...z }; if (l === 'all') delete y.l; else y.l = l; return y; }), ids.size > 1 ? 'move tasks' : 'move task');
+    if (l === 'today') return todoAddToday([...ids]);
+    todoSave(todoAll().map(z => { return ids.has(z.id) ? todoPlace(z, l) : z; }), ids.size > 1 ? 'move tasks' : 'move task');
     todoSel.clear(); todoRefresh(); toast(`Moved ${ids.size > 1 ? ids.size + ' ' : ''}to ${todoTabName(l)} · ⌘Z to undo`, 1600); if (l === 'doing') todoWipWarn(); return; }
   let ids = tdOpenRows(d.l).filter(r => !r.classList.contains('tdcarry')).map(r => r.dataset.tid);
   if (carried){ const at = ids.indexOf(d.row.dataset.tid); ids.splice(at, 1, ...d.carry); }
@@ -11454,11 +11487,11 @@ function tdDragEnd(){
   const kidsOf = new Map(); { let h = null; for (const x of todoList(d.l.closest('#tdo')?.dataset.subj || null)){ if (x.k === 'h'){ h = x.c ? x : null; if (h) kidsOf.set(h.id, []); continue; } if (h) kidsOf.get(h.id).push(x); } }
   const shown = ids.flatMap(id => { const x = byId.get(id); return x ? [x, ...(kidsOf.get(id) || [])] : []; });
   /* the tasks you can see swap places among the spots they already held, so tasks hidden by the subject filter keep theirs */
-  const slots = shown.map(todoOrd).sort((a, b) => a - b);
+  const slots = shown.map(x => todoOrd(x)).sort((a, b) => a - b);
   if (shown.every((x, i) => todoOrd(x) === slots[i])){ if (carried) todoRefresh(); return; }
   const ord = new Map(shown.map((x, i) => [x.id, slots[i]]));
   for (let i = 1; i < slots.length; i++) if (slots[i] <= slots[i - 1]){ ord.clear(); shown.forEach((x, k) => ord.set(x.id, slots[0] + k)); break; }
-  todoSave(all.map(x => ord.has(x.id) ? { ...x, o: ord.get(x.id) } : x), carried ? `move ${d.carry.length} tasks` : 'reorder tasks');
+  todoSave(all.map(x => ord.has(x.id) ? { ...x, [todoTab === 'today' && todoAlso(x) ? 'to' : 'o']: ord.get(x.id) } : x), carried ? `move ${d.carry.length} tasks` : 'reorder tasks');
   if (carried) todoRefresh();
 }
 const tdDragOk = (t) => { const row = t.closest?.('#tdo .tdl > .tdr'); return row && !row.classList.contains('tdon') && !row.classList.contains('ticking') && !t.closest('button, input, .tdrep') && !row.querySelector('input') ? row : null; };
@@ -11538,7 +11571,7 @@ function todoDone(id){
 }
 function todoClearDone(subj){
   const ids = new Set(todoDoneList(subj).map(x => x.id)); if (!ids.size) return;
-  todoSave(todoAll().filter(x => !ids.has(x.id)), 'clear done tasks'); todoRefresh(); toast(`Cleared ${ids.size} done · ⌘Z to undo`, 1800);
+  todoSave(todoAll().flatMap(x => !ids.has(x.id) ? [x] : !todoAlso(x) ? [] : [todoTab === 'today' ? todoNoTd(x) : todoOnlyToday(x)]), 'clear done tasks'); todoRefresh(); toast(`Cleared ${ids.size} done · ⌘Z to undo`, 1800);
 }
 function todoTick(id){
   const row = document.querySelector(`.tdr[data-tid="${id}"]`);
@@ -11579,16 +11612,18 @@ function todoMoveMenu(id, anchor){
   closeMenu(); const x = todoAll().find(z => z.id === id); if (!x) return;
   const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
   const subs = kids(null);
-  const del = `<hr><button class="danger" data-act="todo-del" data-id="${id}">${x.k === 'h' ? 'Delete heading' : x.k === 'gap' ? 'Remove blank space' : 'Delete task'}</button>`;
+  const del = `<hr><button class="danger" data-act="todo-del" data-id="${id}">${x.k === 'h' ? 'Delete heading' : x.k === 'gap' ? 'Remove blank space' : 'Delete task'}${todoAlso(x) ? ' from both lists' : ''}</button>`;
   if (x.k === 'gap'){ m.innerHTML = `<button data-act="todo-kind" data-id="${id}" data-k="h">Turn into a heading</button>` + del; }
   else {
   const kinds = x.k === 'h' ? `<hr><button data-act="todo-kind" data-id="${id}" data-k="">Turn into a task</button>` : `<hr><button data-act="todo-time" data-id="${id}" aria-haspopup="true">${x.m ? `Time: about ${fmtMin(x.m)}` : 'Set a time…'}</button><div class="mlabel">Turn into</div><button data-act="todo-kind" data-id="${id}" data-k="h">A heading</button><button data-act="todo-kind" data-id="${id}" data-k="gap">A blank space</button>`;
-  m.innerHTML = (x.k ? '' : `<button data-act="cal-edit" data-id="${id}">${x.day ? 'Change the day…' : 'Schedule for a day…'}</button><hr>`) + `<div class="mlabel">List</div>` + todoTabs().filter(([k]) => k !== todoL(x)).map(([k, l]) => `<button data-act="todo-moveto" data-id="${id}" data-l="${k}">Move to ${esc(l)}</button>`).join('')
+  m.innerHTML = (x.k ? '' : `<button data-act="cal-edit" data-id="${id}">${x.day ? 'Change the day…' : 'Schedule for a day…'}</button><hr>`) + `<div class="mlabel">List</div>` + (todoHid().includes('today') || todoL(x) === 'today' ? '' : todoAlso(x) ? `<button data-act="todo-offtoday" data-id="${id}">Remove from ${esc(todoTabName('today'))}</button>` : `<button data-act="todo-addtoday" data-id="${id}">Add to ${esc(todoTabName('today'))}</button>`)
+    + todoTabs().filter(([k]) => k !== todoL(x)).map(([k, l]) => `<button data-act="todo-moveto" data-id="${id}" data-l="${k}">${k === 'today' && todoAlso(x) ? `Keep only in ${esc(l)}` : `Move to ${esc(l)}`}</button>`).join('')
     + (x.k === 'h' ? kinds + del : kinds + `<hr><div class="mlabel">Subject</div>` + todoSubjOpts(x, `data-act="todo-subj" data-id="${id}"`)
     + `<button class="tdsubm" data-act="todo-subj" data-id="${id}" data-s="" role="menuitemradio" aria-checked="${!x.s && !x.tc}"><span class="sdot2" style="--sc:var(--fg-3)"></span>No subject${!x.s && !x.tc ? '<span class="grow"></span>✓' : ''}</button>` + del);
   }
   document.body.appendChild(m); const r = anchor.getBoundingClientRect(), w = m.offsetWidth;
-  m.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px'; m.style.top = Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6) + 'px'; m.querySelector('button').focus();
+  m.style.maxHeight = innerHeight - 16 + 'px'; m.style.overflowY = 'auto';
+  m.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px'; m.style.top = Math.max(8, Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6)) + 'px'; m.querySelector('button').focus();
 }
 /* subjects with their subtopics under them, for the ⋯ menu and the selection's Subject… menu */
 function todoSubjOpts(x, attrs){
@@ -11669,7 +11704,7 @@ function todoCatDel(){
 }
 /* your own lists: + at the end of the tabs makes one; click the open one (or right-click it) to rename or delete it */
 function todoTabMenu(id, anchor){
-  closeMenu(); const n = todoAll().filter(x => !x.done && !x.k && todoL(x) === id).length;
+  closeMenu(); const n = todoAll().filter(x => !x.done && !x.k && todoL(x) === id && !todoAlso(x)).length;
   const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
   const built = TODO_TABS0.find(t => t[0] === id), renamed = built && todoTabName(id) !== built[1];
   const ks = todoKeys(), at = ks.indexOf(id);
@@ -11734,15 +11769,15 @@ function todoTabRename0(k, name){
 function todoTabDel(id){
   const b = TODO_TABS0.find(t => t[0] === id);
   if (b){ if (todoKeys().length < 2) return toast('Keep at least one list');
-    const name = todoTabName(id), gone = x => !x.k && todoL(x) === id, n = todoAll().filter(x => gone(x) && !x.done).length;
+    const name = todoTabName(id), gone = x => !x.k && todoL(x) === id, n = todoAll().filter(x => gone(x) && !x.done && !todoAlso(x)).length;
     undoTx = null; undoLabel = 'delete list'; undoRecordSettings();
-    S.settings = { ...S.settings, todos: todoAll().filter(x => !gone(x)), todoHide: [...todoHid(), id] }; saveSettings();
+    S.settings = { ...S.settings, todos: todoAll().flatMap(x => gone(x) ? (todoAlso(x) ? [todoOnlyToday(x)] : []) : [id === 'today' && x.td ? todoNoTd(x) : x]), todoHide: [...todoHid(), id] }; saveSettings();
     if (todoTab === id){ todoTab = todoKeys()[0]; ls.set('md-todo-tab', todoTab); }
     todoRefresh(); return toast(`${name} deleted${n ? ` with ${n} task${n > 1 ? 's' : ''}` : ''} · ⌘Z to undo`, 2600); }
   const u = todoULists().find(x => x.id === id); if (!u) return;
-  const n = todoAll().filter(x => !x.done && !x.k && x.l === id).length;
+  const n = todoAll().filter(x => !x.done && !x.k && x.l === id && !todoAlso(x)).length;
   undoTx = null; undoLabel = 'delete list'; undoRecordSettings();
-  S.settings = { ...S.settings, todoLists: todoULists().filter(x => x.id !== id), todos: todoAll().filter(x => x.l !== id), todoRepeat: todoRules().map(r => r.l === id ? (({ l, ...y }) => y)(r) : r) }; saveSettings();
+  S.settings = { ...S.settings, todoLists: todoULists().filter(x => x.id !== id), todos: todoAll().flatMap(x => x.l !== id ? [x] : todoAlso(x) ? [todoOnlyToday(x)] : []), todoRepeat: todoRules().map(r => r.l === id ? (({ l, ...y }) => y)(r) : r) }; saveSettings();
   if (todoTab === id){ todoTab = todoKeys()[0] || 'today'; ls.set('md-todo-tab', todoTab); }
   todoRefresh(); toast(`${u.name} deleted${n ? ` with ${n} task${n > 1 ? 's' : ''}` : ''} · ⌘Z to undo`, 2600);
 }
@@ -11756,7 +11791,7 @@ document.addEventListener('dblclick', e => { const t = e.target.closest?.('#tdo 
 document.addEventListener('contextmenu', e => { const t = e.target.closest?.('#tdo .tdtabs button[data-own]'); if (!t) return; e.preventDefault(); e.stopPropagation(); todoTabMenu(t.dataset.v, t); }, true);
 function todoMoveTo(id, l){
   const name = todoTabName(l);
-  todoSave(todoAll().map(z => { if (z.id !== id) return z; const n = { ...z }; if (l === 'all') delete n.l; else n.l = l; return n; }), 'move task'); todoRefresh(); toast('Moved to ' + name, 1400); if (l === 'doing') todoWipWarn();
+  todoSave(todoAll().map(z => { return z.id === id ? todoPlace(z, l) : z; }), 'move task'); todoRefresh(); toast('Moved to ' + name, 1400); if (l === 'doing') todoWipWarn();
 }
 
 /* edit a task: click its text, Enter or click away to save, Esc to cancel */
@@ -12195,6 +12230,8 @@ document.addEventListener('click', async e => {
     case 'todo-tabback': { closeMenu(); const k = a.dataset.v; undoTx = null; undoLabel = 'bring back list'; undoRecordSettings();
       S.settings = { ...S.settings, todoHide: todoHid().filter(x => x !== k) }; saveSettings(); todoTab = k; ls.set('md-todo-tab', k); todoRefresh(); return toast(`${todoTabName(k)} is back · ⌘Z to undo`, 2000); }
     case 'todo-move': e.stopPropagation(); return $('#menu') ? closeMenu() : todoMoveMenu(id, a);
+    case 'todo-addtoday': return todoAddToday([id]);
+    case 'todo-offtoday': return todoOffToday(id);
     case 'todo-moveto': return todoMoveTo(id, a.dataset.l);
     case 'todo-subj': return todoSetSubj(id, a.dataset.s || '');
     case 'cd-edit': closeMenu(); if (cdGet()?.auto && !a.closest('.hfoot')) return go('cal'); return cdEdit();
@@ -12232,7 +12269,7 @@ document.addEventListener('click', async e => {
     case 'todo-selmode': if (todoSelMode || todoSel.size) return todoSelClear(); todoSelMode = true; return todoRefresh();
     case 'todo-selclear': return todoSelClear();
     case 'todo-bmove': case 'todo-bsubj': e.stopPropagation(); return todoBatchAct(act, a);
-    case 'todo-bmoveto': case 'todo-bsubjto': case 'todo-btick': case 'todo-bdel': return todoBatchAct(act, a);
+    case 'todo-baddtoday': case 'todo-bmoveto': case 'todo-bsubjto': case 'todo-btick': case 'todo-bdel': return todoBatchAct(act, a);
     case 'todo-fold': { const x = todoAll().find(z => z.id === id); if (!x) return; todoSave(todoAll().map(z => z.id === id ? (z.c ? (({ c, ...y }) => y)(z) : { ...z, c: 1 }) : z), x.c ? 'expand' : 'collapse'); return todoRefresh(); }
     case 'todo-del': { closeMenu(); const k = todoAll().find(z => z.id === id)?.k; todoSave(todoAll().filter(z => z.id !== id), k === 'h' ? 'delete heading' : k === 'gap' ? 'remove blank space' : 'delete task'); todoRefresh(); return toast(`${k === 'h' ? 'Heading deleted' : k === 'gap' ? 'Blank space removed' : 'Task deleted'} · ⌘Z to undo`, 1800); }
     case 'todo-hmode': { const v = $('#tdoin')?.value || ''; todoNewKind = todoNewKind === 'h' ? '' : 'h'; todoRefresh(true); const i = $('#tdoin'); if (i){ i.value = v; i.setSelectionRange(v.length, v.length); } return; }
@@ -16064,7 +16101,7 @@ function renderTasksDone(){
   if (mode === 'day'){
     const l = day(at), prev = day(keyAdd(at, -1)).length, mon = tskWeekOf(at);
     const wk = [...Array(7)].map((_, i) => day(keyAdd(mon, i)).length).reduce((a, b) => a + b, 0);
-    const open = at === today ? todoAll().filter(x => !x.k && !x.done && todoL(x) === 'today').length : null;
+    const open = at === today ? todoAll().filter(x => !x.k && !x.done && todoIn(x, 'today')).length : null;
     head = at === today ? 'Today' : at === keyAdd(today, -1) ? 'Yesterday' : hrsDate(at, { weekday: 'long', day: 'numeric', month: 'long' });
     body = `<div class="hrstop"><div class="hrsbig"><b>${tskN(l.length)}</b>${tskDelta(l.length, prev, 'day')}</div>
       <dl class="hrsfacts"><div><dt>First ticked off</dt><dd>${l.length ? hrsTime(l[0].t) : '–'}</dd></div><div><dt>Last ticked off</dt><dd>${l.length ? hrsTime(l.at(-1).t) : '–'}</dd></div><div><dt>${at === today ? 'This week so far' : 'That week'}</dt><dd>${wk}</dd></div>${open !== null ? `<div><dt>Still on ${esc(todoTabName('today'))}</dt><dd>${open}</dd></div>` : ''}</dl></div>
@@ -21361,7 +21398,7 @@ const MI_SWIPE = [
   { sel: '#tdo .tdl > .tdr[data-tid]', key: 'tid',
     ok: id => { const x = todoAll().find(z => z.id === id); return x && !x.k ? { right: x.done ? null : 'Done' } : null; },
     right: id => todoTick(id),
-    left: id => { const snap = miSnap(); todoSave(todoAll().filter(z => z.id !== id), 'delete task'); todoRefresh(); toast('Task deleted · ⌘Z to undo', 1800); requestAnimationFrame(() => miPlay(snap, {})); } },
+    left: id => { const snap = miSnap(); todoRemove([id]); requestAnimationFrame(() => miPlay(snap, {})); } },
   { sel: '#root .brow[data-id]', key: 'id', flag: true,
     ok: id => S.cards[id] ? { right: S.cards[id].flag ? 'Unflag' : 'Flag' } : null,
     right: id => miAct('card-flag', id), left: id => miAct('do-del-card', id) },

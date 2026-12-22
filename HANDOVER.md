@@ -931,3 +931,14 @@ Jeremy chose "code only, plus read the HSC scanned pages properly" to save usage
   .bin with the old offsets. Now data requests carry `?v=<version>`, the index is re-checked every 30 minutes, and a record that doesn't
   parse or match makes the app fetch the new index (`hqStale`) and retry once. Patch: tools/patch_qbank_stale.py. Test: tools/tests/stale_t.js.
   Rule for the future: after pushing a new bank, nothing else is needed; old copies of the app heal themselves.
+
+## 22 Dec 2026: a task can be in Today and its own list at once
+- **Add to Today** (⋯ menu, the selection's Move to… menu, or dragging onto the Today tab) shows the task in Today and leaves it in its list.
+  **Move to Today** (⋯ and Move to… menus) still really moves it. Dragging onto any other tab still moves.
+- It is **one record**, not a copy: `td: 1` plus `to` (its place in Today); `l` stays its own list. So ticks, edits, sync and Progress counts
+  can't disagree. Helpers: `todoAlso`, `todoIn`, `todoPlace`, `todoAddToday`, `todoOffToday`, `todoRemove`. Use `todoIn(x, 'today')`, not
+  `todoL(x) === 'today'`, to ask "is it in Today".
+- "Clear N done" only clears the list you're looking at: the task stays ticked in the other one. Swipe left / Delete key on such a task in
+  Today only takes it out of Today; in its own list it deletes it from both. Deleting a list keeps tasks that are also in the other one.
+- Not changed: a task scheduled for a day still *moves* into Today when the day comes (`calRoll`), and the dialog says so.
+- Patch: `tools/patch_todo_today.py`. Test: `tools/tests/pz_todo_today_steps.js` (with `pz.js`, desktop and WEB=1 MOBILE=1).
