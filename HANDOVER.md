@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 21 December 2026 (question banks: Economics, Chemistry, admin re-sorting and answers, copy a question) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 22 December 2026 (new Questions start screen) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -965,3 +965,17 @@ Jeremy chose "code only, plus read the HSC scanned pages properly" to save usage
 - **Comments** (`question_comments`) sit under every bank question, folded until opened. "Hide comments" beside the match count takes them off every question (`S.settings.hqcHide`).
   Senders delete their own, admins any (database policy). 1000 characters, 5 a minute, 100 a day, text and $maths$ only. You can edit your own (marked "edited"; nobody else can, admins included): needs `supabase/comment-edits.sql`, and Edit stays hidden until it's run. There is no word filter or report button.
 - Patch: `tools/patch_usernames_comments.py` (after patch_qbank_community.py). Test: `tools/tests/comm_t.js`.
+
+## 22 Dec 2026 (evening): new Questions start screen ("A6", from the canvas "Questions start screen")
+- Replaces the B3 row of menus (he found it ugly and too close to Tim's). The paper, answer sheet, working pad and printing behind it are unchanged.
+- **Start screen** (`hqbHtml`, classes `.hqb-*`): a moving picture per course/module/topic (`HQ_ART` → scenes in `hqArt`), its topics as rows, "Your paper" on the right. Tap a topic to add a question, minus takes one off;
+  the arrow opens subtopics, which can be chosen on their own. Up to 50. Nothing chosen: **Mix me N questions** (from the open year). Kept per subject in ls `md-hq-build-<subject>` (`hqB`). `hqbMake` draws the paper: subtopics, then topics, no repeats.
+- Type, level and source still live in `hqPick` (`y`, `l`, `k`). Its `c`, `t`, `s`, `n` are now only used by **Type it instead**. The old menu functions (`hqCoursePop`, `hqTopicPop`, `hqKindPop`…) are still there, unused.
+- **Year 11 / Year 12** by the subject tabs for Physics and Chemistry (`HQ_GROUPS`); choices from both years can go in one paper.
+- With a paper made, `hqbSetBar` shows **Change the paper** (back to the start screen, choices kept) and **Different questions** (`#hqgo`, also G).
+- Flagged / Ticked off / Removed / Inbox are behind **Saved questions** (tabs once inside). An Inbox (or My submissions) link shows on the start screen only when something is waiting.
+- **Pictures**: canvas, 180 x 110 space, `DK`/`LT` palettes follow the theme. All play for 3.5 s when a subject or year opens, then only the open one and the one under the pointer. Still with Reduce Motion or Graphics low (`gxOn`). A new course needs an entry in `HQ_ART`, a scene and a `REST` time.
+- **Phone**: pictures swipe sideways; a bar with the main button sits above the app's bottom bar (`hqbNav` measures it).
+- **Working Scientifically and Former syllabus are out of Physics** at his request (299 questions, not listed in `HQ_SUBJ.physics.course`, so `hqUse` skips them, like H3). The data files still hold them and any ticks/flags on them stay stored.
+- Known: Year 11 Physics isn't sorted into topics in the bank, so each module has one row ("Any Kinematics question").
+- Files: `tools/questions_start/` (start.js, scenes.js, start.css), applied by `tools/patch_questions_start.py`. Test: `tools/tests/qs_t.js` (replaces b3_t.js); comm_t, eco_t, ed_t, ans_t, stale_t updated for the new screen. hq_t.js, hqu_t.js and rtans_t.js still expect parts of the old one or weren't rerun.

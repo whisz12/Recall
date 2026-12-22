@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261222164301";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261222172405";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -6016,6 +6016,84 @@ aside.hq-sheet .btn{width:100%;justify-content:center}
   .hq-shk .hq-keysi{display:none}
 }
 @media (max-width:700px){ .hq-wnote{display:none} }
+
+/* ===== Questions start screen (22 Dec 2026): module pictures, topics to tap, the paper on the right ===== */
+.hqb-yr{display:flex;gap:18px;padding-left:22px;border-left:1px solid var(--border-2)}
+.hqb-yr button{height:32px;padding:0;border:0;background:none;font:400 13px var(--ui);color:var(--fg-3);cursor:pointer}
+.hqb-yr button:hover{color:var(--fg)}.hqb-yr button[aria-pressed="true"]{color:var(--fg);font-weight:600}
+.hq-top.hqb-t{border-bottom:0;padding-bottom:0;margin-bottom:18px}
+.hqb-links{display:flex;align-items:center;gap:22px}
+.hqb{--hqs:8%;--hqp:color-mix(in srgb, var(--surface-2) 72%, var(--surface));display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px}
+html.dk .hqb{--hqs:16%}
+.hqb-main{flex:999 1 540px;min-width:0}
+.hqb-tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.hqb-tile{min-width:0;display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;border:0;border-radius:12px;background:var(--hqp);color:var(--fg-2);text-align:left;font-family:var(--ui);cursor:pointer;transition:background .15s}
+.hqb-tile canvas{display:block;width:100%;height:120px;opacity:.72;transition:opacity .2s}
+.hqb-tile:hover{background:var(--hover)}
+.hqb-tile[aria-pressed="true"]{background:color-mix(in srgb, var(--fg) var(--hqs), var(--surface));color:var(--fg)}
+.hqb-tile[aria-pressed="true"] canvas,.hqb-tile:hover canvas{opacity:1}
+.hqb-tn{flex:1;font-size:14px;font-weight:600;line-height:1.35}
+.hqb-tc{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hqb-tc.on{color:var(--accent);font-weight:500}
+.hqb-tile[aria-pressed="true"] .hqb-tc:not(.on){color:var(--fg-2)}
+.hqb-head{display:flex;align-items:center;gap:12px;padding:26px 12px 10px}
+.hqb-head h2{flex:1;margin:0;font:600 20px var(--ui);letter-spacing:-.01em;color:var(--fg)}
+.hqb-rows.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}
+.hqb-row{display:flex;align-items:center;border-top:1px solid var(--border);color:var(--fg)}
+.hqb-row:hover{background:color-mix(in srgb, var(--fg) 5%, transparent)}
+.hqb-row.on{background:color-mix(in srgb, var(--fg) var(--hqs), var(--surface))}
+.hqb-add{flex:1;min-width:0;min-height:50px;display:flex;align-items:center;gap:16px;padding:6px 12px;border:0;background:none;color:inherit;font:400 15px/1.35 var(--ui);text-align:left;cursor:pointer}
+.hqb-add:disabled{color:var(--fg-3);cursor:default}
+.hqb-row.on .hqb-add{font-weight:600}
+.hqb-nm{flex:1;min-width:0}
+.hqb-av{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hqb-plus{width:14px;text-align:center;font-size:18px;color:var(--fg-2)}
+.hqb-add:disabled .hqb-plus{visibility:hidden}
+.hqb-less{width:44px;height:50px;flex:none;padding:0;border:0;background:none;color:var(--fg-2);font:400 18px var(--ui);cursor:pointer}
+.hqb-less:hover{color:var(--fg)}
+.hqb-ct{min-width:26px;padding-right:12px;text-align:right;font-size:17px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.hqb-exp{flex:none;width:36px;height:50px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--fg-3)}
+button.hqb-exp{cursor:pointer}button.hqb-exp:hover{color:var(--fg)}
+.hqb-exp svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.hqb-exp[aria-expanded="true"] svg{transform:rotate(180deg)}
+.hqb-row.sub .hqb-add{min-height:42px;padding-left:30px;font-size:13px}.hqb-row.sub .hqb-less{height:42px}.hqb-row.sub{padding-right:36px}
+.hqb-panel{flex:1 1 300px;max-width:400px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:20px 22px 14px;border-radius:12px;background:var(--hqp);position:sticky;top:76px}
+.hqb-h{font-size:17px;font-weight:600;color:var(--fg)}
+.hqb-sub{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hqb-lines{list-style:none;margin:0;padding:0;max-height:250px;overflow:auto;border-top:1px solid var(--border-2)}
+.hqb-lines li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border-2);font-size:13px;line-height:1.4;color:var(--fg)}
+.hqb-lines li span:first-child{width:40px;flex:none;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hqb-opts{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px 12px}
+.hqb-ol{font-size:13px;color:var(--fg-3)}
+.hqb-os{display:flex;gap:4px}.hqb-os.wrap{display:grid;grid-template-columns:1fr 1fr}
+.hqb-os button{flex:1 1 auto;min-width:0;height:36px;padding:0 5px;border:0;border-radius:6px;background:color-mix(in srgb, var(--bg) 55%, transparent);color:var(--fg-3);font:400 13px var(--ui);white-space:nowrap;cursor:pointer}
+.hqb-os button[aria-pressed="true"]{background:color-mix(in srgb, var(--fg) var(--hqs), var(--surface));color:var(--fg);font-weight:500}
+.hqb-os button:hover{color:var(--fg)}
+.hqb-step{display:flex;align-items:center;height:36px;border-radius:6px;background:color-mix(in srgb, var(--fg) var(--hqs), var(--surface))}
+.hqb-step button{width:44px;height:36px;padding:0;border:0;background:none;color:var(--fg);font:400 17px var(--ui);cursor:pointer}.hqb-step button:disabled{opacity:.35;cursor:default}
+.hqb-step output{flex:1;text-align:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.hqb-cog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2);cursor:pointer}
+.hqb .btn.hqb-go{width:100%;height:42px;justify-content:center;font-size:14px;font-weight:600;background:var(--accent-btn);color:var(--btn-fg)}
+.hqb-foot{display:flex;justify-content:space-between;margin-top:-4px}.hqb-foot .hq-lk{min-height:30px}
+.hqb-bar{display:none}
+.hqb-setbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.hqb :is(button,input):focus-visible,.hqb-yr button:focus-visible,.hqb-bar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){ .hqb-panel{max-width:none;flex-basis:100%;position:static} }
+@media (max-width:700px){
+  .hqb-yr{padding-left:0;border-left:0}.hq-top.hqb-t .grow{display:none}.hq-top.hqb-t .hq-subj{flex-basis:100%}.hqb-links{margin-left:auto}.hq-top.hqb-t .hq-subj+.grow+.hqb-links{margin-left:0}.hqb-yr button{height:40px}
+  .hq-top.hqb-t{gap:4px 16px;margin-bottom:10px}.hqb-links{gap:18px}.hqb-links .hq-lk{min-height:40px}
+  .hqb{gap:16px}.hqb-main{flex-basis:100%}
+  .hqb-tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:158px;overflow-x:auto;margin:0 -16px;padding:0 16px;scroll-snap-type:x proximity;scroll-padding:16px;scrollbar-width:none}
+  .hqb-tiles::-webkit-scrollbar{display:none}
+  .hqb-tile{padding:12px;scroll-snap-align:start}.hqb-tile canvas{height:86px}
+  .hqb-rows.two{grid-template-columns:minmax(0,1fr)}
+  .hqb-os button,.hqb-step,.hqb-step button{height:44px}.hqb-cog{min-height:44px}.hqb-foot .hq-lk{min-height:44px}
+  .hqb .btn.hqb-go{display:none}
+  .hqb-bar{display:flex;align-items:center;gap:16px;position:sticky;bottom:var(--hqbnav,0px);z-index:12;margin:16px -16px 0;padding:10px 16px;background:var(--surface);border-top:1px solid var(--border)}
+  .hqb-barl{flex:1;min-width:0;min-height:44px;padding:0;border:0;background:none;color:var(--fg);font:400 12px var(--ui);text-align:left;cursor:pointer}.hqb-barl b{display:block;font-size:15px;font-weight:600}.hqb-barl span{color:var(--fg-3)}
+  .hqb-bar .btn.primary{height:46px;padding:0 18px;font-size:14px;font-weight:600;background:var(--accent-btn);color:var(--btn-fg)}
+}
+@media (prefers-reduced-motion:reduce){ .hqb-tile,.hqb-tile canvas,.hqb-exp svg{transition:none} }
 
 /* ===== Sidebar C hubs and the Today side panel (17 Dec 2026) ===== */
 html:root body .toolbar nav button.navspoke{display:none}
@@ -21898,16 +21976,16 @@ const HQ_SUBJ = {
   maths: { name: 'Maths', order: ['adv','mx1','mx2'], alone: [], levels: true,
     course: { adv: 'Advanced', mx1: 'Extension 1', mx2: 'Extension 2' }, short: { adv: 'Adv', mx1: 'Ext 1', mx2: 'Ext 2' },
     courseTitle: 'Course', all: 'All HSC courses' },
-  physics: { name: 'Physics', order: ['m1','m2','m3','m4','m5','m6','m7','m8','ws','old'], alone: [], cog: true, defaultC: HQ_Y12,
-    course: { m1: 'Module 1: Kinematics', m2: 'Module 2: Dynamics', m3: 'Module 3: Waves and Thermodynamics', m4: 'Module 4: Electricity and Magnetism', m5: 'Module 5: Advanced Mechanics', m6: 'Module 6: Electromagnetism', m7: 'Module 7: The Nature of Light', m8: 'Module 8: From the Universe to the Atom', ws: 'Working Scientifically', old: 'Former syllabus' },
-    short: { m1: 'Mod 1', m2: 'Mod 2', m3: 'Mod 3', m4: 'Mod 4', m5: 'Mod 5', m6: 'Mod 6', m7: 'Mod 7', m8: 'Mod 8', ws: 'WS', old: 'Former syllabus' },
-    groups: [['Year 11', HQ_Y11], ['Year 12', HQ_Y12], ['Also', ['ws','old']]],
-    chips: [{ k: 'y11', l: 'Year 11', c: HQ_Y11 }, { k: 'y12', l: 'Year 12', c: HQ_Y12 }, { k: 'ws', l: 'Working Scientifically', c: ['ws'] }, { k: 'old', l: 'Former syllabus', c: ['old'] }],
+  physics: { name: 'Physics', order: ['m1','m2','m3','m4','m5','m6','m7','m8'], alone: [], cog: true, defaultC: HQ_Y12,
+    course: { m1: 'Module 1: Kinematics', m2: 'Module 2: Dynamics', m3: 'Module 3: Waves and Thermodynamics', m4: 'Module 4: Electricity and Magnetism', m5: 'Module 5: Advanced Mechanics', m6: 'Module 6: Electromagnetism', m7: 'Module 7: The Nature of Light', m8: 'Module 8: From the Universe to the Atom' },
+    short: { m1: 'Mod 1', m2: 'Mod 2', m3: 'Mod 3', m4: 'Mod 4', m5: 'Mod 5', m6: 'Mod 6', m7: 'Mod 7', m8: 'Mod 8' },
+    groups: [['Year 11', HQ_Y11], ['Year 12', HQ_Y12]],
+    chips: [{ k: 'y11', l: 'Year 11', c: HQ_Y11 }, { k: 'y12', l: 'Year 12', c: HQ_Y12 }],
     courseTitle: 'Modules',
     label: c => { const has = a => a.every(x => c.includes(x)), mods = c.filter(x => /^m\d$/.test(x));
-      if (has(HQ_Y11) && has(HQ_Y12) && c.includes('ws') && c.includes('old')) return 'All modules';
+      if (has(HQ_Y11) && has(HQ_Y12)) return 'All modules';
       const m = has(HQ_Y11) && has(HQ_Y12) ? ['Modules 1 to 8'] : has(HQ_Y11) && mods.length === 4 ? ['Year 11'] : has(HQ_Y12) && mods.length === 4 ? ['Year 12'] : mods.length ? [(mods.length > 1 ? 'Modules ' : 'Module ') + mods.map(x => x[1]).join(', ')] : [];
-      return m.concat(c.includes('ws') ? ['WS'] : [], c.includes('old') ? ['Former syllabus'] : []).join(' + ') || 'No modules'; } }
+      return m.join(' + ') || 'No modules'; } }
 };
 const HQ_CHEM = { name: 'Chemistry', order: ['m1','m2','m3','m4','m5','m6','m7','m8'], alone: [], levels: true, types: true, noEssay: true, maxLevel: 3, defaultC: HQ_Y12, defaultY: ['mc', 'sa'],
   course: { m1: 'Module 1: Properties and Structure of Matter', m2: 'Module 2: Introduction to Quantitative Chemistry', m3: 'Module 3: Reactive Chemistry', m4: 'Module 4: Drivers of Reactions', m5: 'Module 5: Equilibrium and Acid Reactions', m6: 'Module 6: Acid/Base Reactions', m7: 'Module 7: Organic Chemistry', m8: 'Module 8: Applying Chemical Ideas' },
@@ -22495,7 +22573,7 @@ function hqTopicSummary(p, T){ if (!p.t) return 'All topics'; if (!p.t.length) r
 function hqPick(s){
   if (hq.P[s]) return hq.P[s];
   const v = ls.get('md-hq-pick-' + s, null), ok = v && typeof v === 'object', arr = (x, f) => Array.isArray(x) ? x.filter(f) : [];
-  const t = ok && Array.isArray(v.t) && v.t.length ? v.t.filter(x => typeof x === 'string') : null;
+  const t = ok && Array.isArray(v.t) && v.t.length ? v.t.filter(x => typeof x === 'string' && !!HQ_SUBJ[s].course[x.split('|')[0]]) : null;
   let c = arr(ok && v.c, x => typeof x === 'string' && !!HQ_SUBJ[s].course[x]); const a = c.find(x => HQ_SUBJ[s].alone.includes(x)); if (a) c = [a];
   if (!ok && HQ_SUBJ[s].defaultC) c = HQ_SUBJ[s].defaultC.slice();
   const y = ok && Array.isArray(v.y) ? arr(v.y, x => HQ_TYPES.some(k => k[0] === x)) : (HQ_SUBJ[s].defaultY || []).slice();
@@ -22713,7 +22791,7 @@ function hqHeadHtml(){
   const subj = Object.entries(HQ_SUBJ).map(([k, c]) => `<button type="button" data-hq="subj" data-k="${k}" aria-pressed="${hq.subj === k}">${c.name}</button>`).join('');
   const d = hqD(), fl = d ? d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length : 0, dn = d ? d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length : 0, rmN = d ? d.Q.filter(hqGone).length : 0;
   const tabs = d ? `<div class="hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn], ...(hqAdmin() ? [['rm', 'Removed', rmN]] : []), ...(hquTabOn() ? [['u', hqAdmin() ? 'Inbox' : 'My submissions', hquCount()]] : [])].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
-  return `<div class="hq-top"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div><span class="grow"></span><button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button>${tabs}</div>`;
+  return `<div class="hq-top${hq.tab === 'pick' ? ' hqb-t' : ''}"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div>${hq.tab === 'pick' ? hqbYears() : ''}<span class="grow"></span>${hq.tab === 'pick' ? `<div class="hqb-links">${d && hquTabOn() && hquCount() ? `<button type="button" class="hq-lk" data-hq="tab" data-k="u">${hqAdmin() ? 'Inbox' : 'My submissions'} ${hquCount()}</button>` : ''}${d ? `<button type="button" class="hq-lk hqb-saved" data-hq="tab" data-k="${fl || !dn ? 'flag' : 'done'}">Saved questions</button>` : ''}<button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button></div>` : `<button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button>${tabs}`}</div>`;
 }
 function renderQuestions(){
   const root = $('#root'), s = hq.subj;
@@ -22736,17 +22814,20 @@ function hqDraw(){
   const wait = miss.length ? (hq.recErr ? '<div class="hq-err"><p>Couldn’t load these questions. Check your connection.</p><button class="btn" data-hq="reretry">Try again</button></div>' : '<div class="hq-list hq-wait" role="status" aria-label="Loading questions"><i class="mi-sk" style="width:30%"></i><i class="mi-sk" style="width:100%;height:96px"></i><i class="mi-sk" style="width:60%"></i></div>') : null;
   const more = n => n > hq.lim ? `<div class="hq-more"><button class="btn" data-hq="more">Show more</button><span>${hq.lim} of ${n.toLocaleString()}</span></div>` : '';
   let pane = '';
-  if (hq.tab === 'pick') pane = hqBarHtml() + (wait && set.length ? wait : set.length ? `<div class="hq-paper"><div class="hq-list">${set.map(hqPaperQ).join('')}</div>${hqSheetHtml(set)}</div>` : `<p class="hq-hello">Choose ${HQ_SUBJ[s].types ? (HQ_SUBJ[s].courseTitle === 'Modules' ? 'modules, question types and levels' : 'topics, question types and levels') : HQ_SUBJ[s].courseTitle === 'Modules' ? 'modules and dot points' : 'a course, topics and levels'}, then Make the set.<span class="hq-keysi"> Or press <kbd>G</kbd>.</span></p>`);
+  if (hq.tab === 'pick') pane = hqbShowing() ? (hq.typing ? hqBarHtml() : hqbHtml()) : hqbSetBar() + (wait || `<div class="hq-paper"><div class="hq-list">${set.map(hqPaperQ).join('')}</div>${hqSheetHtml(set)}</div>`);
   else if (hq.tab === 'flag') pane = wait || hqListHtml(fl.slice(0, hq.lim), 'Nothing flagged. Flag a question to keep it here.') + more(fl.length);
   else if (hq.tab === 'u') pane = hquPaneHtml(wait);
   else if (hq.tab === 'rm') pane = wait || hqListHtml(rmd.slice(0, hq.lim), 'Nothing removed. The bin on a question removes it from the bank for everyone.') + more(rmd.length);
   else pane = wait || hqListHtml(dn.slice(0, hq.lim), 'Nothing ticked off.') + more(dn.length);
   hqPad.closeInline(true);
+  const tl = root.querySelector('.hqb-tiles')?.scrollLeft || 0;
   root.innerHTML = `<div class="hq tex2jax_ignore mathjax_ignore${hq.src ? '' : ' hq-nosrc'}">${hqHeadHtml()}<div class="hq-pane">${pane}</div></div>`;
   if (hq.solsOpen && hq.tab === 'pick') root.querySelectorAll('.hq-paper .hq-solx').forEach(x => { x.open = true; });
   root.querySelectorAll('input[data-mixed]').forEach(i => { i.indeterminate = true; });
   document.body.classList.toggle('hq-sheet', !!hq.open);
   const list = root.querySelector('.hq-list:not(.hq-wait)'); if (list){ hqTypeset(list); hqImgs(list); hqFigures(list); hqWide(list); }
+  if (tl && root.querySelector('.hqb-tiles')) root.querySelector('.hqb-tiles').scrollLeft = tl;
+  hqArt.mount();
   if (hq.enter){ hq.enter = false; hqFadeIn(); }
   hubIn(); unFill(root); hqcDrawn();
 }
@@ -22841,8 +22922,340 @@ async function hqPreload(s, list){
   await Promise.race([Promise.all(locs.map(l => hqImgUrl(s, l).catch(() => {}))), new Promise(r => setTimeout(r, 2500))]);
 }
 
-/* ---------- the set-up row (18 Dec 2026, "B3"): how many, course, topics, levels and where from as menus, then Make the set.
-   Typing it out ("8 mx1 vectors level 3+ HSC only") is an option behind "Type it instead"; it fills in the same menus. ---------- */
+/* ---------- the start screen (22 Dec 2026, "A6" on the canvas "Questions start screen"): a moving picture for each course,
+   module or topic; tap a topic to add a question on it, and the paper builds up on the right. Nothing chosen: a mix of any size.
+   What you've tapped is kept per subject (ls md-hq-build-<subject>): { g group, at { group: course }, q { topic or subtopic key: how many }, m mix size }.
+   Types, levels and sources stay in hqPick (y, l, k); its c, t and s are only used by "Type it instead". ---------- */
+const HQ_GROUPS = { physics: [['y11', 'Year 11', HQ_Y11], ['y12', 'Year 12', HQ_Y12]], chemistry: [['y11', 'Year 11', HQ_Y11], ['y12', 'Year 12', HQ_Y12]] };
+const HQ_ART = { maths: { adv: 'm1', mx1: 'm2', mx2: 'm3' }, physics: { m1: 'k1', m2: 'k2', m3: 'k3', m4: 'k4', m5: 'p5', m6: 'p6', m7: 'p7', m8: 'p8' },
+  chemistry: { m1: 'h1', m2: 'h2', m3: 'h3', m4: 'h4', m5: 'c5', m6: 'c6', m7: 'c7', m8: 'c8' }, economics: { t1: 'e1', t2: 'e2', t3: 'e3', t4: 'e4' } };
+const HQB_MAX = 50; hq.b = {}; hq.building = {}; hq.byType = {};
+const hqbGroups = s => HQ_GROUPS[s] || [['all', '', HQ_SUBJ[s].order]];
+function hqB(s){
+  if (hq.b[s]) return hq.b[s];
+  const v = ls.get('md-hq-build-' + s, null) || {}, G = hqbGroups(s), q = {};
+  if (v.q && typeof v.q === 'object') for (const k in v.q) if (Number.isInteger(v.q[k]) && v.q[k] > 0 && HQ_SUBJ[s].course[k.split('|')[0]]) q[k] = v.q[k];
+  return hq.b[s] = { g: G.some(x => x[0] === v.g) ? v.g : G[G.length - 1][0], at: v.at && typeof v.at === 'object' ? v.at : {}, q, m: Number.isInteger(v.m) && v.m > 0 && v.m <= HQB_MAX ? v.m : 10 };
+}
+const hqbSave = s => ls.set('md-hq-build-' + s, hqB(s));
+const hqbAny = p => ({ ...p, c: [], t: null, s: [] });   // the type, level and source choices alone
+/* every topic and subtopic of the subject in the bank's order, with how many questions fit and aren't ticked off */
+function hqbTree(s){
+  const p = hqbAny(hqPick(s)), C = new Map(HQ_SUBJ[s].order.map(c => [c, new Map()])), n = new Map(); let ticked = 0;
+  for (const q of hq.D[s].Q){ const m = C.get(q.course); if (!m || hqGone(q)) continue; const tk = hqTK(q), sk = q.subtopic ? hqSK(q) : '';
+    if (!m.has(tk)) m.set(tk, { name: q.topic || 'Other', subs: new Map() }); if (sk) m.get(tk).subs.set(sk, q.subtopic);
+    if (!hqPasses(s, q, p, '', null)) continue; if (hqDone(q.dup || q.id)){ ticked++; continue; }
+    n.set(tk, (n.get(tk) || 0) + 1); if (sk) n.set(sk, (n.get(sk) || 0) + 1); n.set(q.course, (n.get(q.course) || 0) + 1); }
+  return { C, n, ticked };
+}
+/* what's chosen, held to what the bank can give: [{ k, name, n }] in the order of the page, and each topic's total */
+function hqbChosen(s, T){
+  const q = hqB(s).q, out = [], by = new Map(); let total = 0;
+  for (const [, tops] of T.C) for (const [tk, t] of tops){ let left = T.n.get(tk) || 0, sum = 0;
+    const take = (k, name) => { const x = Math.min(q[k] || 0, T.n.get(k) || 0, left, HQB_MAX - total); if (x < 1) return; out.push({ k, name, n: x }); left -= x; sum += x; total += x; by.set(k, x); };
+    for (const [sk, name] of t.subs) take(sk, name); take(tk, t.name); if (sum) by.set("=" + tk, sum); }
+  return { out, by, total };
+}
+function hqbAdd(s, k, d){
+  const T = hqbTree(s), b = hqB(s), ch = hqbChosen(s, T), tk = hqPar(k), sub = k !== tk, t = T.C.get(k.split('|')[0])?.get(tk); if (!t) return;
+  b.q = Object.fromEntries(ch.out.map(x => [x.k, x.n]));   // drop anything the filters no longer allow
+  if (d > 0){
+    if (ch.total >= HQB_MAX) return toast(`A paper holds up to ${HQB_MAX} questions`);
+    if ((ch.by.get('=' + tk) || 0) >= (T.n.get(tk) || 0) || (sub && (b.q[k] || 0) >= (T.n.get(k) || 0))) return toast(T.n.get(k) ? 'That’s every question there is on it' : 'No questions fit. Try more types, levels or sources.');
+    b.q[k] = (b.q[k] || 0) + 1;
+  } else { const from = b.q[k] ? k : [...t.subs.keys()].reverse().find(x => b.q[x]); if (from && !(--b.q[from])) delete b.q[from]; }
+  hqbSave(s);
+}
+/* the paper: subtopics first, then whole topics, never the same question twice */
+function hqbMake(s){
+  const p = hqbAny(hqPick(s)), T = hqbTree(s), ch = hqbChosen(s, T), b = hqB(s), Q = hq.D[s].Q.filter(q => hqPasses(s, q, p, '', hqDone));
+  if (!ch.total){ const cs = hqbGroups(s).find(g => g[0] === b.g)[2]; return hqMix(Q.filter(q => cs.includes(q.course)), p, b.m); }
+  const used = new Set(), out = [];
+  for (const { k, n } of ch.out){ const sub = k !== hqPar(k), got = hqMix(Q.filter(q => (sub ? hqSK(q) : hqTK(q)) === k && !used.has(q.dup || q.id)), { ...p, t: [k] }, n); got.forEach(q => used.add(q.dup || q.id)); out.push(...got); }
+  return out;
+}
+const hqbLabel = (s, c) => HQ_SUBJ[s].course[c].replace(/^(Module|Topic) \d+: /, ''), hqbNo = (s, c) => (/^(Module|Topic) \d+/.exec(HQ_SUBJ[s].course[c]) || [''])[0];
+const hqbShowing = () => hq.tab === 'pick' && !!hqD() && !(hqCurSet().length && !hq.building[hq.subj]);
+function hqbYears(){
+  const s = hq.subj, G = hqbGroups(s); if (G.length < 2 || !hqbShowing() || hq.typing) return ''; const b = hqB(s);
+  return `<div class="hqb-yr" role="group" aria-label="Year">${G.map(([k, l]) => `<button type="button" data-hq="b-yr" data-k="${k}" aria-pressed="${b.g === k}">${l}</button>`).join('')}</div>`;
+}
+function hqbPanel(s, T, ch){
+  const p = hqPick(s), C = HQ_SUBJ[s], b = hqB(s), G = hqbGroups(s), g = G.find(x => x[0] === b.g), fit = g[2].reduce((a, c) => a + (T.n.get(c) || 0), 0), Q = hq.D[s].Q;
+  const row = (name, key, sel, opts) => `<span class="hqb-ol">${name}</span><div class="hqb-os${opts.length > 3 && key === 'k' ? ' wrap' : ''}" role="group" aria-label="${name}">${opts.map(([k, l]) => `<button type="button" data-hq="b-opt" data-k="${key}:${k}" aria-pressed="${!sel.length || sel.includes(k)}">${l}</button>`).join('')}</div>`;
+  const kinds = [['hsc', 'HSC'], ['trial', 'Trials'], ['book', C.types ? 'Booklets' : 'Textbooks'], ['comm', 'Community']].filter(([k]) => Q.some(q => hqKind(q) === k)), ty = hqTypeList();
+  let at = 0;
+  return `<aside class="hqb-panel" id="hqbpanel" aria-label="Your paper"><div><div class="hqb-h">${ch.total ? hqbN(ch.total) : 'Nothing chosen yet'}</div><p class="hqb-sub" role="status">${ch.total ? '' : 'Tap topics to choose, or take a mix. '}${fit.toLocaleString()}${g[1] ? ' ' + g[1] : ''} question${fit === 1 ? ' fits' : 's fit'}${T.ticked ? `, leaving out <span id="hqtk">${T.ticked.toLocaleString()}</span> you’ve ticked off` : ''}.</p></div>` +
+    (ch.total ? `<ol class="hqb-lines">${ch.out.map(x => { const a = at + 1; at += x.n; return `<li><span>${x.n > 1 ? a + '–' + at : a}</span><span>${esc(x.name)}</span></li>`; }).join('')}</ol>` : '') +
+    `<div class="hqb-opts">${ch.total ? '' : `<span class="hqb-ol">Mix</span><div class="hqb-step" role="group" aria-label="How many questions"><button type="button" data-hq="b-m" data-k="-" aria-label="Fewer"${b.m <= 1 ? ' disabled' : ''}>−</button><output id="hqbm" aria-live="polite">${b.m}</output><button type="button" data-hq="b-m" data-k="+" aria-label="More"${b.m >= HQB_MAX ? ' disabled' : ''}>+</button></div>`}` +
+    (C.types ? row('Type', 'y', p.y || [], ty.map(([k]) => [k, ty.length > 2 ? { mc: 'MC', sa: 'Short', essay: 'Essay' }[k] : { mc: 'Multiple choice', sa: 'Short answer' }[k]])) : '') +
+    (C.levels ? row('Level', 'l', p.l, Array.from({ length: C.maxLevel || 6 }, (_, i) => [i + 1, i + 1])) : '') + (kinds.length > 1 ? row('From', 'k', p.k, kinds) : '') + '</div>' +
+    (C.cog ? `<label class="hqb-cog"><input type="checkbox" data-hqbcog="1"${hq.noCog ? ' checked' : ''}><span>Leave out Cognito’s questions</span></label>` : '') +
+    `<button type="button" class="btn primary hqb-go" data-hq="go" id="hqgo">${hqbCta(s, ch)}</button><div class="hqb-foot"><button type="button" class="hq-lk" data-hq="typeon">Type it instead</button>${ch.total ? '<button type="button" class="hq-lk" data-hq="b-clear">Clear</button>' : ''}</div></aside>`;
+}
+const hqbN = n => n + ' question' + (n === 1 ? '' : 's'), hqbCta = (s, ch) => ch.total ? 'Make the paper' : `Mix me ${hqbN(hqB(s).m)}`;
+function hqbHtml(){
+  const s = hq.subj, b = hqB(s), T = hqbTree(s), ch = hqbChosen(s, T), cs = hqbGroups(s).find(g => g[0] === b.g)[2], cur = cs.includes(b.at[b.g]) ? b.at[b.g] : cs[0];
+  const tiles = cs.map(c => { let k = 0; for (const tk of T.C.get(c).keys()) k += ch.by.get('=' + tk) || 0; const n = T.C.get(c).size, no = hqbNo(s, c);
+    return `<button type="button" class="hqb-tile" data-hq="b-open" data-k="${c}" aria-pressed="${c === cur}"><canvas data-art="${HQ_ART[s][c]}" aria-hidden="true"></canvas><span class="hqb-tn">${esc(hqbLabel(s, c))}</span><span class="hqb-tc${k ? ' on' : ''}">${no ? no + ', ' : ''}${k ? k + ' chosen' : n + ' topic' + (n === 1 ? '' : 's')}</span></button>`; }).join('');
+  const line = (k, name, n, avail, cls, exp) => `<div class="hqb-row${n ? ' on' : ''}${cls}"><button type="button" class="hqb-add" data-hq="b-inc" data-k="${esc(k)}" aria-label="Add a question on ${esc(name)}, ${n} chosen"${avail || n ? '' : ' disabled'}><span class="hqb-nm">${esc(name)}</span>${n ? '' : `<span class="hqb-av">${avail.toLocaleString()}</span><span class="hqb-plus" aria-hidden="true">+</span>`}</button>` +
+    (n ? `<button type="button" class="hqb-less" data-hq="b-dec" data-k="${esc(k)}" aria-label="One fewer on ${esc(name)}">−</button><span class="hqb-ct">${n}</span>` : '') + exp + '</div>';
+  const tops = [...T.C.get(cur)], many = tops.some(([, t]) => t.subs.size > 1);
+  const rows = tops.map(([tk, t]) => { const open = hq.exp.has(tk) && t.subs.size > 1, name = tops.length === 1 && t.name === hqbLabel(s, cur) ? `Any ${t.name} question` : t.name;
+    return `<div class="hqb-top">` + line(tk, name, ch.by.get('=' + tk) || 0, T.n.get(tk) || 0, '', t.subs.size > 1 ? `<button type="button" class="hqb-exp" data-hq="exp" data-k="${esc(tk)}" aria-expanded="${open}" aria-label="Subtopics of ${esc(t.name)}">${HQ_IC.down}</button>` : many ? '<span class="hqb-exp" aria-hidden="true"></span>' : '') +
+      (open ? [...t.subs].map(([sk, nm]) => line(sk, nm, ch.by.get(sk) || 0, T.n.get(sk) || 0, ' sub', '')).join('') : '') + '</div>'; }).join('');
+  return `<div class="hqb"><section class="hqb-main" aria-label="Topics"><div class="hqb-tiles" role="group" aria-label="${esc(HQ_SUBJ[s].courseTitle)}" style="--n:${cs.length}">${tiles}</div>` +
+    `<div class="hqb-head"><h2>${esc(hqbLabel(s, cur))}</h2>${tops.length > 1 ? `<button type="button" class="hq-lk" data-hq="b-one" data-k="${cur}">One of each</button>` : ''}</div><div class="hqb-rows${tops.length > 7 ? ' two' : ''}">${rows || '<p class="hq-note">No questions here yet.</p>'}</div></section>${hqbPanel(s, T, ch)}</div>` +
+    `<div class="hqb-bar"><button type="button" class="hqb-barl" data-hq="b-panel"><b>${ch.total ? hqbN(ch.total) : 'Nothing chosen yet'}</b><span>Change what’s in it</span></button><button type="button" class="btn primary" data-hq="b-go">${hqbCta(s, ch)}</button></div>`;
+}
+/* above a finished paper */
+function hqbSetBar(){
+  return `<div class="hqb-setbar"><button type="button" class="btn" data-hq="build">Change the paper</button><button type="button" class="btn" data-hq="go" id="hqgo">Different questions</button><span class="grow"></span>${hqc.off ? '' : `<button type="button" class="hq-lk hqc-tog" data-cm="hide">${hqcHid() ? 'Show comments' : 'Hide comments'}</button>`}</div>${hq.byType[hq.subj] && hq.typeMsg ? `<p class="hq-match" role="status">${esc(hq.typeMsg)}</p>` : ''}`;
+}
+/* taps on the start screen; true when it was one of ours */
+function hqbAct(a, k, s){
+  const b = hqB(s), p = hqPick(s);
+  if (a === 'b-open'){ b.at = { ...b.at, [b.g]: k }; hqbSave(s); hqRedraw(); return true; }
+  if (a === 'b-yr'){ b.g = k; hqbSave(s); hqRedraw(); return true; }
+  if (a === 'b-inc' || a === 'b-dec'){ hqbAdd(s, k, a === 'b-inc' ? 1 : -1); hqRedraw(); if (a === 'b-dec' && document.activeElement === document.body) $(`#root [data-hq="b-inc"][data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); return true; }
+  if (a === 'b-one'){ const T = hqbTree(s); for (const tk of T.C.get(k).keys()) if ((hqbChosen(s, T).by.get('=' + tk) || 0) < (T.n.get(tk) || 0)) hqbAdd(s, tk, 1); hqRedraw(); return true; }
+  if (a === 'b-clear'){ b.q = {}; hqbSave(s); hqRedraw(); return true; }
+  if (a === 'b-m'){ b.m = Math.max(1, Math.min(HQB_MAX, b.m + (k === '+' ? 1 : -1))); hqbSave(s); hqRedraw(); return true; }
+  if (a === 'b-opt'){ const [f, v] = k.split(':');
+    if (f === 'y') p.y = hqToggleIn(p.y || [], hqTypeList().map(x => x[0]), v); else if (f === 'l') p.l = hqToggleIn(p.l, Array.from({ length: hqC().maxLevel || 6 }, (_, i) => i + 1), +v);
+    else { const all = HQ_KINDS.map(x => x[0]).filter(x => hqD().Q.some(q => hqKind(q) === x)); p.k = hqToggleIn(p.k.filter(x => all.includes(x)), all, v); }
+    hqRedraw(); return true; }
+  if (a === 'b-panel'){ $('#hqbpanel')?.scrollIntoView({ block: 'start', behavior: hqStill() ? 'auto' : 'smooth' }); return true; }
+  if (a === 'b-go'){ $('#hqgo')?.click(); return true; }
+  if (a === 'build'){ hq.building[s] = true; hqRedraw(); scrollTo(0, 0); return true; }
+  return false;
+}
+document.addEventListener('change', e => { if (view.name !== 'questions' || !e.target.dataset || !e.target.dataset.hqbcog) return; hq.noCog = e.target.checked; ls.set('md-hq-nocog', hq.noCog); hqRedraw(); });
+
+/* phones: the paper's bar sits on top of the app's own bottom bar, whatever height that is */
+function hqbNav(){ const n = document.querySelector('.toolbar nav'), b = $('#root .hqb-bar'); if (!n || !b) return; const c = getComputedStyle(n); b.style.setProperty('--hqbnav', c.position === 'fixed' && c.display !== 'none' ? n.offsetHeight + 'px' : 'env(safe-area-inset-bottom,0px)'); }
+addEventListener('resize', hqbNav, { passive: true });
+
+/* ---------- the moving pictures. All of a subject's play for the first few seconds, then only the open one and whichever the
+   pointer is on. Still with Reduce Motion or Graphics set to low. Drawn on a canvas in a 180 x 110 space, in the theme's light or dark colours. ---------- */
+const hqArt = (() => {
+// Every scene draws in a 180 x 110 space at time t (seconds). Curves come from the real relationships.
+const DK = { a: '#86CFC1', b: '#8FB4F5', r: '#F2958C', y: '#E9BC6E', w: '#F2F4F7', g: '#64707F', m: '#A9B1BD', s: '#26303D', p: '#1E242E', h: '#D5DBE3' },
+  LT = { a: '#12857A', b: '#3C6FD1', r: '#D2503F', y: '#B77A17', w: '#1D1F23', g: '#A4ACB7', m: '#7B8491', s: '#DDE3EA', p: '#FFFFFF', h: '#BCC5D0' };
+let K = DK, FONT = 'sans-serif'; const TAU = Math.PI * 2;
+const line = (g, p, c, w = 2, dash) => { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.strokeStyle = c; g.lineWidth = w; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); };
+const dot = (g, x, y, r, c) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = c; g.fill(); };
+const shade = (g, p, c, al) => { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.globalAlpha = al; g.fillStyle = c; g.fill(); g.globalAlpha = 1; };
+const run = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const fr = x => x - Math.floor(x), tri = x => 1 - Math.abs(1 - 2 * fr(x));
+const arrow = (g, x, y, X, Y, c, w = 2.4) => { const a = Math.atan2(Y - y, X - x), h = 8; line(g, [[x, y], [X - Math.cos(a) * 5, Y - Math.sin(a) * 5]], c, w); g.beginPath(); g.moveTo(X, Y); g.lineTo(X - h * Math.cos(a - .42), Y - h * Math.sin(a - .42)); g.lineTo(X - h * Math.cos(a + .42), Y - h * Math.sin(a + .42)); g.fillStyle = c; g.fill(); };
+const axes = (g, x, y, X, Y) => line(g, [[x, y], [x, Y], [X, Y]], K.g, 1.3);
+// pH of 25 mL 0.1 M ethanoic acid with v mL of 0.1 M NaOH, from the charge balance
+const PH = run(100, u => { const v = u * 50, ca = 2.5 / (25 + v), na = .1 * v / (25 + v); let lo = 0, hi = 14; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2, h = 10 ** -m; if (h + na - 1e-14 / h - ca * 1.8e-5 / (1.8e-5 + h) > 0) lo = m; else hi = m; } return lo; });
+const IR = w => 1 - .5 * Math.exp(-(((w - 3000) / 330) ** 2)) - .82 * Math.exp(-(((w - 1710) / 38) ** 2)) - .5 * Math.exp(-(((w - 1250) / 50) ** 2)) - .22 * Math.exp(-(((w - 1420) / 35) ** 2)) - .3 * Math.exp(-(((w - 930) / 45) ** 2));
+const ball = (g, x, y, r, c) => { const q = g.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); q.addColorStop(0, '#FFFFFF'); q.addColorStop(.35, c); q.addColorStop(1, c); dot(g, x, y, r, q); };
+const SC = {
+  // dynamic equilibrium: particles keep swapping both ways, the proportions hold
+  c5(g, t) {
+    g.beginPath(); g.roundRect(8, 6, 164, 98, 10); g.strokeStyle = K.g; g.lineWidth = 1.5; g.stroke();
+    for (let i = 0; i < 18; i++) {
+      const s = fr(i * .618), T = 3.2 + 2.6 * fr(i * .37), u = fr(t / T + s), on = u < .6, age = (on ? u : u - .6) * T;
+      const x = 18 + 144 * tri(fr(i * .271) + t * (.05 + .05 * s)), y = 16 + 78 * tri(fr(i * .433) + t * (.06 + .06 * fr(i * .77))), c = on ? K.a : K.r;
+      if (age < .6) { g.globalAlpha = 1 - age / .6; g.beginPath(); g.arc(x, y, 6 + age * 14, 0, TAU); g.strokeStyle = c; g.lineWidth = 1.5; g.stroke(); g.globalAlpha = 1; }
+      dot(g, x, y, on ? 4.4 : 5.6, c);
+    }
+  },
+  // titration: the indicator turns just as the curve jumps
+  c6(g, t) {
+    const v = Math.min(1, fr(t / 8) / .8), i = v * 100, k = Math.floor(i), p = PH[k] + (PH[Math.min(100, k + 1)] - PH[k]) * (i - k), pink = ease((p - 7.6) / 1.6);
+    g.beginPath(); g.moveTo(34, 46); g.lineTo(34, 62); g.lineTo(13, 97); g.quadraticCurveTo(11, 102, 17, 102); g.lineTo(63, 102); g.quadraticCurveTo(69, 102, 67, 97); g.lineTo(46, 62); g.lineTo(46, 46);
+    g.save(); g.clip(); const top = 88 - v * 14;
+    g.fillStyle = K.b; g.globalAlpha = .35 * (1 - pink); g.fillRect(8, top, 64, 40); g.fillStyle = '#F07BA8'; g.globalAlpha = .85 * pink; g.fillRect(8, top, 64, 40); g.restore();
+    g.strokeStyle = K.w; g.lineWidth = 1.8; g.stroke();
+    g.fillStyle = K.b; g.globalAlpha = .6; g.fillRect(36.5, 2 + v * 24, 7, 28 - v * 24); g.globalAlpha = 1; line(g, [[36, 0], [36, 30], [39, 35]], K.w, 1.5); line(g, [[44, 0], [44, 30], [41, 35]], K.w, 1.5);
+    if (v < 1) for (const o of [0, .5]) { const u = fr(t * 1.4 + o); dot(g, 40, 37 + u * u * (top - 38), 2, K.b); }
+    axes(g, 88, 8, 174, 100); const P = j => [88 + j * .84, 100 - (PH[j] - 2) * 7.8], pts = []; for (let j = 0; j <= k; j++) pts.push(P(j)); const e = [88 + i * .84, 100 - (p - 2) * 7.8]; pts.push(e);
+    line(g, run(100, u => P(Math.round(u * 100))), K.g, 1.3); line(g, pts, pink > .5 ? '#F07BA8' : K.a, 2.4); dot(g, e[0], e[1], 3.6, K.w);
+  },
+  // ethanol turning in space
+  c7(g, t) {
+    const A = [[-1.2,-.25,0,'C'],[0,.55,0,'C'],[1.2,-.25,0,'O'],[1.95,.35,0,'H'],[-1.2,-.9,.89,'H'],[-1.2,-.9,-.89,'H'],[-2.1,.37,0,'H'],[0,1.2,.89,'H'],[0,1.2,-.89,'H']], B = [[0,1],[1,2],[2,3],[0,4],[0,5],[0,6],[1,7],[1,8]];
+    const a = t * .8, c = Math.cos(a), s = Math.sin(a), q = .35, P = A.map(([x, y, z, e]) => { const X = x * c + z * s, Z = z * c - x * s, Y = y * Math.cos(q) - Z * Math.sin(q); return { x: 90 + X * 27, y: 58 - Y * 27, z: Z * Math.cos(q) + y * Math.sin(q), e }; });
+    const L = B.map(([i, j]) => ({ z: (P[i].z + P[j].z) / 2 - .1, d: () => line(g, [[P[i].x, P[i].y], [P[j].x, P[j].y]], K.m, 4) })).concat(P.map(p => ({ z: p.z, d: () => ball(g, p.x, p.y, (p.e === 'H' ? 7.5 : 12) * (1 + p.z * .07), p.e === 'O' ? '#E8685C' : p.e === 'C' ? '#59677A' : K.h) })));
+    L.sort((m, n) => m.z - n.z).forEach(o => o.d());
+  },
+  // infrared scan: the C=O bond shakes hardest where the spectrum dips
+  c8(g, t) {
+    const u = Math.min(1, fr(t / 7) / .9), w = 4000 - 3300 * u, X = v => 12 + (4000 - v) / 3300 * 160, Y = v => 48 + 56 * (1 - IR(v)), amp = Math.exp(-(((w - 1710) / 110) ** 2)), s = Math.sin(t * 34) * (.6 + 5 * amp);
+    axes(g, 12, 44, 174, 106); line(g, run(220, q => [X(4000 - 3300 * q), Y(4000 - 3300 * q)]), K.g, 1.3); line(g, run(220, q => { const v = 4000 - 3300 * u * q; return [X(v), Y(v)]; }), K.a, 2.3);
+    line(g, [[X(w), 42], [X(w), 106]], K.y, 1.2); dot(g, X(w), Y(w), 3.2, K.w);
+    const x1 = 78 - s * .5, x2 = 104 + s; line(g, [[x1, 17], [x2, 17]], K.m, 2.4); line(g, [[x1, 23], [x2, 23]], K.m, 2.4); ball(g, x1, 20, 11, '#59677A'); ball(g, x2, 20, 10.5, '#E8685C');
+  },
+  // tangent and area under a curve
+  m1(g, t) {
+    const f = x => 2 + 1.1 * Math.sin(1.6 * x) - .12 * x, d = x => 1.76 * Math.cos(1.6 * x) - .12, X = x => 14 + x * 39, Y = y => 100 - y * 27, a = 2 - 1.6 * Math.cos(t * .7), m = d(a), h = .75 / Math.sqrt(1 + m * m * .48);
+    axes(g, 14, 6, 174, 100); shade(g, [[X(0), Y(0)], ...run(60, u => [X(a * u), Y(f(a * u))]), [X(a), Y(0)]], K.a, .32); line(g, [[X(a), Y(0)], [X(a), Y(f(a))]], K.a, 1.2, [3, 3]);
+    line(g, run(90, u => [X(4 * u), Y(f(4 * u))]), K.w, 2.4); line(g, [[X(a - h), Y(f(a) - m * h)], [X(a + h), Y(f(a) + m * h)]], K.y, 2.6); dot(g, X(a), Y(f(a)), 4, K.y);
+  },
+  // projection of one vector onto another
+  m2(g, t) {
+    const o = [28, 92], al = .16, ph = al + .88 + .52 * Math.sin(t * .8), b = 84, k = b * Math.cos(ph - al), P = [o[0] + k * Math.cos(al), o[1] - k * Math.sin(al)], B = [o[0] + b * Math.cos(ph), o[1] - b * Math.sin(ph)];
+    arrow(g, o[0], o[1], o[0] + 140 * Math.cos(al), o[1] - 140 * Math.sin(al), K.w, 2); shade(g, [o, P, B], K.b, .18); line(g, [B, P], K.g, 1.6, [4, 3]);
+    const e = [Math.cos(al) * 6, -Math.sin(al) * 6]; line(g, [[P[0] - e[0], P[1] - e[1]], [P[0] - e[0] + e[1], P[1] - e[1] - e[0]], [P[0] + e[1], P[1] - e[0]]], K.g, 1.2);
+    arrow(g, o[0], o[1], B[0], B[1], K.b, 2.8); if (k > 9) arrow(g, o[0], o[1], P[0], P[1], K.a, 4); dot(g, o[0], o[1], 3, K.w);
+  },
+  // powers of z on the unit circle, settling on the fifth roots of unity
+  m3(g, t) {
+    const c = [90, 55], R = 45, n = Math.floor(t / 4) % 5, th = TAU / 5 * (n + ease(fr(t / 4) / .6)), P = k => [c[0] + R * Math.cos(k * th), c[1] - R * Math.sin(k * th)];
+    line(g, [[28, 55], [152, 55]], K.g, 1.2); line(g, [[90, 3], [90, 107]], K.g, 1.2); g.beginPath(); g.arc(c[0], c[1], R, 0, TAU); g.strokeStyle = K.g; g.lineWidth = 1.4; g.stroke();
+    const p = [0, 1, 2, 3, 4].map(P); shade(g, p, K.a, .2); line(g, [...p, P(5)], K.a, 2.2); line(g, [c, p[1]], K.r, 2); p.push(P(5)); p.forEach((q, i) => dot(g, q[0], q[1], i === 1 ? 5 : 3.8, i === 1 ? K.r : K.w));
+  },
+  // Kepler: equal areas in equal times
+  p5(g, t) {
+    const a = 60, e = .62, b = a * Math.sqrt(1 - e * e), S = [90 + a * e, 55], pos = q => { const M = TAU * q / 7; let E = M; for (let i = 0; i < 12; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return [90 + a * Math.cos(E), 55 - b * Math.sin(E)]; };
+    g.beginPath(); g.ellipse(90, 55, a, b, 0, 0, TAU); g.strokeStyle = K.g; g.lineWidth = 1.5; g.stroke();
+    shade(g, [S, ...run(24, u => pos(t - .9 + .9 * u))], K.b, .4); line(g, run(24, u => pos(t - .9 + .9 * u)), K.b, 2.6); ball(g, S[0], S[1], 11, K.y); const p = pos(t); ball(g, p[0], p[1], 5.5, '#8FB4F5');
+  },
+  // a magnet through a coil: the needle follows the rate of change of flux
+  p6(g, t) {
+    const w = 1.5, x = 58 * Math.sin(w * t), v = 58 * w * Math.cos(w * t), z = x / 24, emf = 3 * z * v / 24 / Math.pow(1 + z * z, 2.5) / 3.1, cx = 90, y = 78;
+    line(g, [[66, 62], [66, 40], [76, 40]], K.g, 1.5); line(g, [[114, 62], [114, 40], [104, 40]], K.g, 1.5);
+    const loop = (i, f) => { g.beginPath(); g.ellipse(66 + i * 9.6, y, 7, 22, 0, f ? -Math.PI / 2 : Math.PI / 2, f ? Math.PI / 2 : Math.PI * 1.5); g.strokeStyle = f ? K.y : '#9A7F50'; g.lineWidth = 2.4; g.stroke(); };
+    for (let i = 0; i < 6; i++) loop(i, false);
+    g.fillStyle = '#E8685C'; g.fillRect(cx + x - 22, y - 8, 22, 16); g.fillStyle = K.b; g.fillRect(cx + x, y - 8, 22, 16); g.fillStyle = '#101319'; g.font = '600 10px ' + FONT; g.textAlign = 'center'; g.fillText('N', cx + x - 11, y + 3.6); g.fillText('S', cx + x + 11, y + 3.6);
+    for (let i = 0; i < 6; i++) loop(i, true);
+    g.beginPath(); g.arc(cx, 40, 28, Math.PI * 1.14, Math.PI * 1.86); g.strokeStyle = K.g; g.lineWidth = 1.5; g.stroke(); const q = Math.max(-1, Math.min(1, emf)) * 1.05; line(g, [[cx, 41], [cx + 25 * Math.sin(q), 41 - 25 * Math.cos(q)]], K.a, 2.4); dot(g, cx, 41, 3.4, K.w);
+  },
+  // two slits: spreading waves and the pattern they leave
+  p7(g, t) {
+    const l = 11, bx = 54, s1 = 38, s2 = 72, sx = 142, off = fr(t * .9) * l;
+    for (let x = bx - l + off; x > 4; x -= l) line(g, [[x, 8], [x, 102]], K.b, 1.6);
+    g.save(); g.beginPath(); g.rect(bx, 4, sx - bx, 102); g.clip(); for (const s of [s1, s2]) for (let r = off; r < 110; r += l) { g.globalAlpha = Math.max(.12, .95 - r / 120); g.beginPath(); g.arc(bx, s, r, -Math.PI / 2, Math.PI / 2); g.strokeStyle = K.b; g.lineWidth = 1.5; g.stroke(); } g.restore();
+    line(g, [[bx, 4], [bx, s1 - 4]], K.w, 3); line(g, [[bx, s1 + 4], [bx, s2 - 4]], K.w, 3); line(g, [[bx, s2 + 4], [bx, 106]], K.w, 3); line(g, [[sx, 4], [sx, 106]], K.g, 1.5);
+    const p = run(100, u => { const y = 4 + 102 * u, D = Math.hypot(sx - bx, y - s1) - Math.hypot(sx - bx, y - s2); return [sx + 3 + 28 * Math.cos(Math.PI * D / l) ** 2, y]; }); shade(g, [[sx + 1, 4], ...p, [sx + 1, 106]], K.y, .5); line(g, p, K.y, 2);
+  },
+  // hydrogen: a drop to n = 2 gives out red (from 3) or blue-green (from 4)
+  p8(g, t) {
+    const c = [58, 55], R = [0, 12, 24, 37, 50], T = 4.2, u = fr(t / T) * T, up = Math.floor(t / T) % 2 ? 4 : 3, nx = up === 3 ? 4 : 3, col = up === 3 ? '#F0655A' : '#5FC9E8', r = u < 1.5 ? R[up] : u < 3.7 ? R[up] + (R[2] - R[up]) * ease((u - 1.5) / .3) : R[2] + (R[nx] - R[2]) * ease((u - 3.7) / .4), a = -t * 1.7;
+    for (let i = 1; i < 5; i++) { g.beginPath(); g.arc(c[0], c[1], R[i], 0, TAU); g.strokeStyle = i === 2 ? K.m : K.g; g.lineWidth = 1.3; g.stroke(); }
+    ball(g, c[0], c[1], 5.5, '#E8685C'); if (u > 1.5 && u < 3.7) { const x = 86 + (u - 1.5) * 52, wl = up === 3 ? 13 : 9.6; g.save(); g.beginPath(); g.rect(84, 0, 96, 110); g.clip(); line(g, run(80, q => { const X = x - 25 + 50 * q; return [X, 55 + 9 * Math.sin(TAU * (X - x) / wl) * Math.sin(Math.PI * q) ** 2]; }), col, 2.6); g.restore(); }
+    dot(g, c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), 4.6, K.b);
+  },
+  // a turning globe with trade running between cities
+  e1(g, t) {
+    const R = 48, rot = 2.45 - t * .22, pt = (la, lo, h = 1) => { const a = la * Math.PI / 180, b = lo * Math.PI / 180 - rot; return [90 + R * h * Math.cos(a) * Math.sin(b), 55 - R * h * Math.sin(a), Math.cos(a) * Math.cos(b)]; };
+    dot(g, 90, 55, R, K.s); for (let i = 0; i < 300; i++) { const p = pt(Math.asin(1 - 2 * (i + .5) / 300) * 180 / Math.PI, i * 137.508); if (p[2] > 0) { g.globalAlpha = .25 + .6 * p[2]; dot(g, p[0], p[1], 1.1, K.m); } } g.globalAlpha = 1;
+    const vis = p => p[2] > 0 || Math.hypot(p[0] - 90, p[1] - 55) > R, C = { syd: [-34, 151], sha: [31, 121], tok: [36, 140], la: [34, -118], sin: [1, 104], lon: [51, 0], bom: [19, 73], sao: [-23, -46] };
+    [['syd', 'sha', K.a], ['tok', 'la', K.y], ['syd', 'sin', K.a], ['bom', 'lon', K.r], ['sin', 'bom', K.y], ['lon', 'sao', K.a], ['sao', 'la', K.r]].forEach(([m, n, c], i) => {
+      const V = q => { const a = C[q][0] * Math.PI / 180, b = C[q][1] * Math.PI / 180; return [Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)]; }, A = V(m), B = V(n), W = Math.acos(A[0] * B[0] + A[1] * B[1] + A[2] * B[2]);
+      const at = u => { const p = Math.sin((1 - u) * W) / Math.sin(W), q = Math.sin(u * W) / Math.sin(W), v = [0, 1, 2].map(k => A[k] * p + B[k] * q); return pt(Math.asin(v[2]) * 180 / Math.PI, Math.atan2(v[1], v[0]) * 180 / Math.PI, 1 + .22 * Math.sin(Math.PI * u)); };
+      const P = run(30, at); for (let k = 0; k < 30; k++) if (vis(P[k]) && vis(P[k + 1])) line(g, [P[k], P[k + 1]], c, 1.8); const d = at(fr(t * .3 + i * .29)); if (vis(d)) dot(g, d[0], d[1], 3, K.w); for (const q of [m, n]) { const p = pt(...C[q]); if (p[2] > 0) dot(g, p[0], p[1], 2.4, c); } });
+  },
+  // more demand for the Australian dollar pushes its price up
+  e2(g, t) {
+    const s = 34 * (.5 - .5 * Math.cos(t * .9)), S = [[36, 94], [146, 18]], D = d => [[36 + d, 18], [130 + d, 94]], ms = -76 / 110, md = 76 / 94, X = d => (94 - 18 - ms * 36 + md * (36 + d)) / (md - ms), Y = x => 94 + ms * (x - 36), x0 = X(0), x1 = X(s);
+    axes(g, 22, 6, 174, 102); shade(g, [[22, Y(x0)], [x0, Y(x0)], [x1, Y(x1)], [22, Y(x1)]], K.a, .25); line(g, D(0), K.g, 1.8, [4, 3]); line(g, S, K.b, 2.4); line(g, D(s), K.r, 2.4);
+    line(g, [[22, Y(x1)], [x1, Y(x1)], [x1, 102]], K.a, 1.4, [3, 3]); dot(g, x1, Y(x1), 4.4, K.w); g.font = '600 11px ' + FONT; g.textAlign = 'left'; g.fillStyle = K.b; g.fillText('S', 150, 20); g.fillStyle = K.r; g.fillText('D', Math.min(134 + s, 166), 95);
+  },
+  // the business cycle around its trend
+  e3(g, t) {
+    const T = x => 82 - (x - 10) * .3, W = x => T(x) - 21 * Math.sin(x * .078 + t * .9), n = run(110, u => 10 + 162 * u); axes(g, 10, 6, 174, 104);
+    for (const up of [1, 0]) shade(g, [...n.map(x => [x, up ? Math.min(W(x), T(x)) : Math.max(W(x), T(x))]), [172, T(172)], [10, T(10)]], up ? K.a : K.r, .38);
+    line(g, [[10, T(10)], [172, T(172)]], K.w, 1.5, [5, 4]); line(g, n.map(x => [x, W(x)]), W(118) < T(118) ? K.a : K.r, 2.6); dot(g, 118, W(118), 5, K.w);
+  },
+  // the cash rate steps up and inflation comes back to the 2 to 3% band
+  e4(g, t) {
+    const u = Math.min(1, fr(t / 8) / .8), X = x => 14 + 158 * x, Y = p => 102 - p * 12, I = x => 2.5 + 4.9 * Math.exp(-(((x - .4) / .17) ** 2)), C = x => x < .3 ? .1 : Math.min(4.35, .1 + Math.ceil((x - .3) / .036) * .5);
+    g.fillStyle = K.a; g.globalAlpha = .34; g.fillRect(14, Y(3), 158, 12); g.globalAlpha = 1; axes(g, 14, 6, 174, 102);
+    const st = run(200, q => [X(u * q), Y(C(u * q))]); line(g, st, K.w, 2); line(g, run(120, q => [X(u * q), Y(I(u * q))]), K.r, 2.8); dot(g, X(u), Y(C(u)), 3.2, K.w); dot(g, X(u), Y(I(u)), 4.4, K.r);
+  }
+};
+// a good frame to rest on
+const REST = { c5: 5, c6: 3.1, c7: .5, c8: 4.35, m1: 1.5, m2: .6, m3: 3.2, p5: 3.9, p6: .16, p7: .3, p8: 2.3, e1: 0, e2: 2.4, e3: 1.2, e4: 6.6 };
+Object.assign(SC, {
+  // a car and its velocity graph: the area is how far it has gone
+  k1(g, t) {
+    const T = 6, u = Math.min(1, fr(t / 7.2) * 1.2), v = x => x < .3 ? x / .3 : x < .65 ? 1 : (1 - x) / .35, d = x => x < .3 ? x * x / .6 : x < .65 ? .15 + (x - .3) : .5 + (x - .65) - (x - .65) ** 2 / .7, x = 14 + d(u) / d(1) * 122;
+    line(g, [[8, 36], [174, 36]], K.g, 1.5); for (let i = 0; i < 12; i++) line(g, [[10 + i * 14.5, 40], [16 + i * 14.5, 40]], K.g, 1);
+    g.beginPath(); g.moveTo(x, 30); g.lineTo(x, 23); g.lineTo(x + 7, 21); g.lineTo(x + 12, 13); g.lineTo(x + 23, 13); g.lineTo(x + 28, 21); g.lineTo(x + 34, 23); g.lineTo(x + 34, 30); g.closePath(); g.fillStyle = K.r; g.fill(); g.fillStyle = '#101319'; g.fillRect(x + 12, 15.5, 11, 5);
+    for (const w of [8, 26]) { dot(g, x + w, 31, 4.4, K.w); const a = d(u) * 60; line(g, [[x + w, 31], [x + w + 3.4 * Math.cos(a), 31 + 3.4 * Math.sin(a)]], '#101319', 1.4); }
+    axes(g, 14, 50, 174, 104); const P = q => [14 + q * 154, 104 - v(q) * 44]; shade(g, [[14, 104], ...run(60, q => P(q * u)), [14 + u * 154, 104]], K.a, .35); line(g, [P(0), P(.3), P(.65), P(1)], K.g, 1.4); line(g, run(60, q => P(q * u)), K.a, 2.5); const e = P(u); dot(g, e[0], e[1], 3.8, K.w);
+  },
+  // forces on a block sliding down a slope
+  k2(g, t) {
+    const a = Math.atan(.5), u = fr(t / 3.6), s = Math.min(1, (u / .8) ** 2) * 78, c = Math.cos(a), n = Math.sin(a), X = 52 + s * c, Y = 38 + s * n, bx = X + 9 * n, by = Y - 9 * c;
+    shade(g, [[14, 19], [14, 102], [172, 102], [172, 98]], K.g, .45); line(g, [[14, 19], [172, 98]], K.w, 2);
+    g.save(); g.translate(bx, by); g.rotate(a); g.fillStyle = '#59677A'; g.fillRect(-12, -9, 24, 18); g.restore();
+    arrow(g, bx, by, bx, by + 34, K.r, 2.6); arrow(g, bx, by, bx + 30 * c * n, by - 30 * c * c, K.b, 2.6); arrow(g, bx - 12 * c, by - 12 * n, bx - 27 * c, by - 27 * n, K.y, 2.6); dot(g, bx, by, 2.6, K.w);
+  },
+  // two waves passing through each other add to a standing wave
+  k3(g, t) {
+    const k = TAU / 64, w = 2.6, X = u => 10 + 160 * u; line(g, run(90, u => [X(u), 25 + 11 * Math.sin(k * 160 * u - w * t)]), K.b, 2); line(g, run(90, u => [X(u), 25 + 11 * Math.sin(k * 160 * u + w * t)]), K.r, 2);
+    line(g, [[10, 76], [170, 76]], K.g, 1.2, [3, 3]); shade(g, [...run(90, u => [X(u), 76 + 24 * Math.sin(k * 160 * u)]), ...run(90, u => [X(1 - u), 76 - 24 * Math.sin(k * 160 * (1 - u))])], K.a, .14);
+    line(g, run(90, u => [X(u), 76 + 24 * Math.sin(k * 160 * u) * Math.cos(w * t)]), K.a, 2.8); for (let i = 0; i <= 5; i++) dot(g, 10 + 32 * i, 76, 3, K.w);
+  },
+  // electrons round a circuit, from the negative terminal through the lamp
+  k4(g, t) {
+    const L = 26, R = 154, A = 26, B = 90, per = 2 * (R - L) + 2 * (B - A), at = s => { s = ((s % per) + per) % per; const q = B - 60; if (s < q) return [L, 60 + s]; s -= q; if (s < R - L) return [L + s, B]; s -= R - L; if (s < B - A) return [R, B - s]; s -= B - A; if (s < R - L) return [R - s, A]; s -= R - L; return [L, A + s]; };
+    line(g, [[L, 52], [L, A], [R, A], [R, B], [L, B], [L, 60]], K.m, 2); line(g, [[L - 13, 52], [L + 13, 52]], K.w, 2.4); line(g, [[L - 7, 60], [L + 7, 60]], K.w, 4.5);
+    const f = .75 + .25 * Math.sin(t * 5), q = g.createRadialGradient(90, A, 3, 90, A, 32); q.addColorStop(0, 'rgba(233,188,110,' + .75 * f + ')'); q.addColorStop(1, 'rgba(233,188,110,0)'); dot(g, 90, A, 32, q); dot(g, 90, A, 12, K.p); g.beginPath(); g.arc(90, A, 12, 0, TAU); g.strokeStyle = K.y; g.lineWidth = 2; g.stroke(); line(g, [[81.5, A - 8.5], [98.5, A + 8.5]], K.y, 2); line(g, [[98.5, A - 8.5], [81.5, A + 8.5]], K.y, 2);
+    g.fillStyle = K.p; g.fillRect(72, B - 7, 36, 14); g.strokeStyle = K.w; g.lineWidth = 2; g.strokeRect(72, B - 7, 36, 14);
+    for (let i = 0; i < 16; i++) { const p = at(t * 24 + i * per / 16); if (Math.hypot(p[0] - 90, p[1] - A) > 13 && !(p[1] > B - 3 && p[0] > 71 && p[0] < 109) && !(p[0] === L && p[1] > 49 && p[1] < 63)) dot(g, p[0], p[1], 3.2, K.b); }
+  },
+  // the sodium chloride lattice
+  h1(g, t) {
+    const a = t * .5, q = .5, P = []; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (let k = -1; k < 2; k++) { const x = i * Math.cos(a) + k * Math.sin(a), z = k * Math.cos(a) - i * Math.sin(a); P.push({ i, j, k, x: 90 + x * 27, y: 55 - (j * Math.cos(q) - z * Math.sin(q)) * 27, z: z * Math.cos(q) + j * Math.sin(q), na: (i + j + k) % 2 !== 0 }); }
+    for (const p of P) for (const r of P) if (Math.abs(p.i - r.i) + Math.abs(p.j - r.j) + Math.abs(p.k - r.k) === 1 && p.i + p.j + p.k < r.i + r.j + r.k) line(g, [[p.x, p.y], [r.x, r.y]], K.g, 1.2);
+    P.sort((m, n) => m.z - n.z).forEach(p => ball(g, p.x, p.y, (p.na ? 5.6 : 9) * (1 + p.z * .08), p.na ? '#B79BEA' : '#6FBF73'));
+  },
+  // N2 + 3H2 to 2NH3: the same atoms, rearranged
+  h2(g, t) {
+    const u = fr(t / 7) * 7, m = u < 2 ? 0 : u < 3.4 ? ease((u - 2) / 1.4) : u < 6 ? 1 : 1 - ease(u - 6), w = i => 1.6 * Math.sin(t * 2 + i), N = [[[34, 55], [58, 38]], [[52, 55], [122, 70]]], H = [[[98, 24], 0, 0], [[112, 24], 0, 1], [[120, 56], 0, 2], [[134, 56], 1, 0], [[98, 88], 1, 1], [[112, 88], 1, 2]];
+    const mix = (a, b, i) => [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m - 16 * Math.sin(Math.PI * m) * (i % 2 ? 1 : -1) * .6 + w(i >> 1)], n = N.map(([a, b]) => mix(a, b, 0)), h = H.map(([a, k, s], i) => { const g0 = N[k][1], an = Math.PI * (.17 + s * .33); return mix(a, [g0[0] + 22 * Math.cos(an), g0[1] + 20 * Math.sin(an)], i); });
+    g.globalAlpha = Math.max(0, 1 - m * 4); for (const o of [-4, 0, 4]) line(g, [[n[0][0], n[0][1] + o], [n[1][0], n[1][1] + o]], K.m, 1.8); for (const i of [0, 2, 4]) line(g, [h[i], h[i + 1]], K.m, 3);
+    g.globalAlpha = Math.max(0, m * 4 - 3); H.forEach(([, k], i) => line(g, [n[k], h[i]], K.m, 3)); g.globalAlpha = 1; n.forEach(p => ball(g, p[0], p[1], 12, '#5C86E8')); h.forEach(p => ball(g, p[0], p[1], 7, K.h));
+  },
+  // magnesium in acid: hydrogen bubbles off as the strip shrinks
+  h3(g, t) {
+    const u = fr(t / 9), l = 50 * (1 - .75 * u), x0 = 46, x1 = 134; g.fillStyle = K.b; g.globalAlpha = .26; g.fillRect(x0, 34, x1 - x0, 68); g.globalAlpha = 1; line(g, run(40, q => [x0 + (x1 - x0) * q, 34 + 1.2 * Math.sin(q * 16 + t * 4)]), K.b, 2);
+    const wd = 7 * (1 - .4 * u); g.fillStyle = K.m; g.beginPath(); g.moveTo(90 - wd, 98); for (let i = 0; i <= 8; i++) g.lineTo(90 - wd + Math.sin(i * 2.3) * 1.6 * u, 98 - l * i / 8); for (let i = 8; i >= 0; i--) g.lineTo(90 + wd + Math.cos(i * 1.9) * 1.6 * u, 98 - l * i / 8); g.fill();
+    for (let i = 0; i < 26; i++) { const q = fr(t * (.38 + .25 * fr(i * .37)) + i * .618), y0 = 98 - l * fr(i * .273), s = i % 2 ? 1 : -1, y = y0 + (34 - y0) * q; g.globalAlpha = q > .93 ? (1 - q) / .07 : 1; g.beginPath(); g.arc(90 + s * (wd + 2 + 13 * q * fr(i * .51)) + 2 * Math.sin(t * 3 + i), y, 1.3 + 2.4 * q * fr(i * .83 + .2), 0, TAU); g.strokeStyle = K.w; g.lineWidth = 1.3; g.stroke(); } g.globalAlpha = 1;
+    line(g, [[40, 10], [x0, 14], [x0, 102], [x1, 102], [x1, 14], [140, 10]], K.w, 2);
+  },
+  // an energy profile, with the lower catalysed path
+  h4(g, t) {
+    const G = (x, c, s) => Math.exp(-(((x - c) / s) ** 2)), sg = x => 1 / (1 + Math.exp(-(x - .56) * 16)), E = (x, h) => 64 - h * G(x, .5, .15) + 30 * sg(x), X = x => 16 + 154 * x, u = fr(t / 5) * 5, x = u < 2 ? .1 + .17 * (.5 - .5 * Math.cos(u * TAU)) : u < 4.2 ? .1 + .82 * ease((u - 2) / 2.2) : .92;
+    axes(g, 16, 6, 174, 104); line(g, [[X(.03), 64], [X(.5), 64]], K.g, 1.2, [3, 3]); line(g, run(90, q => [X(q), E(q, 32)]), K.b, 1.8, [4, 3]); line(g, run(90, q => [X(q), E(q, 54)]), K.a, 2.5); const top = E(.48, 54); arrow(g, X(.34), 64, X(.34), top, K.y, 1.6); line(g, [[X(.31), top], [X(.47), top]], K.y, 1.2);
+    ball(g, X(x), E(x, 54) - 6, 5.5, '#E8685C');
+  }
+});
+Object.assign(REST, { k1: 3.6, k2: 1.7, k3: .4, k4: 0, h1: .45, h2: 5, h3: 2, h4: 3.05 });
+
+  const INTRO = 3500; let clock = {}, raf = 0, start = 0, last = 0, was = '';
+  const cvs = () => view.name === 'questions' ? [...document.querySelectorAll('#root canvas[data-art]')] : [];
+  function paint(c, id, force){
+    const w = c.clientWidth, h = c.clientHeight, r = Math.min(3, (devicePixelRatio || 1) * 1.25), W = Math.round(w * r), H = Math.round(h * r); if (!W || !H) return;
+    const key = id + W + 'x' + H + (K === DK ? 'd' : 'l'); if (!force && c._k === key) return; c._k = key;
+    if (c.width !== W || c.height !== H){ c.width = W; c.height = H; }
+    const g = c.getContext('2d'), k = Math.min(w / 180, h / 110) * r; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(k, 0, 0, k, (W - 180 * k) / 2, (H - 110 * k) / 2); g.lineCap = g.lineJoin = 'round'; SC[id](g, clock[id]);
+  }
+  const pal = () => { K = document.documentElement.classList.contains('dk') ? DK : LT; };
+  function frame(now){
+    const L = cvs(); if (!L.length){ raf = 0; was = ''; return; } raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, Math.max(0, (now - last) / 1000)), on = gxOn(); last = now; pal();
+    for (const c of L){ const id = c.dataset.art, t = c.parentElement, play = on && (now - start < INTRO || t.getAttribute('aria-pressed') === 'true' || t.matches(':hover')); if (play) clock[id] += dt; paint(c, id, play); }
+  }
+  /* after every draw of the page: paint straight away, so a redraw never flashes */
+  function mount(){
+    hqbNav(); const L = cvs(); if (!L.length) return; const key = L.map(c => c.dataset.art).join();
+    if (key !== was){ was = key; start = performance.now(); last = start; const lead = gxOn() ? INTRO / 1000 : 0; for (const c of L) clock[c.dataset.art] = REST[c.dataset.art] - lead; }   // the opening seconds end on each picture's best frame
+    FONT = getComputedStyle(document.body).fontFamily || 'sans-serif'; pal(); L.forEach(c => paint(c, c.dataset.art, true)); if (!raf) raf = requestAnimationFrame(frame);
+  }
+  return { mount, ids: () => Object.keys(SC) };
+})();
+
+/* ---------- typing it out ("8 mx1 vectors level 3+ HSC only"), behind "Type it instead" on the start screen ---------- */
 hq.typing = ls.get('md-hq-typing', false); hq.typed = ''; hq.typeMsg = '';
 function hqKindLabel(){ const k = hqPick(hq.subj).k; if (!k.length || k.length === HQ_KINDS.length) return 'All sources'; if (k.join() === 'comm') return 'Community questions'; const L = { comm: 'community', hsc: 'HSC', trial: 'trials', book: hq.subj === 'maths' || hq.subj === 'physics' ? 'textbooks' : 'booklets' }; const t = k.map(x => L[x]).join(' and '); return t[0].toUpperCase() + t.slice(1); }
 function hqKindPop(){
@@ -22860,17 +23273,10 @@ function hqTypePop(){
 function hqTally(){ const s = hq.subj, p = hqPick(s); let n = 0, tk = 0; for (const q of hqD().Q){ if (!hqPasses(s, q, p, '', null)) continue; if (hqDone(q.dup || q.id)) tk++; else n++; } return { n, tk }; }
 function hqMatchHtml(){ const { n, tk } = hqTally(); return `<p class="hq-match" role="status"><span class="hq-left"><b>${n.toLocaleString()}</b></span> question${n === 1 ? '' : 's'} match${tk ? ` · leaves out the <span id="hqtk">${tk.toLocaleString()}</span> you’ve ticked off` : ''}${hqc.off ? '' : ` · <button type="button" class="hq-lk hqc-tog" data-cm="hide">${hqcHid() ? 'Show comments' : 'Hide comments'}</button>`}</p>`; }
 function hqBarHtml(){
-  const s = hq.subj, p = hqPick(s), Q = hqD().Q, T = hqTree(s, Q, p), a = hqAlone(s, p);
-  if (hq.typing) return `<div class="hq-setup hq-typebar"><label class="hq-vh" for="hqtype">Describe the set you want</label><input id="hqtype" type="text" class="in" value="${esc(hq.typed)}" placeholder="${s === 'maths' ? '5 ext 2 complex numbers and proof, levels 2 to 4, HSC and trials' : '6 module 7 light, HSC only'}" autocomplete="off" spellcheck="false">` +
-    `<button type="button" class="btn primary" data-hq="go" id="hqgo">Make the set</button><button type="button" class="hq-lk" data-hq="typeoff">Use the menus</button></div>` +
+  const s = hq.subj;
+  return `<div class="hq-setup hq-typebar"><label class="hq-vh" for="hqtype">Describe the set you want</label><input id="hqtype" type="text" class="in" value="${esc(hq.typed)}" placeholder="${s === 'maths' ? '5 ext 2 complex numbers and proof, levels 2 to 4, HSC and trials' : '6 module 7 light, HSC only'}" autocomplete="off" spellcheck="false">` +
+    `<button type="button" class="btn primary" data-hq="go" id="hqgo">Make the paper</button><button type="button" class="hq-lk" data-hq="typeoff">Pick topics instead</button></div>` +
     `<p class="hq-match" role="status">${hq.typeMsg ? esc(hq.typeMsg) : `Say how many, the ${s === 'maths' ? 'course' : 'modules'}, topics, levels and where from, like “${s === 'maths' ? '8 mx1 vectors level 3+ HSC only' : '5 module 6 motors and generators, trials'}”. Anything you leave out stays as it is.`}</p>`;
-  const lv = hqC().levels && Q.some(q => q.level), off = { t: !!a, l: a && !Q.some(q => q.course === a && q.level) };
-  const set = { c: !!p.c.length && !(hqC().defaultC && !a && hqC().defaultC.join() === p.c.join()), t: !!p.t, l: !!p.l.length, k: !!p.k.length, y: !!(p.y && p.y.length && p.y.join() !== (hqC().defaultY || []).join()) };
-  const pop = k => k === 'c' ? hqCoursePop() : k === 't' ? hqTopicPop() : k === 'l' ? hqLevelPop() : k === 'y' ? hqTypePop() : hqKindPop();
-  const dd = (k, label) => `<div class="hq-dd"><button type="button" class="hq-ddb${!off[k] && set[k] ? ' set' : ''}" data-hq="dd" data-k="${k}" id="hqb${k}" aria-haspopup="dialog" aria-expanded="${hq.open === k}"${off[k] ? ' disabled' : ''}><span>${esc(label)}</span>${HQ_IC.down}</button>` + (hq.open === k ? pop(k) : '') + '</div>';
-  return `<div class="hq-setup"><div class="hq-step" role="group" aria-label="How many questions"><button type="button" class="hq-pm" data-hq="minus" aria-label="Fewer"${p.n <= 1 ? ' disabled' : ''}>−</button><output id="hqn" aria-live="polite">${p.n}</output><button type="button" class="hq-pm" data-hq="plus" aria-label="More"${p.n >= 50 ? ' disabled' : ''}>+</button></div>` +
-    ((hqAll().length + hqAloneAll().length) > 1 ? dd('c', hqCourseLabel()) : '') + dd('t', off.t ? 'No topics' : hqTopicSummary(p, T)) + (hqC().types ? dd('y', hqTypeLabel()) : '') + (lv ? dd('l', off.l ? 'No levels' : hqLevelLabel()) : '') + dd('k', hqKindLabel()) +
-    `<button type="button" class="btn primary" data-hq="go" id="hqgo">Make the set</button><span class="grow"></span><button type="button" class="hq-lk" data-hq="typeon">Type it instead</button></div>` + hqMatchHtml();
 }
 /* typing it out: picks out how many, courses or modules, levels and where from, and matches what's left against topic and subtopic names */
 const HQ_STOP = new Set('give me some questions question qs on about of the and with from at in for only please a an to set some any do want need few couple'.split(' '));
@@ -22888,8 +23294,6 @@ function hqParse(s, p, raw){
       (range ? Array.from({ length: Math.abs(xs[1] - xs[0]) + 1 }, (_, i) => Math.min(xs[0], xs[1]) + i) : xs).forEach(x => { if (x >= 1 && x <= 8) cs.add('m' + x); }); });
     take(/\b(?:year|yr) ?11\b/g, () => HQ_Y11.forEach(c => cs.add(c)));
     take(/\b(?:year|yr) ?12\b/g, () => HQ_Y12.forEach(c => cs.add(c)));
-    take(/\b(?:working scientifically|ws)\b/g, () => cs.add('ws'));
-    take(/\b(?:former|old) syllabus\b/g, () => cs.add('old'));
   }
   if (s === 'economics'){
     take(/\btopics? ?(\d(?:\s*(?:,|and|&|-|to)\s*\d)*)/g, m => { const xs = m[1].match(/\d/g).map(Number), range = /-|to/.test(m[1]) && xs.length === 2;
@@ -23032,6 +23436,7 @@ document.addEventListener('click', e => {
   if (a === 'more'){ hq.lim += 40; return hqRedraw(); }
   if (!p) return;
   if (a === 'tab'){ hq.tab = k; hq.lim = 40; hq.recErr = 0; hq.open = null; hq.tip = false; hqDraw(); return scrollTo(0, 0); }
+  if (hqbAct(a, k, s)) return;
   if (a === 'chip'){ const C = hqC(); if (C.alone.includes(k)) hqSetCourses(s, p, hqAlone(s, p) === k ? [] : [k]); else hqSetCourses(s, p, hqAlone(s, p) ? [k] : hqToggleIn(p.c, hqAll(), k)); return hqRedraw(); }
   if (a === 'grp'){ const g = hqC().chips.find(x => x.k === k), all = hqAll(), eff = p.c.length && !hqAlone(s, p) ? p.c.slice() : all.slice(), on = g.c.every(c => eff.includes(c));
     let nc = on ? eff.filter(c => !g.c.includes(c)) : [...new Set(eff.concat(g.c))]; if (!nc.length) return; nc = all.filter(c => nc.includes(c)); hqSetCourses(s, p, nc.length === all.length ? [] : nc); return hqRedraw(); }
@@ -23048,18 +23453,20 @@ document.addEventListener('click', e => {
   if (a === 'tclr'){ p.t = []; p.s = []; return hqRedraw(); }
   if (a === 'exp'){ if (hq.exp.has(k)) hq.exp.delete(k); else hq.exp.add(k); return hqRedraw(); }
   if (a === 'minus' || a === 'plus'){ p.n = Math.max(1, Math.min(50, p.n + (a === 'plus' ? 1 : -1))); hqSavePick(); $('#hqn').textContent = p.n; $('[data-hq="minus"]').disabled = p.n <= 1; $('[data-hq="plus"]').disabled = p.n >= 50; return; }
-  if (a === 'typeon' || a === 'typeoff'){ hq.typing = a === 'typeon'; ls.set('md-hq-typing', hq.typing); hq.open = null; hq.typeMsg = ''; hqRedraw(); if (hq.typing) $('#hqtype')?.focus(); else $('#hqbc, #hqbt')?.focus(); return; }
+  if (a === 'typeon' || a === 'typeoff'){ hq.typing = a === 'typeon'; ls.set('md-hq-typing', hq.typing); hq.open = null; hq.typeMsg = ''; hqRedraw(); if (hq.typing) $('#hqtype')?.focus(); else $('#root .hqb-tile[aria-pressed="true"]')?.focus(); return; }
   if (a === 'sols'){ hq.solsOpen = !hq.solsOpen; $('#root').querySelectorAll('.hq-paper .hq-solx').forEach(x => { x.open = hq.solsOpen; }); t.textContent = hq.solsOpen ? 'Hide all solutions' : 'Show all solutions'; return; }
   if (a === 'print') return hqPrint();
   if (a === 'jump' || a === 'rtick' || a === 'rflag'){ const c = $(`#root .hq-paper .hq-q[data-id="${CSS.escape(k)}"]`); if (!c) return;
     if (a === 'jump'){ const qs = [...document.querySelectorAll('#root .hq-list .hq-q')]; hq.cur = qs.indexOf(c); return hqFocusQ(qs, hq.cur); }
     return c.querySelector(a === 'rtick' ? '.hq-done' : '.hq-flag')?.click(); }
-  if (a === 'go' && hq.typing){ const r = hqParse(s, p, $('#hqtype')?.value); hq.typed = $('#hqtype')?.value || '';
+  if (a === 'go' && hq.typing && $('#hqtype')){ hq.byType[s] = true; const r = hqParse(s, p, $('#hqtype')?.value); hq.typed = $('#hqtype')?.value || '';
     if (!r.any && !r.miss.length) { $('#hqtype')?.focus(); return toast('Say what you want, like “5 ext 2 vectors level 3+”'); }
     hq.typeMsg = (r.miss.length ? `Couldn’t find a topic called “${r.miss.join('”, “')}”. ` : '') + 'Made: ' + hqSetSummary() + '.'; }
-  if (a === 'go' && !hqPool().length){ hq.open = null; hqRedraw(); return toast('No questions match. Choose more topics, levels or sources.', 3200); }
-  if (a === 'go'){ hq.open = null; hq.solsOpen = false; const set = hqMix(hqPool(), p, p.n); hq.set[s] = set; hq.enter = true;
-    hq.recErr = 0; return hqPreload(s, set).then(() => { if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); const f = $('#root .hq-q'); if (f) f.scrollIntoView({ block: 'start', behavior: hqStill() ? 'auto' : 'smooth' }); }); }
+  else if (a === 'go' && hqbShowing()){ hq.byType[s] = false; hq.typeMsg = ''; }
+  const drawn = a !== 'go' ? null : hq.byType[s] ? hqMix(hqPool(), p, p.n) : hqbMake(s);
+  if (a === 'go' && !drawn.length){ hq.open = null; hqRedraw(); return toast('No questions match. Choose more topics, levels or sources.', 3200); }
+  if (a === 'go'){ hq.open = null; hq.solsOpen = false; const set = drawn; hq.enter = true;
+    hq.recErr = 0; return hqPreload(s, set).then(() => { hq.set[s] = set; hq.building[s] = false; if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); scrollTo(0, 0); }); }
   const card = t.closest('.hq-q'); if (!card) return; const id = card.dataset.id;
   if (a === 'try') return hqPad.open(hqD().byId.get(id) || hqD().Q.find(q => q.dup === id), card.querySelector('.hq-b')?.innerHTML || '');
   if (a === 'tick'){ const v = !hqDone(id); hqSetMark(id, 1, v); card.classList.toggle('hq-dn', v); t.setAttribute('aria-pressed', String(v)); hqRefreshCounts();
