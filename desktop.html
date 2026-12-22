@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261222172405 min-shell:1.27.0 -->
+<!-- recall-build:20261222174157 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6090,7 +6090,7 @@ aside.hq-sheet .btn{width:100%;justify-content:center}
 .hqb-links{display:flex;align-items:center;gap:22px}
 .hqb{--hqs:8%;--hqp:color-mix(in srgb, var(--surface-2) 72%, var(--surface));display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px}
 html.dk .hqb{--hqs:16%}
-.hqb-main{flex:999 1 540px;min-width:0}
+.hqb-main{flex:999 1 480px;min-width:0}
 .hqb-tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
 .hqb-tile{min-width:0;display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;border:0;border-radius:12px;background:var(--hqp);color:var(--fg-2);text-align:left;font-family:var(--ui);cursor:pointer;transition:background .15s}
 .hqb-tile canvas{display:block;width:100%;height:120px;opacity:.72;transition:opacity .2s}
@@ -6103,6 +6103,14 @@ html.dk .hqb{--hqs:16%}
 .hqb-tile[aria-pressed="true"] .hqb-tc:not(.on){color:var(--fg-2)}
 .hqb-head{display:flex;align-items:center;gap:12px;padding:26px 12px 10px}
 .hqb-head h2{flex:1;margin:0;font:600 20px var(--ui);letter-spacing:-.01em;color:var(--fg)}
+.hqb-acts{display:flex;align-items:center;gap:16px}
+.hqb-acts .in{width:150px;height:32px;box-sizing:border-box;font-size:13px}
+.hqb-nm small{display:block;font-size:12px;font-weight:400;color:var(--fg-3)}
+.hqb-ct svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.hqb-only{justify-self:start}
+.hqb-links small{margin-left:5px;font-size:12px;font-variant-numeric:tabular-nums}
+.hqb-tip{position:fixed;z-index:80;max-width:260px;padding:8px 10px;border-radius:6px;background:var(--fg);color:var(--bg);font:400 12px/1.4 var(--ui);pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.hqb-os button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .hqb-rows.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}
 .hqb-row{display:flex;align-items:center;border-top:1px solid var(--border);color:var(--fg)}
 .hqb-row:hover{background:color-mix(in srgb, var(--fg) 5%, transparent)}
@@ -6122,12 +6130,12 @@ button.hqb-exp{cursor:pointer}button.hqb-exp:hover{color:var(--fg)}
 .hqb-exp svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
 .hqb-exp[aria-expanded="true"] svg{transform:rotate(180deg)}
 .hqb-row.sub .hqb-add{min-height:42px;padding-left:30px;font-size:13px}.hqb-row.sub .hqb-less{height:42px}.hqb-row.sub{padding-right:36px}
-.hqb-panel{flex:1 1 300px;max-width:400px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:20px 22px 14px;border-radius:12px;background:var(--hqp);position:sticky;top:76px}
+.hqb-panel{flex:1 1 280px;max-width:400px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:20px 22px 14px;border-radius:12px;background:var(--hqp);position:sticky;top:76px}
 .hqb-h{font-size:17px;font-weight:600;color:var(--fg)}
 .hqb-sub{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--fg-3);font-variant-numeric:tabular-nums}
 .hqb-lines{list-style:none;margin:0;padding:0;max-height:250px;overflow:auto;border-top:1px solid var(--border-2)}
 .hqb-lines li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border-2);font-size:13px;line-height:1.4;color:var(--fg)}
-.hqb-lines li span:first-child{width:40px;flex:none;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.hqb-lines li span:first-child:not(:last-child){width:40px;flex:none;color:var(--fg-3);font-variant-numeric:tabular-nums}
 .hqb-opts{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px 12px}
 .hqb-ol{font-size:13px;color:var(--fg-3)}
 .hqb-os{display:flex;gap:4px}.hqb-os.wrap{display:grid;grid-template-columns:1fr 1fr}
@@ -6143,6 +6151,7 @@ button.hqb-exp{cursor:pointer}button.hqb-exp:hover{color:var(--fg)}
 .hqb-bar{display:none}
 .hqb-setbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--border)}
 .hqb :is(button,input):focus-visible,.hqb-yr button:focus-visible,.hqb-bar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:701px) and (max-width:1280px){ .hqb-tile{padding:14px 11px 12px}.hqb-tn{font-size:13px}.hqb-tc{font-size:11px} }
 @media (max-width:900px){ .hqb-panel{max-width:none;flex-basis:100%;position:static} }
 @media (max-width:700px){
   .hqb-yr{padding-left:0;border-left:0}.hq-top.hqb-t .grow{display:none}.hq-top.hqb-t .hq-subj{flex-basis:100%}.hqb-links{margin-left:auto}.hq-top.hqb-t .hq-subj+.grow+.hqb-links{margin-left:0}.hqb-yr button{height:40px}
@@ -6152,7 +6161,9 @@ button.hqb-exp{cursor:pointer}button.hqb-exp:hover{color:var(--fg)}
   .hqb-tiles::-webkit-scrollbar{display:none}
   .hqb-tile{padding:12px;scroll-snap-align:start}.hqb-tile canvas{height:86px}
   .hqb-rows.two{grid-template-columns:minmax(0,1fr)}
-  .hqb-os button,.hqb-step,.hqb-step button{height:44px}.hqb-cog{min-height:44px}.hqb-foot .hq-lk{min-height:44px}
+  .hqb-os button,.hqb-step,.hqb-step button{height:44px}.hqb-cog{min-height:44px}.hqb-foot .hq-lk,.hqb-only{min-height:44px}
+  .hqb-head{flex-wrap:wrap}.hqb-head h2{flex-basis:100%}.hqb-acts{width:100%;gap:14px}.hqb-acts .btn{height:40px}.hqb-acts .hq-lk{min-height:40px}.hqb-acts{flex-wrap:wrap}.hqb-acts .in{order:3;flex:1 0 100%;width:100%;height:40px;font-size:16px}
+  .hq-top.hqb-t .hqb-links{gap:4px 16px;flex-wrap:wrap;margin-left:0}
   .hqb .btn.hqb-go{display:none}
   .hqb-bar{display:flex;align-items:center;gap:16px;position:sticky;bottom:var(--hqbnav,0px);z-index:12;margin:16px -16px 0;padding:10px 16px;background:var(--surface);border-top:1px solid var(--border)}
   .hqb-barl{flex:1;min-width:0;min-height:44px;padding:0;border:0;background:none;color:var(--fg);font:400 12px var(--ui);text-align:left;cursor:pointer}.hqb-barl b{display:block;font-size:15px;font-weight:600}.hqb-barl span{color:var(--fg-3)}
@@ -22870,7 +22881,7 @@ function hqHeadHtml(){
   const subj = Object.entries(HQ_SUBJ).map(([k, c]) => `<button type="button" data-hq="subj" data-k="${k}" aria-pressed="${hq.subj === k}">${c.name}</button>`).join('');
   const d = hqD(), fl = d ? d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length : 0, dn = d ? d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length : 0, rmN = d ? d.Q.filter(hqGone).length : 0;
   const tabs = d ? `<div class="hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn], ...(hqAdmin() ? [['rm', 'Removed', rmN]] : []), ...(hquTabOn() ? [['u', hqAdmin() ? 'Inbox' : 'My submissions', hquCount()]] : [])].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
-  return `<div class="hq-top${hq.tab === 'pick' ? ' hqb-t' : ''}"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div>${hq.tab === 'pick' ? hqbYears() : ''}<span class="grow"></span>${hq.tab === 'pick' ? `<div class="hqb-links">${d && hquTabOn() && hquCount() ? `<button type="button" class="hq-lk" data-hq="tab" data-k="u">${hqAdmin() ? 'Inbox' : 'My submissions'} ${hquCount()}</button>` : ''}${d ? `<button type="button" class="hq-lk hqb-saved" data-hq="tab" data-k="${fl || !dn ? 'flag' : 'done'}">Saved questions</button>` : ''}<button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button></div>` : `<button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button>${tabs}`}</div>`;
+  return `<div class="hq-top${hq.tab === 'pick' ? ' hqb-t' : ''}"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div>${hq.tab === 'pick' ? hqbYears() : ''}<span class="grow"></span>${hq.tab === 'pick' ? `<div class="hqb-links">${d ? [['flag', 'Flagged', fl, 1], ['done', 'Ticked off', dn, 1], ['rm', 'Removed', rmN, hqAdmin() && rmN], ['u', hqAdmin() ? 'Inbox' : 'My submissions', hquCount(), hquTabOn()]].filter(x => x[3]).map(([k, l, n]) => `<button type="button" class="hq-lk" data-hq="tab" data-k="${k}">${l}<small>${n}</small></button>`).join('') : ''}<button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button></div>` : `<button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button>${tabs}`}</div>`;
 }
 function renderQuestions(){
   const root = $('#root'), s = hq.subj;
@@ -22986,7 +22997,7 @@ function hqRefreshCounts(){
   const d = hqD(), root = $('#root'); if (!d || !root) return;
   const n = { flag: d.Q.filter(q => hqFlagged(q.id)).length, done: d.Q.filter(q => hqDone(q.id)).length };
   n.flag = d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length; n.done = d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length; n.rm = d.Q.filter(hqGone).length; n.u = hquCount();
-  root.querySelectorAll('.hq-show button').forEach(b => { const sm = b.querySelector('small'); if (sm && n[b.dataset.k] != null) sm.textContent = n[b.dataset.k]; });
+  root.querySelectorAll('.hq-show button, .hqb-links [data-hq="tab"]').forEach(b => { const sm = b.querySelector('small'); if (sm && n[b.dataset.k] != null) sm.textContent = n[b.dataset.k]; });
   const pr = root.querySelector('.hq-prog'); if (pr){ const t = document.createElement('div'); t.innerHTML = hqProgHtml(); const nw = t.firstChild; pr.querySelector('.hq-progl').textContent = nw.querySelector('.hq-progl').textContent; pr.querySelector('.hq-bar span').style.transform = nw.querySelector('.hq-bar span').style.transform; }
   const left = root.querySelector('.hq-left b'); if (left) left.textContent = hqPool().length.toLocaleString();
   const tk = root.querySelector('#hqtk'); if (tk) tk.textContent = hqTally().tk.toLocaleString();
@@ -23008,13 +23019,14 @@ async function hqPreload(s, list){
 const HQ_GROUPS = { physics: [['y11', 'Year 11', HQ_Y11], ['y12', 'Year 12', HQ_Y12]], chemistry: [['y11', 'Year 11', HQ_Y11], ['y12', 'Year 12', HQ_Y12]] };
 const HQ_ART = { maths: { adv: 'm1', mx1: 'm2', mx2: 'm3' }, physics: { m1: 'k1', m2: 'k2', m3: 'k3', m4: 'k4', m5: 'p5', m6: 'p6', m7: 'p7', m8: 'p8' },
   chemistry: { m1: 'h1', m2: 'h2', m3: 'h3', m4: 'h4', m5: 'c5', m6: 'c6', m7: 'c7', m8: 'c8' }, economics: { t1: 'e1', t2: 'e2', t3: 'e3', t4: 'e4' } };
-const HQB_MAX = 50; hq.b = {}; hq.building = {}; hq.byType = {};
+const HQB_MAX = 50; hq.b = {}; hq.building = {}; hq.byType = {}; hq.mixOf = {}; hq.bq = '';
 const hqbGroups = s => HQ_GROUPS[s] || [['all', '', HQ_SUBJ[s].order]];
 function hqB(s){
   if (hq.b[s]) return hq.b[s];
-  const v = ls.get('md-hq-build-' + s, null) || {}, G = hqbGroups(s), q = {};
+  let v = ls.get('md-hq-build-' + s, null); const G = hqbGroups(s), q = {};
+  if (!v){ const p = hqPick(s), ks = (p.t || []).flatMap(tk => { const mine = p.s.filter(k => hqPar(k) === tk); return mine.length ? mine : [tk]; }); v = { q: Object.fromEntries(ks.map(k => [k, 1])), x: ks.length > 0, m: p.n > 1 ? p.n : 10 }; }   // topics ticked on the old screen
   if (v.q && typeof v.q === 'object') for (const k in v.q) if (Number.isInteger(v.q[k]) && v.q[k] > 0 && HQ_SUBJ[s].course[k.split('|')[0]]) q[k] = v.q[k];
-  return hq.b[s] = { g: G.some(x => x[0] === v.g) ? v.g : G[G.length - 1][0], at: v.at && typeof v.at === 'object' ? v.at : {}, q, m: Number.isInteger(v.m) && v.m > 0 && v.m <= HQB_MAX ? v.m : 10 };
+  return hq.b[s] = { g: G.some(x => x[0] === v.g) ? v.g : G[G.length - 1][0], at: v.at && typeof v.at === 'object' ? v.at : {}, q, x: !!v.x, m: Number.isInteger(v.m) && v.m > 0 && v.m <= HQB_MAX ? v.m : 10 };
 }
 const hqbSave = s => ls.set('md-hq-build-' + s, hqB(s));
 const hqbAny = p => ({ ...p, c: [], t: null, s: [] });   // the type, level and source choices alone
@@ -23027,16 +23039,20 @@ function hqbTree(s){
     n.set(tk, (n.get(tk) || 0) + 1); if (sk) n.set(sk, (n.get(sk) || 0) + 1); n.set(q.course, (n.get(q.course) || 0) + 1); }
   return { C, n, ticked };
 }
+const hqbKey = (q, k) => k.split('|').length === 3 ? hqSK(q) === k : hqTK(q) === k;
+function hqbMixPool(s, out){ const p = hqbAny(hqPick(s)), ks = new Set(out.map(x => x.k)); return hq.D[s].Q.filter(q => (ks.has(hqTK(q)) || ks.has(hqSK(q))) && hqPasses(s, q, p, '', hqDone)); }
 /* what's chosen, held to what the bank can give: [{ k, name, n }] in the order of the page, and each topic's total */
 function hqbChosen(s, T){
   const q = hqB(s).q, out = [], by = new Map(); let total = 0;
   for (const [, tops] of T.C) for (const [tk, t] of tops){ let left = T.n.get(tk) || 0, sum = 0;
-    const take = (k, name) => { const x = Math.min(q[k] || 0, T.n.get(k) || 0, left, HQB_MAX - total); if (x < 1) return; out.push({ k, name, n: x }); left -= x; sum += x; total += x; by.set(k, x); };
+    const take = (k, name) => { const x = Math.min(hqB(s).x ? (q[k] ? 1 : 0) : q[k] || 0, T.n.get(k) || 0, left, HQB_MAX - total); if (x < 1) return; out.push({ k, name, n: x }); left -= x; sum += x; total += x; by.set(k, x); };
     for (const [sk, name] of t.subs) take(sk, name); take(tk, t.name); if (sum) by.set("=" + tk, sum); }
+  const b = hqB(s); if (b.x && total){ const fit = hqbMixPool(s, out).length; return { out, by, total: Math.min(b.m, fit), mix: true }; }
   return { out, by, total };
 }
 function hqbAdd(s, k, d){
   const T = hqbTree(s), b = hqB(s), ch = hqbChosen(s, T), tk = hqPar(k), sub = k !== tk, t = T.C.get(k.split('|')[0])?.get(tk); if (!t) return;
+  if (b.x){ if (b.q[k]) delete b.q[k]; else if (d > 0 && (T.n.get(k) || 0)) b.q[k] = 1; else if (d < 0) for (const x of t.subs.keys()) delete b.q[x]; else return toast('No questions fit. Try more types, levels or sources.'); return hqbSave(s); }
   b.q = Object.fromEntries(ch.out.map(x => [x.k, x.n]));   // drop anything the filters no longer allow
   if (d > 0){
     if (ch.total >= HQB_MAX) return toast(`A paper holds up to ${HQB_MAX} questions`);
@@ -23048,6 +23064,8 @@ function hqbAdd(s, k, d){
 /* the paper: subtopics first, then whole topics, never the same question twice */
 function hqbMake(s){
   const p = hqbAny(hqPick(s)), T = hqbTree(s), ch = hqbChosen(s, T), b = hqB(s), Q = hq.D[s].Q.filter(q => hqPasses(s, q, p, '', hqDone));
+  if (hq.mixOf[s]) return hqMix(Q.filter(q => q.course === hq.mixOf[s]), p, b.m);
+  if (ch.mix) return hqMix(hqbMixPool(s, ch.out), { ...p, t: ch.out.map(x => hqPar(x.k)) }, ch.total);
   if (!ch.total){ const cs = hqbGroups(s).find(g => g[0] === b.g)[2]; return hqMix(Q.filter(q => cs.includes(q.course)), p, b.m); }
   const used = new Set(), out = [];
   for (const { k, n } of ch.out){ const sub = k !== hqPar(k), got = hqMix(Q.filter(q => (sub ? hqSK(q) : hqTK(q)) === k && !used.has(q.dup || q.id)), { ...p, t: [k] }, n); got.forEach(q => used.add(q.dup || q.id)); out.push(...got); }
@@ -23059,32 +23077,46 @@ function hqbYears(){
   const s = hq.subj, G = hqbGroups(s); if (G.length < 2 || !hqbShowing() || hq.typing) return ''; const b = hqB(s);
   return `<div class="hqb-yr" role="group" aria-label="Year">${G.map(([k, l]) => `<button type="button" data-hq="b-yr" data-k="${k}" aria-pressed="${b.g === k}">${l}</button>`).join('')}</div>`;
 }
-function hqbPanel(s, T, ch){
-  const p = hqPick(s), C = HQ_SUBJ[s], b = hqB(s), G = hqbGroups(s), g = G.find(x => x[0] === b.g), fit = g[2].reduce((a, c) => a + (T.n.get(c) || 0), 0), Q = hq.D[s].Q;
-  const row = (name, key, sel, opts) => `<span class="hqb-ol">${name}</span><div class="hqb-os${opts.length > 3 && key === 'k' ? ' wrap' : ''}" role="group" aria-label="${name}">${opts.map(([k, l]) => `<button type="button" data-hq="b-opt" data-k="${key}:${k}" aria-pressed="${!sel.length || sel.includes(k)}">${l}</button>`).join('')}</div>`;
-  const kinds = [['hsc', 'HSC'], ['trial', 'Trials'], ['book', C.types ? 'Booklets' : 'Textbooks'], ['comm', 'Community']].filter(([k]) => Q.some(q => hqKind(q) === k)), ty = hqTypeList();
+/* the line shown when you hover, focus or hold an option: what the level means, and how many questions it would give */
+function hqbTips(s, key, cs){ const p = hqbAny(hqPick(s)), of = key === 'y' ? hqType : key === 'l' ? q => q.level : hqKind, n = new Map(); for (const q of hq.D[s].Q) if (cs.includes(q.course) && hqPasses(s, q, p, key, hqDone)) n.set(of(q), (n.get(of(q)) || 0) + 1); return n; }
+function hqbPanel(s, T, ch, cur){
+  const p = hqPick(s), C = HQ_SUBJ[s], b = hqB(s), G = hqbGroups(s), g = G.find(x => x[0] === b.g), fit = g[2].reduce((a, c) => a + (T.n.get(c) || 0), 0), Q = hq.D[s].Q, LT = hqD().levels[cur] || hqLevelText();
+  const row = (name, key, sel, opts) => { const n = hqbTips(s, key, g[2]); return `<span class="hqb-ol">${name}</span><div class="hqb-os${opts.length > 3 && key === 'k' ? ' wrap' : ''}" role="group" aria-label="${name}">${opts.map(([k, l]) => { const c = (n.get(k) || 0).toLocaleString() + ' question' + (n.get(k) === 1 ? '' : 's'), tip = key === 'l' ? `Level ${k}${LT[k] ? ': ' + LT[k] : ''} · ${c}` : k === 'comm' && !n.get(k) ? 'Questions people have sent in. None here yet.' : `${l} · ${c}`;
+    return `<button type="button" data-hq="b-opt" data-k="${key}:${k}" data-tip="${esc(tip)}" aria-label="${esc(tip)}" aria-pressed="${!sel.length || sel.includes(k)}">${l}</button>`; }).join('')}</div>`; };
+  const kinds = [['hsc', 'HSC'], ['trial', 'Trials'], ['book', C.types ? 'Booklets' : 'Textbooks'], ['comm', 'Community']].filter(([k]) => hqbKinds().includes(k)), ty = hqTypeList(), step = !ch.total || ch.mix || b.x;
   let at = 0;
   return `<aside class="hqb-panel" id="hqbpanel" aria-label="Your paper"><div><div class="hqb-h">${ch.total ? hqbN(ch.total) : 'Nothing chosen yet'}</div><p class="hqb-sub" role="status">${ch.total ? '' : 'Tap topics to choose, or take a mix. '}${fit.toLocaleString()}${g[1] ? ' ' + g[1] : ''} question${fit === 1 ? ' fits' : 's fit'}${T.ticked ? `, leaving out <span id="hqtk">${T.ticked.toLocaleString()}</span> you’ve ticked off` : ''}.</p></div>` +
-    (ch.total ? `<ol class="hqb-lines">${ch.out.map(x => { const a = at + 1; at += x.n; return `<li><span>${x.n > 1 ? a + '–' + at : a}</span><span>${esc(x.name)}</span></li>`; }).join('')}</ol>` : '') +
-    `<div class="hqb-opts">${ch.total ? '' : `<span class="hqb-ol">Mix</span><div class="hqb-step" role="group" aria-label="How many questions"><button type="button" data-hq="b-m" data-k="-" aria-label="Fewer"${b.m <= 1 ? ' disabled' : ''}>−</button><output id="hqbm" aria-live="polite">${b.m}</output><button type="button" data-hq="b-m" data-k="+" aria-label="More"${b.m >= HQB_MAX ? ' disabled' : ''}>+</button></div>`}` +
+    (ch.out.length ? `<ol class="hqb-lines">${ch.out.map(x => { const a = at + 1; at += x.n; return `<li>${ch.mix ? '' : `<span>${x.n > 1 ? a + '–' + at : a}</span>`}<span>${esc(x.name)}</span></li>`; }).join('')}</ol>` : '') +
+    `<div class="hqb-opts">${ch.out.length ? `<span class="hqb-ol">Split</span><div class="hqb-os" role="group" aria-label="How to split the paper"><button type="button" data-hq="b-x" data-k="0" aria-pressed="${!b.x}" data-tip="You set how many questions each topic gets">As tapped</button><button type="button" data-hq="b-x" data-k="1" aria-pressed="${b.x}" data-tip="Pick a total, drawn at random across these topics">Random mix</button></div>` : ''}` +
+    (step ? `<span class="hqb-ol">${ch.out.length ? 'Total' : 'Mix'}</span><div class="hqb-step" role="group" aria-label="How many questions"><button type="button" data-hq="b-m" data-k="-" aria-label="Fewer"${b.m <= 1 ? ' disabled' : ''}>−</button><output id="hqbm" aria-live="polite">${b.m}</output><button type="button" data-hq="b-m" data-k="+" aria-label="More"${b.m >= HQB_MAX ? ' disabled' : ''}>+</button></div>` : '') +
     (C.types ? row('Type', 'y', p.y || [], ty.map(([k]) => [k, ty.length > 2 ? { mc: 'MC', sa: 'Short', essay: 'Essay' }[k] : { mc: 'Multiple choice', sa: 'Short answer' }[k]])) : '') +
-    (C.levels ? row('Level', 'l', p.l, Array.from({ length: C.maxLevel || 6 }, (_, i) => [i + 1, i + 1])) : '') + (kinds.length > 1 ? row('From', 'k', p.k, kinds) : '') + '</div>' +
+    (C.levels ? row('Level', 'l', p.l, Array.from({ length: C.maxLevel || 6 }, (_, i) => [i + 1, i + 1])) : '') + row('From', 'k', p.k, kinds) +
+    `<span></span><button type="button" class="hq-lk hqb-only" data-hq="commonly">${p.k.join() === 'comm' ? 'Show every source' : 'Only community questions'}</button></div>` +
     (C.cog ? `<label class="hqb-cog"><input type="checkbox" data-hqbcog="1"${hq.noCog ? ' checked' : ''}><span>Leave out Cognito’s questions</span></label>` : '') +
-    `<button type="button" class="btn primary hqb-go" data-hq="go" id="hqgo">${hqbCta(s, ch)}</button><div class="hqb-foot"><button type="button" class="hq-lk" data-hq="typeon">Type it instead</button>${ch.total ? '<button type="button" class="hq-lk" data-hq="b-clear">Clear</button>' : ''}</div></aside>`;
+    `<button type="button" class="btn primary hqb-go" data-hq="go" id="hqgo">${hqbCta(s, ch)}</button><div class="hqb-foot"><button type="button" class="hq-lk" data-hq="typeon">Type it instead</button>${hqc.off ? '' : `<button type="button" class="hq-lk hqc-tog" data-cm="hide">${hqcHid() ? 'Show comments' : 'Hide comments'}</button>`}${ch.out.length ? '<button type="button" class="hq-lk" data-hq="b-clear">Clear</button>' : ''}</div></aside>`;
 }
+const hqbKinds = () => HQ_KINDS.map(x => x[0]).filter(x => x === 'comm' || hqD().Q.some(q => hqKind(q) === x));
 const hqbN = n => n + ' question' + (n === 1 ? '' : 's'), hqbCta = (s, ch) => ch.total ? 'Make the paper' : `Mix me ${hqbN(hqB(s).m)}`;
-function hqbHtml(){
-  const s = hq.subj, b = hqB(s), T = hqbTree(s), ch = hqbChosen(s, T), cs = hqbGroups(s).find(g => g[0] === b.g)[2], cur = cs.includes(b.at[b.g]) ? b.at[b.g] : cs[0];
-  const tiles = cs.map(c => { let k = 0; for (const tk of T.C.get(c).keys()) k += ch.by.get('=' + tk) || 0; const n = T.C.get(c).size, no = hqbNo(s, c);
-    return `<button type="button" class="hqb-tile" data-hq="b-open" data-k="${c}" aria-pressed="${c === cur}"><canvas data-art="${HQ_ART[s][c]}" aria-hidden="true"></canvas><span class="hqb-tn">${esc(hqbLabel(s, c))}</span><span class="hqb-tc${k ? ' on' : ''}">${no ? no + ', ' : ''}${k ? k + ' chosen' : n + ' topic' + (n === 1 ? '' : 's')}</span></button>`; }).join('');
-  const line = (k, name, n, avail, cls, exp) => `<div class="hqb-row${n ? ' on' : ''}${cls}"><button type="button" class="hqb-add" data-hq="b-inc" data-k="${esc(k)}" aria-label="Add a question on ${esc(name)}, ${n} chosen"${avail || n ? '' : ' disabled'}><span class="hqb-nm">${esc(name)}</span>${n ? '' : `<span class="hqb-av">${avail.toLocaleString()}</span><span class="hqb-plus" aria-hidden="true">+</span>`}</button>` +
-    (n ? `<button type="button" class="hqb-less" data-hq="b-dec" data-k="${esc(k)}" aria-label="One fewer on ${esc(name)}">−</button><span class="hqb-ct">${n}</span>` : '') + exp + '</div>';
+/* the open course's topics, or what the search finds in the whole subject (both years, subtopics too) */
+function hqbRows(s, T, ch, cur){
+  const x = hqB(s).x, ql = hq.bq.trim().toLowerCase(), hit = t => t.toLowerCase().includes(ql);
+  const line = (k, name, n, avail, cls, exp, from) => `<div class="hqb-row${n ? ' on' : ''}${cls}"><button type="button" class="hqb-add" data-hq="b-inc" data-k="${esc(k)}" aria-label="${x ? (n ? 'Leave out ' : 'Choose ') + esc(name) : `Add a question on ${esc(name)}, ${n} chosen`}"${avail || n ? '' : ' disabled'}><span class="hqb-nm">${esc(name)}${from ? `<small>${esc(from)}</small>` : ''}</span>${n ? '' : `<span class="hqb-av">${avail.toLocaleString()}</span><span class="hqb-plus" aria-hidden="true">+</span>`}</button>` +
+    (n && x ? `<span class="hqb-ct" aria-hidden="true">${HQ_IC.tick}</span>` : n ? `<button type="button" class="hqb-less" data-hq="b-dec" data-k="${esc(k)}" aria-label="One fewer on ${esc(name)}">−</button><span class="hqb-ct">${n}</span>` : '') + exp + '</div>';
+  if (ql){ let out = ''; for (const [c, tops] of T.C) for (const [tk, t] of tops){ const cn = hqbLabel(s, c); if (hit(t.name)) out += '<div class="hqb-top">' + line(tk, t.name, ch.by.get('=' + tk) || 0, T.n.get(tk) || 0, '', '', cn) + '</div>'; for (const [sk, nm] of t.subs) if (hit(nm) && t.subs.size > 1) out += '<div class="hqb-top">' + line(sk, nm, ch.by.get(sk) || 0, T.n.get(sk) || 0, '', '', cn + ', ' + t.name) + '</div>'; }
+    return `<div class="hqb-rows found">${out || '<p class="hq-note">No topics match.</p>'}</div>`; }
   const tops = [...T.C.get(cur)], many = tops.some(([, t]) => t.subs.size > 1);
   const rows = tops.map(([tk, t]) => { const open = hq.exp.has(tk) && t.subs.size > 1, name = tops.length === 1 && t.name === hqbLabel(s, cur) ? `Any ${t.name} question` : t.name;
     return `<div class="hqb-top">` + line(tk, name, ch.by.get('=' + tk) || 0, T.n.get(tk) || 0, '', t.subs.size > 1 ? `<button type="button" class="hqb-exp" data-hq="exp" data-k="${esc(tk)}" aria-expanded="${open}" aria-label="Subtopics of ${esc(t.name)}">${HQ_IC.down}</button>` : many ? '<span class="hqb-exp" aria-hidden="true"></span>' : '') +
       (open ? [...t.subs].map(([sk, nm]) => line(sk, nm, ch.by.get(sk) || 0, T.n.get(sk) || 0, ' sub', '')).join('') : '') + '</div>'; }).join('');
+  return `<div class="hqb-rows${tops.length > 7 ? ' two' : ''}">${rows || '<p class="hq-note">No questions here yet.</p>'}</div>`;
+}
+function hqbHtml(){
+  const s = hq.subj, b = hqB(s), T = hqbTree(s), ch = hqbChosen(s, T), cs = hqbGroups(s).find(g => g[0] === b.g)[2], cur = cs.includes(b.at[b.g]) ? b.at[b.g] : cs[0];
+  const tiles = cs.map(c => { let k = 0; for (const tk of T.C.get(c).keys()) k += ch.by.get('=' + tk) || 0; const n = T.C.get(c).size, no = hqbNo(s, c);
+    return `<button type="button" class="hqb-tile" data-hq="b-open" data-k="${c}" aria-pressed="${c === cur}"><canvas data-art="${HQ_ART[s][c]}" aria-hidden="true"></canvas><span class="hqb-tn">${esc(hqbLabel(s, c)).replace('Electromagnetism', 'Electro&shy;magnetism')}</span><span class="hqb-tc${k ? ' on' : ''}">${no ? no + ', ' : ''}${k ? k + ' chosen' : n + ' topic' + (n === 1 ? '' : 's')}</span></button>`; }).join('');
+  const nT = T.C.get(cur).size;
   return `<div class="hqb"><section class="hqb-main" aria-label="Topics"><div class="hqb-tiles" role="group" aria-label="${esc(HQ_SUBJ[s].courseTitle)}" style="--n:${cs.length}">${tiles}</div>` +
-    `<div class="hqb-head"><h2>${esc(hqbLabel(s, cur))}</h2>${tops.length > 1 ? `<button type="button" class="hq-lk" data-hq="b-one" data-k="${cur}">One of each</button>` : ''}</div><div class="hqb-rows${tops.length > 7 ? ' two' : ''}">${rows || '<p class="hq-note">No questions here yet.</p>'}</div></section>${hqbPanel(s, T, ch)}</div>` +
+    `<div class="hqb-head"><h2>${esc(hqbLabel(s, cur))}</h2><div class="hqb-acts"><button type="button" class="btn sm" data-hq="b-mix" data-k="${cur}">Mix ${b.m} from this</button>${nT > 1 ? `<button type="button" class="hq-lk" data-hq="b-one" data-k="${cur}">${b.x ? 'Choose all' : 'One of each'}</button>` : ''}<input type="search" class="in" id="hqbq" placeholder="Search topics" aria-label="Search every topic in ${esc(HQ_SUBJ[s].name)}" value="${esc(hq.bq)}" autocomplete="off" spellcheck="false"></div></div>${hqbRows(s, T, ch, cur)}</section>${hqbPanel(s, T, ch, cur)}</div>` +
     `<div class="hqb-bar"><button type="button" class="hqb-barl" data-hq="b-panel"><b>${ch.total ? hqbN(ch.total) : 'Nothing chosen yet'}</b><span>Change what’s in it</span></button><button type="button" class="btn primary" data-hq="b-go">${hqbCta(s, ch)}</button></div>`;
 }
 /* above a finished paper */
@@ -23094,15 +23126,17 @@ function hqbSetBar(){
 /* taps on the start screen; true when it was one of ours */
 function hqbAct(a, k, s){
   const b = hqB(s), p = hqPick(s);
-  if (a === 'b-open'){ b.at = { ...b.at, [b.g]: k }; hqbSave(s); hqRedraw(); return true; }
-  if (a === 'b-yr'){ b.g = k; hqbSave(s); hqRedraw(); return true; }
+  if (a === 'b-mix'){ hq.mixNext = k; $('#hqgo')?.click(); return true; }
+  if (a === 'b-x'){ b.x = k === '1'; hqbSave(s); hqRedraw(); return true; }
+  if (a === 'b-open'){ hq.bq = ''; b.at = { ...b.at, [b.g]: k }; hqbSave(s); hqRedraw(); return true; }
+  if (a === 'b-yr'){ hq.bq = ''; b.g = k; hqbSave(s); hqRedraw(); return true; }
   if (a === 'b-inc' || a === 'b-dec'){ hqbAdd(s, k, a === 'b-inc' ? 1 : -1); hqRedraw(); if (a === 'b-dec' && document.activeElement === document.body) $(`#root [data-hq="b-inc"][data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); return true; }
-  if (a === 'b-one'){ const T = hqbTree(s); for (const tk of T.C.get(k).keys()) if ((hqbChosen(s, T).by.get('=' + tk) || 0) < (T.n.get(tk) || 0)) hqbAdd(s, tk, 1); hqRedraw(); return true; }
+  if (a === 'b-one'){ const T = hqbTree(s); if (b.x){ for (const tk of T.C.get(k).keys()) if (T.n.get(tk)) b.q[tk] = 1; hqbSave(s); hqRedraw(); return true; } for (const tk of T.C.get(k).keys()) if ((hqbChosen(s, T).by.get('=' + tk) || 0) < (T.n.get(tk) || 0)) hqbAdd(s, tk, 1); hqRedraw(); return true; }
   if (a === 'b-clear'){ b.q = {}; hqbSave(s); hqRedraw(); return true; }
   if (a === 'b-m'){ b.m = Math.max(1, Math.min(HQB_MAX, b.m + (k === '+' ? 1 : -1))); hqbSave(s); hqRedraw(); return true; }
   if (a === 'b-opt'){ const [f, v] = k.split(':');
     if (f === 'y') p.y = hqToggleIn(p.y || [], hqTypeList().map(x => x[0]), v); else if (f === 'l') p.l = hqToggleIn(p.l, Array.from({ length: hqC().maxLevel || 6 }, (_, i) => i + 1), +v);
-    else { const all = HQ_KINDS.map(x => x[0]).filter(x => hqD().Q.some(q => hqKind(q) === x)); p.k = hqToggleIn(p.k.filter(x => all.includes(x)), all, v); }
+    else { const all = hqbKinds(); p.k = hqToggleIn(p.k.filter(x => all.includes(x)), all, v); }
     hqRedraw(); return true; }
   if (a === 'b-panel'){ $('#hqbpanel')?.scrollIntoView({ block: 'start', behavior: hqStill() ? 'auto' : 'smooth' }); return true; }
   if (a === 'b-go'){ $('#hqgo')?.click(); return true; }
@@ -23110,6 +23144,21 @@ function hqbAct(a, k, s){
   return false;
 }
 document.addEventListener('change', e => { if (view.name !== 'questions' || !e.target.dataset || !e.target.dataset.hqbcog) return; hq.noCog = e.target.checked; ls.set('md-hq-nocog', hq.noCog); hqRedraw(); });
+
+document.addEventListener('input', e => { if (e.target.id !== 'hqbq' || view.name !== 'questions' || !hqD()) return; hq.bq = e.target.value; const s = hq.subj, T = hqbTree(s), cur = $('#root .hqb-tile[aria-pressed="true"]')?.dataset.k, old = $('#root .hqb-rows'); if (!old || !cur) return; const t = document.createElement('div'); t.innerHTML = hqbRows(s, T, hqbChosen(s, T), cur); old.replaceWith(t.firstChild); });
+document.addEventListener('keydown', e => { if (e.target.id === 'hqbq' && e.key === 'Escape' && hq.bq){ e.preventDefault(); e.stopPropagation(); hq.bq = ''; hqRedraw(); $('#hqbq')?.focus(); } });
+/* the option tips: hover or focus with a mouse or keys, hold with a finger (the hold doesn't also press it) */
+{ let tip = null, tm = 0, held = false; const off = () => { clearTimeout(tm); tip?.remove(); tip = null; };
+  const on = b => { off(); tip = document.createElement('div'); tip.className = 'hqb-tip'; tip.setAttribute('aria-hidden', 'true'); tip.textContent = b.dataset.tip; document.body.appendChild(tip);
+    const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1, r = b.getBoundingClientRect(), w = tip.offsetWidth, vw = innerWidth / z; tip.style.left = Math.max(8, Math.min(vw - w - 8, (r.left + r.width / 2) / z - w / 2)) + 'px'; tip.style.top = Math.max(8, r.top / z - tip.offsetHeight - 8) + 'px'; };
+  const of = e => view.name === 'questions' && e.target.closest?.('#root .hqb-panel [data-tip]');
+  document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = of(e); if (!b) return off(); clearTimeout(tm); tm = setTimeout(() => b.isConnected && on(b), 250); });
+  document.addEventListener('focusin', e => { const b = of(e); if (b && b.matches(':focus-visible')) on(b); else off(); });
+  document.addEventListener('pointerdown', e => { held = false; const b = of(e); off(); if (b && e.pointerType !== 'mouse') tm = setTimeout(() => { held = true; on(b); }, 420); }, true);
+  for (const v of ['pointerup', 'pointercancel']) document.addEventListener(v, () => { clearTimeout(tm); if (held) setTimeout(off, 2200); }, true);
+  document.addEventListener('contextmenu', e => { if (held && of(e)) e.preventDefault(); });
+  document.addEventListener('click', e => { if (held && of(e)){ held = false; e.preventDefault(); e.stopImmediatePropagation(); } else off(); }, true);
+  addEventListener('scroll', off, { passive: true, capture: true }); }
 
 /* phones: the paper's bar sits on top of the app's own bottom bar, whatever height that is */
 function hqbNav(){ const n = document.querySelector('.toolbar nav'), b = $('#root .hqb-bar'); if (!n || !b) return; const c = getComputedStyle(n); b.style.setProperty('--hqbnav', c.position === 'fixed' && c.display !== 'none' ? n.offsetHeight + 'px' : 'env(safe-area-inset-bottom,0px)'); }
@@ -23541,7 +23590,7 @@ document.addEventListener('click', e => {
   if (a === 'go' && hq.typing && $('#hqtype')){ hq.byType[s] = true; const r = hqParse(s, p, $('#hqtype')?.value); hq.typed = $('#hqtype')?.value || '';
     if (!r.any && !r.miss.length) { $('#hqtype')?.focus(); return toast('Say what you want, like “5 ext 2 vectors level 3+”'); }
     hq.typeMsg = (r.miss.length ? `Couldn’t find a topic called “${r.miss.join('”, “')}”. ` : '') + 'Made: ' + hqSetSummary() + '.'; }
-  else if (a === 'go' && hqbShowing()){ hq.byType[s] = false; hq.typeMsg = ''; }
+  else if (a === 'go' && hqbShowing()){ hq.byType[s] = false; hq.typeMsg = ''; hq.mixOf[s] = hq.mixNext || null; } hq.mixNext = null;
   const drawn = a !== 'go' ? null : hq.byType[s] ? hqMix(hqPool(), p, p.n) : hqbMake(s);
   if (a === 'go' && !drawn.length){ hq.open = null; hqRedraw(); return toast('No questions match. Choose more topics, levels or sources.', 3200); }
   if (a === 'go'){ hq.open = null; hq.solsOpen = false; const set = drawn; hq.enter = true;
