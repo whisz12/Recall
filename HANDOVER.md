@@ -1028,3 +1028,8 @@ Jeremy's design, from 19 rounds on the canvas "Recall Today page" (https://claud
 - **Below:** For this exam (Resources pinned to it), Keeps slipping (six, `tyWrong` says how often from the last five reviews), Got wrong today, Carry on, and the setup links. On a phone those links are behind "Topics, subjects and setup".
 - The toolbar shows no countdown on Today, since the page has its own (it also counted 41 days where the page says 42: exact time against calendar days). An exam from yesterday morning no longer shows as "Today".
 - Tests: `tools/tests/today_t.js` (also `MOBILE=1 … 390 844`), `plan_tick_t.js`, `hub_t.js`, `mi_t.js`, `cdpill_t.js`.
+
+## 23 Dec 2026 (later): the toolbar countdown is rolling numbers, no box
+- He saw the odometer in the whole bar and found it out of place (a black box with shaded wheels among flat text). Now it's plain numbers in the bar's own lettering, "40d 18h 19m 49s": a digit slides up and out as the next slides in, days in the attention colour. Patch: `tools/patch_cdroll.py`, after `patch_cdpill.py`; it replaces the odometer's drawing, so the notes above on wheels, housing and `CDO` no longer apply. Turned down before: boxy flip tiles, a small climb, thin line, weeks, just the days.
+- Same plumbing: `#cdclock > canvas.cdod`, `cdWheels`, `cdDraw`, `cdSpin`, `cdTick`. `cdDraw` returns how long until the next frame, so it draws about 20 frames as a digit changes and then sleeps until the next second. `cdTick` restarts it and picks up new theme colours.
+- It counts exact time, so it can say 40d while Today says 41 days (calendar days). He knows. Test: `tools/tests/cdpill_t.js`.

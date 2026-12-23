@@ -3583,14 +3583,14 @@ html.lh .h7sttodo .sth h2{font:400 13px var(--ui);color:var(--fg-2)}
 .h7ppfh b{font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h7ppfh small{color:var(--fg-3);white-space:nowrap}
 .h7ppfi .h7ppr{padding-left:36px}
-/* exam countdown: the odometer. The canvas can't read theme tokens, so it takes its four colours from properties that paint
-   nothing here: color = numbers, outline = wheel, text-decoration = day wheel, column-rule = numbers on the day wheel */
-.cdpill .cdod{display:block;height:36px;border-radius:6px;font:600 19px var(--ui);color:#f2f2f2;outline:0 solid #2b2b2b;text-decoration-color:var(--accent-btn);column-rule-color:var(--btn-fg);background:#060606;box-shadow:0 0 0 1px rgba(var(--ovr),.1)}
-/* narrow windows: the page's buttons come first. The name goes (it's in the tooltip), and on Papers, with three buttons, the wheels too */
+/* exam countdown: rolling numbers. The canvas can't read theme tokens, so it takes its three colours from properties that paint
+   nothing here: color = numbers, outline = the letters after them, text-decoration = the days */
+.cdpill .cdod{display:block;height:36px;font:600 16px var(--ui);color:var(--fg);outline:0 solid var(--fg-3);text-decoration-color:var(--accent)}
+/* narrow windows: the page's buttons come first. The name goes (it's in the tooltip), and on Papers, with three buttons, the whole countdown */
 @media (max-width:1240px){ #appbar .cdpn:has(+ #cdclock > .cdod){display:none} }
 @media (max-width:1400px){ #appbar[data-v="papers"] .cdpn:has(+ #cdclock > .cdod){display:none} }
 @media (max-width:1320px){ #appbar[data-v="papers"] .cdpill{display:none} }
-html:not(.dk) .cdpill .cdod{color:#1c1c1e;outline-color:#fff;background:#3a3a3e;box-shadow:none}
+
 /* study back */
 .appbar .abback{flex:none}
 /* topic dragging */
@@ -15592,60 +15592,49 @@ addEventListener('pointerup', async () => {
 });
 document.addEventListener('click', e => { if (rowDragEat && e.target.closest?.('.h7tr, .h7ovr')){ e.stopPropagation(); e.preventDefault(); rowDragEat = false; } }, true);
 
-/* ---------- exam countdown: an odometer. A clock ("41d 09:25:29") is drawn as number wheels; anything else is plain text ---------- */
+/* ---------- exam countdown. A clock ("41d 09:25:29") is drawn as rolling numbers; anything else is plain text ---------- */
 const cdReduce = matchMedia('(prefers-reduced-motion: reduce)');
 const cdIsClock = s => /^(\d+d )?\d\d:\d\d:\d\d$/.test(s);
 const cdClockHtml = s => cdIsClock(s) ? `<canvas class="cdod" role="img" aria-label="${esc(cdSay(s))}"></canvas>` : esc(s);
 /* what a screen reader hears; no seconds, so it doesn't change all the time */
 function cdSay(s){ const m = s.match(/^(?:(\d+)d )?(\d\d):(\d\d)/), n = (v, w) => `${+v} ${w}${+v === 1 ? '' : 's'}`; return [m[1] && n(m[1], 'day'), n(m[2], 'hour'), n(m[3], 'minute')].filter(Boolean).join(', ') + ' to go'; }
-/* the wheels for a number of whole seconds left: two or more for the days (none on the last day), then hours, minutes, seconds */
+/* the digits for a number of whole seconds left: nd for the days (none on the last day), then hours, minutes, seconds */
 function cdWheels(sec, nd){
   const p = (v, n) => String(v).padStart(n, '0'), d = Math.floor(sec / 86400);
   return [nd ? p(d, nd).slice(-nd) : '', p(Math.floor(sec / 3600) % 24, 2), p(Math.floor(sec / 60) % 60, 2), p(sec % 60, 2)];
 }
-const CDO = { w: 17, h: 30, gap: 1, sect: 5, pad: 3 };   // wheel width and height, between wheels, between groups, housing
+const CDR = { roll: 320, h: 36, y: 23.5, by: 11, gap: 7 };   // how long a digit takes to change (ms), height, baseline, how far it slides, between groups
 const cdStill = () => cdReduce.matches || !gxOn();
-const cdLook = c => { const s = getComputedStyle(c); return { ink: s.color, face: s.outlineColor, gold: s.textDecorationColor, goldInk: s.columnRuleColor, font: s.fontFamily }; };
+const cdLook = c => { const s = getComputedStyle(c); return { ink: s.color, dim: s.outlineColor, day: s.textDecorationColor, font: s.fontFamily }; };
+/* draws the time left; returns how long until the next frame is needed: 0 while a digit is moving, else the rest of this second */
 function cdDraw(c, ms){
-  const sec = Math.floor(ms / 1000), f = cdStill() ? 0 : Math.pow(ms % 1000 / 1000, 2.2);   // f: how far the last change still has to go
-  const days = Math.floor(sec / 86400), nd = days ? Math.max(2, String(days).length) : 0;
-  const now = cdWheels(sec, nd), was = cdWheels(sec + 1, nd), O = CDO;
-  const W = O.pad * 2 + now.reduce((t, g) => t + (g ? g.length * (O.w + O.gap) - O.gap : 0), 0) + (now.filter(Boolean).length - 1) * O.sect, H = O.h + O.pad * 2;
-  const r = Math.max(1, window.devicePixelRatio || 1);
-  if (c._w !== W || c._r !== r){ c._w = W; c._r = r; c.width = Math.round(W * r); c.height = Math.round(H * r); c.style.width = W + 'px'; }
-  const x = c.getContext('2d'), { ink, face, gold, goldInk, font } = c._look || (c._look = cdLook(c));
-  x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, H);
-  x.font = `600 19px ${font}`; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  const cap = c._cap || (c._cap = x.measureText('0').actualBoundingBoxAscent), mid = O.pad + O.h / 2;
-  let X = O.pad;
+  const sec = Math.floor(ms / 1000), since = 1000 - ms % 1000, e = cdStill() ? 1 : Math.min(1, since / CDR.roll), k = 1 - (1 - e) ** 3;
+  const days = Math.floor(sec / 86400), nd = days ? String(days).length : 0, now = cdWheels(sec, nd), was = cdWheels(sec + 1, nd);
+  const x = c.getContext('2d'), r = Math.max(1, window.devicePixelRatio || 1), { ink, dim, day, font } = c._look || (c._look = cdLook(c)), big = `600 16px ${font}`, small = `500 13px ${font}`;
+  x.font = big; const dw = x.measureText('0').width; x.font = small; const uw = [...'dhms'].map(u => x.measureText(u).width + 1.5);
+  const W = Math.ceil(now.reduce((t, g, i) => t + (g ? g.length * dw + uw[i] + (i < 3 ? CDR.gap : 0) : 0), 0)) + 1;
+  if (c._w !== W || c._r !== r){ c._w = W; c._r = r; c.width = Math.round(W * r); c.height = Math.round(CDR.h * r); c.style.width = W + 'px'; }
+  x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, CDR.h); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  let X = 0;
   now.forEach((g, gi) => {
     if (!g) return;
-    const hot = gi === 0 || (!nd && gi === 1), top = gi === 1 ? 3 : gi > 1 ? 6 : 10;   // the first group is in the attention colour
-    [...g].forEach((ch, i) => {
-      const a = +ch, b = +was[gi][i], mod = i === 0 && g.length === 2 && gi ? top : 10, turn = a === b ? 0 : f;
-      x.save(); x.beginPath(); x.rect(X, O.pad, O.w, O.h); x.clip();
-      x.fillStyle = hot ? gold : face; x.fillRect(X, O.pad, O.w, O.h);
-      /* the number showing, the one it came from (below it) and their neighbours, wrapped round a drum */
-      const up = a === b ? (a + 1) % mod : b;
-      for (const [n, k] of [[(a + mod - 1) % mod, -1], [a, 0], [up, 1], [(up + 1) % mod, 2]]){
-        const an = (k - turn) * 1.02; if (Math.abs(an) > 1.45) continue;
-        const sq = Math.cos(an);
-        x.save(); x.translate(X + O.w / 2, mid + Math.sin(an) * O.h * .53); x.scale(1, sq); x.globalAlpha = Math.max(0, sq * 1.2 - .2);
-        x.fillStyle = hot ? goldInk : ink; x.fillText(n, 0, cap / 2); x.restore();
-      }
-      for (let e = 0; e < 9; e++){ x.fillStyle = `rgba(0,0,0,${(.42 * (1 - e / 9) ** 2).toFixed(3)})`; x.fillRect(X, O.pad + e, O.w, 1); x.fillRect(X, O.pad + O.h - 1 - e, O.w, 1); }
-      x.restore(); X += O.w + O.gap;
+    x.font = big; x.fillStyle = gi === 0 || (!nd && gi === 1) ? day : ink;   // the first group is in the attention colour
+    [...g].forEach((d, i) => {
+      if (d === was[gi][i] || k === 1) x.fillText(d, X, CDR.y);
+      else { x.globalAlpha = k; x.fillText(d, X, CDR.y + CDR.by * (1 - k)); x.globalAlpha = 1 - k; x.fillText(was[gi][i], X, CDR.y - CDR.by * k); x.globalAlpha = 1; }
+      X += dw;
     });
-    X += O.sect - O.gap;
+    x.font = small; x.fillStyle = dim; x.fillText('dhms'[gi], X + 1.5, CDR.y); X += uw[gi] + CDR.gap;
   });
+  return e < 1 ? 0 : ms % 1000 + 1;
 }
-let cdRaf = 0, cdAt = null;   // the date and the theme's colours are read in cdTick (4 times a second), not on every frame
-/* runs only while the wheels are on screen; cdTick starts it again */
+let cdRaf = 0, cdWait = 0, cdAt = null;   // the date and the theme's colours are read in cdTick (4 times a second), not on every frame
+/* draws each frame while a digit is moving, then sleeps until the next second. Runs only while it's on screen; cdTick starts it again */
 function cdSpin(){
-  cdRaf = 0;
+  cdRaf = 0; clearTimeout(cdWait); cdWait = 0;
   const c = $('#cdclock > .cdod'); if (!c || document.hidden || !c.offsetParent) return;
   const ms = cdAt ? cdAt - Date.now() : 0; if (ms <= 0) return;
-  cdDraw(c, ms); if (!cdStill()) cdRaf = requestAnimationFrame(cdSpin);
+  const next = cdDraw(c, ms); if (next) cdWait = setTimeout(cdSpin, next); else cdRaf = requestAnimationFrame(cdSpin);
 }
 function cdTick(){
   const c = $('#cdclock'); if (!c) return;
@@ -15656,8 +15645,9 @@ function cdTick(){
     else { const say = cdSay(s); if (cv.getAttribute('aria-label') !== say) cv.setAttribute('aria-label', say); }
   }
   if (!cdIsClock(s)) return;
-  cdAt = cdTarget(); if (cv) cv._look = cdLook(cv);
-  if (!cdRaf) cdSpin();
+  cdAt = cdTarget(); const nv = c.querySelector('.cdod'), fresh = nv !== cv || !cdWait && !cdRaf, look = nv && cdLook(nv);
+  /* start it, or draw at once when the theme's colours have changed */
+  if (nv && (fresh || JSON.stringify(look) !== JSON.stringify(nv._look))){ nv._look = look; cancelAnimationFrame(cdRaf); cdSpin(); }
 }
 setInterval(() => { if (!document.hidden) cdTick(); }, 250);
 
