@@ -1052,3 +1052,8 @@ Jeremy found the new Today "a bit big and bulging out". From two drafts (canvas 
 - **Move to…** in a PDF's ··· menu (`rsMoveAsk`): every subject with its folders, and New folder… under each. Both ways go through `rsMoveTo(id, sid, f)`: one undo step, and it writes the old and new folder into `resF`, so moving the last PDF out of a folder doesn't lose the folder.
 - `rsBodyHtml`'s folder sections carry `data-rsf`. A folder whose PDFs are all pinned now says so instead of "Empty".
 - Patch: `tools/patch_rs_move.py`. Test: `tools/tests/rs_move_t.js W H tag [touch]`.
+
+### Folder order in Resources (24 Dec 2026)
+- **Drag a folder by its heading** to reorder (finger: hold). Same `rsDrg` engine with `rsDrg.fold` set: sections fold to their headings (`body.rsfdrg`) and shuffle live; drop saves, Esc restores. Or Move up / Move down in the folder's ··· menu (`rsFolderStep`).
+- Saved per subject in `S.settings.resO = { [subject id or '']: [names] }`, applied in `rsFolders` (so Move to… follows it too). Folders not listed come after, A to Z. Rename keeps the place, delete removes it. "Not in a folder" always stays first. Folders are one level: no folders inside folders.
+- Patch: `tools/patch_rs_order.py` (after `patch_rs_move.py`). Test: `tools/tests/rs_order_t.js W H tag [touch]`.

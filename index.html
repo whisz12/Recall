@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261224130420";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261224131742";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -5104,6 +5104,14 @@ body.desktop .rsaddm{display:none}
 /* moving PDFs: dragging, and the Move to… list */
 .rscv,.rspc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .rslift{opacity:.4}
+#rsbody .rssec[data-rsf]:not([data-rsf=""])>.rsh{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.rsfdrg #rsbody :is(.rsgrid,.rspins,.rsempty,.rsfm){display:none}
+.rsfdrg #rsbody .rssec{margin:0}
+.rsfdrg #rsbody .rsh{margin:0;height:44px;padding:0 12px;border-radius:6px}
+.rsfdrg #rsbody .rssec:not([data-rsf]),.rsfdrg #rsbody .rssec[data-rsf=""]{opacity:.4}
+.rsfdrg #rsbody .rssec[data-rsf]:not([data-rsf=""]) .rsh{color:var(--fg);font-size:14px}
+.rsfdrg #rsbody .rsflift .rsh{background:rgba(var(--ovr),.08);outline:2px solid var(--accent);outline-offset:-2px}
+.rsfghost{display:none}
 body.rsdrg,body.rsdrg *{cursor:grabbing !important}
 .rsghost{position:fixed;left:0;top:0;z-index:300;display:flex;align-items:center;gap:12px;max-width:260px;padding:8px 12px 8px 8px;box-sizing:border-box;border-radius:8px;background:var(--surface-2);color:var(--fg);box-shadow:0 0 0 1px var(--border-2),0 10px 28px rgba(0,0,0,.35);pointer-events:none}
 .rsghost img,.rsghost>span{flex:none;width:36px;height:48px;object-fit:cover;object-position:top;border-radius:3px;background:#fafafa}
@@ -20680,6 +20688,7 @@ addEventListener('resize', () => mf.open && mfPlace());
      op: last opened, fn: original file name, size, np: pages, pg: the page you were on, bm: [{ p, t }] bookmarks,
      link: [deck ids] (shows on those decks' pages), ex: [{ n, d }] (exams it's for: name + date, shows on Today), file: cloud copy } }
    S.settings.resF = { [subject id, or '' for unsorted]: [folder names] }  (folders you made; folders with PDFs in them show anyway)
+   S.settings.resO = { [subject id or '']: [folder names] }  (the order you dragged them into; any not listed follow, A to Z)
    The PDF itself is kept on each device in IndexedDB (recall-papers, key "r:<id>"), with its text ("r:<id>:t", for search) and a
    picture of page 1 ("r:<id>:th"). With sync on, a copy goes to cloud storage and other devices fetch it the first time it's opened.
    A box drawn round a question makes a card: card.res = { id, p, x0, y0, x1, y1 } (fractions of the page); answer boxes are card.resA. */
@@ -20787,7 +20796,7 @@ function rsScope(tab = rs.tab){
   if (tab === 'all') return xs; if (tab === 'exam') return xs.filter(x => x.ex?.length);
   if (tab === 'none') return xs.filter(x => !rsSubjOf(x)); return xs.filter(x => rsSubjOf(x) === tab);
 }
-function rsFolders(sid){ const set = new Set((S.settings.resF || {})[sid || ''] || []); rsItems().filter(x => (rsSubjOf(x) || '') === (sid || '') && x.f).forEach(x => set.add(x.f)); return [...set].sort((a, b) => a.localeCompare(b)); }
+function rsFolders(sid){ const set = new Set((S.settings.resF || {})[sid || ''] || []); rsItems().filter(x => (rsSubjOf(x) || '') === (sid || '') && x.f).forEach(x => set.add(x.f)); const o = (S.settings.resO || {})[sid || ''] || [], at = f => { const i = o.indexOf(f); return i < 0 ? 1e9 : i; }; return [...set].sort((a, b) => at(a) - at(b) || a.localeCompare(b)); }
 const rsCards = id => Object.values(S.cards).filter(c => c.res?.id === id);
 const rsDay = t => mklDate(t);
 function rsExamsAll(){ const out = new Map(); mklExams().forEach(e => out.set(e.date + '|' + e.name, { n: e.name, d: e.date, ts: e.ts })); return [...out.values()]; }
@@ -21033,7 +21042,32 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id
 /* dragging: a mouse drags straight away, a finger or Pencil holds for a moment first so a swipe still scrolls.
    Pausing on a subject opens it, so a PDF can go into a folder there. Esc puts everything back. */
 let rsDrg = null, rsDrgEnd = 0;
-const rsDrgFrom = t => view.name === 'resources' && !view.node && !dialogOpen() && !t.closest?.('.rsmore') ? t.closest?.('.rscv[data-id], .rspc[data-id]') : null;
+const rsDrgFrom = t => view.name === 'resources' && !view.node && !dialogOpen() && !t.closest?.('.rsmore') ? t.closest?.('.rscv[data-id], .rspc[data-id]') || rsDrgHead(t) : null;
+/* a folder's heading drags the folder itself (only worth it with two or more) */
+const rsDrgHead = t => { const h = t.closest?.('#rsbody .rssec[data-rsf]:not([data-rsf=""]) > .rsh'); return h && document.querySelectorAll('#rsbody .rssec[data-rsf]:not([data-rsf=""])').length > 1 ? h : null; };
+const rsDrgOf = c => c.dataset.id ? { id: c.dataset.id } : { fold: c.parentElement.dataset.rsf };
+/* while a folder is dragged every section folds to its heading, so the whole order fits on screen; the folders shuffle as you go */
+function rsFoldBegin(){
+  const d = rsDrg, secs = [...document.querySelectorAll('#rsbody .rssec[data-rsf]')]; d.sec = secs.find(x => x.dataset.rsf === d.fold); if (!d.sec){ rsDrg = null; return; }
+  d.on = true; d.tab0 = rs.tab; closeMenu(); getSelection()?.removeAllRanges(); document.body.classList.add('rsdrg', 'rsfdrg'); d.sec.classList.add('rsflift');
+  scrollBy({ top: d.sec.getBoundingClientRect().top + 14 - d.y, behavior: 'instant' });
+  const g = d.g = document.createElement('div'); g.className = 'rsghost rsfghost'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = `${RS_FOLD}<b>${esc(d.fold)}</b>`; document.body.appendChild(g);
+  rsDrgMove(d.x, d.y); d.raf = requestAnimationFrame(rsDrgScroll);
+}
+function rsFoldMove(){
+  const d = rsDrg, xs = [...document.querySelectorAll('#rsbody .rssec[data-rsf]:not([data-rsf=""])')].filter(x => x !== d.sec);
+  const nx = xs.find(x => { const r = x.getBoundingClientRect(); return d.y < r.top + r.height / 2; });
+  if (nx){ if (nx.previousElementSibling !== d.sec) nx.before(d.sec); } else { const l = xs[xs.length - 1]; if (l && l.nextElementSibling !== d.sec) l.after(d.sec); }
+}
+async function rsFoldEnd(d, drop){
+  const names = [...document.querySelectorAll('#rsbody .rssec[data-rsf]:not([data-rsf=""])')].map(x => x.dataset.rsf), sid = d.tab0 === 'none' ? '' : d.tab0;
+  document.body.classList.remove('rsfdrg'); d.sec.classList.remove('rsflift');
+  if (view.name !== 'resources' || view.node) return;
+  const moved = drop && d.sec.isConnected && rs.tab === d.tab0 && await rsOrderSet(sid, names);
+  if (moved) render(); else rsRefreshBody();
+  const el = [...document.querySelectorAll('#rsbody .rssec[data-rsf]')].find(x => x.dataset.rsf === d.fold); if (el) scrollBy({ top: el.getBoundingClientRect().top + 14 - Math.max(130, Math.min(innerHeight * .6, d.y)), behavior: 'instant' });
+  if (moved) toast(`Moved ${d.fold} · ⌘Z to undo`);
+}
 function rsDrgOver(x, y){
   const it = rsAll()[rsDrg.id], el = document.elementFromPoint(x, y); if (!it || !el) return null;
   const s0 = rsSubjOf(it) || '', chip = el.closest('.rschip[data-id]');
@@ -21042,6 +21076,7 @@ function rsDrgOver(x, y){
   const sid = rs.tab === 'none' ? '' : rs.tab, f = sec.dataset.rsf; return { el: sec, sid, f, ok: sid !== s0 || f !== (it.f || '') };
 }
 function rsDrgBegin(){
+  if (rsDrg.fold != null) return rsFoldBegin();
   const d = rsDrg, it = rsAll()[d.id]; if (!it){ rsDrg = null; return; }
   d.on = true; d.tab0 = rs.tab; closeMenu(); getSelection()?.removeAllRanges(); document.body.classList.add('rsdrg');
   const g = d.g = document.createElement('div'), th = rs.th.get(d.id); g.className = 'rsghost'; g.setAttribute('aria-hidden', 'true');
@@ -21055,6 +21090,7 @@ function rsDrgZone(){
 }
 function rsDrgMove(x, y){
   const d = rsDrg; d.x = x; d.y = y; d.g.style.transform = `translate(${x + 14}px,${y + 14}px)`;
+  if (d.fold != null) return rsFoldMove();
   const o = rsDrgOver(x, y); d.o = o;
   document.querySelectorAll('.rsdrop').forEach(e => { if (e !== o?.el || !o.ok) e.classList.remove('rsdrop'); }); if (o?.ok) o.el.classList.add('rsdrop');
   const tab = o?.tab && o.tab !== rs.tab ? o.tab : null;
@@ -21071,6 +21107,7 @@ function rsDrgScroll(){
 function rsDrgStop(drop){
   const d = rsDrg; rsDrg = null; if (!d) return; clearTimeout(d.t); clearTimeout(d.tt); d.off?.(); if (!d.on) return;
   rsDrgEnd = Date.now(); cancelAnimationFrame(d.raf); d.g.remove(); document.body.classList.remove('rsdrg');
+  if (d.fold != null) return rsFoldEnd(d, drop);
   document.querySelectorAll('.rsdrop, .rslift').forEach(x => x.classList.remove('rsdrop', 'rslift')); document.querySelectorAll('.rsout').forEach(x => x.remove());
   if (view.name !== 'resources' || view.node) return;
   if (drop && d.o?.ok) return rsMoveTo(d.id, d.o.sid, d.o.f);
@@ -21078,7 +21115,7 @@ function rsDrgStop(drop){
 }
 document.addEventListener('pointerdown', e => {
   if (e.pointerType === 'touch' || e.button !== 0 || rsDrg?.on) return; const c = rsDrgFrom(e.target); if (!c) return;
-  rsDrg = { id: c.dataset.id, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, mouse: true };
+  rsDrg = { ...rsDrgOf(c), x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, mouse: true };
 }, true);
 document.addEventListener('pointermove', e => {
   const d = rsDrg; if (!d?.mouse || e.pointerType === 'touch') return;
@@ -21091,12 +21128,12 @@ document.addEventListener('pointercancel', e => { if (rsDrg?.mouse && e.pointerT
 /* finger: the listeners sit on the thing touched, because opening another subject takes it off the page and the document would stop hearing it */
 document.addEventListener('touchstart', e => {
   if (rsDrg) rsDrgStop(false); if (e.touches.length !== 1) return; const c = rsDrgFrom(e.target); if (!c) return;
-  const el = e.target, t0 = e.touches[0], d = rsDrg = { id: c.dataset.id, x: t0.clientX, y: t0.clientY, x0: t0.clientX, y0: t0.clientY };
+  const el = e.target, t0 = e.touches[0], d = rsDrg = { ...rsDrgOf(c), x: t0.clientX, y: t0.clientY, x0: t0.clientX, y0: t0.clientY };
   const mv = ev => { if (rsDrg !== d) return; const t = ev.touches[0]; if (!d.on){ if (Math.hypot(t.clientX - d.x0, t.clientY - d.y0) > 8) rsDrgStop(false); return; } if (ev.cancelable) ev.preventDefault(); ev.stopPropagation(); rsDrgMove(t.clientX, t.clientY); };
   const up = ev => { if (rsDrg !== d) return; if (d.on && ev.cancelable) ev.preventDefault(); rsDrgStop(ev.type === 'touchend'); };
   el.addEventListener('touchmove', mv, { passive: false }); el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
   d.off = () => { el.removeEventListener('touchmove', mv); el.removeEventListener('touchend', up); el.removeEventListener('touchcancel', up); };
-  d.t = setTimeout(() => { if (rsDrg === d){ rsDrgBegin(); navigator.vibrate?.(8); } }, 340);
+  d.t = setTimeout(() => { if (rsDrg === d){ rsDrgBegin(); if (rsDrg) navigator.vibrate?.(8); } }, 340);
 }, { passive: true });
 /* the browser's own picture dragging, and its long-press menu, would take over */
 document.addEventListener('dragstart', e => { if (rsDrgFrom(e.target)) e.preventDefault(); }, true);
@@ -21124,7 +21161,17 @@ async function rsNewFolderGo(){
   const F = { ...(S.settings.resF || {}) }; F[sid] = [...new Set([...(F[sid] || []), n])];
   await rsSet({ resF: F }, 'new folder'); closeDialog(); toast(`Made ${n}. Drag PDFs into it`);
 }
-function rsFolderMenu(f, at){ menuAt(`<button data-act="rs-frename" data-v="${esc(f)}">Rename…</button><button data-act="rs-fdel" data-v="${esc(f)}" class="danger">Delete folder</button>`, at); }
+/* the whole order is written down, so a folder you haven't touched stays where you saw it */
+async function rsOrderSet(sid, names){
+  if (stable(names) === stable(rsFolders(sid))) return false;
+  await rsSet({ resO: { ...(S.settings.resO || {}), [sid]: names } }, 'reorder folders'); return true;
+}
+async function rsFolderStep(f, d){
+  const sid = rs.tab === 'none' ? '' : rs.tab, xs = rsFolders(sid), i = xs.indexOf(f), j = i + d; if (i < 0 || j < 0 || j >= xs.length) return;
+  [xs[i], xs[j]] = [xs[j], xs[i]]; await rsOrderSet(sid, xs); render();
+}
+function rsFolderMenu(f, at){ const xs = rsFolders(rs.tab === 'none' ? '' : rs.tab), i = xs.indexOf(f);
+  menuAt(`${i > 0 ? `<button data-act="rs-fstep" data-d="-1" data-v="${esc(f)}">Move up</button>` : ''}${i < xs.length - 1 ? `<button data-act="rs-fstep" data-d="1" data-v="${esc(f)}">Move down</button>` : ''}${xs.length > 1 ? '<hr>' : ''}<button data-act="rs-frename" data-v="${esc(f)}">Rename…</button><button data-act="rs-fdel" data-v="${esc(f)}" class="danger">Delete folder</button>`, at); }
 function rsFolderRename(f){
   openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="rsfrh" style="max-width:400px"><header><h2 id="rsfrh">Rename folder</h2></header>
     <div class="body"><input type="text" id="rsfn" value="${esc(f)}" maxlength="60" autocomplete="off" style="width:100%"></div>
@@ -21134,7 +21181,8 @@ async function rsFolderSet(f, to){
   const sid = rs.tab === 'none' ? '' : rs.tab, F = { ...(S.settings.resF || {}) }, res = { ...rsAll() };
   F[sid] = (F[sid] || []).filter(x => x !== f); if (to) F[sid] = [...new Set([...F[sid], to])];
   for (const it of Object.values(res)) if ((rsSubjOf(it) || '') === sid && it.f === f) res[it.id] = { ...it, f: to || '' };
-  await rsSet({ resF: F, res }, to ? 'rename folder' : 'delete folder'); if (dialogOpen()) closeDialog(); else render();
+  const O = { ...(S.settings.resO || {}) }; if (O[sid]) O[sid] = [...new Set(O[sid].map(x => x === f ? to : x).filter(Boolean))];
+  await rsSet({ resF: F, resO: O, res }, to ? 'rename folder' : 'delete folder'); if (dialogOpen()) closeDialog(); else render();
   toast(to ? `Renamed to ${to}` : `Deleted ${f}. Its PDFs are still here · ⌘Z to undo`);
 }
 
@@ -21474,6 +21522,7 @@ async function rsAction(act, a, e){
     case 'rs-fmenu': return rsFolderMenu(a.dataset.v, at());
     case 'rs-frename': return rsFolderRename(a.dataset.v);
     case 'rs-frenamego': { const to = ($('#rsfn').value || '').trim().slice(0, 60); if (!to) return $('#rsfn').focus(); return rsFolderSet(a.dataset.v, to); }
+    case 'rs-fstep': return rsFolderStep(a.dataset.v, +a.dataset.d);
     case 'rs-fdel': return rsFolderSet(a.dataset.v, '');
     case 'rs-back': rsvClose(); return go('resources');
     case 'rs-zoom': return rsvZoom(+a.dataset.v);
