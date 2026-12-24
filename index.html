@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261223150538";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261224130420";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -5101,6 +5101,30 @@ body.desktop .rsaddm{display:none}
 .rsh{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:13px;font-weight:500;color:var(--fg-3)}
 .rshm{font-weight:400;color:var(--fg-3)}
 .rsh .rsfm{margin-left:2px}
+/* moving PDFs: dragging, and the Move to… list */
+.rscv,.rspc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.rslift{opacity:.4}
+body.rsdrg,body.rsdrg *{cursor:grabbing !important}
+.rsghost{position:fixed;left:0;top:0;z-index:300;display:flex;align-items:center;gap:12px;max-width:260px;padding:8px 12px 8px 8px;box-sizing:border-box;border-radius:8px;background:var(--surface-2);color:var(--fg);box-shadow:0 0 0 1px var(--border-2),0 10px 28px rgba(0,0,0,.35);pointer-events:none}
+.rsghost img,.rsghost>span{flex:none;width:36px;height:48px;object-fit:cover;object-position:top;border-radius:3px;background:#fafafa}
+.rsghost>span{display:grid;place-items:center;background:var(--surface);color:var(--fg-3)}.rsghost svg{width:18px;height:18px}
+.rsghost b{min-width:0;font-size:13px;font-weight:500;line-height:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rssec.rsdrop{border-radius:4px;background:color-mix(in srgb,var(--fg) 7%,transparent);box-shadow:0 0 0 12px color-mix(in srgb,var(--fg) 7%,transparent);outline:2px solid var(--accent);outline-offset:12px}
+.rssec.rsdrop .rsh{color:var(--fg)}
+.rschip.rsdrop{outline:2px solid var(--accent);outline-offset:2px}
+.rsout{min-height:72px}
+.rsmvl{display:flex;flex-direction:column;gap:12px;max-height:56vh;overflow:auto}
+.rsmvg+.rsmvg{padding-top:12px;border-top:1px solid var(--border)}
+.rsmvr{display:flex;align-items:center;gap:12px;width:100%;min-height:36px;padding:4px 12px;box-sizing:border-box;border:0;border-radius:6px;background:none;color:var(--fg);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.rsmvr[hidden]{display:none}
+.rsmvr>span:not(.rsdot){flex:1;min-width:0;overflow-wrap:anywhere}
+.rsmvr:hover:not([disabled]){background:var(--hover)}
+.rsmvr[disabled]{cursor:default;color:var(--fg-3)}
+.rsmvr small{flex:none;font-size:12px;color:var(--fg-3)}
+.rsmvs{font-weight:500}.rsmvf{padding-left:31px}.rsmvf .rsfi{color:var(--fg-3)}
+.rsmvnew{color:var(--fg-3)}.rsmvnew:hover{color:var(--fg)}
+.rsmvin{display:flex;gap:8px;padding:4px 12px 4px 31px}.rsmvin input{flex:1;min-width:0}
+@media (pointer:coarse){ .rsmvr{min-height:44px} }
 .rsnone{margin:24px 0 0;max-width:560px;font-size:14px;line-height:21px;color:var(--fg-3)}
 .rspins{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
 .rspc,.rscv{position:relative;min-width:0}
@@ -20668,6 +20692,7 @@ const rsSubjects = () => kids(null);
 const rsSubjOf = it => it.s && S.nodes[it.s] && !S.nodes[it.s].parentId ? it.s : null;
 const RS_PIN = '<svg class="rspi" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4l-.6 4 2.1 2.2v1H4.5v-1l2.1-2.2zM8 9.7v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 const RS_DOC = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.8h6.6L15.5 6.7V17.2H5z M11.4 2.8v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+const RS_FOLD = '<svg class="rsfi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5a1 1 0 0 1 1-1h3l1.5 1.6h4.5a1 1 0 0 1 1 1v6.4a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const RS_MORE = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12.5" cy="8" r="1.3" fill="currentColor"/></svg>';
 function rsSet(patch, label){ undoTx = null; undoLabel = label || 'resources'; S.settings = { ...S.settings, ...patch }; return saveSettings(); }
 function rsPut(it, label){ return rsSet({ res: { ...rsAll(), [it.id]: it } }, label); }
@@ -20837,7 +20862,7 @@ function rsBodyHtml(){
   const tab = rs.tab, xs = rsScope().sort(rsSorter()), subjTab = tab !== 'all' && tab !== 'exam';
   if (!rsItems().length) return `<p class="rsnone">Keep the PDFs you’ll want again here: formula sheets, marking guidelines, notes, worked solutions. Name each one, sort it by subject and folder, and pin the ones that matter. Drop PDFs onto this page or press Add PDFs.</p>`;
   if (!xs.length) return `<p class="rsnone">${tab === 'exam' ? 'No PDFs are set for an exam yet. Open a PDF’s details and tick the exam it’s for, and it shows on Today beside the countdown.' : 'No PDFs here yet. Drop some onto this page, or press Add PDFs.'}</p>`;
-  const sec = (h, body, extra = '') => `<section class="rssec"><h2 class="rsh">${h}${extra}</h2>${body}</section>`;
+  const sec = (h, body, extra = '', drop = null) => `<section class="rssec"${drop == null ? '' : ` data-rsf="${esc(drop)}"`}><h2 class="rsh">${h}${extra}</h2>${body}</section>`;
   if (tab === 'exam'){
     const ex = rsExamsAll(), groups = new Map(), past = [];
     for (const it of xs) for (const e of it.ex || []){ const live = ex.find(y => y.d === e.d && y.n === e.n) || ex.find(y => y.d === e.d); if (!live){ if (!past.includes(it)) past.push(it); continue; } const k = live.d + '|' + live.n; if (!groups.has(k)) groups.set(k, { e: live, xs: [] }); if (!groups.get(k).xs.includes(it)) groups.get(k).xs.push(it); }
@@ -20848,10 +20873,10 @@ function rsBodyHtml(){
   let html = pinned.length ? sec('Pinned', `<div class="rspins">${pinned.map(rsPinCard).join('')}</div>`) : '';
   if (subjTab){
     const sid = tab === 'none' ? '' : tab, fs = rsFolders(sid), loose = rest.filter(x => !x.f);
-    if (loose.length) html += sec(fs.length ? 'Not in a folder' : pinned.length ? 'Everything else' : 'Everything', rsGrid(loose));
+    if (loose.length) html += sec(fs.length ? 'Not in a folder' : pinned.length ? 'Everything else' : 'Everything', rsGrid(loose), '', '');
     for (const f of fs){ const ys = rest.filter(x => x.f === f);
-      html += sec(`<svg class="rsfi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5a1 1 0 0 1 1-1h3l1.5 1.6h4.5a1 1 0 0 1 1 1v6.4a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>${esc(f)}<span class="rshm">${ys.length || ''}</span>`,
-        ys.length ? rsGrid(ys) : `<p class="rsempty">Empty. Move a PDF here from its details.</p>`, `<button type="button" class="rsmore rsfm" data-act="rs-fmenu" data-v="${esc(f)}" aria-label="Folder ${esc(f)}" aria-haspopup="true">${RS_MORE}</button>`); }
+      html += sec(`${RS_FOLD}${esc(f)}<span class="rshm">${ys.length || ''}</span>`,
+        ys.length ? rsGrid(ys) : `<p class="rsempty">${pinned.some(x => x.f === f) ? 'What’s in here is pinned, so it’s at the top.' : 'Empty. Drag a PDF here, or pick Move to… in its ··· menu.'}</p>`, `<button type="button" class="rsmore rsfm" data-act="rs-fmenu" data-v="${esc(f)}" aria-label="Folder ${esc(f)}" aria-haspopup="true">${RS_MORE}</button>`, f); }
     return html;
   }
   return html + (rest.length ? sec(pinned.length ? 'Everything' : 'Everything', rsGrid(rest)) : '');
@@ -20969,10 +20994,117 @@ async function rsEditGo(id){
 }
 function rsMenu(id, at){
   const it = rsAll()[id]; if (!it) return;
-  menuAt(`<button data-act="rs-open" data-id="${esc(id)}">Open</button><button data-act="rs-edit" data-id="${esc(id)}">Details…</button><button data-act="rs-pin" data-id="${esc(id)}">${it.pin ? 'Unpin' : 'Pin to the top'}</button><hr>
+  menuAt(`<button data-act="rs-open" data-id="${esc(id)}">Open</button><button data-act="rs-edit" data-id="${esc(id)}">Details…</button><button data-act="rs-move" data-id="${esc(id)}">Move to…</button><button data-act="rs-pin" data-id="${esc(id)}">${it.pin ? 'Unpin' : 'Pin to the top'}</button><hr>
     <button data-act="rs-cards" data-id="${esc(id)}">Make cards from the whole PDF…</button><button data-act="rs-save" data-id="${esc(id)}">Save a copy…</button><hr>
     <button data-act="rs-del" data-id="${esc(id)}" class="danger">Delete</button>`, at);
 }
+/* ---- moving a PDF: drag it onto a folder or subject, or Move to… in its menu. sid '' = Miscellaneous, f '' = not in a folder ---- */
+async function rsMoveTo(id, sid, f){
+  const it = rsAll()[id]; sid = sid || ''; f = f || ''; if (!it || (sid && !S.nodes[sid])) return;
+  const s0 = rsSubjOf(it) || '', f0 = it.f || '', dlg = dialogOpen();
+  if (s0 === sid && f0 === f){ if (dlg) closeDialog(); return; }
+  /* folders typed in a PDF's details only exist while a PDF is in them, so keep both ends: moving the last one out mustn't lose the folder */
+  const F = { ...(S.settings.resF || {}) }, keep = (k, n) => { if (n) F[k] = [...new Set([...(F[k] || []), n])]; };
+  keep(s0, f0); keep(sid, f);
+  const snap = !dlg && !miRM() ? miSnap() : null;
+  await rsSet({ resF: F, res: { ...rsAll(), [id]: { ...it, s: sid || null, f } } }, 'move PDF');
+  if (dlg) closeDialog(); else render();
+  if (snap) miPlay(snap, {});
+  const where = sid ? S.nodes[sid].name : 'Miscellaneous';
+  toast(`Moved ${it.n} ${f ? 'to ' + f + (s0 !== sid ? ' in ' + where : '') : s0 !== sid ? 'to ' + where : 'out of ' + f0} · ⌘Z to undo`, 3200);
+}
+function rsMoveAsk(id){
+  const it = rsAll()[id]; if (!it) return; const s0 = rsSubjOf(it) || '', f0 = it.f || '';
+  const row = (sid, f, label, cls, dot) => { const here = s0 === sid && f0 === f;
+    return `<button type="button" class="rsmvr ${cls}" data-act="rs-moveto" data-id="${esc(id)}" data-s="${esc(sid)}" data-f="${esc(f)}"${here ? ' disabled' : ''}>${dot}<span>${esc(label)}</span>${here ? '<small>It’s here now</small>' : ''}</button>`; };
+  const grp = (sid, name, col) => row(sid, '', name, 'rsmvs', `<span class="rsdot" style="background:${col}" aria-hidden="true"></span>`)
+    + rsFolders(sid).map(f => row(sid, f, f, 'rsmvf', RS_FOLD)).join('')
+    + `<button type="button" class="rsmvr rsmvf rsmvnew" data-act="rs-movenew" data-id="${esc(id)}" data-s="${esc(sid)}" aria-label="New folder in ${esc(name)}"><span>New folder…</span></button>`;
+  openDialog(`<div class="dialog rsmv" role="dialog" aria-modal="true" aria-labelledby="rsmvh" style="max-width:440px"><header><h2 id="rsmvh">Move ${esc(it.n)}</h2></header>
+    <div class="body rsmvl">${rsSubjects().map(s => `<div class="rsmvg">${grp(s.id, s.name, scol(s.id))}</div>`).join('')}<div class="rsmvg">${grp('', 'Miscellaneous', 'var(--fg-3)')}</div></div>
+    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button></footer></div>`, d => { const h = d.querySelector('.rsmvr[disabled]'); h?.scrollIntoView({ block: 'center' }); d.querySelector('.rsmvr:not([disabled])')?.focus({ preventScroll: true }); });
+}
+function rsMoveNew(a){
+  document.querySelectorAll('.rsmvin').forEach(x => { x.previousElementSibling.hidden = false; x.remove(); });
+  a.hidden = true; a.insertAdjacentHTML('afterend', `<div class="rsmvin"><input type="text" class="in" id="rsmvn" placeholder="e.g. Formula sheets" aria-label="New folder name" maxlength="60" autocomplete="off"><button type="button" class="btn primary" data-act="rs-movenewgo" data-id="${esc(a.dataset.id)}" data-s="${esc(a.dataset.s)}">Move</button></div>`);
+  $('#rsmvn').focus();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'rsmvn' && !e.isComposing){ e.preventDefault(); $('.rsmvin .btn')?.click(); } });
+/* dragging: a mouse drags straight away, a finger or Pencil holds for a moment first so a swipe still scrolls.
+   Pausing on a subject opens it, so a PDF can go into a folder there. Esc puts everything back. */
+let rsDrg = null, rsDrgEnd = 0;
+const rsDrgFrom = t => view.name === 'resources' && !view.node && !dialogOpen() && !t.closest?.('.rsmore') ? t.closest?.('.rscv[data-id], .rspc[data-id]') : null;
+function rsDrgOver(x, y){
+  const it = rsAll()[rsDrg.id], el = document.elementFromPoint(x, y); if (!it || !el) return null;
+  const s0 = rsSubjOf(it) || '', chip = el.closest('.rschip[data-id]');
+  if (chip){ const k = chip.dataset.id; if (k === 'all' || k === 'exam') return null; const sid = k === 'none' ? '' : k; return { el: chip, tab: k, sid, f: '', ok: sid !== s0 }; }
+  const sec = el.closest('#rsbody .rssec[data-rsf]'); if (!sec) return null;
+  const sid = rs.tab === 'none' ? '' : rs.tab, f = sec.dataset.rsf; return { el: sec, sid, f, ok: sid !== s0 || f !== (it.f || '') };
+}
+function rsDrgBegin(){
+  const d = rsDrg, it = rsAll()[d.id]; if (!it){ rsDrg = null; return; }
+  d.on = true; d.tab0 = rs.tab; closeMenu(); getSelection()?.removeAllRanges(); document.body.classList.add('rsdrg');
+  const g = d.g = document.createElement('div'), th = rs.th.get(d.id); g.className = 'rsghost'; g.setAttribute('aria-hidden', 'true');
+  g.innerHTML = `${th ? `<img src="${th}" alt="">` : `<span>${RS_DOC}</span>`}<b>${esc(it.n)}</b>`; document.body.appendChild(g);
+  rsDrgZone(); rsDrgMove(d.x, d.y); d.raf = requestAnimationFrame(rsDrgScroll);
+}
+/* marks the PDF being dragged, and when everything is in folders adds a place at the end to drop it out of them */
+function rsDrgZone(){
+  document.querySelectorAll('#rsbody [data-id]').forEach(x => { if (x.dataset.id === rsDrg.id && x.matches('.rscv, .rspc')) x.classList.add('rslift'); });
+  const b = $('#rsbody'); if (b && !['all', 'exam'].includes(rs.tab) && !rs.q.trim() && !b.querySelector('.rssec[data-rsf=""]')) b.insertAdjacentHTML('beforeend', '<section class="rssec rsout" data-rsf=""><h2 class="rsh">Not in a folder</h2></section>');
+}
+function rsDrgMove(x, y){
+  const d = rsDrg; d.x = x; d.y = y; d.g.style.transform = `translate(${x + 14}px,${y + 14}px)`;
+  const o = rsDrgOver(x, y); d.o = o;
+  document.querySelectorAll('.rsdrop').forEach(e => { if (e !== o?.el || !o.ok) e.classList.remove('rsdrop'); }); if (o?.ok) o.el.classList.add('rsdrop');
+  const tab = o?.tab && o.tab !== rs.tab ? o.tab : null;
+  if (tab !== d.tab){ clearTimeout(d.tt); d.tab = tab; if (tab) d.tt = setTimeout(() => { if (rsDrg !== d) return; d.tab = null; rsDrgTab(tab); rsDrgZone(); rsDrgMove(d.x, d.y); }, 650); }
+}
+function rsDrgTab(t){ rs.tab = t; ls.set('md-rs-tab', t); rsListPage(); }
+function rsDrgScroll(){
+  const d = rsDrg; if (!d?.on) return; const top = 110, bot = innerHeight - 70, v = d.y < top ? (d.y - top) / 7 : d.y > bot ? (d.y - bot) / 5 : 0;
+  if (v && !d.o?.tab){ const y0 = scrollY; scrollBy({ top: Math.max(-16, Math.min(16, v)), behavior: 'instant' }); if (scrollY !== y0) rsDrgMove(d.x, d.y); }
+  /* on a phone the subjects run off the side: holding near either end brings the rest along */
+  const cr = $('#root .rschips'), r = cr?.getBoundingClientRect(); if (cr && cr.scrollWidth > cr.clientWidth && d.y > r.top - 10 && d.y < r.bottom + 10) cr.scrollLeft += d.x < 44 ? -7 : d.x > innerWidth - 44 ? 7 : 0;
+  d.raf = requestAnimationFrame(rsDrgScroll);
+}
+function rsDrgStop(drop){
+  const d = rsDrg; rsDrg = null; if (!d) return; clearTimeout(d.t); clearTimeout(d.tt); d.off?.(); if (!d.on) return;
+  rsDrgEnd = Date.now(); cancelAnimationFrame(d.raf); d.g.remove(); document.body.classList.remove('rsdrg');
+  document.querySelectorAll('.rsdrop, .rslift').forEach(x => x.classList.remove('rsdrop', 'rslift')); document.querySelectorAll('.rsout').forEach(x => x.remove());
+  if (view.name !== 'resources' || view.node) return;
+  if (drop && d.o?.ok) return rsMoveTo(d.id, d.o.sid, d.o.f);
+  if (rs.tab !== d.tab0) rsDrgTab(d.tab0);
+}
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' || e.button !== 0 || rsDrg?.on) return; const c = rsDrgFrom(e.target); if (!c) return;
+  rsDrg = { id: c.dataset.id, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, mouse: true };
+}, true);
+document.addEventListener('pointermove', e => {
+  const d = rsDrg; if (!d?.mouse || e.pointerType === 'touch') return;
+  if (!(e.buttons & 1)) return rsDrgStop(false);
+  if (!d.on){ if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6) return; rsDrgBegin(); if (!rsDrg) return; }
+  e.preventDefault(); rsDrgMove(e.clientX, e.clientY);
+}, true);
+document.addEventListener('pointerup', e => { if (rsDrg?.mouse && e.pointerType !== 'touch') rsDrgStop(true); }, true);
+document.addEventListener('pointercancel', e => { if (rsDrg?.mouse && e.pointerType !== 'touch') rsDrgStop(false); }, true);
+/* finger: the listeners sit on the thing touched, because opening another subject takes it off the page and the document would stop hearing it */
+document.addEventListener('touchstart', e => {
+  if (rsDrg) rsDrgStop(false); if (e.touches.length !== 1) return; const c = rsDrgFrom(e.target); if (!c) return;
+  const el = e.target, t0 = e.touches[0], d = rsDrg = { id: c.dataset.id, x: t0.clientX, y: t0.clientY, x0: t0.clientX, y0: t0.clientY };
+  const mv = ev => { if (rsDrg !== d) return; const t = ev.touches[0]; if (!d.on){ if (Math.hypot(t.clientX - d.x0, t.clientY - d.y0) > 8) rsDrgStop(false); return; } if (ev.cancelable) ev.preventDefault(); ev.stopPropagation(); rsDrgMove(t.clientX, t.clientY); };
+  const up = ev => { if (rsDrg !== d) return; if (d.on && ev.cancelable) ev.preventDefault(); rsDrgStop(ev.type === 'touchend'); };
+  el.addEventListener('touchmove', mv, { passive: false }); el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
+  d.off = () => { el.removeEventListener('touchmove', mv); el.removeEventListener('touchend', up); el.removeEventListener('touchcancel', up); };
+  d.t = setTimeout(() => { if (rsDrg === d){ rsDrgBegin(); navigator.vibrate?.(8); } }, 340);
+}, { passive: true });
+/* the browser's own picture dragging, and its long-press menu, would take over */
+document.addEventListener('dragstart', e => { if (rsDrgFrom(e.target)) e.preventDefault(); }, true);
+document.addEventListener('contextmenu', e => { if (rsDrg && !rsDrg.mouse) e.preventDefault(); }, true);
+document.addEventListener('click', e => { if (Date.now() - rsDrgEnd < 350 && e.target.closest?.('.rsx')){ e.preventDefault(); e.stopPropagation(); rsDrgEnd = 0; } }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rsDrg?.on){ e.preventDefault(); e.stopImmediatePropagation(); rsDrgStop(false); } }, true);
+addEventListener('blur', () => { if (rsDrg?.on) rsDrgStop(false); });
+
 async function rsDel(id){
   const it = rsAll()[id]; if (!it) return; const res = { ...rsAll() }; delete res[id];
   await rsSet({ res }, 'delete PDF'); if (dialogOpen()) closeDialog();
@@ -20990,7 +21122,7 @@ function rsNewFolder(){
 async function rsNewFolderGo(){
   const sid = rs.tab === 'none' ? '' : rs.tab, n = ($('#rsfn').value || '').trim().slice(0, 60); if (!n) return $('#rsfn').focus();
   const F = { ...(S.settings.resF || {}) }; F[sid] = [...new Set([...(F[sid] || []), n])];
-  await rsSet({ resF: F }, 'new folder'); closeDialog(); toast(`Made ${n}. Move PDFs in from their details`);
+  await rsSet({ resF: F }, 'new folder'); closeDialog(); toast(`Made ${n}. Drag PDFs into it`);
 }
 function rsFolderMenu(f, at){ menuAt(`<button data-act="rs-frename" data-v="${esc(f)}">Rename…</button><button data-act="rs-fdel" data-v="${esc(f)}" class="danger">Delete folder</button>`, at); }
 function rsFolderRename(f){
@@ -21328,6 +21460,10 @@ async function rsAction(act, a, e){
     case 'rs-menu': return rsMenu(id, at());
     case 'rs-edit': return rsEdit(id);
     case 'rs-editgo': return rsEditGo(id);
+    case 'rs-move': return rsMoveAsk(id);
+    case 'rs-moveto': await rsMoveTo(id, a.dataset.s, a.dataset.f); return;
+    case 'rs-movenew': return rsMoveNew(a);
+    case 'rs-movenewgo': { const n = ($('#rsmvn')?.value || '').trim().slice(0, 60); if (!n) return $('#rsmvn')?.focus(); await rsMoveTo(id, a.dataset.s, n); return; }
     case 'rs-unlink': return a.remove();
     case 'rs-pin': { const it = rsAll()[id]; if (!it) return; const nx = { ...it }; if (nx.pin) delete nx.pin; else nx.pin = Date.now(); await rsPut(nx, nx.pin ? 'pin PDF' : 'unpin PDF'); render(); return toast(nx.pin ? 'Pinned to the top' : 'Unpinned · ⌘Z to undo'); }
     case 'rs-del': return rsDel(id);

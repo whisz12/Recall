@@ -1044,3 +1044,11 @@ Jeremy found the new Today "a bit big and bulging out". From two drafts (canvas 
 - **Pictures:** `.ty-qi img` and `.h7th img` were in `duoScan` but not in the `filter:url(#duo)` rule, so they stayed white. A new kind of card thumbnail needs **both**. Pictures keep their shape (never cropped at the side, never blown up); `tyCut` adds `.cut` to one taller than its box, which fades out at the bottom. The filter's white was also one shade darker than the page (rounding in `duoUpdate`): fixed, so there is no faint box on any page.
 - Browse's list thumbnails (`.brthumb`) have the same gap (scanned, never recoloured). Left alone: he likes Browse as it is and hasn't been asked.
 - Tests: `today_t.js` (now also the menu and pictures), `plan_tick_t.js`, `hub_t.js`, `mi_t.js 1440 900 d`. `mi_t.js 390 844 p` fails "press squeezes .btn" with the build before this one too.
+
+## 24 Dec 2026: moving PDFs in Resources (drag, and Move to…)
+
+- **Drag** a cover or pinned card onto a folder, or onto a subject chip. Pausing on a chip for 650 ms opens that subject so the PDF can go into a folder there; Esc (or dropping nowhere) puts it back and returns to the tab you started on. Near the top or bottom edge the page scrolls. If every PDF is in a folder, a "Not in a folder" place shows at the end while dragging (`.rsout`).
+- Own pointer/touch code (`rsDrg*`), not HTML5 drag: opening another subject mid-drag replaces the covers, which kills a native drag. Finger: hold 340 ms. The touch listeners sit on the element touched, since a removed element's touches stop reaching `document`. All tab has no folders, so there only the chips take drops.
+- **Move to…** in a PDF's ··· menu (`rsMoveAsk`): every subject with its folders, and New folder… under each. Both ways go through `rsMoveTo(id, sid, f)`: one undo step, and it writes the old and new folder into `resF`, so moving the last PDF out of a folder doesn't lose the folder.
+- `rsBodyHtml`'s folder sections carry `data-rsf`. A folder whose PDFs are all pinned now says so instead of "Empty".
+- Patch: `tools/patch_rs_move.py`. Test: `tools/tests/rs_move_t.js W H tag [touch]`.
