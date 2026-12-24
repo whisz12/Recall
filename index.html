@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261224131742";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261224171854";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -5060,6 +5060,19 @@ body.desktop .rsaddm{display:none}
 .ppbox.rsdone.sel{outline:2px solid var(--accent-btn)}
 .rsvmsg{margin:60px auto;max-width:420px;text-align:center;font-size:14px;line-height:21px;color:var(--fg-3)}
 .rsvside{position:sticky;top:76px;flex:0 0 270px;max-height:calc(100vh - 96px);overflow:auto;display:flex;flex-direction:column;gap:24px;font-size:13px}
+/* details panel hidden (24 Dec 2026): wide screens only; under 900px the details sit below the pages instead */
+@media (min-width:901px){ .rsv.noside{max-width:none} .rsv.noside .rsvside{display:none} }
+@media (max-width:900px){ .rssideb{display:none} }
+@media (max-width:1175px){ body:not(.sidebar-hidden) #appbar[data-v="resources"]:has(.rsfindb) .abmid{flex-basis:96px} body:not(.sidebar-hidden) #appbar[data-v="resources"]:has(.rsfindb) .rspgn{display:none} }
+@media (max-width:1035px){ #appbar[data-v="resources"]:has(.rsfindb) .abmid{flex-basis:96px} #appbar[data-v="resources"]:has(.rsfindb) .rspgn{display:none} }
+/* the PDF's name and page number get their room first: the search field shrinks, then in a narrow window the countdown drops its name, then goes */
+@media (min-width:1036px){ body.sidebar-hidden #appbar[data-v="resources"]:has(.rsfindb) .abt{min-width:min-content} body.sidebar-hidden #appbar[data-v="resources"]:has(.rsfindb) .abt>*{flex:none} }
+@media (min-width:901px){ #appbar[data-v="resources"]:has(.rsfindb) .abt b{max-width:130px} #appbar[data-v="resources"]:has(.rsfindb) .abmid{min-width:96px} }
+@media (min-width:1176px){ body:not(.sidebar-hidden) #appbar[data-v="resources"]:has(.rsfindb) .abt{min-width:min-content} body:not(.sidebar-hidden) #appbar[data-v="resources"]:has(.rsfindb) .abt>*{flex:none} }
+@media (max-width:1405px){ body:not(.sidebar-hidden) #appbar[data-v="resources"]:has(.rsfindb) .cdpn{display:none} }
+@media (max-width:1325px){ body:not(.sidebar-hidden) #appbar[data-v="resources"]:has(.rsfindb) .cdpill{display:none} }
+@media (max-width:1270px){ body.sidebar-hidden #appbar[data-v="resources"]:has(.rsfindb) .cdpn{display:none} }
+@media (max-width:1185px){ body.sidebar-hidden #appbar[data-v="resources"]:has(.rsfindb) .cdpill{display:none} }
 .rsvs1 h2{margin:0;font:400 20px/26px var(--serif);color:var(--fg);overflow-wrap:anywhere}
 .rsvs1 .rsm{margin-top:4px}
 .rsvnote{margin:12px 0 0;font-size:14px;line-height:21px;color:var(--fg-2);white-space:pre-wrap}
@@ -21189,6 +21202,15 @@ async function rsFolderSet(f, to){
 /* ---- the viewer: every page down the screen, the page you were on, bookmarks, and boxes round questions that become cards ---- */
 function rsvClose(){ if (!rsv) return; rsWantQ = rsWantQ || ''; try { rsv.obs?.disconnect(); rsv.doc?.destroy?.(); } catch {} rsvSavePage(true); rsv = null; }
 function rsvZ(){ return rsv?.z || 1; }
+/* the details panel on the right: hidden or shown per device (md-rs-side), the spot you're reading stays put */
+const rsvNoSide = () => !!ls.get('md-rs-side', 0);
+function rsvPanel(){
+  const m = rsv, el = $('#rsv'); if (!m || !el || innerWidth <= 900) return;
+  const a = m.doc ? rsvAnchor() : null, off = !rsvNoSide(); ls.set('md-rs-side', off ? 1 : 0);
+  el.classList.toggle('noside', off);
+  if (a){ const s = $('#rsvscroll').getBoundingClientRect(); a.x = s.left + s.width / 2; rsvSetZ(m.z, a); }
+  rsvBar();
+}
 function rsViewer(id){
   const it = rsAll()[id]; if (!it){ rsvClose(); view = { name: 'resources', node: null }; return rsListPage(); }
   if (rsv && rsv.id === id && rsv.doc && $('#rspages')?.dataset.id === id){ rsvSide(); rsvBoxes(); rsvBar(); return; }
@@ -21196,7 +21218,7 @@ function rsViewer(id){
   if (!rsv) rsv = { id, z: ls.get('md-rs-z', 1), cur: it.pg || 1, draw: false, want: rsWantP || it.pg || 1 };
   else rsv.want = rsWantP || rsv.cur;
   rsWantP = null;
-  $('#root').innerHTML = `<div class="rsv${rsv.draw ? ' draw' : ''}" id="rsv"><div class="rsvbar" id="rsvbar"></div><div class="rsvmain"><div id="rsvfindh"></div><div class="rsvscroll" id="rsvscroll"><div class="rspages" id="rspages" data-id="${esc(id)}" style="--rsz:${rsvZ()}"><div class="rspage rsskel" role="img" aria-label="Opening ${esc(it.n)}"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div><aside class="rsvside" id="rsvside"></aside></div>`;
+  $('#root').innerHTML = `<div class="rsv${rsv.draw ? ' draw' : ''}${rsvNoSide() ? ' noside' : ''}" id="rsv"><div class="rsvbar" id="rsvbar"></div><div class="rsvmain"><div id="rsvfindh"></div><div class="rsvscroll" id="rsvscroll"><div class="rspages" id="rspages" data-id="${esc(id)}" style="--rsz:${rsvZ()}"><div class="rspage rsskel" role="img" aria-label="Opening ${esc(it.n)}"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div><aside class="rsvside" id="rsvside"></aside></div>`;
   rsvBar(); rsvSide();
   if (rsv.doc) return rsvLayout();
   if (rsv.loading) return; rsv.loading = true; const me = rsv;
@@ -21367,7 +21389,7 @@ function rsvActs(phone){
   return `${phone ? '' : zi(-1, 'Zoom out', 'M4 8h8') + `<button class="abi rszf" data-act="rs-zpop" title="Zoom" aria-haspopup="true">${Math.round(rsvZ() * 100)}%</button>` + zi(1, 'Zoom in', 'M4 8h8M8 4v8') + '<span class="absep"></span>'}
     <button class="abi rsfindb" data-act="rs-find" title="Find in this PDF (${navigator.platform.includes('Mac') ? '⌘' : 'Ctrl+'}F)" aria-label="Find in this PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     <button class="btn" data-act="rs-bm" aria-pressed="${!!bmd}" title="Bookmark this page">${bmd ? 'Bookmarked' : 'Bookmark'}</button>
-    <button class="btn" data-act="rs-box" aria-pressed="${!!m?.draw}" title="Drag round a question to make it a card (B, Esc to stop)">${m?.draw ? 'Done boxing' : 'Box a question'}${document.body.classList.contains('desktop') ? '<kbd>B</kbd>' : ''}</button>`;
+    <button class="btn" data-act="rs-box" aria-pressed="${!!m?.draw}" title="Drag round a question to make it a card (B, Esc to stop)">${m?.draw ? 'Done boxing' : 'Box a question'}${document.body.classList.contains('desktop') ? '<kbd>B</kbd>' : ''}</button>${phone ? '' : `<button class="abi rssideb" data-act="rs-panel" aria-pressed="${!rsvNoSide()}" title="${rsvNoSide() ? 'Show' : 'Hide'} details (I)" aria-label="${rsvNoSide() ? 'Show' : 'Hide'} details"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M12.5 3.5v13"/></svg></button>`}`;
 }
 function rsvBar(){
   const m = rsv, it = m && rsAll()[m.id], b = $('#rsvbar'); if (!b || !it) return;
@@ -21486,6 +21508,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && (rsv.draw || rsv.pend)){ e.preventDefault(); e.stopImmediatePropagation(); closeMenu(); rsv.pend = null; rsv.draw = false; rsvBoxes(); rsvBar(); }
   /* B boxes a question, like in Papers (and stops the app-wide B → Cards from firing here) */
   if ((e.key === 'b' || e.key === 'B') && view.node && !e.metaKey && !e.ctrlKey && !e.altKey && !isTyping(document.activeElement) && !$('#menu')){ e.preventDefault(); e.stopImmediatePropagation(); if (rsv.doc){ const b = document.querySelector('[data-act="rs-box"]'); if (b) rsAction('rs-box', b, e); } }
+  /* I hides or shows the details on the right */
+  if ((e.key === 'i' || e.key === 'I') && view.node && !e.metaKey && !e.ctrlKey && !e.altKey && !isTyping(document.activeElement) && !$('#menu')){ e.preventDefault(); rsvPanel(); }
 }, true);
 
 /* opening from a cover: the cover grows into the first page (View Transitions where the browser has them) */
@@ -21547,6 +21571,7 @@ async function rsAction(act, a, e){
     case 'rs-fnext': return rsvFindStep(1);
     case 'rs-fprev': return rsvFindStep(-1);
     case 'rs-fclose': return rsvFindClose();
+    case 'rs-panel': return rsvPanel();
     case 'rs-side': $('#rsv')?.classList.toggle('sideopen'); if ($('#rsv')?.classList.contains('sideopen')) $('#rsvside')?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); return;
   }
 }

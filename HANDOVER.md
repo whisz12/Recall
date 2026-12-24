@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 23 December 2026 (Today made smaller, its pictures recoloured) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 24 December 2026 (hide the details panel in the PDF viewer) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -1057,3 +1057,9 @@ Jeremy found the new Today "a bit big and bulging out". From two drafts (canvas 
 - **Drag a folder by its heading** to reorder (finger: hold). Same `rsDrg` engine with `rsDrg.fold` set: sections fold to their headings (`body.rsfdrg`) and shuffle live; drop saves, Esc restores. Or Move up / Move down in the folder's ··· menu (`rsFolderStep`).
 - Saved per subject in `S.settings.resO = { [subject id or '']: [names] }`, applied in `rsFolders` (so Move to… follows it too). Folders not listed come after, A to Z. Rename keeps the place, delete removes it. "Not in a folder" always stays first. Folders are one level: no folders inside folders.
 - Patch: `tools/patch_rs_order.py` (after `patch_rs_move.py`). Test: `tools/tests/rs_order_t.js W H tag [touch]`.
+
+### Hide the details panel in the PDF viewer (24 Dec 2026)
+- Button at the far right of the viewer's toolbar (`.rssideb`, action `rs-panel`, `rsvPanel()`), or **I**. Hides `.rsvside` with `.rsv.noside`; the pages get the full width and the spot you're reading stays put. Remembered per device in localStorage `md-rs-side` (not synced). Over 900 px only: on phones and small iPads the details sit below the pages and ··· still jumps to them.
+- The PDF's name and page number now get their room in the toolbar first (they were squeezed to "C…"). In the viewer the search field shrinks; in narrower windows the countdown drops its name, then hides. Breakpoints were measured with the sidebar open and hidden: remeasure if a toolbar button is added.
+- Known: showing/hiding the LEFT sidebar in the viewer still moves the page you're on (not touched).
+- Patch: `tools/patch_rs_side.py` (after `patch_rs_order.py`). Test: `tools/tests/rs_side_t.js W H tag` (a 920 px window with the sidebar open fails the title check: no room). `rsz_t.js` fails its two "50%" checks with the build before this one too.
