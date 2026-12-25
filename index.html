@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261225223245";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261225225318";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -6262,7 +6262,8 @@ html.dk .plbar{background:color-mix(in srgb,var(--accent-btn) 17%,var(--bg));col
 @media (hover:none){ .plna .dnarr{opacity:1} }
 /* rows */
 .tdo.pl .tdl{padding:0;min-height:8px}
-.tdo.plico .tdr{--sc:var(--accent-btn) !important}
+/* icons: the box is grey until it's ticked; the icon and the ticked box are the subject's colour */
+.tdo.plico .tdr .plic{color:var(--sc)}
 .tdo.plcol .tdck .tdcq{stroke:var(--sc);stroke-width:2.2}
 .tdo.plcol .tdr.tdon .tdck .tdcq,.tdo.plcol .tdr.ticking .tdck .tdcq{fill:var(--sc)}
 .tdo.pl.plcol .tdmeta .tdsub{display:none}
@@ -6412,7 +6413,7 @@ html.dk .pldays .now,html.dk .pldays .now:hover{background:color-mix(in srgb,var
 .plsm small{font-size:13px;color:var(--fg-3);white-space:nowrap}
 .plsm i{width:16px;height:16px;box-sizing:border-box;border:2px solid var(--c);border-radius:5px;flex:none}
 .pltile.ico .plsm i{border-color:color-mix(in srgb,var(--fg) 40%,transparent)}
-.plsm .sic{display:block;width:16px;height:16px;color:var(--fg-3);flex:none}
+.plsm .sic{display:block;width:16px;height:16px;color:var(--c);flex:none}
 #plset .thsw{max-width:680px;padding:12px 0;border-top:1px solid var(--border)}
 /* a day */
 .plday .cald,.plday .calleft{display:none}
@@ -26297,8 +26298,8 @@ function plSet(k, v){
 }
 function plSetHtml(){
   const d = [['Cambridge Ex 5B', '45 min'], ['Projectile worksheet', '30 min'], ['Essay intro', '25 min']], subs = kids(null).slice(0, 3), c = i => subs[i] ? scol(subs[i].id) : PALETTE[i], ic = i => subs[i] ? subjIcon(subs[i]) : subjIconSvg(['calculator', 'atom', 'chart'][i]);
-  const tile = (v, n, t) => `<button type="button" role="radio" class="pltile ${v ? 'ico' : ''}" data-act="pl-look" data-v="${v}" aria-checked="${plIcons() === !!v}" tabindex="${plIcons() === !!v ? 0 : -1}"><span aria-hidden="true">${d.map(([a, m], i) => `<span class="plsm"><i style="--c:${c(i)}"></i><span>${a}</span><small>${m}</small>${v ? ic(i) : ''}</span>`).join('')}</span><b>${n}</b><small>${t}</small></button>`;
-  return `<section class="tlset" id="plset" aria-label="Plan page"><div class="h7sh"><h2>Plan page</h2><span class="tlsub">How a task’s subject shows, on all your devices</span></div><div class="pltiles" role="radiogroup" aria-label="How a task’s subject shows">${tile('', 'Coloured boxes', 'The tick box is the subject’s colour')}${tile('icons', 'Icons', 'A small icon at the end of the line')}</div><button type="button" class="thsw" role="switch" aria-checked="${plBarOn()}" data-act="pl-barset"><span>Bar on top with your first task<small>Mark it done or pick another from there.</small></span><i aria-hidden="true"></i></button></section>`;
+  const tile = (v, n, t) => `<button type="button" role="radio" class="pltile ${v ? 'ico' : ''}" data-act="pl-look" data-v="${v}" aria-checked="${plIcons() === !!v}" tabindex="${plIcons() === !!v ? 0 : -1}"><span aria-hidden="true">${d.map(([a, m], i) => `<span class="plsm" style="--c:${c(i)}"><i></i><span>${a}</span><small>${m}</small>${v ? ic(i) : ''}</span>`).join('')}</span><b>${n}</b><small>${t}</small></button>`;
+  return `<section class="tlset" id="plset" aria-label="Plan page"><div class="h7sh"><h2>Plan page</h2><span class="tlsub">How a task’s subject shows, on all your devices</span></div><div class="pltiles" role="radiogroup" aria-label="How a task’s subject shows">${tile('', 'Coloured boxes', 'The tick box is the subject’s colour')}${tile('icons', 'Icons', 'A small icon in the subject’s colour')}</div><button type="button" class="thsw" role="switch" aria-checked="${plBarOn()}" data-act="pl-barset"><span>Bar on top with your first task<small>Mark it done or pick another from there.</small></span><i aria-hidden="true"></i></button></section>`;
 }
 { const o = renderThemes; renderThemes = function(){ const r = o.apply(this, arguments); try { const at = $('.h7set .h7ths'); if (at && !$('#plset')) at.insertAdjacentHTML('beforebegin', plSetHtml()); } catch (e){ console.warn(e); } return r; }; }
 document.addEventListener('keydown', e => { const t = e.target.closest?.('.pltile'); if (!t || !/^Arrow/.test(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); plSet('planSubj', plIcons() ? '' : 'icons'); $('.pltile[aria-checked="true"]')?.focus(); }, true);
