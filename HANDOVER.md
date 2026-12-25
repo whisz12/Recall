@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 24 December 2026 (hide the details panel in the PDF viewer) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 24 December 2026 (hide the details panel in the PDF viewer; 25 December: new Plan, bottom of this file) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -689,7 +689,7 @@ With the sidebar hidden (⌘S / Ctrl+S or the sidebar button), touching the left
 
 - **Back with the keyboard (20 Nov 2026):** Esc goes back a page (after closing any lightbox, menu, dialog, pad, picker, selection), Alt+← / ⌘← (Ctrl+← on Windows) back, Alt+→ / ⌘→ forward, as well as ⌘[ ⌘]. `navCanBack` / `navBack`: uses the page history (`navH`, `histGo`); with no history on a topic page it goes up to the parent topic (or Today). Not on Today, the card editor (`add`/`edit`), set-up, a running exam, or while typing; Esc respects handlers that already called `preventDefault` (browse/to-do selections). Study and paper marking keep their own Esc. Shortcuts list updated. Test: `tools/tests/navk_t.js`. **On-screen back/forward (Jeremy picked D from `tools/tests/navmock.js`):** `#navcl` holds the sidebar button, a divider (`.ncsep`) and back/forward (`hist-back` / `hist-fwd`) in one bordered group in the top-left corner (Mac/PC app and iPad landscape; phones keep swipe back). Disabled state set in `renderAppbar`; back also works on a topic page with no history (goes up). With the sidebar hidden the title bar starts after the group (`padding-left` 196px Mac windowed, 124px full screen/Windows/web). Test: `tools/tests/navd_t.js`.
 
-- **Ticked tasks stay put for the day (21 Nov 2026):** ticking a to-do no longer moves it down to Finished. Tasks ticked off today stay in their place in the list (ticked, struck through, not draggable) so you can see the day's work; anything finished before today goes under "Finished before today" at the bottom. `todoListShow` (open + today's done, used only for display; `todoList` is still open tasks only, so counts, the nav badge and dragging are unchanged), `todoTasks` now skips done ones, heading counts/times skip done. Caption: "N left · Xm · M done today" / "All done for today". "Clear N done" still clears every done task (title warns it includes today's). `todoRefresh` is wrapped to refresh the "done today · this week" line on Plan and the sidebar count. Test: `tools/tests/tdstay_t.js`. The old `pz_todo_*_steps.js` files were already failing before this round (out of date); `pz_todo_donehead_steps.js` expects the old move-to-Finished behaviour.
+- **Ticked tasks stay put for the day (21 Nov 2026):** ticking a to-do no longer moves it down to Finished. Tasks ticked off today stay in their place in the list (ticked, struck through, not draggable) so you can see the day's work; anything finished before today goes under "Finished before today" at the bottom. `todoListShow` (open + today's done, used only for display; `todoList` is still open tasks only, so counts, the nav badge and dragging are unchanged), `todoTasks` now skips done ones, heading counts/times skip done. Caption: "N left · Xm · M done today" / "All done for today". "Clear N done" still clears every done task (title warns it includes today's). `todoRefresh` is wrapped to refresh the "done today · this week" line on Plan and the sidebar count. (That line is gone since the 25 Dec Plan; ticked tasks still stay put. Test now: `plan_t.js`.) The old `pz_todo_*_steps.js` files were already failing before this round (out of date); `pz_todo_donehead_steps.js` expects the old move-to-Finished behaviour.
 
 ## Motion and layout upgrade (9 Dec 2026)
 
@@ -1093,10 +1093,26 @@ From Claude's comparison with Tim's site; Jeremy asked for 1 to 3 of its list bu
 - **Fixed on the way:** "See all N cards" in the toolbar search opened Library without the words.
 
 ### Jeremy's plan from 25 Dec, one task per reply (tick off as done)
-1. [ ] Today and Plan: draft new designs that fix the empty bottom half and nothing standing out. **Show him drafts first.**
+1. [x] Plan: built (next section). [ ] Today: still drafting, **show him first** (what he's rejected is in the next section).
 2. [x] Skip link for keyboard users.
 3. [x] Mislabelled cards for screen readers.
 4. [ ] "New" tags in Library less faint (3.9:1, needs 4.5:1), and contrast through the whole app. **Run it by him before finalising.** The due count in the sidebar (4:1) is the other one the scan finds.
 5. [ ] Link to a single question.
 6. [ ] The rest of the phone app less convoluted (Questions is done).
 7. [x] Search questions.
+
+## 25 Dec 2026 (night): the new Plan
+Jeremy picked draft G (round 3) with draft L's next 10 days, but **under** the columns. Code: `tools/plan_page/plan.js` + `plan.css`, put in by `tools/patch_plan_page.py` (already applied to `src`; it won't apply twice). Everything is named `pl*`.
+- **Layout:** the first open task is a solid block (time, subject icon, Mark done, Pick another, the usual menu); the rest of Today is under it. Beside it, the other lists. One Lists / Calendar switch (`md-plside`, kept per device) swaps them for a 7-week calendar, and the other lists fold into names and counts. The 10-day strip runs along the bottom in Lists view only, since the calendar already shows those days.
+- **Subjects are small line icons** (`plIc`), not coloured dots or labels: he said those "make it look a bit worse".
+- The block is just whatever is first in the list. "Pick another" and dragging onto it reorder the list; nothing extra is stored.
+- Clicking any day (strip or calendar) opens one dialog to see and add events, exams, due dates, tasks and notes. The old Calendar page's `go('cal')` and the C key open Plan on its calendar.
+- The menu at the top right has: select tasks, one subject, repeating tasks, rename or move Today, new list, bring back lists, clear done. "N done this week" opens the ticked list, with a way through to Progress.
+- **Widths** (container queries on the page, not the window): 860 the calendar goes on top, 680 the lists go underneath, 560 phone.
+- **Phone trap:** a row that shows while the New task box has focus must keep its height until the next tap lands (`.tdadd.act`), or the page moves and the tap misses.
+- Tests: `node tools/tests/plan_t.js [W H]` (`MOBILE=1`, `DARK=1`, `SHOT=/prefix`). `tdstay_t.js` is gone (it read the old page). `rm_t.js` times out with the build before this one too.
+
+**What he's turned down, so don't bring it back:**
+- Plan: the study timer dial, coloured subject dots and labels, the 10-day strip on top.
+- Today: every round 4 and 5 draft. He liked round 1 A best ("a bit too convoluted and could be more unique"), and parts of J (round 3, the setting out), D (round 2) and C (round 1, but hard to navigate). **Liking several does not mean combine them**: "combine them all into convoluted slop". Take one, keep its idea, remove things.
+- Drafts canvas: https://claude.ai/artifact/JPyYq8Nqwzjfp64GU2c5c9
