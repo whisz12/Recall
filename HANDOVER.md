@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 24 December 2026 (hide the details panel in the PDF viewer; 25 December: new Plan, bottom of this file) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 26 December 2026 (one theme for everyone: last section) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -1194,3 +1194,14 @@ The last item of Jeremy's 25 Dec plan. Code: `tools/phone/phone.css` + `phone.js
 - Test: `node tools/tests/phone_t.js` (`W=320`, `AXE=`, `SHOT=`).
 
 **Jeremy's 25 Dec plan is finished.**
+
+## 26 Dec 2026: one theme, after leibniz.com.au
+Jeremy wanted the app cleaner and every tab to feel like one app, modelled on https://www.leibniz.com.au/. He looked through it on a canvas first (https://claude.ai/artifact/DyKtH5Agza5K2WV7LkstZ8), asked for a bit more gold, and it went out. Rules: `CLAUDE.md` section 3. **This wins over anything older in this file about themes, light mode, patterns, stripes, sidebars, Settings or animations.**
+- **Code:** `tools/one_theme/` (theme.css, theme.js, theme2.js, fonts), put in by `patch.py old.html new.html` (applied, after `patch_phone.py`). To change the look later, edit `src` directly; the patch can't run twice.
+- **Gone for good (his list):** all themes and light mode, Plan's appearance choice (icons for everyone, no bar), patterns, fine-tune colours, the opening's switch, the subject stripe. Accent colours went with the themes.
+- **Settings** is one page (`theme2.js`): Studying, Appearance, Notifications, Account and sync, Import and export, Keyboard shortcuts, About. The old options and notification pop-ups now open the right section.
+- **Sidebar:** icons, opens on hover, "Keep open" at the bottom (`md-side-pin`). Buttons are as wide as they look, so clicks from VoiceOver and tests land.
+- **Windows:** the bar leaves 152 px for the window's buttons; the Mac app moves the wordmark right of the traffic lights unless full screen. Page-only change: no new shell.
+- **Windows under 1240 px and iPad:** the bar tightens so all four Practice tabs still fit beside Memorise's buttons. iPad held upright has one line of places.
+- **Tests:** updated for the new look (plan, phone, find, today, mi, mi2, mi3, navd, gx, f1206). Checks for animations that were removed are skipped by name (`GONE`). `contrast_t.js` passes. Tests need `web/qbank` (link it from a clone; keep it out of the kit zip), `KX=` (katex 0.16.11 dist) and `AXE=`. These failed before this change as well and still do, for reasons in the tests themselves: hq, hqu, hqupic, fx, rm, gr, dom2, slp, drl_desk, mb_notes_desk, mkl, mkl_img, mm_desk, and the Resources ones that want PDFs in /tmp/rt (rs, rsf, rsz, rs_side).
+- Still open: whether to keep the background picture option (he was asked).
