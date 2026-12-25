@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261224171854";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261225163341";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -1804,7 +1804,7 @@ html.lh body.desktop .page.v-browse{padding:0;overflow:hidden;height:calc(100vh 
 .brrows{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:2px}
 .brow{display:flex;gap:12px;width:100%;padding:8px;border:0;border-radius:10px;background:transparent;color:var(--fg);text-align:left;cursor:pointer;transition:background var(--t-fast)}
 .brow:hover{background:rgba(var(--ovr),.04)}
-.brow[aria-selected="true"]{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border-2)}
+.brow[aria-current="true"]{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border-2)}
 .brow.dragging{opacity:.4}
 .brthumb{width:78px;height:56px;flex:none;border-radius:7px;overflow:hidden;background:var(--surface);border:1px solid var(--border);display:block}
 .brthumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
@@ -6139,6 +6139,57 @@ button.hqb-exp{cursor:pointer}button.hqb-exp:hover{color:var(--fg)}
 }
 @media (prefers-reduced-motion:reduce){ .hqb-tile,.hqb-tile canvas,.hqb-exp svg{transition:none} }
 
+/* ===== Searching the bank, and the phone's start screen (25 Dec 2026) ===== */
+.hqf-box{position:relative;margin:0 0 16px}
+.hqf-box svg{position:absolute;left:12px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--fg-3);pointer-events:none}
+.hqf-box .in{width:100%;height:40px;box-sizing:border-box;padding:0 12px 0 38px;font-size:14px}
+.hqb-main.finding>:is(.hqb-tiles,.hqb-head,.hqb-rows,.hqp-hint){display:none}
+.hqf-h{margin:0;padding:10px 12px;font:600 14px var(--ui);color:var(--fg)}
+.hqf-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.hqf .hqb-rows{max-height:none}
+.hqf-l{list-style:none;margin:0;padding:0}
+.hqf-q{display:block;width:100%;padding:14px 12px;border:0;border-top:1px solid var(--border);background:none;color:var(--fg);text-align:left;cursor:pointer}
+.hqf-q:hover{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.hqf-q:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hqf-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 15px/1.5 var(--ui);overflow-wrap:anywhere}
+.hqf-t mark{background:color-mix(in srgb,var(--accent-btn) 26%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.hqf-p{color:var(--fg-3)}
+.hqf-m{display:block;margin-top:6px;font:500 12px/1.4 var(--ui);color:var(--fg-2)}.hqf-m>span{font-weight:400;color:var(--fg-3)}
+.hqf .hq-note{padding:0 12px}
+.hqf-wait{display:grid;gap:12px;padding:8px 12px}.hqf-wait .mi-sk{height:44px;width:100%}
+@media (max-width:700px){
+  .hqf-box .in{height:46px;font-size:16px}
+  .hqf-top{flex-wrap:wrap}.hqf-top .btn{height:44px}.hqf-h,.hqf .hq-note{padding-left:0;padding-right:0}.hqf-q{padding:14px 0}
+  .hqb.hqp{display:block}
+  .hqp-hero{display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 0 20px;text-align:center}
+  .hqp-art{width:100%;max-width:300px}.hqp-art canvas{display:block;width:100%;height:150px}
+  .hqb .btn.hqp-go{width:100%;height:56px;justify-content:center;font-size:17px;font-weight:600;background:var(--accent-btn);color:var(--btn-fg)}
+  .hqp-hero .hqb-sub{margin:0}.hqp-hero .hqb-sub:empty{display:none}
+  .hqp .hqb-yr{padding:0;border:0;justify-content:center}
+  .hqp-rows{border-top:1px solid var(--border)}
+  .hqp-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--fg);font:400 16px/1.35 var(--ui);text-align:left}
+  button.hqp-row{cursor:pointer}
+  .hqp-row>span:first-child{flex:none}
+  .hqp-v{flex:1;min-width:0;text-align:right;font-size:14px;color:var(--fg-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hqp-ch{flex:none;width:16px;height:16px;color:var(--fg-3)}
+  .hqp-n .hqb-step{margin-left:auto;width:156px}
+  .hqp-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;padding:16px 0 8px}.hqp-links .hq-lk{min-height:44px}
+  .hqp-links small{margin-left:5px;font-size:12px;font-variant-numeric:tabular-nums}
+  .hqp-back{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0 0 12px}.hqp-back h2{margin:0;font:600 17px var(--ui);color:var(--fg)}
+  .hqp-back .hq-lk{justify-self:start;display:inline-flex;align-items:center;gap:4px;min-height:44px}.hqp-back svg{width:16px;height:16px}
+  .hqp-opts .hqb-panel{background:none;padding:0;position:static}
+  .hqb-bar>.btn.primary:only-child{flex:1;justify-content:center}
+}
+@media (max-width:700px){ body:not(.desktop) .hqp .hqb-main{flex-basis:auto} }
+/* "This set": long topic names take a second line rather than being cut off */
+aside.hq-sheet .hq-sht{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.3}
+/* skip link: first thing Tab reaches, out of sight until then */
+.skiplk{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:200;padding:10px 16px;border-radius:6px;background:var(--fg);color:var(--bg);font:500 14px var(--ui);text-decoration:none;transform:translateY(-200%);-webkit-app-region:no-drag}
+.skiplk:focus{transform:none;outline:2px solid var(--accent);outline-offset:2px}
+#root:focus{outline:none}
+/* tabs sit in their own list, with buttons like + beside it, not inside it. The wrapper takes no space. */
+.tabl{display:contents}
+
 /* ===== Sidebar C hubs and the Today side panel (17 Dec 2026) ===== */
 html:root body .toolbar nav button.navspoke{display:none}
 @media (max-width:700px){ html:root body:not(.desktop) .toolbar nav button.navspoke{display:flex} html:root body:not(.desktop) .toolbar nav button.navhub{display:none} }
@@ -6661,6 +6712,7 @@ if (!play){ el.remove(); return; }
 run(el, false);
 })();
 </script>
+<a class="skiplk" href="#root">Skip to the page</a>
 <script>if (document.documentElement.classList.contains("desktop")) document.body.classList.add("desktop", "hosted");</script>
 <header class="toolbar"><button class="sidetoggle" data-act="toggle-sidebar" aria-label="Hide sidebar" title="Hide sidebar (⌘S)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg></button><div class="tin">
   <button class="brand" data-nav="decks" aria-label="Recall home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#lgbg)"/><rect x=".5" y=".5" width="31" height="31" rx="7" fill="none" stroke="rgba(255,255,255,.12)"/><path transform="translate(5.35 22.10) scale(0.01778 -0.01778)" d="M858 95C858 117 844 117 834 117C813 117 812 107 811 94C806 47 777 25 747 25C687 25 678 96 673 138C671 149 663 218 662 223C648 293 593 324 550 340C666 370 717 435 717 501C717 602 607 686 419 686H39V639H147V47H39V0C75 3 173 3 215 3C257 3 355 3 391 0V47H283V325H400C414 325 458 325 489 291C521 256 521 237 521 164C521 98 521 49 591 15C635 -7 697 -11 738 -11C845 -11 858 79 858 95ZM564 500C564 444 564 361 399 361H283V639H401C562 639 564 561 564 500Z" fill="#ececec"/><rect class="cur" x="21.69" y="20.44" width="4.27" height="1.60" rx=".4" style="fill:var(--accent-btn)"/></svg><span class="wordmark">Recall</span></button>
@@ -6690,7 +6742,7 @@ run(el, false);
   <button class="btn sideadd" data-nav="add" title="Add a card (A)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Add card</span><kbd>A</kbd></button>
 </div></header>
 <div class="appbar" id="appbar" role="toolbar" aria-label="Page"></div><div class="navcl" id="navcl"><button class="ncb" data-act="toggle-sidebar" aria-label="Show or hide the sidebar" title="Sidebar (⌘S)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg></button><span class="ncsep" aria-hidden="true"></span><button class="ncb" data-act="hist-back" aria-label="Back" title="Back (Esc, ⌘←)" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ncb" data-act="hist-fwd" aria-label="Forward" title="Forward (⌘→)" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<main class="page" id="root"><div class="loading mi-skhome" role="status" aria-label="Loading your collection"><div class="mi-skrow"><i class="mi-sk" style="width:84px"></i><i class="mi-sk" style="width:72px"></i><i class="mi-sk" style="width:88px"></i></div><div class="mi-skhero"><i class="mi-sk mi-skbig"></i><div class="mi-skcol"><i class="mi-sk" style="width:160px;height:18px"></i><i class="mi-sk" style="width:220px"></i></div></div><i class="mi-sk" style="width:128px;height:34px;border-radius:8px"></i><div class="mi-sklist"><i class="mi-sk"></i><i class="mi-sk"></i><i class="mi-sk"></i></div></div></main>
+<main class="page" id="root" tabindex="-1"><div class="loading mi-skhome" role="status" aria-label="Loading your collection"><div class="mi-skrow"><i class="mi-sk" style="width:84px"></i><i class="mi-sk" style="width:72px"></i><i class="mi-sk" style="width:88px"></i></div><div class="mi-skhero"><i class="mi-sk mi-skbig"></i><div class="mi-skcol"><i class="mi-sk" style="width:160px;height:18px"></i><i class="mi-sk" style="width:220px"></i></div></div><i class="mi-sk" style="width:128px;height:34px;border-radius:8px"></i><div class="mi-sklist"><i class="mi-sk"></i><i class="mi-sk"></i><i class="mi-sk"></i></div></div></main>
 <div id="bgimg" aria-hidden="true"></div>
 <div id="layer"></div>
 <div id="toast" class="toast" hidden></div>
@@ -7118,10 +7170,11 @@ function sideSearch(q){
   let html = '';
   if (decks.length || types.length) html += `<div class="sidelabel">Decks</div>` + [...decks, ...types].map(id => row('side-go', id, nodeOf(id)?.name || '', pathOf(id).slice(0, -1).map(p => p.name).join(' › ') || 'Subject')).join('');
   if (cards.length) html += `<div class="sidelabel" style="margin-top:12px">Cards · ${cards.length}</div>` + cards.slice(0, 6).map(c => row('side-card', c.id, snip(c), pathOf(c.nodeId).map(p => p.name).slice(-2).join(' › '))).join('')
-    + (cards.length > 6 ? `<button class="siderec" data-act="side-cards"><span class="nm">See all ${cards.length} cards</span><span class="meta">open in Browse</span></button>` : '');
+    + (cards.length > 6 ? `<button class="siderec" data-act="side-cards" data-id="${esc(q)}"><span class="nm">See all ${cards.length} cards</span><span class="meta">open in Browse</span></button>` : '');
   const mks = typeof mklEntries === 'function' ? mklEntries('all').filter(x => hit([x.t, x.w, x.h && mhab(x.h)?.n, x.h && mhab(x.h)?.r].join(' '))) : [];
   if (mks.length) html += `<div class="sidelabel" style="margin-top:12px">Mistakes · ${mks.length}</div>` + mks.slice(0, 5).map(x => row('mkl-find', x.id, x.t.replace(/\s+/g, ' ').slice(0, 60), (nodeOf(x.s)?.name || '') + (x.w ? ' · ' + x.w : ''))).join('');
   if (!html) html = `<p class="sideempty">Nothing matches “${esc(q)}”. Search looks at deck names, the text on your cards and the text inside their pictures.</p>`;
+  html += `<div class="sidelabel" style="margin-top:12px">Question bank</div><button class="siderec" data-act="hq-find" data-id="${esc(q)}"><span class="nm">Search the questions for “${esc(q)}”</span><span class="meta">HSC, trials and textbooks</span></button>`;
   box.innerHTML = html; box.hidden = false; subs.hidden = !document.body.classList.contains('desktop');
 }
 document.addEventListener('input', e => { if (e.target.id === 'sidesq') sideSearch(e.target.value); });
@@ -7252,7 +7305,7 @@ function renderDecks(){
   const pct = n ? seen / n * 100 : 0, allDue = toStudy(counts(null)), mins = Math.max(1, Math.round(allDue * 40 / 60));
   const log = reviewLog(), t0 = today0(), week = [...Array(7)].map((_, i) => log[dayKey(t0 - (6 - i) * DAY + HOUR * 2)] || 0);
   const bg = subj.bg ? imgSrc(subj.bg) : '';
-  const tabsHtml = `<div class="stabs" role="tablist" aria-label="Subjects">${tabs}<button class="stab stabadd" data-act="new-deck" aria-label="New subject" title="New subject"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><span class="stabind" id="stabind" aria-hidden="true"></span></div>`;
+  const tabsHtml = `<div class="stabs"><span class="tabl" role="tablist" aria-label="Subjects">${tabs}</span><button class="stab stabadd" data-act="new-deck" aria-label="New subject" title="New subject"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><span class="stabind" id="stabind" aria-hidden="true"></span></div>`;
   $('#root').innerHTML = `<div class="narrow home dkhome ${style === 'spot' ? 'dkd' : 'dkmin'}">${banner}
     ${style === 'spot' ? `<div class="dktop">
       <section class="dktoday" aria-label="Today">
@@ -7370,7 +7423,7 @@ function renderAppbar(){
   const el = $('#appbar'); if (!el) return;
   const nb = $('#navcl'); if (nb){ const b = nb.querySelector('[data-act="hist-back"]'), f = nb.querySelector('[data-act="hist-fwd"]'); if (b) b.disabled = !(navH.back.length || (view.name === 'memo' && mmCanBack()) || view.name === 'study' || view.name === 'overview'); if (f) f.disabled = !navH.fwd.length; }
   if (!document.body.classList.contains('desktop')){ cdMobile(); return hubIn(); }
-  if (!$('#abt')){ el.innerHTML = '<div class="abt" id="abt"></div><div class="abmid" id="abmid"></div><div class="abr" id="abr"></div><span class="abprog" id="abprog" hidden></span><span class="abline" aria-hidden="true"></span>'; const ss = $('.sidesearch'), sr = $('#sidesres'); if (ss) $('#abmid').append(ss); if (sr) $('#abmid').append(sr); const q = $('#sidesq'); if (q) q.placeholder = 'Search cards, decks, mistakes'; }
+  if (!$('#abt')){ el.innerHTML = '<div class="abt" id="abt"></div><div class="abmid" id="abmid"></div><div class="abr" id="abr"></div><span class="abprog" id="abprog" hidden></span><span class="abline" aria-hidden="true"></span>'; const ss = $('.sidesearch'), sr = $('#sidesres'); if (ss) $('#abmid').append(ss); if (sr) $('#abmid').append(sr); const q = $('#sidesq'); if (q){ q.placeholder = 'Search cards, decks, questions'; q.setAttribute('aria-label', 'Search cards, decks, mistakes and the question bank'); } }
   if (!S.ready){ $('#abt').innerHTML = ''; $('#abr').innerHTML = ''; return; }
   const crumbsB = id => pathOf(id).map((n, i, a) => i < a.length - 1 ? `<button class="abcr" data-act="open" data-id="${esc(n.id)}">${esc(n.name)}</button><i>›</i>` : `<b>${esc(n.name)}</b>`).join('');
   let title = '', act = '', prog = '';
@@ -9122,7 +9175,7 @@ function browseRow(c){
   const title = plainMd(c.qText) || (c.qImg ? 'Image question' : 'No question');
   const ms = brMulti.has(c.id), ws = brWords(), hay = ws.length ? brHay(c) : '';
   const pic = ws.length && !ws.every(w => hay.includes(w)) ? ocrSnip(cardOcr(c), ws) : '';
-  return `<button class="brow ${ms ? 'msel' : ''}" data-act="bsel" data-id="${c.id}" data-card="${c.id}" draggable="true" aria-selected="${sel}" title="Double-click to edit · ⌘-click or Shift-click to select several">${brPick || brMulti.size ? `<span class="brck" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.8 8.3 6.6 11 12.2 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ''}${thumb}<span class="brtx"><span class="brt1">${c.label ? `<b>${esc(c.label)}</b>` : `<b>${c.kind === 'learn' ? 'Knowledge' : 'Question'}</b>`}${r ? `<span class="rpill ${RPILL[r]}">${RATES[r][0]}</span>` : isDone(c) ? '' : '<span class="rpill new">New</span>'}${c.flag ? `<span class="brflag" title="Flagged">${IC.flag}</span>` : ''}</span><span class="brq">${pic ? `<span class="brin">In a picture:</span> ${pic}` : esc(title.length > 110 ? title.slice(0, 109) + '…' : title)}</span><span class="brd"><span class="sdot2" style="--sc:${scol(c.nodeId)}"></span>${esc(deckShort(c.nodeId))}${brPP() && c.paper && ppPapers()[c.paper.id] ? ` · ${esc(ppTitle(ppPapers()[c.paper.id]))}` : ''}</span></span></button>`;
+  return `<button class="brow ${ms ? 'msel' : ''}" data-act="bsel" data-id="${c.id}" data-card="${c.id}" draggable="true"${sel ? ' aria-current="true"' : ''}${brPick || brMulti.size ? ` aria-pressed="${ms}"` : ''} title="Double-click to edit · ⌘-click or Shift-click to select several">${brPick || brMulti.size ? `<span class="brck" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.8 8.3 6.6 11 12.2 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ''}${thumb}<span class="brtx"><span class="brt1">${c.label ? `<b>${esc(c.label)}</b>` : `<b>${c.kind === 'learn' ? 'Knowledge' : 'Question'}</b>`}${r ? `<span class="rpill ${RPILL[r]}">${RATES[r][0]}</span>` : isDone(c) ? '' : '<span class="rpill new">New</span>'}${c.flag ? `<span class="brflag" title="Flagged">${IC.flag}</span>` : ''}</span><span class="brq">${pic ? `<span class="brin">In a picture:</span> ${pic}` : esc(title.length > 110 ? title.slice(0, 109) + '…' : title)}</span><span class="brd"><span class="sdot2" style="--sc:${scol(c.nodeId)}"></span>${esc(deckShort(c.nodeId))}${brPP() && c.paper && ppPapers()[c.paper.id] ? ` · ${esc(ppTitle(ppPapers()[c.paper.id]))}` : ''}</span></span></button>`;
 }
 function browsePreview(){
   const box = $('#brprev'); if (!box) return;
@@ -9175,7 +9228,7 @@ function renderBrowse(){
   </div>`;
   browsePreview();
   $('#bdeckbtn')?.addEventListener('click', e => { e.stopPropagation(); openPicker($('#bdeckbtn'), { multi: false, bubbles: true,  sel: new Set([brRef() || '']), onPick: id => { browse.node = id || null; closePicker(); renderBrowse(); } }); });
-  $('#brrows .brow[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  $('#brrows .brow[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
 }
 function browseSelect(id, open, key){
   if (!id || !S.cards[id]) return;
@@ -9183,7 +9236,7 @@ function browseSelect(id, open, key){
   if (open || (narrow && !key)){ browse.lastEd = id; return editor(id); }
   if (browse.sel !== id) brImg = 0;
   browse.sel = id; browse.anchor = id;
-  document.querySelectorAll('#brrows .brow').forEach(b => b.setAttribute('aria-selected', String(b.dataset.id === id)));
+  document.querySelectorAll('#brrows .brow').forEach(b => { if (b.dataset.id === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   $(`#brrows .brow[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest' });
   browsePreview();
 }
@@ -9210,7 +9263,7 @@ function brMultiPanel(){
 function brMultiDraw(){
   const on = brPick || brMulti.size > 0, hadCk = !!$('#brrows .brck');
   if (on !== hadCk){ const st = $('#brrows')?.scrollTop; renderBrowse(); if ($('#brrows')) $('#brrows').scrollTop = st; return; }
-  document.querySelectorAll('#brrows .brow').forEach(b => b.classList.toggle('msel', brMulti.has(b.dataset.id)));
+  document.querySelectorAll('#brrows .brow').forEach(b => { const on = brMulti.has(b.dataset.id); b.classList.toggle('msel', on); if (brPick || brMulti.size) b.setAttribute('aria-pressed', String(on)); else b.removeAttribute('aria-pressed'); });
   const m = $('#brmeta2'); if (m) m.innerHTML = brMetaHtml(browse.ids?.length || 0);
   browsePreview();
 }
@@ -11779,9 +11832,9 @@ function todoSection(subj, page){
       <div class="tdoh">${page ? '' : '<h2>To-do</h2>'}<span class="tdoc">${cap}</span><span class="grow"></span>
         ${shown.length ? `<button type="button" class="tdfbtn" data-act="todo-selmode" aria-pressed="${selOn}" title="Select several tasks to move, tick or delete together (or Shift-click / ⌘-click rows)">${selOn ? 'Done' : 'Select'}</button>` : ''}
         ${subs.length > 1 ? `<button type="button" class="tdfbtn" data-act="todo-fmenu" aria-haspopup="true" title="Which subject's tasks to show">${f ? `<span class="sdot2" style="--sc:${todoFCol(f)}"></span>` : ''}${fl}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ''}</div>
-      <div class="tdtabs" role="tablist" aria-label="Which list">${todoTabs().map(([k, l]) => { const n = nOf(k), own = !TODO_TABS0.some(t => t[0] === k);
+      <div class="tdtabs"><span class="tabl" role="tablist" aria-label="Which list">${todoTabs().map(([k, l]) => { const n = nOf(k), own = !TODO_TABS0.some(t => t[0] === k);
         if (todoTabRen === k) return `<input class="tdtabin" data-ren="${k}" maxlength="40" value="${esc(l)}" aria-label="Rename list" size="${Math.max(6, l.length + 1)}">`;
-        return `<button type="button" role="tab" data-act="todo-tab" data-v="${k}" aria-selected="${todoTab === k}" class="${k === 'doing' && over ? 'over' : ''}" data-own="1" aria-haspopup="true" title="${todoTab === k ? 'Rename, move or delete this list' : esc(l)}">${esc(l)}${n ? `<b>${n}</b>` : ''}${todoTab === k ? '<svg class="tdtabm" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</button>`; }).join('')}${todoTabNew ? `<input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="12">` : `<button type="button" class="tdtabadd" data-act="todo-tabnew" title="New list, like Assignments" aria-label="New list">${'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}</button>`}</div>
+        return `<button type="button" role="tab" data-act="todo-tab" data-v="${k}" aria-selected="${todoTab === k}" class="${k === 'doing' && over ? 'over' : ''}" data-own="1" aria-haspopup="true" title="${todoTab === k ? 'Rename, move or delete this list' : esc(l)}">${esc(l)}${n ? `<b>${n}</b>` : ''}${todoTab === k ? '<svg class="tdtabm" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</button>`; }).join('')}</span>${todoTabNew ? `<input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="12">` : `<button type="button" class="tdtabadd" data-act="todo-tabnew" title="New list, like Assignments" aria-label="New list">${'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}</button>`}</div>
       ${nSel ? `<div class="tdselbar" role="toolbar" aria-label="Selected tasks"><b>${nSel} selected</b><button type="button" data-act="todo-bmove" aria-haspopup="true">Move to…</button><button type="button" data-act="todo-bsubj" aria-haspopup="true">Subject…</button><button type="button" data-act="todo-btick">Tick off</button><button type="button" class="danger" data-act="todo-bdel">Delete</button><span class="grow"></span><span class="tdselhint">Drag any of them to bring them all</span><button type="button" data-act="todo-selclear" aria-label="Clear the selection">${I.x}</button></div>` : ''}
       ${shown.length + done.length ? `<div class="tdl">${shown.map(todoRow).join('')}${done.length ? todoDoneHead(done.length) + done.map((x, i) => todoRow(x, shown.length + 1 + i)).join('') : ''}</div>` : ''}
       <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : todoTab === 'doing' ? 'Something you’re working on now' : todoTab === 'hw' ? 'New homework' : 'New task'}${anName && todoNewKind !== 'h' && todoTab !== 'doing' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
@@ -12271,13 +12324,13 @@ document.addEventListener('pointerdown', e => {
 });
 document.addEventListener('pointermove', e => {
   const d = tdTabDrag; if (!d) return;
-  if (!d.on){ if (Math.abs(e.clientX - d.x0) < 6) return; d.on = true; d.bar = d.el.parentElement; d.el.classList.add('tdtdrag'); closeMenu(); }
+  if (!d.on){ if (Math.abs(e.clientX - d.x0) < 6) return; d.on = true; d.bar = d.el.closest('.tdtabs'); d.el.classList.add('tdtdrag'); closeMenu(); }
   const want = e.clientX - d.grab, mid = want + d.el.offsetWidth / 2;
   const others = [...d.bar.querySelectorAll('button[data-own]')].filter(x => x !== d.el);
-  const before = others.find(x => { const r = x.getBoundingClientRect(); return mid < r.left + r.width / 2; }) || d.bar.querySelector('.tdtabadd, .tdtabin[data-new]');
-  if (before && d.el.nextElementSibling !== before){
+  const before = others.find(x => { const r = x.getBoundingClientRect(); return mid < r.left + r.width / 2; }) || null;
+  if (d.el.nextElementSibling !== before){
     const first = new Map(others.map(x => [x, x.getBoundingClientRect().left]));
-    d.bar.insertBefore(d.el, before);
+    d.el.parentElement.insertBefore(d.el, before);
     others.forEach(x => { const dx = first.get(x) - x.getBoundingClientRect().left; if (!dx) return; x.style.transition = 'none'; x.style.transform = `translateX(${dx}px)`; void x.offsetWidth; x.style.transition = 'transform .2s var(--ease)'; x.style.transform = ''; });
   }
   d.el.style.transform = 'none'; const nat = d.el.getBoundingClientRect().left, r0 = d.bar.getBoundingClientRect();
@@ -12387,13 +12440,13 @@ document.addEventListener('pointerdown', e => {
 });
 document.addEventListener('pointermove', e => {
   const d = tabDrag; if (!d) return;
-  if (!d.on){ if (Math.abs(e.clientX - d.x0) < 6) return; d.on = true; d.bar = d.el.parentElement; d.el.classList.add('stdrag'); d.bar.classList.add('stdragging'); }
+  if (!d.on){ if (Math.abs(e.clientX - d.x0) < 6) return; d.on = true; d.bar = d.el.closest('.stabs'); d.el.classList.add('stdrag'); d.bar.classList.add('stdragging'); }
   const want = e.clientX - d.grab, mid = want + d.el.offsetWidth / 2;
   const others = [...d.bar.querySelectorAll('.stab[data-id]')].filter(x => x !== d.el);
-  const before = others.find(x => { const r = x.getBoundingClientRect(); return mid < r.left + r.width / 2; }) || d.bar.querySelector('.stabadd');
-  if (before && d.el.nextElementSibling !== before){
+  const before = others.find(x => { const r = x.getBoundingClientRect(); return mid < r.left + r.width / 2; }) || null;
+  if (d.el.nextElementSibling !== before){
     const first = new Map(others.map(x => [x, x.getBoundingClientRect().left]));
-    d.bar.insertBefore(d.el, before);
+    d.el.parentElement.insertBefore(d.el, before);
     others.forEach(x => { const dx = first.get(x) - x.getBoundingClientRect().left; if (!dx) return; x.style.transition = 'none'; x.style.transform = `translateX(${dx}px)`; void x.offsetWidth; x.style.transition = 'transform .2s var(--ease)'; x.style.transform = ''; });
   }
   d.el.style.transform = 'none'; const nat = d.el.getBoundingClientRect().left;
@@ -12882,7 +12935,8 @@ document.addEventListener('click', async e => {
     case 'recent-rm': ls.set('md-recent', ls.get('md-recent', []).filter(x => x.id !== id)); return renderSideSubjects();
     case 'side-go': { const q = $('#sidesq'); q.value = ''; sideSearch(''); study = null; return go('overview', id); }
     case 'side-card': { const q = $('#sidesq'); q.value = ''; sideSearch(''); const c = S.cards[id]; if (!c) return; return startStudy(c.nodeId, true, id); }
-    case 'side-cards': { const q = $('#sidesq'), v = q.value.trim(); q.value = ''; sideSearch(''); browse.node = null; browse.q = v; browse.status = 'all'; browse.rate = 0; study = null; return go('browse'); }
+    case 'hq-find': $('#sidesq').value = ''; sideSearch(''); return hqFindGo(id);   // the words come with the button: the box is already empty by now
+    case 'side-cards': { const q = $('#sidesq'), v = q.value.trim() || id || ''; q.value = ''; sideSearch(''); browse.node = null; browse.q = v; browse.status = 'all'; browse.rate = 0; study = null; return go('browse'); }
     case 'cloud-tosignup': case 'cloud-tosignin': { const e = $('#cem')?.value || '', w = $('#cpw')?.value || ''; cloudDialog(act === 'cloud-tosignup'); $('#cem').value = e; $('#cpw').value = w; return; }
     case 'un-edit': return unDialog();
     case 'un-save': return unSave();
@@ -13533,7 +13587,7 @@ function renderPapers(){
   }
   const legend = `<div class="pplegend"><span><i class="ppsw"></i>Solutions included</span><span><i class="ppsw ns"></i>Paper only</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Done, with your score</span></div>`;
   $('#root').innerHTML = `<div class="narrow home dkmin pphome">
-    <div class="stabs" role="tablist" aria-label="Subjects">${tabs}<button class="stab stabadd" data-act="pp-subjects" aria-label="Choose subjects" title="Choose subjects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><span class="stabind" id="stabind" aria-hidden="true"></span></div>
+    <div class="stabs"><span class="tabl" role="tablist" aria-label="Subjects">${tabs}</span><button class="stab stabadd" data-act="pp-subjects" aria-label="Choose subjects" title="Choose subjects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><span class="stabind" id="stabind" aria-hidden="true"></span></div>
     ${document.body.classList.contains('desktop') ? '' : `<div class="ppmob">${ppAppbar().act}</div>`}
     <div class="pphead"><div><h1>${esc(PP_COURSE[c].name)}</h1><p class="ppmeta">${all.length} paper${all.length === 1 ? '' : 's'} since ${PP_FROM}${nSchools ? ` from ${nSchools} school${nSchools === 1 ? '' : 's'}` : ''}${mine ? ` · ${mine} uploaded by you` : ''}</p></div>${courseSeg}</div>
     ${filters}${status}
@@ -15304,7 +15358,7 @@ function renderDecks(){
   }
   const subj = curSubj(), c = counts(subj.id), cs = cardsIn(subj.id), n = cs.length, due = toStudy(c), known = h7Known(cs);
   const tabs = subjects.map(s => { const d = toStudy(counts(s.id)); return `<button class="stab" role="tab" aria-selected="${s.id === subj.id}" data-act="subj-tab" data-id="${s.id}" style="--sc:${scol(s.id)}">${esc(s.name)}${d ? `<span class="stabn">${d}</span>` : ''}</button>`; }).join('');
-  const tabsHtml = `<div class="stabs h7tabs" role="tablist" aria-label="Subjects">${tabs}<button class="stab stabadd" data-act="new-deck" aria-label="New subject" title="New subject"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="stab stabsetup" data-act="mo-tmore" aria-haspopup="true" aria-label="Topics, subjects and setup" title="Topics, subjects and setup">${MO_DOTS}</button><span class="stabind" id="stabind" aria-hidden="true"></span></div>`;
+  const tabsHtml = `<div class="stabs h7tabs"><span class="tabl" role="tablist" aria-label="Subjects">${tabs}</span><button class="stab stabadd" data-act="new-deck" aria-label="New subject" title="New subject"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="stab stabsetup" data-act="mo-tmore" aria-haspopup="true" aria-label="Topics, subjects and setup" title="Topics, subjects and setup">${MO_DOTS}</button><span class="stabind" id="stabind" aria-hidden="true"></span></div>`;
   const ex = S.settings.cdHide ? null : h7Exam(subj.id), wk = tyWeek(), hill = ex ? { p: +tyClimb(ex).toFixed(4) } : { wk: wk.n, wd: wk.wd, any: wk.total };
   const right = ex ? `<button class="ty-cd" data-act="cd-edit" title="Change the exam countdown"><span class="ty-big">${ex.days ? h7Plural(ex.days, 'day') : 'Today'}</span><span class="ty-cdn">${ex.days ? 'to ' : ''}${esc(ex.name)}${ex.days ? ', ' + esc(cdDay(ex.date).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })) : ''}</span></button><button class="link" data-act="cd-hide">Hide countdown</button>`
     : `<div class="ty-cd"><span class="ty-big">${wk.total}</span><span class="ty-cdn">reviewed in the last 7 days</span></div><button class="link" data-act="${S.settings.cdHide ? 'cd-show' : 'cd-edit'}">${S.settings.cdHide ? 'Show countdown' : 'Add a countdown'}</button>`;
@@ -16517,7 +16571,7 @@ function renderGroup(){
   const rank = grRank(g.id, gr.rank), top = Math.max(1, rank[0]?.secs || 1);
   const subs = grSubjects(), sub = focus.subj && !subs.includes(focus.subj) ? [focus.subj, ...subs] : subs;
   if (!focus.subj && focus.state === 'idle' && subs.length && !focus.noSubj) focus.subj = subs[0];
-  const tabs = gr.groups.length > 1 || true ? `<div class="stabs h7tabs grtabs" role="tablist" aria-label="Groups">${gr.groups.map(x => `<button class="stab" role="tab" data-act="gr-tab" data-id="${x.id}" aria-selected="${x.id === g.id}">${esc(x.name)}</button>`).join('')}<button class="stab stabadd" data-act="gr-add" aria-label="Make or join another group" title="Make or join another group"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>` : '';
+  const tabs = gr.groups.length > 1 || true ? `<div class="stabs h7tabs grtabs"><span class="tabl" role="tablist" aria-label="Groups">${gr.groups.map(x => `<button class="stab" role="tab" data-act="gr-tab" data-id="${x.id}" aria-selected="${x.id === g.id}">${esc(x.name)}</button>`).join('')}</span><button class="stab stabadd" data-act="gr-add" aria-label="Make or join another group" title="Make or join another group"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>` : '';
   const fs = focus.state;
   root.innerHTML = `<div class="grpage">${tabs}
     <div class="grgrid">
@@ -17959,6 +18013,7 @@ function ppSit(k){
   study = null; go('exam'); exStart();
 }
 
+document.addEventListener('click', e => { if (!e.target.closest?.('.skiplk')) return; e.preventDefault(); $('#root').focus({ preventScroll: true }); scrollTo(0, 0); });
 /* ---------- ⌘K: go anywhere or do anything ---------- */
 let ck = null;
 const CK_PAGES = [['Today', 'decks'], ['Plan', 'todo'], ['Cards', 'browse'], ['Papers', 'papers'], ['Questions', 'questions'], ['Resources', 'resources'], ['Mistakes', 'mistakes'], ['Progress', 'stats'], ['Study time', 'hours'], ['Tasks done', 'tasks'], ['Paper results', 'ppres'], ['Question results', 'qres'], ['Group study', 'group'], ['Exam timer', 'exam'], ['Settings', 'themes']];
@@ -17992,7 +18047,7 @@ function ckItems(q){
   const decks = Object.values(S.nodes).filter(n => !n.virtual).map(n => ({ t: n.name, m: pathOf(n.id).slice(0, -1).map(p => p.name).join(' › ') || 'Subject', run: { act: 'open', id: n.id } }));
   const mk = typeof mklEntries === 'function' ? mklEntries('all').map(x => ({ t: x.t.replace(/\s+/g, ' ').slice(0, 70), m: 'Mistake · ' + (nodeOf(x.s)?.name || ''), run: { act: 'mkl-find', id: x.id } })) : [];
   const out = [{ g: 'Do', xs: by(ckActions(), 4) }, { g: 'Go to', xs: by(pages, 4) }, { g: 'Decks', xs: by(decks, 5) }, { g: 'Mistakes', xs: by(mk, 3) }];
-  out.push({ g: 'Search', xs: [{ t: `Search cards for “${q}”`, run: { fn: () => { const i = $('#sidesq'); if (i){ i.value = q; i.focus(); sideSearch(q); } } } }] });
+  out.push({ g: 'Search', xs: [{ t: `Search the question bank for “${q}”`, run: { fn: () => hqFindGo(q) } }, { t: `Search cards for “${q}”`, run: { fn: () => { const i = $('#sidesq'); if (i){ i.value = q; i.focus(); sideSearch(q); } } } }] });
   return out.filter(x => x.xs.length);
 }
 function ckOpen(){
@@ -20822,9 +20877,9 @@ const rsSorter = () => rs.sort === 'n' ? (a, b) => a.n.localeCompare(b.n) : rs.s
 function rsChipsHtml(){
   const chip = (id, label, n, dot) => `<button type="button" class="rschip" role="tab" aria-selected="${rs.tab === id}" data-act="rs-tab" data-id="${esc(id)}">${dot ? `<span class="rsdot" style="background:${dot}" aria-hidden="true"></span>` : ''}${esc(label)}${n ? `<span class="rschn">${n}</span>` : ''}</button>`;
   const ex = rsScope('exam').length, none = rsScope('none').length, sort = RS_SORTS.find(x => x[0] === rs.sort) || RS_SORTS[0];
-  return `<div class="rschips" role="tablist" aria-label="Show">${chip('all', 'All', rsItems().length)}
+  return `<div class="rschips"><span class="tabl" role="tablist" aria-label="Show">${chip('all', 'All', rsItems().length)}
     ${rsSubjects().map(s2 => chip(s2.id, s2.name, rsScope(s2.id).length, scol(s2.id))).join('')}
-    ${none || rs.tab === 'none' ? chip('none', 'Miscellaneous', none) : ''}${ex || rs.tab === 'exam' ? chip('exam', 'For exams', ex) : ''}
+    ${none || rs.tab === 'none' ? chip('none', 'Miscellaneous', none) : ''}${ex || rs.tab === 'exam' ? chip('exam', 'For exams', ex) : ''}</span>
     <span class="grow"></span>${rsSubjects().some(x => x.id === rs.tab) || rs.tab === 'none' ? `<button type="button" class="rslink" data-act="rs-newf">New folder</button>` : ''}
     <button type="button" class="rslink" data-act="rs-sort" aria-haspopup="true">${esc(sort[1])}<span aria-hidden="true"> ▾</span></button></div>`;
 }
@@ -22074,7 +22129,7 @@ for (const nm of ['undo', 'redo']){
 
 /* ---------- 2 · a highlight slides from the old option to the new one ---------- */
 const MI_TABS = '.hrsswitch, .hrsmode, .h7ppshow, .h7ppsubj, .h7pptabs, .h7ppby, .h7sttabs, .tdtabs, .mkxtabs, .mkatl, .rschips, .seg, [role="radiogroup"]';
-const miOn = g => [...g.children].find(b => b.matches?.('[aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .on'));
+const miKids = g => [...g.children].flatMap(x => x.classList.contains('tabl') ? [...x.children] : [x]), miOn = g => miKids(g).find(b => b.matches?.('[aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .on'));
 function miTabKey(g){
   const cls = [...g.classList].filter(c => !c.startsWith('mi-'));
   const sel = cls.length ? '.' + cls.map(c => CSS.escape(c)).join('.') : g.id ? '#' + CSS.escape(g.id) : `[role="radiogroup"][aria-label="${CSS.escape(g.getAttribute('aria-label') || '')}"]`;
@@ -22112,13 +22167,13 @@ function miSlide(key, from, oldColor){
 }
 window.addEventListener('click', e => {
   if (miRM()) return; const b = e.target.closest?.('button, [role="tab"], [role="radio"]'); if (!b) return;
-  const g = b.parentElement; if (!g || !g.matches?.(MI_TABS) || g.closest('.stabs') || b.disabled) return;
+  const g = b.parentElement?.classList.contains('tabl') ? b.parentElement.parentElement : b.parentElement; if (!g || !g.matches?.(MI_TABS) || g.closest('.stabs') || b.disabled) return;
   const cur = miOn(g); if (!cur || cur === b) return;
   /* mid-slide, start from wherever the highlight is now */
   const live = g.querySelector(':scope > .mi-ind');
   let from = cur.getBoundingClientRect();
   if (live){ const r = live.getBoundingClientRect(), L = live._miL; from = L.fill ? r : { left: r.left - L.l, top: r.bottom - L.b - live._miH, width: r.width + L.l + L.r, height: live._miH, bottom: r.bottom - L.b }; }
-  const other = [...g.children].find(x => x !== cur && x.tagName === 'BUTTON'), oc = other ? getComputedStyle(other).color : '';
+  const other = miKids(g).find(x => x !== cur && x.tagName === 'BUTTON'), oc = other ? getComputedStyle(other).color : '';
   const key = miTabKey(g), t0 = performance.now();
   const step = () => { const g2 = document.querySelectorAll(key.sel)[key.i], s2 = g2 && miOn(g2);
     if (s2 && (s2 !== cur || !cur.isConnected) && miSlide(key, from, oc)) return;
@@ -23383,8 +23438,8 @@ const HQ_KIND = { h: 'hsc', t: 'trial', b: 'book' };
 function hqUse(s, ix){
   const T = ix.T, Q = [], byId = new Map();
   const known = HQ_SUBJ[s].course;
-  for (const r of ix.Q){ const [id, course, t, st, level, marks, shape, k, f, dup, title, o, n] = r; if (!known[course]) continue;
-    const q = { id, course, topic: T[t], subtopic: T[st] || '', level, marks, shape, kind: HQ_KIND[k] || 'book', oos: !!(f & 1), cog: !!(f & 2), inv: !!(f & 4), dup: dup || '', title: title || '', o, n };
+  let i = -1; for (const r of ix.Q){ i++; const [id, course, t, st, level, marks, shape, k, f, dup, title, o, n] = r; if (!known[course]) continue;
+    const q = { id, course, topic: T[t], subtopic: T[st] || '', level, marks, shape, kind: HQ_KIND[k] || 'book', oos: !!(f & 1), cog: !!(f & 2), inv: !!(f & 4), dup: dup || '', title: title || '', o, n, i };
     Q.push(q); byId.set(id, q); }
   hq.D[s] = { Q, byId, levels: ix.levels || {}, v: ix.v, text: ix.text, packs: ix.packs || [] };
   hqFixApply(s);
@@ -23555,11 +23610,16 @@ function hqListHtml(list, empty){
   let i = 0;
   return gb + '<div class="hq-list">' + order.map(k => `<section class="hq-grp"><h3 class="hq-grph">${esc(k)}<span>${by.get(k).length}</span></h3>` + by.get(k).map(q => hqQHtml(q, i++)).join('') + '</section>').join('') + '</div>';
 }
+/* Flagged, Ticked off, the Inbox and Add a question, with their counts */
+function hqLinks(){
+  const d = hqD(), n = f => d.Q.filter(f).length;
+  return (d ? [['flag', 'Flagged', n(q => hqFlagged(q.id) && !hqGone(q)), 1], ['done', 'Ticked off', n(q => hqDone(q.id) && !hqGone(q)), 1], ['rm', 'Removed', n(hqGone), hqAdmin() && n(hqGone)], ['u', hqAdmin() ? 'Inbox' : 'My submissions', hquCount(), hquTabOn()]].filter(x => x[3]).map(([k, l, c]) => `<button type="button" class="hq-lk" data-hq="tab" data-k="${k}">${l}<small>${c}</small></button>`).join('') : '') + '<button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button>';
+}
 function hqHeadHtml(){
   const subj = Object.entries(HQ_SUBJ).map(([k, c]) => `<button type="button" data-hq="subj" data-k="${k}" aria-pressed="${hq.subj === k}">${c.name}</button>`).join('');
   const d = hqD(), fl = d ? d.Q.filter(q => hqFlagged(q.id) && !hqGone(q)).length : 0, dn = d ? d.Q.filter(q => hqDone(q.id) && !hqGone(q)).length : 0, rmN = d ? d.Q.filter(hqGone).length : 0;
   const tabs = d ? `<div class="hq-show" role="group" aria-label="Show">` + [['pick', 'Practice', ''], ['flag', 'Flagged', fl], ['done', 'Ticked off', dn], ...(hqAdmin() ? [['rm', 'Removed', rmN]] : []), ...(hquTabOn() ? [['u', hqAdmin() ? 'Inbox' : 'My submissions', hquCount()]] : [])].map(([k, l, n]) => `<button type="button" data-hq="tab" data-k="${k}" aria-pressed="${hq.tab === k}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('') + '</div>' : '';
-  return `<div class="hq-top${hq.tab === 'pick' ? ' hqb-t' : ''}"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div>${hq.tab === 'pick' ? hqbYears() : ''}<span class="grow"></span>${hq.tab === 'pick' ? `<div class="hqb-links">${d ? [['flag', 'Flagged', fl, 1], ['done', 'Ticked off', dn, 1], ['rm', 'Removed', rmN, hqAdmin() && rmN], ['u', hqAdmin() ? 'Inbox' : 'My submissions', hquCount(), hquTabOn()]].filter(x => x[3]).map(([k, l, n]) => `<button type="button" class="hq-lk" data-hq="tab" data-k="${k}">${l}<small>${n}</small></button>`).join('') : ''}<button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button></div>` : `<button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button>${tabs}`}</div>`;
+  return `<div class="hq-top${hq.tab === 'pick' ? ' hqb-t' : ''}"><h1 class="hq-h1">Questions</h1><div class="h7ppsubj hq-subj" role="group" aria-label="Subject">${subj}</div>${hq.tab === 'pick' && !llPhone() ? hqbYears() : ''}<span class="grow"></span>${hq.tab === 'pick' ? (llPhone() && d ? '' : `<div class="hqb-links">${hqLinks()}</div>`) : `<button type="button" class="hq-lk hqu-add" data-hqu="add">Add a question</button>${tabs}`}</div>`;
 }
 function renderQuestions(){
   const root = $('#root'), s = hq.subj;
@@ -23793,14 +23853,17 @@ function hqbHtml(){
   const s = hq.subj, b = hqB(s), T = hqbTree(s), ch = hqbChosen(s, T), cs = hqbGroups(s).find(g => g[0] === b.g)[2], cur = cs.includes(b.at[b.g]) ? b.at[b.g] : cs[0];
   const tiles = cs.map(c => { let k = 0; for (const tk of T.C.get(c).keys()) k += ch.by.get('=' + tk) || 0; const n = T.C.get(c).size, no = hqbNo(s, c);
     return `<button type="button" class="hqb-tile" data-hq="b-open" data-k="${c}" aria-pressed="${c === cur}"><canvas data-art="${HQ_ART[s][c]}" aria-hidden="true"></canvas><span class="hqb-tn">${esc(hqbLabel(s, c)).replace('Electromagnetism', 'Electro&shy;magnetism')}</span><span class="hqb-tc${k ? ' on' : ''}">${no ? no + ', ' : ''}${k ? k + ' chosen' : n + ' topic' + (n === 1 ? '' : 's')}</span></button>`; }).join('');
-  const nT = T.C.get(cur).size;
-  return `<div class="hqb"><section class="hqb-main" aria-label="Topics"><div class="hqb-tiles" role="group" aria-label="${esc(HQ_SUBJ[s].courseTitle)}" style="--n:${cs.length}">${tiles}</div>` +
-    `<div class="hqb-head"><h2>${esc(hqbLabel(s, cur))}</h2><div class="hqb-acts"><button type="button" class="btn sm" data-hq="b-mix" data-k="${cur}">Mix ${b.m} from this</button>${nT > 1 ? `<button type="button" class="hq-lk" data-hq="b-one" data-k="${cur}">${b.x ? 'Choose all' : 'One of each'}</button>` : ''}<input type="search" class="in" id="hqbq" placeholder="Search topics" aria-label="Search every topic in ${esc(HQ_SUBJ[s].name)}" value="${esc(hq.bq)}" autocomplete="off" spellcheck="false"></div></div>${hqbRows(s, T, ch, cur)}</section>${hqbPanel(s, T, ch, cur)}</div>` +
+  const nT = T.C.get(cur).size, find = hq.bq.trim();
+  const tilesH = `<div class="hqb-tiles" role="group" aria-label="${esc(HQ_SUBJ[s].courseTitle)}" style="--n:${cs.length}">${tiles}</div>`;
+  const headH = `<div class="hqb-head"><h2>${esc(hqbLabel(s, cur))}</h2><div class="hqb-acts"><button type="button" class="btn sm" data-hq="b-mix" data-k="${cur}">Mix ${b.m} from this</button>${nT > 1 ? `<button type="button" class="hq-lk" data-hq="b-one" data-k="${cur}">${b.x ? 'Choose all' : 'One of each'}</button>` : ''}</div></div>`;
+  if (llPhone()) return hqpHtml(s, b, T, ch, cs, cur, { tiles: tilesH, head: headH });
+  const bq = hq.bq; hq.bq = ''; const rowsH = hqbRows(s, T, ch, cur); hq.bq = bq;
+  return `<div class="hqb"><section class="hqb-main${find ? ' finding' : ''}" aria-label="Topics">${hqfBox(s)}${find ? hqfHtml(s, T, ch, cur) : '<div class="hqf"></div>'}${tilesH}${headH}${rowsH}</section>${hqbPanel(s, T, ch, cur)}</div>` +
     `<div class="hqb-bar"><button type="button" class="hqb-barl" data-hq="b-panel"><b>${ch.total ? hqbN(ch.total) : 'Nothing chosen yet'}</b><span>Change what’s in it</span></button><button type="button" class="btn primary" data-hq="b-go">${hqbCta(s, ch)}</button></div>`;
 }
 /* above a finished paper */
 function hqbSetBar(){
-  return `<div class="hqb-setbar"><button type="button" class="btn" data-hq="build">Change the paper</button><button type="button" class="btn" data-hq="go" id="hqgo">Different questions</button><span class="grow"></span>${hqc.off ? '' : `<button type="button" class="hq-lk hqc-tog" data-cm="hide">${hqcHid() ? 'Show comments' : 'Hide comments'}</button>`}</div>${hq.byType[hq.subj] && hq.typeMsg ? `<p class="hq-match" role="status">${esc(hq.typeMsg)}</p>` : ''}`;
+  return `<div class="hqb-setbar">${hq.from[hq.subj] === 'find' ? '<button type="button" class="btn" data-hq="f-back">Back to the search</button>' : '<button type="button" class="btn" data-hq="build">Change the paper</button><button type="button" class="btn" data-hq="go" id="hqgo">Different questions</button>'}<span class="grow"></span>${hqc.off ? '' : `<button type="button" class="hq-lk hqc-tog" data-cm="hide">${hqcHid() ? 'Show comments' : 'Hide comments'}</button>`}</div>${hq.byType[hq.subj] && hq.typeMsg ? `<p class="hq-match" role="status">${esc(hq.typeMsg)}</p>` : ''}`;
 }
 /* taps on the start screen; true when it was one of ours */
 function hqbAct(a, k, s){
@@ -23819,13 +23882,11 @@ function hqbAct(a, k, s){
     hqRedraw(); return true; }
   if (a === 'b-panel'){ $('#hqbpanel')?.scrollIntoView({ block: 'start', behavior: hqStill() ? 'auto' : 'smooth' }); return true; }
   if (a === 'b-go'){ $('#hqgo')?.click(); return true; }
-  if (a === 'build'){ hq.building[s] = true; hqRedraw(); scrollTo(0, 0); return true; }
+  if (a === 'build'){ hq.building[s] = true; hq.ph = 'home'; hq.bq = ''; hqRedraw(); scrollTo(0, 0); return true; }
   return false;
 }
 document.addEventListener('change', e => { if (view.name !== 'questions' || !e.target.dataset || !e.target.dataset.hqbcog) return; hq.noCog = e.target.checked; ls.set('md-hq-nocog', hq.noCog); hqRedraw(); });
 
-document.addEventListener('input', e => { if (e.target.id !== 'hqbq' || view.name !== 'questions' || !hqD()) return; hq.bq = e.target.value; const s = hq.subj, T = hqbTree(s), cur = $('#root .hqb-tile[aria-pressed="true"]')?.dataset.k, old = $('#root .hqb-rows'); if (!old || !cur) return; const t = document.createElement('div'); t.innerHTML = hqbRows(s, T, hqbChosen(s, T), cur); old.replaceWith(t.firstChild); });
-document.addEventListener('keydown', e => { if (e.target.id === 'hqbq' && e.key === 'Escape' && hq.bq){ e.preventDefault(); e.stopPropagation(); hq.bq = ''; hqRedraw(); $('#hqbq')?.focus(); } });
 /* the option tips: hover or focus with a mouse or keys, hold with a finger (the hold doesn't also press it) */
 { let tip = null, tm = 0, held = false; const off = () => { clearTimeout(tm); tip?.remove(); tip = null; };
   const on = b => { off(); tip = document.createElement('div'); tip.className = 'hqb-tip'; tip.setAttribute('aria-hidden', 'true'); tip.textContent = b.dataset.tip; document.body.appendChild(tip);
@@ -23842,6 +23903,119 @@ document.addEventListener('keydown', e => { if (e.target.id === 'hqbq' && e.key 
 /* phones: the paper's bar sits on top of the app's own bottom bar, whatever height that is */
 function hqbNav(){ const n = document.querySelector('.toolbar nav'), b = $('#root .hqb-bar'); if (!n || !b) return; const c = getComputedStyle(n); b.style.setProperty('--hqbnav', c.position === 'fixed' && c.display !== 'none' ? n.offsetHeight + 'px' : 'env(safe-area-inset-bottom,0px)'); }
 addEventListener('resize', hqbNav, { passive: true });
+
+/* ---------- searching the bank by words (25 Dec 2026). The index has no question text, so each subject has a file of its words
+   (qbank/<subject>-find.txt, tools/build_qfind.py: version, then source, ref and text a line, in the index's order). It is fetched
+   the first time that subject is searched and kept with the subject's questions (cleared with them when the bank changes). ---------- */
+hq.F = {}; hq.bq = hq.bq || ''; hq.fn = 20; hq.from = {}; hq.ph = 'home';
+const HQF_GR = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'θ': 'theta', 'λ': 'lambda', 'μ': 'mu', 'ω': 'omega', 'φ': 'phi', 'ρ': 'rho', 'σ': 'sigma', 'τ': 'tau', 'π': 'pi', 'ε': 'epsilon' };
+/* letters and digits only, one space between words: accents, subscripts and capitals don't matter, 0.25 stays one word */
+const hqfNorm = t => ' ' + t.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f'’‘]/g, '').replace(/[α-ω]/g, c => HQF_GR[c] || c).replace(/\.(?!\d)|[^a-z0-9.]+/g, ' ').replace(/ +/g, ' ').trim() + ' ';
+const HQF_SIZE = { maths: '0.5 MB', physics: '0.9 MB', chemistry: '1.3 MB', economics: '0.7 MB' };
+function hqfLoad(s){
+  const F = hq.F[s], v = hq.D[s]?.v; if (F && F.v === v && (F.L || F.p)) return F.p || Promise.resolve(F);
+  const f = hq.F[s] = { v }; f.p = (async () => {
+    let t = await hqGet(`${s}|find`), kept = !!t && t.startsWith(v + '\n');
+    if (!kept) t = await hqFetch(`${s}-find.txt?v=${v}`);
+    if (!t.startsWith(v + '\n')){   // the bank changed under us: take the new index, then its words
+      await hqStale(s); f.v = hq.D[s].v; t = await hqFetch(`${s}-find.txt?v=${f.v}&n=${Date.now()}`); if (!t.startsWith(f.v + '\n')) throw new Error('find file and index differ'); }
+    if (!kept) hqPut(`${s}|find`, t);
+    const L = t.split('\n').slice(1), N = new Array(L.length);
+    for (let i = 0; i < L.length; i++){ N[i] = hqfNorm(L[i]); if (i % 1500 === 1499) await new Promise(r => setTimeout(r, 0)); }
+    f.L = L; f.N = N; f.p = null; return f; })().catch(e => { delete hq.F[s]; throw e; });
+  return f.p;
+}
+/* every word has to be there (as the start of a word); an exact phrase comes first, then HSC papers, then the bank's order */
+function hqfHits(s, query){
+  const F = hq.F[s], q = hqfNorm(query).trim(); if (!F?.L || q.length < 2) return [];
+  if (F.q === q && F.D === hq.D[s]) return F.hits.filter(x => !hqGone(x.q));
+  const ws = [...new Set(q.split(' '))].map(w => ' ' + w), ph = ' ' + q, many = ws.length > 1, out = [];
+  for (const x of hq.D[s].Q){ if (x.i == null) continue; const n = F.N[x.i]; if (n && ws.every(w => n.includes(w))) out.push({ q: x, r: (many && n.includes(ph) ? 2 : 0) + (x.kind === 'hsc' ? 1 : 0) }); }
+  out.sort((a, b) => b.r - a.r || a.q.i - b.q.i); F.q = q; F.D = hq.D[s]; F.hits = out; return out.filter(x => !hqGone(x.q));
+}
+/* the bit of the question around the match, with the words marked. Matching is on the tidied text, so keep where each letter came from. */
+function hqfSnip(t, query){
+  const ws = hqfNorm(query).trim().split(' ').filter(Boolean); let n = ' ', at = [0];
+  for (let i = 0; i < t.length; i++){ const c = t[i], keep = c === '.' && /\d/.test(t[i + 1] || '') ? '.' : hqfNorm(c).trim(); if (keep) for (const k of keep){ n += k; at.push(i); } else if (!/['’‘]/.test(c) && !n.endsWith(' ')){ n += ' '; at.push(i); } }
+  const M = []; for (const w of ws) for (let j = n.indexOf(' ' + w), g = 0; j >= 0 && g < 40; j = n.indexOf(' ' + w, j + 1), g++) M.push([at[j + 1], at[j + w.length] + 1]);
+  M.sort((a, b) => a[0] - b[0]); const first = M.length ? M[0][0] : 0, from = first > 110 ? Math.max(0, t.lastIndexOf(' ', first - 50) + 1) : 0, to = from + 210; let h = '', p = from;
+  for (const [a, b] of M){ if (a < p || b > to) continue; h += esc(t.slice(p, a)) + '<mark>' + esc(t.slice(a, b)) + '</mark>'; p = b; }
+  return (from ? '… ' : '') + h + esc(t.slice(p, Math.max(p, to))) + (t.length > to ? ' …' : '');
+}
+/* topics first, then questions. Drawn in place of the pictures and topics while there is something in the search box. */
+function hqfHtml(s, T, ch, cur){
+  const q = hq.bq.trim(), F = hq.F[s], nm = HQ_SUBJ[s].name, tops = hqbRows(s, T, ch, cur), none = /hq-note/.test(tops);
+  let out = none ? '' : `<h3 class="hqf-h">Topics</h3>${tops}`;
+  if (hqfNorm(q).trim().length < 2) return `<div class="hqf">${out}</div>`;
+  if (!F?.L){ if (!F?.p && hq.fErr !== s) hqfLoad(s).then(() => hqfRefresh(), () => { hq.fErr = s; hqfRefresh(); });
+    return `<div class="hqf">${out}<h3 class="hqf-h">Questions</h3>${hq.fErr === s ? '<p class="hq-note">Couldn’t get the questions to search. Check your connection. <button type="button" class="hq-lk" data-hq="f-retry">Try again</button></p>' : `<p class="hq-note" role="status">Getting the ${esc(nm)} questions ready to search (${HQF_SIZE[s]}, just this once)…</p><div class="hqf-wait" aria-hidden="true"><i class="mi-sk"></i><i class="mi-sk"></i><i class="mi-sk"></i></div>`}</div>`; }
+  const H = hqfHits(s, q), n = H.length, some = Math.min(n, 10);
+  if (!n) return `<div class="hqf">${out}<p class="hq-note" role="status">No ${esc(nm)} questions have ${q.includes(' ') ? 'all of those words' : `“${esc(q)}” in them`}. Try fewer words, or another subject above.</p></div>`;
+  const pool = H.filter(x => !hqDone(x.q.dup || x.q.id)).length;
+  out += `<div class="hqf-top"><h3 class="hqf-h" role="status">${n.toLocaleString()} question${n === 1 ? '' : 's'}</h3>${pool > 1 ? `<button type="button" class="btn sm" data-hq="f-mix">Make a paper from ${pool > 10 ? '10 of these' : 'these'}</button>` : ''}</div><ol class="hqf-l">` +
+    H.slice(0, hq.fn).map(({ q: x }) => { const [src, ref, t0] = F.L[x.i].split('\t'), pic = t0[0] === '~', done = hqDone(x.dup || x.id);
+      return `<li><button type="button" class="hqf-q" data-hq="f-open" data-k="${esc(x.id)}"><span class="hqf-t">${pic ? '<span class="hqf-p">In a picture of the page:</span> ' : ''}${hqfSnip(pic ? t0.slice(1) : t0, q)}</span><span class="hqf-m">${esc([src, ref].filter(Boolean).join(', '))}<span> · ${esc(x.topic || '')}${x.marks ? ` · ${x.marks} mark${+x.marks === 1 ? '' : 's'}` : ''}${done ? ' · ticked off' : ''}</span></span></button></li>`; }).join('') + '</ol>' +
+    (n > hq.fn ? `<div class="hq-more"><button type="button" class="btn" data-hq="f-more">Show more</button><span>${hq.fn} of ${n.toLocaleString()}</span></div>` : '');
+  return `<div class="hqf">${out}</div>`;
+}
+const hqfBox = s => `<div class="hqf-box"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" class="in" id="hqbq" placeholder="Search ${esc(HQ_SUBJ[s].name)} questions and topics" aria-label="Search ${esc(HQ_SUBJ[s].name)} questions and topics" value="${esc(hq.bq)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>`;
+/* only the results change while typing, so the box keeps the cursor */
+function hqfRefresh(){
+  if (view.name !== 'questions' || !hqD() || !hqbShowing()) return; const s = hq.subj, main = $('#root .hqb-main'); if (!main) return;
+  const T = hqbTree(s), cs = hqbGroups(s).find(g => g[0] === hqB(s).g)[2], cur = cs.includes(hqB(s).at[hqB(s).g]) ? hqB(s).at[hqB(s).g] : cs[0], on = !!hq.bq.trim();
+  main.classList.toggle('finding', on); const old = main.querySelector('.hqf'); if (!old) return;
+  const t = document.createElement('div'); t.innerHTML = on ? hqfHtml(s, T, hqbChosen(s, T), cur) : '<div class="hqf"></div>'; old.replaceWith(t.firstChild);
+}
+let hqfT = 0;
+document.addEventListener('input', e => { if (e.target.id !== 'hqbq' || view.name !== 'questions' || !hqD()) return; hq.bq = e.target.value; hq.fn = 20; hq.fErr = null; clearTimeout(hqfT); hqfT = setTimeout(hqfRefresh, 120); });
+document.addEventListener('keydown', e => { if (e.target.id !== 'hqbq') return;
+  if (e.key === 'Escape' && hq.bq){ e.preventDefault(); e.stopPropagation(); hq.bq = ''; hqRedraw(); $('#hqbq')?.focus(); }
+  else if (e.key === 'Enter'){ e.preventDefault(); clearTimeout(hqfT); hqfRefresh(); if (matchMedia('(pointer:coarse)').matches) e.target.blur(); else $('#root .hqf-q')?.focus(); } });
+/* from the search in the toolbar or ⌘K */
+function hqFindGo(q){
+  hq.bq = q; hq.fn = 20; hq.fErr = null; hq.tab = 'pick'; hq.typing = false; hq.ph = 'find'; hq.building = Object.fromEntries(Object.keys(HQ_SUBJ).map(k => [k, true]));
+  if (view.name === 'questions') renderQuestions(); else { study = null; go('questions'); } scrollTo(0, 0);
+}
+async function hqfShow(s, list){ const d = hq.D[s]; hq.recErr = 0; hq.solsOpen = false; hq.byType[s] = false; await hqPreload(s, list); hq.wait = false; hq.first = null; hq.at[s] = Date.now(); hq.set[s] = list.map(q => d.byId.get(q.id) || q); hq.building[s] = false; hq.from[s] = 'find'; hq.enter = true; if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); scrollTo(0, 0); }
+
+/* ---------- the start screen on a phone (25 Dec 2026): one big button, and everything else a tap behind it ---------- */
+/* what the paper will be, in a few words */
+function hqpPick(s){
+  const p = hqPick(s), out = [], ty = hqTypeList(), ks = hqbKinds(), lv = p.l.slice().sort((a, b) => a - b), C = HQ_SUBJ[s];
+  if (C.types && (p.y || []).length && p.y.length < ty.length) out.push(p.y.map(k => ({ mc: 'multiple choice', sa: 'short answer', essay: 'essays' })[k]).join(' and '));
+  if (lv.length && lv.length < (C.maxLevel || 6)) out.push((lv.length === 1 ? 'level ' : 'levels ') + (lv.length > 2 && lv[lv.length - 1] - lv[0] === lv.length - 1 ? lv[0] + ' to ' + lv[lv.length - 1] : lv.join(', ')));
+  const k = p.k.filter(x => ks.includes(x)); if (k.length && k.length < ks.length) out.push(k.map(x => ({ hsc: 'HSC', trial: 'trials', book: C.types ? 'booklets' : 'textbooks', comm: 'community' })[x]).join(', '));
+  if (C.cog && hq.noCog) out.push('no Cognito');
+  const t = out.join(', '); return t ? t[0].toUpperCase() + t.slice(1) : 'Every kind';
+}
+const HQP_GO = '<svg class="hqp-ch" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const hqpBack = t => `<div class="hqp-back"><button type="button" class="hq-lk" data-hq="p-go" data-k="home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><h2>${t}</h2></div>`;
+function hqpHtml(s, b, T, ch, cs, cur, parts){
+  const total = ch.total || b.m, bar = `<div class="hqb-bar"><button type="button" class="hqb-barl" data-hq="p-go" data-k="opts"><b>${ch.total ? hqbN(ch.total) : 'Any topic'}</b><span>${esc(hqpPick(s))}</span></button><button type="button" class="btn primary" data-hq="go" id="hqgo">Start</button></div>`;
+  if (hq.ph === 'topics') return `<div class="hqb hqp">${hqpBack('Topics')}<section class="hqb-main" aria-label="Topics">${hqbYears()}${parts.tiles}${parts.head}${hqbRows(s, T, ch, cur)}</section></div>${bar}`;
+  if (hq.ph === 'opts') return `<div class="hqb hqp hqp-opts">${hqpBack('What’s in it')}${hqbPanel(s, T, ch, cur)}</div><div class="hqb-bar"><button type="button" class="btn primary" data-hq="b-go">Start ${hqbN(total)}</button></div>`;
+  if (hq.ph === 'find') return `<div class="hqb hqp">${hqpBack('Search')}<section class="hqb-main${hq.bq.trim() ? ' finding' : ''}" aria-label="Search">${hqfBox(s)}${hq.bq.trim() ? hqfHtml(s, T, ch, cur) : '<div class="hqf"></div>'}<p class="hq-note hqp-hint">Search by words in the question, a school or a year. Like “conical pendulum” or “ruse 2023”.</p></section></div>`;
+  const G = hqbGroups(s), g = G.find(x => x[0] === b.g), fit = (ch.total ? g[2] : llMine(s, g[2])).reduce((a, c) => a + (T.n.get(c) || 0), 0), names = ch.out.map(x => x.name), set = ch.total && !ch.mix && !b.x;
+  const row = (k, l, v) => `<button type="button" class="hqp-row" data-hq="p-go" data-k="${k}"><span>${l}</span><span class="hqp-v">${v}</span>${HQP_GO}</button>`;
+  const art = ch.out.length ? ch.out[0].k.split('|')[0] : cur;
+  return `<div class="hqb hqp hqp-home"><div class="hqp-hero"><div class="hqp-art" aria-pressed="true" aria-hidden="true"><canvas data-art="${HQ_ART[s][art] || HQ_ART[s][cur]}"></canvas></div>${hqbYears()}` +
+    `<button type="button" class="btn primary hqp-go" data-hq="go" id="hqgo"${fit || ch.total ? '' : ' disabled'}>Start ${hqbN(total)}</button><p class="hqb-sub" role="status">${ch.total ? '' : `A mix from ${fit.toLocaleString()}${T.ticked ? `, leaving out <span id="hqtk">${T.ticked.toLocaleString()}</span> ticked off` : ''}`}</p></div>` +
+    `<div class="hqp-rows"><div class="hqp-row hqp-n"><span>How many</span>${set ? `<span class="hqp-v">${hqbN(ch.total)}, from your topics</span>` : `<span class="hqb-step" role="group" aria-label="How many questions"><button type="button" data-hq="b-m" data-k="-" aria-label="Fewer"${b.m <= 1 ? ' disabled' : ''}>−</button><output id="hqbm" aria-live="polite">${b.m}</output><button type="button" data-hq="b-m" data-k="+" aria-label="More"${b.m >= HQB_MAX ? ' disabled' : ''}>+</button></span>`}</div>` +
+    row('topics', 'Topics', names.length ? esc(names.length > 2 ? names[0] + ' and ' + (names.length - 1) + ' more' : names.join(', ')) : 'Any') + row('opts', 'Type and source', esc(hqpPick(s))) + row('find', 'Search', '') + '</div>' +
+    `<div class="hqp-links">${ch.out.length ? '<button type="button" class="hq-lk" data-hq="b-clear">Clear topics</button>' : ''}${hqLinks()}</div></div>`;
+}
+/* the phone layout is a different page, so redraw when a window crosses the line */
+matchMedia('(max-width:700px)').addEventListener?.('change', () => { if (view.name === 'questions' && hqD()) hqRedraw(); });
+/* taps for searching and for the phone's start screen; true when it was one of ours */
+function hqfAct(a, k, s){
+  if (a === 'f-open'){ const q = hq.D[s].byId.get(k); if (q) hqfShow(s, [q]).catch(() => toast('Couldn’t load that question. Check your connection.')); return true; }
+  if (a === 'f-mix'){ const H = hqfHits(s, hq.bq).filter(x => !hqDone(x.q.dup || x.q.id)).map(x => x.q), seen = new Set(), list = H.filter(q => { const d = q.dup || q.id; return seen.has(d) ? false : seen.add(d); }).slice(0, 10); hqfShow(s, list).catch(() => toast('Couldn’t load those questions. Check your connection.')); return true; }
+  if (a === 'f-more'){ hq.fn += 20; hqfRefresh(); return true; }
+  if (a === 'f-retry'){ hq.fErr = null; hqfRefresh(); return true; }
+  if (a === 'f-back'){ hq.building[s] = true; hq.ph = 'find'; hqRedraw(); scrollTo(0, 0); return true; }
+  if (a === 'p-go'){ hq.ph = k; if (k === 'home') hq.bq = ''; hqRedraw(); scrollTo(0, 0); if (k === 'find') $('#hqbq')?.focus(); else $('#root .hqp-back button')?.focus({ preventScroll: true }); return true; }
+  return false;
+}
 
 /* ---------- the moving pictures. All of a subject's play for the first few seconds, then only the open one and whichever the
    pointer is on. Still with Reduce Motion or Graphics set to low. Drawn on a canvas in a 180 x 110 space, in the theme's light or dark colours. ---------- */
@@ -24167,10 +24341,11 @@ function hqPaperQ(q, i){
     `<div class="hq-work" hidden></div>${llRow(q, r)}<div class="ll-foot">${hqcWrap(q, id)}${llnOn() && !hqAdmin() ? `<button type="button" class="hq-lk" data-ll="report" data-id="${esc(id)}">Report a problem</button>` : ''}</div></article>`;
 }
 function hqSheetHtml(set){
+  const one = set.length > 1 && set.every(q => q.topic === set[0].topic);
   const done = set.filter(q => llRes(llQid(q)) || hqDone(llQid(q))).length, right = set.filter(q => llRes(llQid(q)) === 1).length, marks = set.reduce((a, q) => a + (+q.marks || 0), 0), sols = set.some(q => hqRx(q).sol);
-  return `<aside class="hq-sheet" aria-label="This set"><div class="hq-shh"><b>This set</b><span>${done} of ${set.length} done${done ? ' · ' + right + ' right' : marks ? ' · ' + marks + ' marks' : ''}</span></div><ol class="hq-shl">` +
+  return `<aside class="hq-sheet" aria-label="This set"><div class="hq-shh"><b>This set</b><span>${done} of ${set.length} done${done ? ' · ' + right + ' right' : marks ? ' · ' + marks + (marks === 1 ? ' mark' : ' marks') : ''}</span></div><ol class="hq-shl">` +
     set.map((q, i) => { const id = q.dup || q.id, d = hqDone(id), f = hqFlagged(id), no = llRes(id) === 2;
-      return `<li class="${d ? 'hq-dn' : ''}"><button type="button" class="hq-shj" data-hq="jump" data-k="${esc(id)}"><span class="hq-shn">${i + 1}</span><span class="hq-sht">${esc(q.subtopic || q.topic || 'Question')}</span></button>` +
+      return `<li class="${d ? 'hq-dn' : ''}"><button type="button" class="hq-shj" data-hq="jump" data-k="${esc(id)}"><span class="hq-shn">${i + 1}</span><span class="hq-sht" title="${esc([q.topic, q.subtopic].filter(Boolean).join(': '))}">${esc((one && [hqR(q).source, hqR(q).ref].filter(Boolean).join(', ')) || q.topic || 'Question')}</span></button>` +
         `<button type="button" class="hq-shf" data-hq="rflag" data-k="${esc(id)}" aria-pressed="${f}" aria-label="Flag question ${i + 1}">${HQ_IC.flag}</button>` +
         `<button type="button" class="hq-shd${no ? ' no' : ''}" data-hq="rtick" data-k="${esc(id)}" aria-pressed="${d}" aria-label="Question ${i + 1}: ${no ? 'got it wrong' : 'got it'}">${no ? LL_IC.x : HQ_IC.tick}</button></li>`; }).join('') + '</ol>' +
     (sols ? `<button type="button" class="btn" data-hq="sols">${hq.solsOpen ? 'Hide all solutions' : 'Show all solutions'}</button>` : '') +
@@ -24236,13 +24411,13 @@ document.addEventListener('click', e => {
   if (view.name !== 'questions') return;
   const t = e.target.closest('#root .hq [data-hq]'); if (!t || t.disabled) return;
   const a = t.dataset.hq, k = t.dataset.k, s = hq.subj, p = hq.D[s] ? hqPick(s) : null;
-  if (a === 'subj'){ if (k === s) return; hq.subj = k; ls.set('md-hq-subj', k); hq.open = null; hq.query = ''; hq.tab = 'pick'; return renderQuestions(); }
+  if (a === 'subj'){ if (k === s) return; if (hq.bq.trim()) hq.building[k] = true; hq.subj = k; ls.set('md-hq-subj', k); hq.open = null; hq.query = ''; hq.tab = 'pick'; return renderQuestions(); }
   if (a === 'retry'){ hq.err[s] = 0; return renderQuestions(); }
   if (a === 'reretry'){ hq.recErr = 0; return hqRedraw(); }
   if (a === 'more'){ hq.lim += 40; return hqRedraw(); }
   if (!p) return;
   if (a === 'tab'){ hq.tab = k; hq.lim = 40; hq.recErr = 0; hq.open = null; hq.tip = false; hqDraw(); return scrollTo(0, 0); }
-  if (hqbAct(a, k, s)) return;
+  if (hqfAct(a, k, s) || hqbAct(a, k, s)) return;
   if (a === 'chip'){ const C = hqC(); if (C.alone.includes(k)) hqSetCourses(s, p, hqAlone(s, p) === k ? [] : [k]); else hqSetCourses(s, p, hqAlone(s, p) ? [k] : hqToggleIn(p.c, hqAll(), k)); return hqRedraw(); }
   if (a === 'grp'){ const g = hqC().chips.find(x => x.k === k), all = hqAll(), eff = p.c.length && !hqAlone(s, p) ? p.c.slice() : all.slice(), on = g.c.every(c => eff.includes(c));
     let nc = on ? eff.filter(c => !g.c.includes(c)) : [...new Set(eff.concat(g.c))]; if (!nc.length) return; nc = all.filter(c => nc.includes(c)); hqSetCourses(s, p, nc.length === all.length ? [] : nc); return hqRedraw(); }
@@ -24272,7 +24447,7 @@ document.addEventListener('click', e => {
   const drawn = a !== 'go' ? null : hq.byType[s] ? hqMix(hqPool(), p, p.n) : hqbMake(s);
   if (a === 'go' && !drawn.length){ hq.open = null; hqRedraw(); return toast('No questions match. Choose more topics, levels or sources.', 3200); }
   if (a === 'go'){ hq.open = null; hq.solsOpen = false; const set = drawn; hq.enter = true;
-    hq.recErr = 0; return hqPreload(s, set).then(() => { hq.wait = false; hq.first = null; hq.at[s] = Date.now(); hq.set[s] = set; hq.building[s] = false; if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); scrollTo(0, 0); }); }
+    hq.recErr = 0; return hqPreload(s, set).then(() => { hq.wait = false; hq.first = null; hq.at[s] = Date.now(); hq.set[s] = set; hq.from[s] = null; hq.ph = 'home'; hq.building[s] = false; if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); scrollTo(0, 0); }); }
   const card = t.closest('.hq-q'); if (!card) return; const id = card.dataset.id;
   if (a === 'try') return hqPad.open(hqD().byId.get(id) || hqD().Q.find(q => q.dup === id), card.querySelector('.hq-b')?.innerHTML || '');
   if (a === 'tick'){ const v = !hqDone(id); hqSetMark(id, 1, v); card.classList.toggle('hq-dn', v); t.setAttribute('aria-pressed', String(v)); hqRefreshCounts();

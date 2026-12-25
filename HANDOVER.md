@@ -1082,3 +1082,21 @@ Jeremy asked for every question on Tim's site (timliniscool.github.io/hsc) that 
 - New pictures are in `physics-figs-6.bin`. The ones they replace are still in packs 1 to 5, unused. 126 photos Tim only saved again (same look) were left alone.
 - An admin's own edit of a question (`qbank_edits`) still wins over these.
 - **Then, with Jeremy's yes (25 Dec, 3:45 pm):** `--levels --drop`. Maths took Tim's regraded levels (2,092 questions, nearly all by one), and the 17 Maths questions he deleted as broken went (missing graph, equation or part; ids in `BROKEN`). Maths is now 6,015. An admin's own re-sort (`qbank_fixes`) still wins over these levels.
+
+## 25 Dec 2026 (evening): search the bank, phone start screen, screen-reader fixes
+From Claude's comparison with Tim's site; Jeremy asked for 1 to 3 of its list built straight away, then the plan below. Patch: `tools/patch_questions_find.py` (code in `tools/questions_find/`). Test: `tools/tests/find_t.js W H tag [dark]` (`WEB=1 MOBILE=1` phone, `KX=`, `AXE=<axe.min.js>` adds an accessibility scan).
+- **Search:** one box on Questions finds topics and questions by words, school or year (all words must be there, exact phrases first, subscripts and accents ignored). Results open on their own with "Back to the search", or make a paper of up to 10. It searches the open subject; the words carry over when you switch. The toolbar search and ⌘K have "Search the question bank for …" (`hqFindGo`).
+  The words live in `qbank/<subject>-find.txt` (`tools/build_qfind.py`), fetched the first time a subject is searched (0.5 to 1.3 MB) and kept in IndexedDB. **After ANY change to a bank run `python3 tools/build_qfind.py`**: line 1 must equal the index's `v`, or search says it can't load. Picture-only questions are searched by the words read off them (`tools/qbank_sources/ocr.json`). Not searched: community questions and admins' own edits.
+- **Phone Questions page** (`hqpHtml`, `hq.ph` = home / topics / opts / find): a picture, the year, one Start button, then rows for how many, Topics, Type and source, Search. Everything the laptop page has is behind those. Only under 700 px and not in the desktop app (`llPhone`). `qs_t.js MOBILE=1` and `eco_t.js MOBILE=1` still expect the old phone page; find_t covers it.
+- **"This set"** names topics (Physics too); when a set is all one topic it names each question's paper.
+- **Accessibility:** skip link (`.skiplk`); Library rows use `aria-current` / `aria-pressed` instead of `aria-selected`; tab strips keep only tabs in `role="tablist"` (`.tabl`, display:contents, with + beside it). Dragging tabs and the sliding highlight (`miKids`) look inside it.
+- **Fixed on the way:** "See all N cards" in the toolbar search opened Library without the words.
+
+### Jeremy's plan from 25 Dec, one task per reply (tick off as done)
+1. [ ] Today and Plan: draft new designs that fix the empty bottom half and nothing standing out. **Show him drafts first.**
+2. [x] Skip link for keyboard users.
+3. [x] Mislabelled cards for screen readers.
+4. [ ] "New" tags in Library less faint (3.9:1, needs 4.5:1), and contrast through the whole app. **Run it by him before finalising.** The due count in the sidebar (4:1) is the other one the scan finds.
+5. [ ] Link to a single question.
+6. [ ] The rest of the phone app less convoluted (Questions is done).
+7. [x] Search questions.
