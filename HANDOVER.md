@@ -1100,7 +1100,7 @@ From Claude's comparison with Tim's site; Jeremy asked for 1 to 3 of its list bu
 1. [x] Plan: built (next section). [x] Today: six of his drafts built as layouts people choose in Settings (last section).
 2. [x] Skip link for keyboard users.
 3. [x] Mislabelled cards for screen readers.
-4. [ ] "New" tags in Library less faint (3.9:1, needs 4.5:1), and contrast through the whole app. **Run it by him before finalising.** The due count in the sidebar (4:1) is the other one the scan finds.
+4. [x] (26 Dec, see the last sections) "New" tags in Library less faint (3.9:1, needs 4.5:1), and contrast through the whole app. **Run it by him before finalising.** The due count in the sidebar (4:1) is the other one the scan finds.
 5. [ ] Link to a single question.
 6. [ ] The rest of the phone app less convoluted (Questions is done).
 7. [x] Search questions.
@@ -1168,3 +1168,10 @@ After nine rounds Jeremy asked for "the today page that we had for quite a while
 - Kept from the redesign, because they were fixes: `role="tablist"` round the tabs only, the `#duo` rounding, recoloured `.h7th` pictures, snoozed cards left out of Next up, and yesterday's exam no longer showing as Today.
 - The toolbar countdown shows on Today again beside the page's own, as it did then. The toolbar counts exact time, the page counts calendar days, so they can differ by one.
 - `today_t.js` was rewritten for this page (`[W H]`, `MOBILE=1`, `DARK=1`, `SHOT=`, `AXE=`).
+
+## 26 Dec 2026: contrast through the app
+From Jeremy's 25 Dec plan. He said "do everything else i planned and lmk when ur done", so it was built and pushed without a draft first. Styles: `tools/contrast/contrast.css`, put in by `tools/patch_contrast.py` (applied). Colours and weights only: no page was laid out again.
+- "New" tags are the text colour on a tint of the attention colour; Good, Hard and the rest mix towards the text colour, so they pass on their own tint in every theme.
+- Section headings are the text colour at 600 (they were the palest text on the page). Due counts on topic rows are the attention colour. The open page's icon in the sidebar is too, and the counts there are darker.
+- Progress: "Study 48" is a button.
+- `tools/tests/contrast_t.js [desk|mob]` (needs `AXE=`) checks 17 pages in all six themes. 685 bits of text failed before, none now.

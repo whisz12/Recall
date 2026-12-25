@@ -6722,6 +6722,25 @@ html.dk .hq-b img.hqu-line{filter:invert(1) hue-rotate(180deg) brightness(.92);m
 @media (max-width:700px){ .mmp .mmtabs button{padding:0 4px;font-size:13px} .h7exam .h7cdhide{margin-top:-8px} }
 #menu.ll-sheet .ni{display:block}
 html:not(#mi-x) .rschip[aria-selected="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+/* ===== Contrast (26 Dec 2026): what matters on a page reads first. Headings are the page's own colour, not the palest one; what's due and
+   the page you're on use the attention colour; tags are readable on their own tint (4.5:1 in all six themes, tests/contrast_t.js) ===== */
+/* tags: the word mixes towards the text colour, so it's never paler than its background allows */
+.rpill{color:color-mix(in srgb,var(--rp) 62%,var(--fg))}
+.rpill.new{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--fg)}
+/* the sidebar: where you are, and what's waiting */
+html.lh body.desktop .toolbar nav button[aria-current="true"]{font-weight:600}
+html.lh body.desktop .toolbar nav button[aria-current="true"] .ni{color:var(--accent)}
+html.lh .navn,html.lh body.desktop .sidesub .ct{color:var(--fg-2)}
+html.lh body.desktop .toolbar nav button[aria-current="true"] .navn{color:var(--fg)}
+/* section headings */
+html.lh :is(.h7sech,.h7lh,.stx .sth,.h7sttodo .sth,.stx .glhead) h2,html.lh .gxset h3{color:var(--fg);font-weight:600}
+/* what's due */
+.h7td:not(:empty){font-weight:600;color:var(--accent)}
+/* lines, bars and the key hint on a solid button */
+.btn kbd{color:var(--fg-2)}
+.btn.primary kbd{color:inherit;border-color:color-mix(in srgb,var(--btn-fg) 45%,transparent)}
+.h7bar>span,.h7kbar{background:color-mix(in srgb,var(--fg) 24%,var(--bg))}
+.h7sent .btn{margin-left:12px;vertical-align:3px}
 </style>
 
 <div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-m"><svg viewBox="0 0 32 32"><defs><linearGradient id="gxilg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#gxilg)"/><rect x=".5" y=".5" width="31" height="31" rx="7" fill="none" stroke="rgba(255,255,255,.12)"/></svg><svg class="gxi-r" viewBox="0 0 32 32"><path transform="translate(5.35 22.10) scale(0.01778 -0.01778)" d="M858 95C858 117 844 117 834 117C813 117 812 107 811 94C806 47 777 25 747 25C687 25 678 96 673 138C671 149 663 218 662 223C648 293 593 324 550 340C666 370 717 435 717 501C717 602 607 686 419 686H39V639H147V47H39V0C75 3 173 3 215 3C257 3 355 3 391 0V47H283V325H400C414 325 458 325 489 291C521 256 521 237 521 164C521 98 521 49 591 15C635 -7 697 -11 738 -11C845 -11 858 79 858 95ZM564 500C564 444 564 361 399 361H283V639H401C562 639 564 561 564 500Z" fill="#ececec"/></svg><svg class="gxi-cur" viewBox="0 0 32 32"><rect x="21.69" y="20.44" width="4.27" height="1.60" rx=".4" style="fill:var(--gxa)"/></svg></div></div>
@@ -15543,7 +15562,7 @@ function renderStats(){
   const todo = todoStatsCard();
   $('#root').innerHTML = `<div class="h7st">
     ${tabs}
-    <p class="h7sent">${s1}${s2 ? ' ' + s2 : ''}${!wk && due ? ` <button class="link" data-act="study" data-id="${esc(statScope)}">Study ${due}</button>` : miss ? ` <button class="link" data-act="practise-forgot" data-id="${esc(miss.id)}">Practise it</button>` : ''}</p>
+    <p class="h7sent">${s1}${s2 ? ' ' + s2 : ''}${!wk && due ? ` <button class="btn primary" data-act="study" data-id="${esc(statScope)}">Study ${due}</button>` : miss ? ` <button class="link" data-act="practise-forgot" data-id="${esc(miss.id)}">Practise it</button>` : ''}</p>
     <div class="h7kpis">
       ${kpi('Reviewed this week', `${wk}<small>card${wk === 1 ? '' : 's'}</small>`, h7Bars(weeks12), wkNote)}
       ${kpi('Remembered', rem == null ? '–' : rem + '%', h7Bars(remW), 'last 30 days, not Again')}
