@@ -1204,4 +1204,12 @@ Jeremy wanted the app cleaner and every tab to feel like one app, modelled on ht
 - **Windows:** the bar leaves 152 px for the window's buttons; the Mac app moves the wordmark right of the traffic lights unless full screen. Page-only change: no new shell.
 - **Windows under 1240 px and iPad:** the bar tightens so all four Practice tabs still fit beside Memorise's buttons. iPad held upright has one line of places.
 - **Tests:** updated for the new look (plan, phone, find, today, mi, mi2, mi3, navd, gx, f1206). Checks for animations that were removed are skipped by name (`GONE`). `contrast_t.js` passes. Tests need `web/qbank` (link it from a clone; keep it out of the kit zip), `KX=` (katex 0.16.11 dist) and `AXE=`. These failed before this change as well and still do, for reasons in the tests themselves: hq, hqu, hqupic, fx, rm, gr, dom2, slp, drl_desk, mb_notes_desk, mkl, mkl_img, mm_desk, and the Resources ones that want PDFs in /tmp/rt (rs, rsf, rsz, rs_side).
-- Still open: whether to keep the background picture option (he was asked).
+- Still open: whether to keep the background picture option (he was asked twice).
+
+## 26 Dec 2026 (later): the days strip, account settings, animations back
+- **Plan's next 10 days** cut off the last line (Computer Modern is taller than Plex). The box now grows with its lines.
+- **Settings > Account and sync** has the username (looked up each time the page opens, `setUser` / `setUserLoad`) and the password. Both use the dialogs that were already in Sync (`unDialog`, `llChange`). The password dialog still doesn't ask for the old one on purpose: see the note above `llChange`.
+- **Animations:** see `CLAUDE.md`, Motion. The one-theme build had also hidden the "back in 10m" note after rating and frozen the loading spinners.
+- `#railpin` is hidden when an iPad is turned upright.
+- `tools/one_theme/` is now history only: `src` has moved on from it.
+- Test: `tools/tests/acct_motion_t.js`.

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261226004701 min-shell:1.27.0 -->
+<!-- recall-build:20261226015141 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6897,16 +6897,38 @@ html:is(.lh,#_#__) :focus-visible{outline:1px solid var(--accent);outline-offset
 html:is(.lh,#_#__) kbd{font-size:12px;border:1px solid var(--line-2);border-bottom-width:2px;background:none;color:var(--fg-3);padding:0 6px;box-shadow:none;min-width:0;line-height:18px;height:auto}
 html:is(.lh,#_#__) .btn.primary kbd{border-color:rgba(10,10,10,.35);color:#3a2f18}
 
-/* ---- motion: short fades, nothing else ---- */
-html:is(.lh,#_#__) *:not(.px-spin):not(.spin):not([class*="spin"]):not(.gxi-t):not(.gxi-c):not(.gxi),html:is(.lh,#_#__) *::before,html:is(.lh,#_#__) *::after{animation:none !important}
+/* ---- motion: pages stay still (short fades); what you do gets an answer ---- */
+html:is(.lh,#_#__) :where(*:not(.gxi):not(.gxi *)),html:is(.lh,#_#__) :where(*)::before,html:is(.lh,#_#__) :where(*)::after{animation:none !important}
+html:is(.lh,#_#__) .pxspin{animation:px-spin .8s linear infinite !important}
+html:is(.lh,#_#__) .mi-busy::after{animation:mi-spin .7s linear infinite !important}
+html:is(.lh,#_#__) #rflash.on{opacity:1}
+html:is(.lh,#_#__) .fbdrain{animation:fbdrain var(--fbt,8s) linear forwards !important}
+@keyframes rcfade{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
 html:is(.lh,#_#__).gx-std .page.pagein{animation:rcfade .16s ease-out !important}
 html:is(.lh,#_#__).gx-std .qa .answer{animation:rcfade .2s ease-out !important}
-html:is(.lh,#_#__).gx-std :is(.scrim,.toast:not([hidden]),#menu,#gbpop,#tpop,.sidesres:not([hidden]),#cmdk){animation:rcfade .12s ease-out !important}
-@keyframes rcfade{from{opacity:0}}
+html:is(.lh,#_#__).gx-std :is(.scrim,.toast:not([hidden]),#menu,#tpop,.sidesres:not([hidden]),#cmdk,#fback,#annbar,.lfpop,.hq-pop,#mi-selbar){animation:rcfade .12s ease-out !important}
+/* ticking something off: the box pops, the tick draws, a ring and a few sparks, then the line strikes through */
+html:is(.lh,#_#__).gx-std .tdr.ticking .tdck svg{animation:td-pop .4s var(--ease) !important}
+html:is(.lh,#_#__).gx-std .tdr.ticking .tdcv{animation:td-draw .28s .1s var(--ease) forwards !important}
+html:is(.lh,#_#__).gx-std .tdr.ticking .tdck::after{animation:td-ring .55s var(--ease) !important}
+html:is(.lh,#_#__).gx-std .tdr.ticking .tdburst i{animation:td-burst .6s .08s var(--ease) both !important}
+html:is(.lh,#_#__).gx-std .tdr.tdnew{animation:td-in .3s var(--ease) !important}
+html:is(.lh,#_#__).gx-std :is(.h7pt.h7ptd .h7ck,.hq-done[aria-pressed="true"] svg){animation:rcpop .3s var(--ease) !important}
+/* rating a card: the button answers, the card leaves, and what happens next shows for a moment */
+html:is(.lh,#_#__).gx-std .lhrate.pressed::after{animation:mo-pulse .3s ease-out both !important}
+html:is(.lh,#_#__).gx-std #rflash.on{animation:flash 1.6s var(--ease) both !important}
+/* a changed icon, a wrong word, a nudge, the end of a session */
+html:is(.lh,#_#__).gx-std .mo-sw svg{animation:rcpop .24s var(--ease) !important}
+html:is(.lh,#_#__).gx-std .mmshk{animation:mmshk .28s ease-in-out !important}
+html:is(.lh,#_#__).gx-std .nudge{animation:nudgein .5s var(--ease) both !important}
+html:is(.lh,#_#__).gx-std .sdbar i{animation:mo-grow .36s var(--ease) backwards !important}
+}
+@keyframes rcpop{0%{transform:scale(.7)}55%{transform:scale(1.14)}}
 html:is(.lh,#_#__) :is(.page,.page *){view-transition-name:none}
-html:is(.lh,#_#__) .qa.leaving{opacity:0;transition:opacity .1s;transform:none;filter:none}
+html:is(.lh,#_#__) .qa.leaving{opacity:0;transition:opacity .13s ease-in,transform .13s ease-in;transform:translateY(-6px);filter:none}
 html:is(.lh,#_#__) .stabind{transition:none}
-@media (prefers-reduced-motion:reduce){html:is(.lh,#_#__) *{animation:none !important;transition:none !important}}
+@media (prefers-reduced-motion:reduce){html:is(.lh,#_#__) :where(*){transition:none !important}html:is(.lh,#_#__) .qa.leaving{transform:none}}
 
 /* ---- buttons: a flat key with a heavier bottom edge ---- */
 html:is(.lh,#_#__) .btn,html:is(.lh,#_#__) .abpill,html:is(.lh,#_#__) .hq-chip,html:is(.lh,#_#__) body.desktop .appbar .btn{height:34px;padding:0 14px;border:1px solid var(--line-2);border-bottom:2px solid #3f3f3b;background:#0f0f0f;color:var(--fg);font:400 14px var(--ui);box-shadow:none;transition:background .12s,border-color .12s}
@@ -7083,6 +7105,7 @@ html:is(.lh,#_#__) .stnum{width:76px;height:34px;text-align:center;padding:0}
 .strg input{width:220px}.strg b{min-width:46px;text-align:right;color:var(--fg-3)}
 .stkeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
 .stkey{min-height:44px;padding:6px 0;color:var(--fg-2)}
+.stund{display:block;color:var(--fg);font-size:16px}
 .stnone{color:var(--fg-3);margin:0;padding:16px 0}
 @media (max-width:900px){.stpage{grid-template-columns:minmax(0,1fr);gap:20px}.stnav{position:static;display:flex;overflow-x:auto;scrollbar-width:none;border:0;border-bottom:1px solid var(--line)}.stnav button{width:auto;flex:none;border:0;padding:0 14px;white-space:nowrap}.stnav button[aria-selected="true"]{background:none;box-shadow:inset 0 -1px 0 var(--accent)}.stnav svg{display:none}.stkeys{grid-template-columns:minmax(0,1fr);gap:20px}.stbox{padding:18px 16px 4px}.strow{gap:14px;flex-wrap:wrap}.stt{flex:1 1 200px}}
 
@@ -7214,6 +7237,13 @@ html:is(.lh,#_#__) .mmchip:is([aria-pressed="true"],[aria-selected="true"],[aria
 html:is(.lh,#_#__) .tdck:is([aria-checked="true"],[aria-pressed="true"]){color:var(--accent)}
 /* the day you are on in Plan's next 10 days, and section numbers in lists */
 html:is(.lh,#_#__) ::marker{color:var(--gold)}
+html:is(.lh,#_#__) body:not(.desktop) [id="railpin"]{display:none}
+/* Plan's next 10 days: Computer Modern stands taller, so the box grows with its three lines instead of cutting the last one */
+html:is(.lh,#_#__) .pldays button{height:100%;min-height:82px;padding-bottom:9px;justify-content:flex-start}
+html:is(.lh,#_#__) .pldays small{line-height:18px}
+html:is(.lh,#_#__) .pldays b{line-height:27px}
+html:is(.lh,#_#__) .pldays em{line-height:18px;flex:none}
+@media (max-height:719px){html:is(.lh,#_#__) .pldays button{min-height:76px;padding-bottom:6px}}
 /* phone: every page starts the same distance from the edge */
 @media (max-width:700px){
 html:is(.lh,#_#__) body:not(.desktop) #root > :is(.h7home,.h7ov,.h7st,.hrsswrap,.hrs,.grpage,.h7exm,.rsx,.hq,.mka,.sy,.stpage){padding-left:0;padding-right:0;margin-left:0;margin-right:0;max-width:none}
@@ -9200,7 +9230,10 @@ async function rate(r){
 }
 
 /* step back: hide the answer first, then go to the previous card (undoing its rating) */
-const reducedMotion = () => true;
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches || gxLevel() === 'low';
+/* Page-level movement (sliding highlights, rolling numbers, titles and pages coming in) is off for everyone: Jeremy found it too much.
+   What answers something you did (ticking, deleting, dragging, rating, flagging) uses reducedMotion() and plays on Standard. */
+const pageStill = () => true;
 function rateFlash(r, [label, ivl]){
   const el = $('#rflash'); if (!el || !label) return;
   el.style.setProperty('--rc', `var(--${['', 'again', 'hard', 'good', 'easy'][r]})`);
@@ -10223,7 +10256,7 @@ document.addEventListener('change', e => {
 });
 /* the new theme spreads out in a circle from the row that was clicked */
 function themeReveal(fn, x, y){
-  if (!document.startViewTransition || reducedMotion() || x == null){ fn(); return; }
+  if (!document.startViewTransition || pageStill() || x == null){ fn(); return; }
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   const vt = document.startViewTransition(fn);
   vt.ready.then(() => document.documentElement.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 560, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
@@ -10624,7 +10657,7 @@ async function unSave(){
   if (error){ go.disabled = false; return show(unMissing(error) ? 'Usernames aren’t switched on yet.' : error.message || 'Couldn’t save it. Check your connection.'); }
   await unMe(true); ls.set('md-un', Object.fromEntries([...un.names].slice(-500))); const fn = un.after; un.after = null; closeDialog(); toast(`You’re ${v} now`, 2000);
   document.querySelectorAll(`[data-un="${CSS.escape(cloud.user.id)}"]`).forEach(e => { e.textContent = v; });
-  if (fn) fn(); else if (view.name === 'questions') hqRedraw();
+  if (fn) fn(); else if (view.name === 'questions') hqRedraw(); else if (view.name === 'themes') renderThemes();
 }
 
 /* the Mac app reloads data.json if it changes on disk; anything that changed that way still needs to go up */
@@ -13116,7 +13149,7 @@ function subjDrag(x){
   if (swipe.done) return;
   const subs = kids(null), i = subs.findIndex(s => s.id === curSubj()?.id), dir = x > 0 ? 1 : -1, edge = i + dir < 0 || i + dir >= subs.length;
   const k = edge ? .08 : .3, off = -x * k;
-  if (!reducedMotion()) subjEls().forEach(el => { el.style.transition = 'none'; el.style.transform = `translateX(${off}px)`; el.style.opacity = String(Math.max(.4, 1 - Math.abs(x) / 500)); });
+  if (!pageStill()) subjEls().forEach(el => { el.style.transition = 'none'; el.style.transform = `translateX(${off}px)`; el.style.opacity = String(Math.max(.4, 1 - Math.abs(x) / 500)); });
   clearTimeout(subjSnapT); subjSnapT = setTimeout(subjSnap, 160);
   if (!edge && Math.abs(x) >= 110){ swipe.done = true; clearTimeout(subjSnapT); subjStep(dir); }
 }
@@ -13127,9 +13160,9 @@ function subjStep(dir){
   const go2 = () => {
     const on = $('.stab[aria-selected="true"]'); tabFrom = on ? { x: on.offsetLeft, w: on.offsetWidth } : null;
     ls.set('md-subj', subs[j].id); deckSwap = false; renderDecks(); renderSideSubjects();
-    if (!reducedMotion()) subjEls().forEach(el => { el.classList.remove('dkin-next', 'dkin-prev'); void el.offsetWidth; el.classList.add(dir > 0 ? 'dkin-next' : 'dkin-prev'); });
+    if (!pageStill()) subjEls().forEach(el => { el.classList.remove('dkin-next', 'dkin-prev'); void el.offsetWidth; el.classList.add(dir > 0 ? 'dkin-next' : 'dkin-prev'); });
   };
-  if (reducedMotion()) return go2(), true;
+  if (pageStill()) return go2(), true;
   subjEls().forEach(el => { el.style.transition = 'transform .14s ease-in, opacity .14s ease-in'; el.style.transform = `translateX(${dir > 0 ? -90 : 90}px)`; el.style.opacity = '0'; });
   setTimeout(go2, 140); return true;
 }
@@ -22297,7 +22330,7 @@ document.addEventListener('click', e => { if (spPeeking() && e.target.closest?.(
 }; }
 
 /* ===== motion and layout upgrade (9 Dec 2026): see HANDOVER "Motion and layout" ===== */
-const moRM = () => true;
+const moRM = () => reducedMotion();
 const moDesk = () => document.body.classList.contains('desktop');
 let moPt = { x: 0, y: 0, t: 0 };
 document.addEventListener('pointerdown', e => { moPt = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
@@ -22306,7 +22339,7 @@ const MO_DOTS = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy
 
 /* 3 · menus grow out of the click (or their own corner when opened by key) and shrink back when closed */
 function moMenuIn(m){
-  if (!m || m.classList.contains('mo-t') || moRM()) return;
+  if (!m || m.classList.contains('mo-t') || pageStill()) return;
   const r = m.getBoundingClientRect(), fresh = Date.now() - moPt.t < 800;
   const ox = fresh ? Math.max(0, Math.min(r.width, moPt.x - r.left)) : 0, oy = fresh ? Math.max(0, Math.min(r.height, moPt.y - r.top)) : 0;
   m.style.transformOrigin = `${Math.round(ox)}px ${Math.round(oy)}px`; m.classList.add('mo-t'); void m.offsetWidth; m.classList.add('on');
@@ -22321,7 +22354,7 @@ closeMenu = function(){
 const moOpenDialog0 = openDialog;
 openDialog = function(){
   const r = moOpenDialog0.apply(this, arguments), d = $('#layer .dialog');
-  if (d && !moRM()){ if (Date.now() - moPt.t < 800){ const b = d.getBoundingClientRect(); d.style.transformOrigin = `${Math.round(moPt.x - b.left)}px ${Math.round(moPt.y - b.top)}px`; } d.classList.add('mo-dg'); }
+  if (d && !pageStill()){ if (Date.now() - moPt.t < 800){ const b = d.getBoundingClientRect(); d.style.transformOrigin = `${Math.round(moPt.x - b.left)}px ${Math.round(moPt.y - b.top)}px`; } d.classList.add('mo-dg'); }
   return r;
 };
 
@@ -22426,7 +22459,7 @@ function moAction(act, a, e){
 /* ===== microinteractions (12 Dec 2026): see HANDOVER "Microinteractions". Approved from the canvas "Recall microinteractions".
    Everything here only animates what the app already drew: it snapshots positions before an action and plays the difference
    after the redraw. Nothing here changes data or layout, and it all switches off with Reduce Motion. ===== */
-const miRM = () => true;
+const miRM = () => reducedMotion();
 const MI_EASE = 'cubic-bezier(.25,1,.5,1)';
 let miMut = 0;
 /* run fn once #root has been redrawn after an action (or straight away on the next frame if it already was), for up to ms */
@@ -22461,8 +22494,8 @@ function miNumCollect(nodes){
 }
 function miNumRedraw(recs){
   const vk = view.name + '|' + (view.node || '');
-  if (vk !== miNumView){ miNumView = vk; return; }       /* a new page counts up as it always has; only redraws of the same page roll */
-  if (miRM()) return;
+  if (vk !== miNumView){ miNumView = vk; return; }
+  if (pageStill()) return;
   const rem = [], add = []; recs.forEach(r => { rem.push(...r.removedNodes); add.push(...r.addedNodes); });
   const before = miNumCollect(rem); if (!before.size) return;
   const after = miNumCollect(add);
@@ -22473,7 +22506,7 @@ tickCounts = function(){};
 { const o = h7NavCounts; h7NavCounts = function(){
   const old = new Map([...document.querySelectorAll('nav [data-nav] > .navn')].map(s => [s.parentElement.dataset.nav, s.textContent]));
   const r = o.apply(this, arguments);
-  if (!miRM()) document.querySelectorAll('nav [data-nav] > .navn').forEach(s => { const v = old.get(s.parentElement.dataset.nav); if (v && s.textContent && v !== s.textContent) miRoll(s, v, s.textContent, 300); });
+  if (!pageStill()) document.querySelectorAll('nav [data-nav] > .navn').forEach(s => { const v = old.get(s.parentElement.dataset.nav); if (v && s.textContent && v !== s.textContent) miRoll(s, v, s.textContent, 300); });
   return r;
 }; }
 
@@ -22536,7 +22569,7 @@ function miPlay(snap, o = {}){
   if (o.leave) snap.forEach((v, id) => { if (seen.has(id) || root.contains(v.el)) return; miGhost(v); });
 }
 const MI_DEL = new Set(['todo-del', 'todo-bdel', 'dn-del', 'do-del-card', 'bm-dodel', 'hrs-del', 'cal-del', 'recent-rm', 'rs-del']);
-const MI_MOVE = new Set(['rs-sortset', 'prs-sort', 'h7-tog', 'browse-status', 'rs-tab', 'todo-tab']);
+const MI_MOVE = new Set(['h7-tog']);   /* sorting and filtering just change */
 window.addEventListener('click', e => {
   if (miRM()) return; const a = e.target.closest?.('[data-act]'); if (!a) return;
   const act = a.dataset.act;
@@ -22548,7 +22581,7 @@ window.addEventListener('click', e => {
   }
 }, true);
 /* the Cards filters (status, last rating) */
-window.addEventListener('change', e => { if (miRM() || !e.target.matches?.('#bstatus, #brate')) return; const s = miSnap(); miAfter(() => miPlay(s, { enter: true, stagger: true })); }, true);
+window.addEventListener('change', e => { if (pageStill() || !e.target.matches?.('#bstatus, #brate')) return; const s = miSnap(); miAfter(() => miPlay(s, { enter: true, stagger: true })); }, true);
 /* Undo and Redo: what comes back grows into its place with a brief highlight */
 for (const nm of ['undo', 'redo']){
   const o = nm === 'undo' ? appUndo : appRedo;
@@ -22595,7 +22628,7 @@ function miSlide(key, from, oldColor){
   return true;
 }
 window.addEventListener('click', e => {
-  if (miRM()) return; const b = e.target.closest?.('button, [role="tab"], [role="radio"]'); if (!b) return;
+  if (pageStill()) return; const b = e.target.closest?.('button, [role="tab"], [role="radio"]'); if (!b) return;
   const g = b.parentElement?.classList.contains('tabl') ? b.parentElement.parentElement : b.parentElement; if (!g || !g.matches?.(MI_TABS) || g.closest('.stabs') || b.disabled) return;
   const cur = miOn(g); if (!cur || cur === b) return;
   /* mid-slide, start from wherever the highlight is now */
@@ -22621,13 +22654,13 @@ const MI_STEP = {
 };
 const miSlideIn = (sel, d) => document.querySelectorAll(sel).forEach(el => { el.classList.remove('mi-sr', 'mi-sl'); void el.offsetWidth; el.classList.add(d > 0 ? 'mi-sr' : 'mi-sl'); });
 window.addEventListener('click', e => {
-  if (miRM()) return; const a = e.target.closest?.('[data-act]'); if (!a || a.disabled) return;
+  if (pageStill()) return; const a = e.target.closest?.('[data-act]'); if (!a || a.disabled) return;
   const m = MI_STEP[a.dataset.act]; if (!m) return; const d = Math.sign(m[0](a) || 0); if (!d) return;
   miAfter(() => miSlideIn(m[1], d), 600);
 }, true);
 /* Back and Forward (buttons, ⌘[ ⌘], Alt+arrows, trackpad swipe) */
 { const o = go; go = function(){ $('#root')?.classList.remove('mi-pgl', 'mi-pgr'); return o.apply(this, arguments); }; }
-function miPage(dir){ const r = $('#root'); if (!r || miRM() || !r.classList.contains('pagein')) return; r.classList.remove('mi-pgl', 'mi-pgr'); r.classList.add(dir < 0 ? 'mi-pgl' : 'mi-pgr'); }
+function miPage(dir){ const r = $('#root'); if (!r || pageStill() || !r.classList.contains('pagein')) return; r.classList.remove('mi-pgl', 'mi-pgr'); r.classList.add(dir < 0 ? 'mi-pgl' : 'mi-pgr'); }
 { const o = histGo; histGo = function(dir){ const r = o.apply(this, arguments); miPage(dir); return r; }; }
 { const o = navBack; navBack = function(){ const r = o.apply(this, arguments); miPage(-1); return r; }; }
 
@@ -22774,7 +22807,7 @@ document.addEventListener('scroll', e => { const t = e.target; if (t?.nodeType =
 
 /* pictures fade in once loaded; and live feedback in the sign-in password field */
 function miImg(img){
-  if (miRM() || img.complete || img.classList.contains('mi-ld')) return;
+  if (pageStill() || img.complete || img.classList.contains('mi-ld')) return;
   img.classList.add('mi-ld');
   const done = () => { img.classList.add('mi-fd'); img.classList.remove('mi-ld'); setTimeout(() => img.classList.remove('mi-fd'), 300); };
   img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); setTimeout(done, 4000);
@@ -23064,7 +23097,7 @@ let gxInVT = false;
 { const o = applyTheme; applyTheme = function(ts){
   const args = arguments, me = this, R = document.documentElement;
   const run = () => { const r = o.apply(me, args); try { gxContrast(ts || themeLive || themeSettings()); gxModeIcon(); } catch (e){ console.error(e); } return r; };
-  if (window.__gxSys && Date.now() - window.__gxSys < 500 && !gxInVT && document.startViewTransition && !reducedMotion() && S.ready){
+  if (window.__gxSys && Date.now() - window.__gxSys < 500 && !gxInVT && document.startViewTransition && !pageStill() && S.ready){
     window.__gxSys = 0; gxInVT = true; let r;
     try {
       const vt = document.startViewTransition(() => { r = run(); });
@@ -23082,7 +23115,7 @@ let gxDur = 700;
 const GX_SOFT = !!window.CSS?.registerProperty && /Chrome\/|Electron\//.test(navigator.userAgent) && !/iPad|iPhone/.test(navigator.userAgent) && CSS.supports('mask-image', 'radial-gradient(#000, transparent)');
 themeReveal = function(fn, x, y){
   const D = gxDur; gxDur = 700;
-  if (!document.startViewTransition || reducedMotion() || x == null || gxInVT){ fn(); return; }
+  if (!document.startViewTransition || pageStill() || x == null || gxInVT){ fn(); return; }
   const R = document.documentElement, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   const feather = D > 900 ? 160 : 90, soft = GX_SOFT;
   gxInVT = true;
@@ -25130,7 +25163,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-act="h7-side"],[data-act="h7-tick"],[data-act="cd-hide"],[data-act="cd-show"]'); if (!b) return;
   e.preventDefault(); e.stopPropagation(); const a = b.dataset.act;
   if (a === 'h7-side'){ const subj = curSubj(), { k, list } = h7SideKind(subj), to = b.dataset.k || list[(list.indexOf(k) + +b.dataset.d + list.length) % list.length], d = b.dataset.k ? Math.sign(list.indexOf(to) - list.indexOf(k)) : +b.dataset.d; if (to === k) return;
-    ls.set('md-h7side', { day: dayKey(), k: to }); h7SideAnim = reducedMotion() ? 0 : d; render(); h7SideAnim = 0; $(b.dataset.k ? `[data-act="h7-side"][data-k="${to}"]` : `[data-act="h7-side"][data-d="${b.dataset.d}"]`)?.focus({ preventScroll: true }); return; }
+    ls.set('md-h7side', { day: dayKey(), k: to }); h7SideAnim = pageStill() ? 0 : d; render(); h7SideAnim = 0; $(b.dataset.k ? `[data-act="h7-side"][data-k="${to}"]` : `[data-act="h7-side"][data-d="${b.dataset.d}"]`)?.focus({ preventScroll: true }); return; }
   if (a === 'h7-tick'){
     const id = b.dataset.tid, x = todoAll().find(z => z.id === id); if (!x){ render(); return; }
     ls.set('md-h7side', { day: dayKey(), k: 'plan' });   /* the panel you're ticking in stays put, even after the last task */
@@ -26334,6 +26367,22 @@ const setRow = (l, h, c, cls = '') => `<div class="strow ${cls}"><div class="stt
 const setSw = (l, h, on, attrs) => `<button type="button" class="strow stswr" role="switch" aria-checked="${!!on}" ${attrs}><span class="stt"><b>${l}</b>${h ? `<small>${h}</small>` : ''}</span><i class="stsw" aria-hidden="true"></i></button>`;
 const setSeg = (name, cur, opts, attr) => `<div class="stseg" role="group" aria-label="${name}">${opts.map(([v, l]) => `<button type="button" ${attr(v)} aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
 const setCard = (h, body) => `<section class="stbox"><h2>${h}</h2>${body}</section>`;
+const setGroup = () => setCard('Group study', setRow('Your groups', 'Study with friends and see who’s working.', '<button class="btn" data-nav="group">Open</button>'));
+/* your username, looked up when the page opens. stUn: undefined = not looked up yet, null = couldn't, { off } = not switched on */
+let stUn, stUnFor = null;
+function setUser(){
+  const m = unMine(), row = (h, b) => `<div id="stun">${setRow('Username', h, b)}</div>`;
+  if (m) return row(`<span class="stund">${esc(m.username)}</span>${m.changes_left ? `${m.changes_left} change${m.changes_left === 1 ? '' : 's'} left this week` : m.next_change ? `You can change it again on ${esc(new Date(m.next_change).toLocaleString(undefined, { weekday: 'long', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }))}` : ''}`, `<button class="btn" data-act="un-edit"${m.changes_left ? '' : ' disabled'}>Change username</button>`);
+  if (stUnFor !== cloud.user.id || stUn === undefined) return row('Checking…', '');
+  if (stUn?.off) return row('Usernames aren’t switched on yet.', '');
+  if (stUn?.err) return row('Couldn’t load it. Check your connection.', '<button class="btn" data-set="un">Try again</button>');
+  return row('None yet. Friends and other students see it on your questions and comments.', '<button class="btn" data-act="un-edit">Choose one</button>');
+}
+async function setUserLoad(){
+  if (!cloud.user) return; const id = cloud.user.id; let m;
+  try { m = await Promise.race([unMe(true), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 12000))]); if (!m && un.uid !== id) m = { err: true }; } catch { m = { err: true }; }
+  if (cloud.user?.id !== id) return; stUn = m; stUnFor = id; const el = $('#stun'); if (el) el.outerHTML = setUser();
+}
 function setBody(){
   const ts = themeSettings();
   if (setTab === 'study') return setCard('Studying',
@@ -26346,7 +26395,7 @@ function setBody(){
   if (setTab === 'look'){
     const img = ts.img ? imgSrc(ts.img) : '', rg = (k, l, mn, mx, v, u) => `<label class="strow"><span class="stt"><b>${l}</b></span><span class="stc strg"><input type="range" min="${mn}" max="${mx}" data-rg="${k}" value="${v}"><b>${v}${u}</b></span></label>`;
     return setCard('Appearance',
-        setRow('Animations', gxLevel() === 'low' ? 'Pages and answers change at once.' : 'Short fades when a page or an answer opens. Nothing else moves.', setSeg('Animations', gxLevel(), [['std', 'Standard'], ['low', 'Off']], v => `data-gx="gfx" data-v="${v}"`))
+        setRow('Animations', gxLevel() === 'low' ? 'Everything changes at once.' : 'Pages open with a short fade, and ticking, deleting, dragging and rating move.', setSeg('Animations', gxLevel(), [['std', 'Standard'], ['low', 'Off']], v => `data-gx="gfx" data-v="${v}"`))
       + setSw('Higher contrast', 'Brighter small text, stronger lines and thicker focus rings.', gxHC(ts), 'data-gx="hc"')
       + setSw('Match screenshots to the page', 'White pages turn dark. Tap a picture while studying to see the original.', ts.imgMatch !== false, 'data-act="th-imgmatch"')
       + (ts.imgMatch !== false ? setSw('Keep coloured diagrams in colour', 'Leaves colour pictures inside a screenshot as they are.', ts.keepCol !== false, 'data-act="th-keepcol"') : ''))
@@ -26360,8 +26409,11 @@ function setBody(){
   }
   if (setTab === 'sync'){
     const on = typeof cloud !== 'undefined' && !!cloud.user;
-    return setCard('Account and sync', setRow(on ? esc(cloud.user.email || 'Signed in') : 'Not signed in', on ? 'Your cards, plan and settings are kept the same on every device.' : 'Sign in to keep your cards, plan and settings the same on every device.', `<button class="btn ${on ? '' : 'primary'}" data-act="cloud">${on ? 'Manage' : 'Turn on sync'}</button>`)
-      + setRow('Group study', 'Study with friends and see who’s working.', '<button class="btn" data-nav="group">Open</button>'));
+    if (!on) return setCard('Account and sync', setRow('Not signed in', 'Sign in to keep your cards, plan and settings the same on every device.', '<button class="btn primary" data-act="cloud">Turn on sync</button>')) + setGroup();
+    return setCard('Account', setUser()
+      + setRow('Email', esc(cloud.user.email || 'Signed in'), '')
+      + setRow('Password', 'Your other devices will need the new one to sync again.', '<button class="btn" data-ll="change">Change password</button>'))
+      + setCard('Sync', setRow('Your cards, plan and settings', 'Kept the same on every device you sign in on.', '<button class="btn" data-act="cloud">Sync now or sign out</button>')) + setGroup();
   }
   if (setTab === 'files') return setCard('Import and export',
       setRow('Import cards', 'From Anki, Quizlet, a text file or a Recall deck.', '<button class="btn" data-act="import">Choose a file</button>')
@@ -26377,10 +26429,12 @@ renderThemes = function(){
   if (!SET_TABS.some(([k]) => k === setTab)) setTab = 'study';
   $('#root').innerHTML = `<div class="stpage"><nav class="stnav" role="tablist" aria-label="Settings" aria-orientation="vertical">${SET_TABS.map(([k, l]) => `<button type="button" role="tab" id="sttab-${k}" data-set="tab" data-v="${k}" aria-selected="${setTab === k}" tabindex="${setTab === k ? 0 : -1}">${setIc(k)}<span>${l}</span></button>`).join('')}</nav><div class="stmainp" role="tabpanel" aria-labelledby="sttab-${setTab}">${setBody()}</div></div>`;
   if (setTab === 'about') setTimeout(updAbout, 0);
+  if (setTab === 'sync' && cloud.user) setUserLoad();
 };
 document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-set]'); if (!b) return;
   if (b.dataset.set === 'tab'){ setTab = b.dataset.v; renderThemes(); window.scrollTo(0, 0); return $(`#sttab-${setTab}`)?.focus({ preventScroll: true }); }
+  if (b.dataset.set === 'un'){ stUn = undefined; renderThemes(); return; }
   if (b.dataset.set === 'cd'){ undoTx = null; undoLabel = 'exam countdown'; const s = { ...S.settings }; if (s.cdHide) delete s.cdHide; else s.cdHide = true; S.settings = s; saveSettings(); render(); }
 });
 document.addEventListener('keydown', e => { const t = e.target.closest?.('.stnav [role="tab"]'); if (!t || !/^Arrow(Up|Down|Left|Right)$/.test(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); const i = SET_TABS.findIndex(([k]) => k === setTab), n = SET_TABS.length; setTab = SET_TABS[(i + (/Up|Left/.test(e.key) ? n - 1 : 1)) % n][0]; renderThemes(); $(`#sttab-${setTab}`)?.focus(); }, true);
