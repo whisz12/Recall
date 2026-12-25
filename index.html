@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261225232032";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261225232745";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -6761,6 +6761,64 @@ html.lh :is(.h7sech,.h7lh,.stx .sth,.h7sttodo .sth,.stx .glhead) h2,html.lh .gxs
 .btn.primary kbd{color:inherit;border-color:color-mix(in srgb,var(--btn-fg) 45%,transparent)}
 .h7bar>span,.h7kbar{background:color-mix(in srgb,var(--fg) 24%,var(--bg))}
 .h7sent .btn{margin-left:12px;vertical-align:3px}
+/* ===== Phone, simpler (26 Dec 2026): each page leads with its one main thing; what you use less is one tap behind it. See tools/phone/phone.js.
+   Nothing was taken out. Not used by the laptop, Mac, Windows or iPad layouts (body.desktop). ===== */
+.phfr,.phmeta,.phback{display:none}
+.phmeta svg{width:16px;height:16px}
+@media (max-width:700px){
+  /* Today and topic pages: long names wrap instead of being cut, with the subtopics under them */
+  body:not(.desktop) .h7tn{flex-direction:column;align-items:flex-start;gap:2px}
+  body:not(.desktop) .h7tn b,body:not(.desktop) .h7ovr > b{white-space:normal;overflow:visible}
+  body:not(.desktop) .h7tr{padding:12px 0}
+  /* a topic page: one big button, "Other ways to study", and a ⋯ for the rest, the same as Today */
+  body:not(.desktop) .h7ov .h7ovh,body:not(.desktop) .h7ov .h7go{width:100%}
+  body:not(.desktop) .h7ov .h7go{gap:12px 16px}
+  body:not(.desktop) .h7ov .h7go > .btn.primary{flex:1 1 100%;height:52px;border-radius:12px;font-size:15px;justify-content:center}
+  body:not(.desktop) .h7ov .h7go > .link:not(.mo-ways),body:not(.desktop) .h7ov .h7go.open > .link:is([data-act="add-here"],[data-act="gear"]){display:none}
+  body:not(.desktop) .h7ov .h7go.open > .link:not(.mo-ways):not([data-act="add-here"]):not([data-act="gear"]){display:inline-flex}
+  body:not(.desktop) .h7ov .h7go .mo-ways{display:inline-flex;align-items:center;gap:5px;margin:0 auto}
+  body:not(.desktop) .h7ov .h7go.open .mo-ways{flex:1 1 100%;justify-content:center;order:9}
+  body:not(.desktop) .h7ov .h7sech{align-items:center}
+  body:not(.desktop) .h7ov .h7sech > span{display:none}
+  body:not(.desktop) .h7ov .h7sech .mo-tmore{display:inline-flex;margin-left:auto}
+  /* Papers: the search, then Filters (section, year, school, solutions, grouping) and Import */
+  body:not(.desktop) .h7pp .h7pph{display:flex;flex-direction:row;flex-wrap:wrap;gap:12px 8px}
+  body:not(.desktop) .h7pp .h7pph > *{flex:1 1 100%}
+  body:not(.desktop) .h7pp .h7pph > #ppq{flex:1 1 120px;min-width:0;width:auto;margin:0;height:44px}
+  body:not(.desktop) .h7pp .h7pph > .phfr{display:flex;flex:none;gap:4px}
+  .phfr button{height:44px;padding:0 14px;border:1px solid var(--border-2);border-radius:8px;background:none;color:var(--fg);font:400 14px var(--ui)}
+  .phfr button[aria-expanded="true"]{background:var(--surface-2)}
+  .phfr button b{margin-left:6px;color:var(--accent);font-weight:600}
+  .phfr .phimp{padding:0 8px;border-color:transparent;color:var(--fg-2)}
+  body:not(.desktop) .h7pp:not(.phopen) :is(.h7ppfs,.h7ppby){display:none}
+  body:not(.desktop) .h7pp .h7pplist{max-height:none;overflow:visible}
+  body:not(.desktop) .h7pp:not(.phone1) .h7ppr1,body:not(.desktop) .h7pp.phone1 .h7ppl1{display:none}
+  body:not(.desktop) .h7pp .h7ppr.on:not(:hover){background:none;box-shadow:none}
+  .phback{display:flex;align-items:center;gap:4px;height:44px;margin:-12px 0 4px -6px;padding:0 10px 0 0;border:0;background:none;color:var(--fg-2);font:400 15px var(--ui)}
+  .phback svg{width:20px;height:20px}
+  /* Library: how many, practise them, and a ⋯ */
+  .phmeta{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;border:0;background:none;color:var(--fg-2)}
+  /* Plan: subjects, calendar and ⋯ on one line; empty lists take one line each */
+  body:not(.desktop) .pltop{flex-wrap:nowrap;gap:0;padding:0 8px 4px 16px}
+  body:not(.desktop) .plsubs{flex:1 1 0;margin:0}
+  body:not(.desktop) .placts{flex:none;gap:0}
+  body:not(.desktop) .placts > .plq{display:none}
+  body:not(.desktop) .placts .plcb,body:not(.desktop) .placts .plcb.plmore{width:44px;padding:0;justify-content:center;border-color:transparent}
+  body:not(.desktop) .placts .plcb[aria-pressed="true"]{background:var(--surface-2);color:var(--accent)}
+  body:not(.desktop) .placts .plcb svg{width:20px;height:20px}
+  body:not(.desktop) .placts .plcb > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  body:not(.desktop) .plls .plx:not(:has(.tdr)):not(:has(.plin)){padding-bottom:0}
+  body:not(.desktop) .plls .plx:not(:has(.tdr)) .plh{padding-top:12px}
+  body:not(.desktop) .tdo.pl .tdl > .tdr :is(.tdmore2,.tdtime){height:44px}
+  /* Settings: its tabs on one line that slides, and the two Plan pictures side by side */
+  body:not(.desktop) .h7settabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:32px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+  body:not(.desktop) .h7settabs button{flex:none}
+  body:not(.desktop) .pltiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body:not(.desktop) .pltile{padding:6px 12px 12px}
+  body:not(.desktop) .plsm small{display:none}
+  /* Progress: the button that starts the session goes under the sentence */
+  body:not(.desktop) .h7sent .btn.primary{display:flex;width:100%;height:52px;margin:16px 0 0;border-radius:12px;font-size:15px;justify-content:center}
+}
 
 /* iPad / browser tweaks */
 html.hosted body.desktop .toolbar{padding-top:max(22px, var(--sat))}
@@ -12906,6 +12964,7 @@ document.addEventListener('click', async e => {
   if (act.startsWith('mo-')) return moAction(act, a, e);
   if (act.startsWith('dn-')) return dnAction(act, a, e);
   if (act.startsWith('pl-')) return plAction(act, a, e);
+  if (act.startsWith('ph-')) return phAction(act, a);
   if (act.startsWith('gb-')) return gbAction(act, a, e);
   if (act === 'sit-paper') return ppSit(a.dataset.k);
   switch (act){
@@ -22611,7 +22670,7 @@ document.addEventListener('keydown', e => {
     const note = { low: 'Only the movement Recall always had.', std: 'Smooth movement: the sidebar highlight glides between pages, titles rise in as a page opens, and notices drop in as glass.' }[l];
     first.insertAdjacentHTML('afterend', `<section class="gxset"><h3>Graphics</h3><div class="seg" role="group" aria-label="Graphics">${[['low', 'Low'], ['std', 'Standard']].map(([k, t]) => `<button type="button" data-gx="gfx" data-v="${k}" aria-pressed="${l === k}">${t}</button>`).join('')}</div><p class="gxnote">${note}${reducedMotion() ? ' Reduce Motion is on in your system settings, so none of this moves.' : ''}</p></section>
       <section><button class="thsw" data-gx="hc" role="switch" aria-checked="${hc}"><span>Higher contrast<small>Brighter secondary text, stronger lines and focus rings, and no patterns, glass or light effects. Works with every theme.</small></span><i aria-hidden="true"></i></button>
-      <button class="thsw" data-gx="intro" role="switch" aria-checked="${intro}"><span>Opening animation<small>Plays when Recall opens. Click, tap or press any key to skip it. <span class="link gxplay" role="button" tabindex="0" data-gx="play">Play it now</span></small></span><i aria-hidden="true"></i></button></section>`);
+      <button class="thsw" data-gx="intro" role="switch" aria-checked="${intro}"><span>Opening animation<small>Plays when Recall opens. Click, tap or press any key to skip it.</small></span><i aria-hidden="true"></i></button><button type="button" class="link gxplay" data-gx="play" style="padding:8px 0">Play it now</button></section>`);
   } catch (e){ console.error(e); }
   return r;
 }; }
@@ -25723,7 +25782,7 @@ function plRename(k){ todoTabRen = k; todoTabNew = false; todoRefresh(); const i
 const plLookHtml = () => `<div class="mlabel">Show subjects as</div><div class="plseg" role="group" aria-label="Show subjects as"><button type="button" data-act="pl-look" data-v="" aria-pressed="${!plIcons()}">Coloured boxes</button><button type="button" data-act="pl-look" data-v="icons" aria-pressed="${plIcons()}">Icons</button></div><button type="button" class="plswt" role="switch" aria-checked="${plBarOn()}" data-act="pl-barset"><span>First task in a bar on top</span><i aria-hidden="true"></i></button>`;
 function plMenu(anchor, at){
   closeMenu(); const lead = plLead(), nd = todoAll().filter(x => x.done && todoMatch(x, todoEff(null))).length, nr = todoRules().length, m = document.createElement('div'); m.id = 'menu'; m.className = 'menu plmenu'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'More for Plan');
-  m.innerHTML = `${plLookHtml()}<hr>${nr ? `<button data-act="todo-reps">Repeating tasks <small>${nr}</small></button>` : ''}<button data-act="pl-newlist">New list</button><button data-act="todo-catnew">New subject for Plan</button><button data-act="pl-list" data-v="${lead}">Rename or move “${esc(todoTabName(lead))}”…</button>${todoHid().map(k => `<button data-act="todo-tabback" data-v="${k}">Bring back ${esc(TODO_TABS0.find(t => t[0] === k)[1])}</button>`).join('')}${nd ? `<hr><button data-act="pl-clear">Clear ${nd} done</button>` : ''}`;
+  m.innerHTML = `${llPhone() ? '<button data-act="todo-selmode">Select several tasks</button><hr>' : ''}${plLookHtml()}<hr>${nr ? `<button data-act="todo-reps">Repeating tasks <small>${nr}</small></button>` : ''}<button data-act="pl-newlist">New list</button><button data-act="todo-catnew">New subject for Plan</button><button data-act="pl-list" data-v="${lead}">Rename or move “${esc(todoTabName(lead))}”…</button>${todoHid().map(k => `<button data-act="todo-tabback" data-v="${k}">Bring back ${esc(TODO_TABS0.find(t => t[0] === k)[1])}</button>`).join('')}${nd ? `<hr><button data-act="pl-clear">Clear ${nd} done</button>` : ''}`;
   document.body.appendChild(m); const r = anchor.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.right - m.offsetWidth)) + 'px'; m.style.top = Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6) + 'px'; (m.querySelector(at || 'button') || m.querySelector('button')).focus();
 }
 /* the two settings, from Plan's menu or from Settings */
@@ -25794,6 +25853,40 @@ function qlBack(){ const s = hq.subj, k = hq.kept?.[s]; if (!k) return; delete h
 /* the address is read once and tidied, so a later refresh opens Recall as usual */
 function qlCheck(){ const l = qlRead(location.hash); if (!l) return; history.replaceState(null, '', location.pathname + location.search); qlOpen(l); }
 addEventListener('hashchange', qlCheck);
+
+/* ---------- phone, simpler (26 Dec 2026): what's behind Filters, "Other ways to study" and the ⋯ buttons. Styles: tools/phone/phone.css ---------- */
+let phFilt = false;
+/* Papers on a phone: tapping a paper opens it on its own page (its details used to sit below the list, out of sight, so a tap seemed to do
+   nothing). phPaper = the one that's open, phTop = where the list was. Coming back from marking or reading it returns to it. */
+let phPaper = '', phTop = 0;
+document.addEventListener('click', e => { const b = e.target.closest?.('#root .h7pplist [data-act="pp-sel"]'); if (b && llPhone()){ phPaper = b.dataset.k; phTop = scrollY; } }, true);
+{ const o = go; go = function(name){ if (!/^pp/.test(view.name)) phPaper = ''; else if (name === 'papers' && view.name === 'papers') phPaper = ''; return o.apply(this, arguments); }; }
+const phCount = () => [pp.school, pp.y, pp.sec, pp.sol, pp.todo].filter(Boolean).length;
+{ const o = renderOverview; renderOverview = function(){ const r = o.apply(this, arguments); try {
+  const go = $('.h7ov .h7go'), n = go ? go.querySelectorAll('.link:not([data-act="add-here"]):not([data-act="gear"])').length : 0;
+  if (n && !go.querySelector('.mo-ways')) go.insertAdjacentHTML('beforeend', '<button type="button" class="link mo-ways" data-act="mo-ways" aria-expanded="false">Other ways to study<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>');
+  const sh = $('.h7ov .h7sech'); if (sh && !sh.querySelector('.mo-tmore')) sh.insertAdjacentHTML('beforeend', `<button type="button" class="abi mo-tmore" data-act="ph-topic" aria-label="More for this topic" aria-haspopup="true">${MO_DOTS}</button>`);
+} catch (e){ console.error(e); } return r; }; }
+{ const o = renderPapers; renderPapers = function(){ const r = o.apply(this, arguments); try { phPapers(); } catch (e){ console.error(e); } return r; }; }
+function phPapers(){
+  const pv = $('#root .h7ppr1'); if (phPaper && pp.sel !== phPaper) phPaper = '';
+  if (pv && !pv.querySelector('.phback')) pv.insertAdjacentHTML('afterbegin', `<button type="button" class="phback" data-act="ph-list">${PL_CAL}Papers</button>`);
+  const was = $('#root .h7pp')?.classList.contains('phone1'); $('#root .h7pp')?.classList.toggle('phone1', !!phPaper);
+  if (phPaper && !was && llPhone()){ scrollTo(0, 0); pv?.querySelector('.phback')?.focus({ preventScroll: true }); }
+  const box = $('#root .h7pp'), q = $('#ppq'); if (!box || !q) return; box.classList.toggle('phopen', phFilt);
+  if (!box.querySelector('.phfr')) q.insertAdjacentHTML('afterend', '<div class="phfr"><button type="button" data-act="ph-filt">Filters<b></b></button><button type="button" class="phimp" data-act="pp-ipick">Import</button></div>');
+  const b = box.querySelector('[data-act="ph-filt"]'), n = phCount(); b.setAttribute('aria-expanded', String(phFilt)); b.querySelector('b').textContent = n || ''; b.setAttribute('aria-label', n ? `Filters, ${n} on` : 'Filters');
+}
+{ const o = brMetaHtml; brMetaHtml = function(n){ const h = o.apply(this, arguments); return llPhone() && n && !brMulti.size ? `<span>${n} card${n === 1 ? '' : 's'}</span>${ocrStatus()}<span class="grow"></span><button class="link sm acc" data-act="practise-list">Practise ${n}</button><button type="button" class="phmeta" data-act="ph-cards" aria-label="More for these cards" aria-haspopup="true">${MO_DOTS}</button>` : h; }; }
+function phAction(act, a){
+  const r = a.getBoundingClientRect(), at = { x: r.right - 230, y: r.bottom + 4 }, it = b => `<button data-act="${esc(b.dataset.act)}" data-id="${esc(b.dataset.id || '')}">${esc(b.textContent.trim())}</button>`;
+  if (act === 'ph-filt'){ phFilt = !phFilt; phPapers(); return; }
+  if (act === 'ph-list'){ const k = phPaper; phPaper = ''; phPapers(); scrollTo(0, phTop); return document.querySelector(`#root .h7ppr[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+  if (act === 'ph-cards') return menuAt('<button data-act="bm-start">Select cards</button><button data-act="link-list">Add these to a deck…</button>', at);
+  if (act === 'ph-gear'){ const b = $('#root .mo-tmore'); return b && gearMenu(a.dataset.id, b); }
+  if (act === 'ph-topic'){ const add = $('.h7ov .h7go [data-act="add-here"]'), gear = $('.h7ov .h7go [data-act="gear"]');
+    return menuAt([add && it(add), ...[...document.querySelectorAll('.h7ov .h7sech > span > button')].map(it), gear && `<hr><button data-act="ph-gear" data-id="${esc(gear.dataset.id)}">More options…</button>`].filter(Boolean).join(''), at); }
+}
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); qlCheck(); });
 render();

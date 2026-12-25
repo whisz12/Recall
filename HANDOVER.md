@@ -1102,7 +1102,7 @@ From Claude's comparison with Tim's site; Jeremy asked for 1 to 3 of its list bu
 3. [x] Mislabelled cards for screen readers.
 4. [x] (26 Dec, see the last sections) "New" tags in Library less faint (3.9:1, needs 4.5:1), and contrast through the whole app. **Run it by him before finalising.** The due count in the sidebar (4:1) is the other one the scan finds.
 5. [x] Link to a single question.
-6. [ ] The rest of the phone app less convoluted (Questions is done).
+6. [x] The rest of the phone app less convoluted (last section).
 7. [x] Search questions.
 
 ## 25 Dec 2026 (night): the new Plan
@@ -1183,3 +1183,14 @@ From Jeremy's 25 Dec plan. He said "do everything else i planned and lmk when ur
 - `hq.link` waits until the bank is loaded, so "Try again" after being offline still opens it. A question that's gone, or removed by an admin, says so. Community questions have a link only once approved (`qlCan`).
 - **Question ids must stay the same when a bank is rebuilt**, or old links stop working.
 - Test: `node tools/tests/qlink_t.js` (`MOBILE=1`, `KX=<katex dist>`, `SHOT=`).
+
+## 26 Dec 2026: the phone app, simpler
+The last item of Jeremy's 25 Dec plan. Code: `tools/phone/phone.css` + `phone.js` (`ph*`), put in by `tools/patch_phone.py` (applied, after `patch_question_link.py`). Only under 700 px and not `body.desktop`; nothing was removed, it moved behind a button.
+- **Pattern to keep:** one main thing first, then the list; anything used less goes behind "Other ways to study", Filters or a ⋯.
+- **Papers:** search, then Filters (section, year, school, solutions, not done, grouping; says how many are on) and Import. Tapping a paper opens it as its own page with "Papers" to go back to the same place (`phPaper`, `.phone1`). Before, its details were below a scrolling box, off screen, so a tap seemed to do nothing. The list isn't a box any more: the page scrolls.
+- **Topic pages** match Today: one full-width Study button, other ways behind it, the rest in ⋯ (`ph-topic`).
+- **Library:** the count, Practise, and ⋯ (select, add to a deck). **Plan:** subjects, calendar and ⋯ on one line; Select is in the ⋯. **Settings:** tabs on one line. **Today:** topic names in full, the subtopic line under them. **Progress:** full-width Study button.
+- "Play it now" (opening animation) moved out of the switch it was inside.
+- Test: `node tools/tests/phone_t.js` (`W=320`, `AXE=`, `SHOT=`).
+
+**Jeremy's 25 Dec plan is finished.**
