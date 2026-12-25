@@ -1074,4 +1074,11 @@ Jeremy asked for every question on Tim's site (timliniscool.github.io/hsc) that 
 - Levels are Recall's own rules (`difficulty`). His topic names are mapped to Recall's; new ones are "Across the topic" / "Across the module", "Macroeconomic policies" and "Policy responses and their effects…".
 - Data only: no app build. Apps pick the new index up by themselves within 30 minutes (`hqStale`).
 - Checks: every formula in the new questions renders in KaTeX (0 errors); `eco_t.js` passes for both subjects at 1440×900 (its count check misread "Year 12 questions"; fixed). `eco_t.js` with `MOBILE=1` stops at `#hqgo`, which phones hide; it did before this too. `rtshot.js` works on the new start screen and takes `IDS=`.
-- Not brought in: Tim's corrections to 52 Maths questions, and Physics diagrams he has redrawn, on questions Recall already has.
+- Tim's corrections and redrawn diagrams for Maths and Physics came in later the same day (next section).
+
+### 25 Dec 2026 (later): Tim's corrections and redrawn diagrams in Maths and Physics
+- `tools/qbank_sources/tim_refresh.py <unpacked banks> <hsc-media> <qbank in> <qbank out>`: updates the words and pictures of questions Recall already has; ids, order, levels, marks and types stay. Safe to run again.
+- **Maths:** 51 questions reworded (wrong numbers, broken formulas, lost symbols). **Physics:** 911 diagrams replaced, nearly all scans redrawn as SVG (476 questions people can see, the rest in the hidden Working Scientifically / Former syllabus), one wording fix, and 5 questions moved from Year 11 modules to their Year 12 topic (3 projectile motion, 2 electromagnetism), as Tim did.
+- New pictures are in `physics-figs-6.bin`. The ones they replace are still in packs 1 to 5, unused. 126 photos Tim only saved again (same look) were left alone.
+- An admin's own edit of a question (`qbank_edits`) still wins over these.
+- **Not brought in, Jeremy to decide:** Tim regraded the level of about 2,090 Maths questions, and deleted 17 Maths questions as broken (Recall still has them).
