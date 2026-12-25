@@ -1093,7 +1093,7 @@ From Claude's comparison with Tim's site; Jeremy asked for 1 to 3 of its list bu
 - **Fixed on the way:** "See all N cards" in the toolbar search opened Library without the words.
 
 ### Jeremy's plan from 25 Dec, one task per reply (tick off as done)
-1. [x] Plan: built (next section). [ ] Today: still drafting, **show him first** (what he's rejected is in the next section).
+1. [x] Plan: built (next section). [x] Today: six of his drafts built as layouts people choose in Settings (last section).
 2. [x] Skip link for keyboard users.
 3. [x] Mislabelled cards for screen readers.
 4. [ ] "New" tags in Library less faint (3.9:1, needs 4.5:1), and contrast through the whole app. **Run it by him before finalising.** The due count in the sidebar (4:1) is the other one the scan finds.
@@ -1117,3 +1117,27 @@ Jeremy picked draft G (round 3) with draft L's next 10 days, but **under** the c
 - Today, round 6 (S to V: a big hill picture, hills as topics, J with things deleted, a fanned pile): "stop making most of the thing visuals", he wants **the functionality on the page and it still to look good**. Deleting parts of a draft doesn't count as changing it. Round 7 (W session builder, X set out like the new Plan, Y study on the page) has no pictures and everything works; waiting for his pick. Generator logic is in the boards themselves.
 - Today: every round 4 and 5 draft. He liked round 1 A best ("a bit too convoluted and could be more unique"), and parts of J (round 3, the setting out), D (round 2) and C (round 1, but hard to navigate). **Liking several does not mean combine them**: "combine them all into convoluted slop". Take one, keep its idea, remove things.
 - Drafts canvas: https://claude.ai/artifact/JPyYq8Nqwzjfp64GU2c5c9
+
+## 25 Dec 2026 (late): six Today layouts, chosen in Settings
+After seven rounds Jeremy didn't want one winner: he asked for six of the drafts to be built and for people to pick in Settings. The old page stays as **Standard** and is the default.
+
+| Setting | Name | Draft | What it is |
+|---|---|---|---|
+| none | Standard | | the page from 23 Dec |
+| a | Colour band | round 1 A | solid band, then topics / up next / plan |
+| b | Next question | round 1 B | the next question on a dark panel, half the page |
+| d | Pile of cards | round 2 D | show the answer and rate it without leaving Today |
+| f | Path | round 2 F | cards and timed tasks in one order, with clock times |
+| g | Side panel | round 3 G | topics in the middle, grey panel with the plan |
+| j | Pick your topics | round 3 J | tick subtopics, the dark panel is your set |
+
+- `S.settings.todayLook` (synced, undoable). Chooser: Settings > Appearance > Today page (`tlSetHtml`), and "Change how Today looks" in Today's ⋯ menu.
+- Code: `tools/today_looks/looks.js` + `looks.css`, put in by `tools/patch_today_looks.py` after `patch_plan_page.py` (already applied). `renderDecks` works out the counts, date, slipping and wrong lists, then calls `tlRender`. One function per layout in `TL`; shared parts are `tlPlan`, `tlSlip`, `tlWrong`, `tlCarry`, `tlDate`, `tlHill`, `tlDue`. Acts are `tl-*`, classes `tl-*`.
+- **Keep them separate.** Each is its own idea; he hates them blended.
+- `.tl-solid` and `.tl-dark` redefine the colour variables inside themselves (`--ta`, `--tt`, `--tb`, `--tf` hold the page's own), so a shared part needs no second set of colours. Card pictures on them sit on a sheet of the page's colour, because the recolour filter turns white into that.
+- **Pile:** `tlRate` does what `rate()` does (schedule, review count, revs with the time taken, flag on Again, leech note) and "Previous card" takes it back. **If `rate()` changes, change `tlRate` too.** It has all four ratings, where the draft had two.
+- **Path:** `tlStops`. A subject over 35 due splits into its biggest topic and the rest; one subject alone goes topic by topic. Minutes come from how long your last 60 answers took. The order, "Do it later" and "Not today" last for the day (`md-tlday`). The draft's "Start timer" was left out: he had just turned a timer down on Plan.
+- **Pick your topics:** counts come from the real queue (`tlQueue`), each card once. Ticks last for the day (`md-tlpick`).
+- Widths are container queries on `.tl` (1040, 760, 560). A new part of a layout must be tried at all three.
+- Test: `node tools/tests/looks_t.js [W H]` (`MOBILE=1`, `DARK=1`, `SHOT=`, `AXE=`). Run it after any change to Today, rating or the plan.
+

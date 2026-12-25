@@ -6846,6 +6846,218 @@ html.lh body:not(.desktop) .ty .mo-tmore{display:block;height:44px;margin:22px 0
 }
 @media (prefers-reduced-motion:reduce){ .ty *{transition:none !important} }
 @media (max-width:1100px){ #appbar[data-v="decks"] .abmeta{display:none} }
+/* ===== Today, six other layouts (25 Dec 2026). See tools/today_looks/looks.js. .tl is the page; .tl-a … .tl-j the layout.
+   .tl-solid and .tl-dark swap the colour variables for everything inside them, so shared parts need no second set of rules. ===== */
+html.lh body.desktop .page.v-decks > .tl{flex:1;min-height:0;display:flex;flex-direction:column}
+.ty.tl{--tyx:28px;container:tl/inline-size;--tb:var(--bg);--tf:var(--fg);--ta:var(--accent-btn);--tt:var(--btn-fg)}
+.tl > .ty-in{display:none}
+.tl .grow{flex:1}
+.tl h1,.tl h2,.tl h3{letter-spacing:0}
+.tl-h{display:flex;align-items:baseline;gap:0;min-height:30px}
+.tl-h h2{margin:0;font:600 14px/1.4 var(--ui);color:var(--fg);white-space:nowrap}
+.tl-h .ty-ss{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.lh .tl .link:not(.banner .link){height:28px;padding:0;font-size:13px;color:var(--fg-2)}
+html.lh .tl .tl-h .link.ty-ss{padding:0 0 0 8px;color:var(--fg-3)}
+html.lh .tl .link:hover{color:var(--fg)}
+.tl section + section,.tl .h7side + section{margin-top:24px}
+.tl .mkltoday{margin:0 0 20px}
+.tl.ty .h7side,.tl .ty-top{flex:none}
+.tl .ty-ex{margin:0 0 18px}
+.tl .ty-row{width:100%;margin:0;padding:3px 0;border-radius:0;border-bottom:1px solid var(--border);min-height:36px}
+.tl .ty-row:hover,.tl .ty-cr:hover,.tl.ty .h7pt:hover{background:none}
+.tl .ty-row:hover .ty-n,.tl .ty-cr:hover span,.tl .h7pt:not(.h7ptd):hover .h7ptt{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tl .ty-k{width:auto;white-space:nowrap}
+.tl .ty-d{font-weight:600}
+.tl .ty-cr{width:100%;margin:0;padding:3px 0;border-radius:0;border-top:1px solid var(--border);min-height:36px}
+.tl.ty .h7pt{width:100%;margin:0;padding:8px 0;border-radius:0;font-size:14px;line-height:20px}
+.tl.ty .h7ck{width:17px;height:17px;border-radius:5px}
+.tl.ty .h7dn{margin:4px 0 8px;padding:10px 13px;background:color-mix(in srgb,var(--accent-btn) 14%,var(--bg));color:var(--fg);font-size:14px}
+.tl .ty-c{width:100%;padding:9px 0;border-top:1px solid var(--border)}
+.tl .ty-c .ty-q{padding-top:3px;-webkit-line-clamp:2}
+.tl .ty-c .ty-qi{max-height:62px}
+.tl-m{margin:0;font-size:14px;color:var(--fg-3)}
+.tl-m b{font-weight:600;color:var(--fg-2)}
+.tl-date .ty-cd{max-width:none}
+.tl-date .ty-big{font-size:25px}
+html.lh .tl .tl-date .link{height:26px;color:var(--fg-3)}
+.tl-up{display:block;width:100%;padding:0;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.tl-up:hover .ty-q{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+button.tl-pic{padding:0;border:0;background:none;cursor:pointer;border-radius:8px}
+button.tl-pic:hover{opacity:.8}
+.tl-pic .typic{display:block;width:100%;height:auto}
+.tl-pic .typic .l,.tl-pic .typic .g{stroke-width:2.4px}
+.tl .h7none{margin:6px 0;font-size:14px}
+.tl :focus-visible{outline:2px solid var(--accent-btn);outline-offset:2px}
+/* the hills */
+.tl-hill{display:block;width:100%;height:auto;--h1:color-mix(in srgb,var(--accent-btn) 20%,var(--bg));--h2:color-mix(in srgb,var(--accent-btn) 40%,var(--bg));--h3:color-mix(in srgb,var(--accent-btn) 66%,var(--bg))}
+.tl-hill .h1{fill:var(--h1)} .tl-hill .h2{fill:var(--h2)} .tl-hill .h3{fill:var(--h3)}
+.tl-hill .go,.tl-hill .to{fill:none;stroke:var(--fg);stroke-linecap:round;stroke-width:2.6}
+.tl-hill .to{stroke-width:2.4;stroke-dasharray:.1 7}
+.tl-hill .me{fill:var(--fg)} .tl-hill .end{fill:var(--h3);stroke:var(--fg);stroke-width:3}
+.tl-hill text{font:12px var(--ui);fill:var(--fg);text-anchor:middle} .tl-hill .wd{fill:var(--fg-2)}
+/* a solid block in the theme's colour (light themes), or a tint of it (dark ones) */
+.tl-solid{--bg:var(--ta);--fg:var(--tt);--fg-2:color-mix(in srgb,var(--tt) 90%,var(--ta));--fg-3:color-mix(in srgb,var(--tt) 84%,var(--ta));--accent-btn:var(--tt);--btn-fg:var(--ta);--accent:var(--tt);--border:color-mix(in srgb,var(--tt) 30%,var(--ta));background:var(--bg);color:var(--fg)}
+.tl-solid .tl-hill{--h1:color-mix(in srgb,var(--tt) 9%,var(--ta));--h2:color-mix(in srgb,var(--tt) 18%,var(--ta));--h3:color-mix(in srgb,var(--tt) 30%,var(--ta))}
+html.dk .tl-solid{--bg:color-mix(in srgb,var(--ta) 17%,var(--tb));--fg:var(--tf);--fg-2:color-mix(in srgb,var(--tf) 86%,var(--tb));--fg-3:color-mix(in srgb,var(--tf) 74%,var(--tb));--accent-btn:var(--ta);--btn-fg:var(--tt);--accent:var(--ta)}
+html.dk .tl-solid .tl-hill{--h1:color-mix(in srgb,var(--ta) 26%,var(--tb));--h2:color-mix(in srgb,var(--ta) 36%,var(--tb));--h3:color-mix(in srgb,var(--ta) 52%,var(--tb))}
+/* a dark panel, in light themes too */
+.tl-dark{--bg:color-mix(in srgb,var(--ta) 13%,#0f1314);--fg:#f3f7f6;--fg-2:#d3dbd9;--fg-3:#a9b6b3;--border:#33403d;--border-2:#465450;--accent-btn:color-mix(in srgb,var(--ta) 46%,#fff);--btn-fg:#0b1413;--accent:var(--accent-btn);background:var(--bg);color:var(--fg)}
+html.dk .tl-dark{--bg:color-mix(in srgb,var(--tf) 9%,var(--tb));--fg:var(--tf);--fg-2:color-mix(in srgb,var(--tf) 86%,var(--tb));--fg-3:color-mix(in srgb,var(--tf) 72%,var(--tb));--border:color-mix(in srgb,var(--tf) 20%,var(--tb));--border-2:color-mix(in srgb,var(--tf) 28%,var(--tb));--accent-btn:var(--ta);--btn-fg:var(--tt);--accent:var(--ta)}
+/* a card's picture is recoloured to the page's own colour, so on a block it sits on a sheet of that colour */
+:is(.tl-dark,.tl-solid) .ty-qi{padding:14px;background:var(--tb);border-radius:10px}
+html.imgduo .tl :is(.tl-dark,.tl-solid) .ty-qi{border-radius:10px}
+html.lh .tl :is(.tl-dark,.tl-solid,.tl-ground) .btn.primary{background:var(--accent-btn);color:var(--btn-fg)}
+html.lh .tl .btn.primary{height:38px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:600}
+.tl.ty .h7due .h7n{font-size:72px;font-weight:300}
+.tl.ty .h7due .h7bl h1{font-weight:600;font-size:16px;color:var(--fg)}
+.tl.ty .h7due .h7bl p{font-size:14px;color:var(--fg-3)}
+.tl.ty .h7due .h7go{gap:4px 20px;margin-top:20px}
+/* columns beside each other, and the panel down the side */
+.tl-main{flex:1;display:flex;border-top:1px solid var(--border);min-width:0}
+.tl-side{flex:0 0 346px;box-sizing:border-box;min-width:0;padding:26px 28px 32px;border-left:1px solid var(--border)}
+.tl-side .tl-hill{margin:6px 0 24px}
+.tl-side .tl-date + section{margin-top:26px}
+.tl-side.grey{--bg:color-mix(in srgb,var(--tf) 6%,var(--tb));background:var(--bg);border-left:0;--border:color-mix(in srgb,var(--tf) 17%,var(--tb))}
+.three .tl-qs{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.three .ty-cm{flex-wrap:wrap;gap:0 10px} .tl .three .ty-cm > span{flex:1 1 100%}
+/* a: solid band */
+.tl-band{display:flex;overflow:hidden;min-height:214px}
+.tl-bl{flex:0 0 40%;min-width:0;box-sizing:border-box;padding:26px 20px 26px 28px;display:flex}
+.tl-bl .h7due{display:flex;flex-direction:column;justify-content:space-between}
+.tl-a.ty .h7due .h7n{font-size:84px}
+.tl-br{flex:1;min-width:0;position:relative;display:flex;align-items:flex-end}
+.tl-br .tl-date{position:absolute;left:0;top:26px;z-index:1}
+.tl-br:has(.wk){display:flex;flex-direction:column;align-items:stretch;justify-content:space-between} .tl-br:has(.wk) .tl-date{position:static;display:flex;align-items:baseline;gap:16px;padding:22px 28px 0 0} .tl-br:has(.wk) .ty-big,.tl-br:has(.wk) .ty-cdn{display:inline} .tl-br:has(.wk) .ty-big{padding-right:8px}
+.tl-3{flex:1;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1.05fr) minmax(0,.86fr);padding:0 28px}
+.tl-3 > *{min-width:0;padding:22px 30px 30px;border-left:1px solid var(--border)}
+.tl-3 > :first-child{padding-left:0;border-left:0} .tl-3 > :last-child{padding-right:0}
+.tl-a > .mkltoday,.tl-a > .ty-ex:not([hidden]){margin:20px 28px 0}
+.tl-tt{display:flex;width:100%;gap:12px;padding:0 0 6px;border:0;border-bottom:1px solid var(--border-2);background:none;color:var(--fg);font:600 14px/1.4 var(--ui);text-align:left;cursor:pointer}
+.tl-tt span{flex:1;min-width:0;overflow-wrap:anywhere} .tl-tt:hover span{text-decoration:underline;text-underline-offset:3px}
+.tl-tg + .tl-tg{margin-top:20px}
+.tl-a .tl-up .ty-q{padding-top:2px;font-size:17px;-webkit-line-clamp:5}
+.tl-a .tl-up .ty-qi{max-height:230px}
+.tl-a .tl-pic{display:block;width:190px;margin:12px 0 0}
+/* b: the next question is half the page */
+.tl-2{flex:1;display:flex}
+.tl-next{flex:0 0 47%;min-width:0;box-sizing:border-box;padding:0 36px}
+.tl-nx{position:sticky;top:52px;box-sizing:border-box;min-height:calc(100vh - 52px);display:flex;flex-direction:column;padding:14px 0 30px}
+html.lh .tl-next .stabs.h7tabs{padding:0;margin:0}
+html.lh .tl-next .h7tabs .stab{color:var(--fg-3)} html.lh .tl-next .h7tabs .stab[aria-selected="true"],html.lh .tl-next .h7tabs .stab:hover{color:var(--fg)} html.lh .tl-next .h7tabs .stabn{color:inherit}
+.tl-next .tl-q{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 0;min-height:260px}
+.tl-next .ty-q{padding-top:12px;font-size:27px;line-height:1.4;letter-spacing:-.01em;-webkit-line-clamp:8}
+.tl-next .ty-qi{max-height:440px;margin-top:14px}
+.tl-next .tl-pic{align-self:flex-start;width:min(300px,70%);margin-top:28px}
+.tl-next .h7due{border-top:1px solid var(--border);padding-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
+.tl-b.ty .h7due .h7n{font-size:52px} .tl-b.ty .h7due .h7go{margin:0} .tl-b .h7due .btn.primary{order:5}
+.tl-rest{flex:1;min-width:0;padding:26px 36px 32px}
+.tl-cdr{display:flex;align-items:flex-end;gap:24px;margin-bottom:26px} .tl-cdr .tl-date{flex:none} .tl-cdr .tl-hill{flex:1;min-width:0;max-height:130px}
+.tl-b .ty-top{flex:none} .tl-b .ty-mid{display:block;padding-top:0}
+.tl-pair{display:flex;gap:30px;margin-top:26px} .tl-pair > *{flex:1 1 0;min-width:0}
+/* d: the pile */
+.tl-ground{flex:1;min-width:0;padding:26px 44px 32px;background:color-mix(in srgb,var(--tf) 8%,var(--tb));--card:var(--tb);--edge:color-mix(in srgb,var(--tf) 26%,var(--tb));--border:color-mix(in srgb,var(--tf) 17%,var(--tb))}
+html.dk .tl-ground{background:color-mix(in srgb,#000 32%,var(--tb));--card:color-mix(in srgb,var(--tf) 7%,var(--tb))}
+.tl-d.ty .h7due{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px} .tl-d.ty .h7due .h7n{font-size:60px} .tl-d.ty .h7due .h7go{margin:0} .tl-d .h7due .btn.primary{display:none}
+.tl-pile{position:relative;margin:26px 0 56px}
+.tl-pile.empty{margin-bottom:32px}
+.tl-pile > i{position:absolute;inset:0;background:var(--card);border:1px solid var(--edge);border-radius:14px}
+.l1{transform:translate(3px,7px) rotate(.3deg)} .l2{transform:translate(-5px,12px) rotate(-.6deg)} .l3{transform:translate(6px,17px) rotate(.7deg)} .l4{transform:translate(-3px,23px) rotate(-.3deg)} .l5{transform:translate(10px,25px) rotate(1.3deg)} .l6{transform:translate(-8px,29px) rotate(-1.4deg)}
+.tl-card{position:relative;box-sizing:border-box;min-height:400px;display:flex;flex-direction:column;padding:24px 34px 22px;background:var(--card);border:1px solid var(--edge);border-radius:14px}
+.tl-card > .tl-m span{float:right}
+.tl-face{flex:1;display:flex;gap:28px;align-items:flex-start;padding:12px 0 22px}
+html.lh .tl-face .qa{flex:1;min-width:0;margin:0;font-size:17px}
+.tl-face .front .qtext{font-size:24px;line-height:1.45}
+.tl-face .qa img{margin:6px 0;max-height:62vh;width:auto}
+.tl-face .qa hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+.tl-face > .tl-pic{flex:0 1 270px;align-self:center}
+.tl-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.tl-rates{display:flex;gap:8px;flex:1 1 340px;max-width:460px}
+.tl-rates button{flex:1 1 0;min-width:0;height:48px;padding:0;border:1px solid var(--edge);border-radius:8px;background:none;color:var(--fg);font:14px var(--ui);cursor:pointer}
+.tl-rates b{display:block;font-weight:600} .tl-rates small{font-size:12px;color:var(--fg-3)}
+.tl-rates button:hover{background:color-mix(in srgb,var(--tf) 7%,transparent);border-color:var(--fg-3)}
+.tl-none{margin:auto 0} .tl-none h2{margin:0;font:300 27px/1.3 var(--ui)} .tl-none p{margin:6px 0 20px;color:var(--fg-3)}
+.tl-d .tl-side .ty-k{display:none}
+/* f: the path */
+.tl-path{flex:1;min-width:0;padding:24px 44px 36px 28px}
+.tl-ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:18px}
+.tl-ph h1{margin:0;font:400 27px/1.2 var(--ui);letter-spacing:-.015em}
+.tl-path ol{margin:0;padding:0;list-style:none}
+.tl-path li{position:relative;padding:0 0 0 44px}
+.tl-path li::before{content:"";position:absolute;left:11px;top:0;bottom:0;border-left:2px dotted var(--border-2)}
+.tl-path li:first-child::before{top:28px} .tl-path li.end::before{bottom:auto;height:20px}
+.tl-path li::after{content:"";position:absolute;left:3px;top:19px;width:12px;height:12px;border:3px solid var(--sc,var(--fg));border-radius:50%;background:var(--bg)}
+.tl-path li.now{padding-bottom:10px} .tl-path li.now::after{left:0;top:22px;width:18px;height:18px} .tl-path li.was::after{background:var(--sc)} .tl-path li.was::before{border-left-style:solid}
+.tl-stop{display:flex;gap:24px;align-items:center;border-radius:14px;padding:20px 26px 22px}
+.tl-stop > div:first-child{flex:1;min-width:0} .tl-stop h2{margin:2px 0 6px;font:400 28px/1.25 var(--ui);letter-spacing:-.015em;overflow-wrap:anywhere} .tl-stop .tl-pic{flex:0 1 210px} .tl-go{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:18px}
+.tl-st{display:flex;align-items:center;gap:16px;min-height:55px;border-bottom:1px solid var(--border)} li.end .tl-st{border:0}
+.tl-sn{flex:1;min-width:0;padding:8px 0;border:0;background:none;color:var(--fg);font:400 17px/1.35 var(--ui);text-align:left;overflow-wrap:anywhere} button.tl-sn{cursor:pointer} button.tl-sn:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.was .tl-sn{color:var(--fg-3);text-decoration:line-through}
+.tl-ss{font-size:13px;color:var(--fg-3)} .tl-at{width:76px;text-align:right;font-size:14px;color:var(--fg-2)}
+.tl-mv{display:flex;gap:2px} .tl-mv .abi{width:32px;height:32px} .tl-mv svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} .tl-mv [disabled]{opacity:.3}
+/* g: topics in the middle, grey panel */
+.tl-mid{flex:1;min-width:0;padding:26px 40px 32px 28px;display:flex;flex-direction:column}
+.tl-top{display:flex;align-items:flex-end;gap:30px;margin-bottom:26px} .tl-top .h7due{flex:none;padding-bottom:8px} .tl-top .tl-hill{flex:1;min-width:0;max-height:190px}
+.tl-g .tl-hill{--h3:var(--ta)} html.dk .tl-g .tl-hill{--h3:color-mix(in srgb,var(--ta) 58%,var(--tb))}
+.tl-g .ty-top{flex:none} .tl-g .ty-mid{display:block;padding:0} .tl-g .ty-row{min-height:50px;font-size:17px} .tl-g .ty-k{font-size:13px}
+.tl-g .ty-up{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 30px;align-items:center;padding:26px 0 0} .tl-g .ty-upf{display:contents} .tl-g .ty-upf .ty-go{justify-self:start;height:34px} .tl-g .ty-pic{grid-column:2;grid-row:1/3;width:230px}
+.tl-g .ty-up .ty-q{font-size:20px;line-height:1.42;-webkit-line-clamp:4} .tl-g .ty-up .ty-qi{max-height:170px}
+.tl-g .tl-slip{margin-top:auto;padding-top:34px}
+/* j: pick your topics */
+.tl-pick{flex:1;min-width:0;padding:26px 48px 28px 28px;display:flex;flex-direction:column}
+.tl-pick h3{margin:0;padding:0 0 4px;font:400 13px var(--ui);color:var(--fg-3)} .tl-pick section + section{margin-top:20px} .tl-pick .tl-plan{margin-top:auto !important;padding-top:28px}
+.tl-pr{display:flex;align-items:center;gap:16px;width:100%;min-height:46px;padding:6px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--fg);font:400 17px/1.35 var(--ui);text-align:left;cursor:pointer}
+.tl-pr > span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere} .tl-pr b{font-weight:400}
+.tl-ck{flex:none;display:grid;place-items:center;width:20px;height:20px;border:2px solid var(--accent-btn);border-radius:50%;background:var(--accent-btn)} .tl-ck svg{width:12px;height:12px;fill:none;stroke:var(--btn-fg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tl-pr[aria-checked="false"]{color:var(--fg-3)} .tl-pr[aria-checked="false"] .tl-ck{border-color:var(--fg-3);background:none} .tl-pr[aria-checked="false"] svg{opacity:0}
+.tl-tasks.two{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.tl-set{flex:0 0 428px;box-sizing:border-box;margin:20px 24px 24px 0;padding:28px 30px;border-radius:14px;display:flex;flex-direction:column;position:sticky;top:72px;align-self:flex-start;min-height:min(760px,calc(100vh - 150px))}
+.tl-set .h7n{font-size:72px;line-height:.84} .tl-set .h7bl h2{margin:0;font:600 16px/1.35 var(--ui)} .tl-set .h7bl p{margin:0;font-size:14px;color:var(--fg-3)}
+.tl-set .tl-q{flex:1;margin-top:26px;padding:20px 0;border-top:1px solid var(--border)} .tl-set .ty-q{font-size:18px;-webkit-line-clamp:7} .tl-set .ty-qi{max-height:330px} .tl-set .tl-pic{display:block;width:min(320px,100%);margin:20px auto 0}
+.tl-set .tl-date{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:16px 0 18px;border-top:1px solid var(--border)} .tl-set .ty-cd{flex:1 1 100%} .tl-set .ty-big{display:inline;font-size:21px;padding-right:8px} .tl-set .ty-cdn{display:inline}
+html.lh .tl .tl-set > .btn.primary{height:46px;justify-content:center;font-size:15px} .tl-set > .btn[disabled]{opacity:.45}
+/* narrower windows, iPads and phones */
+@container tl (max-width:1040px){
+  .tl-side{flex-basis:290px;padding-left:22px;padding-right:22px} .tl-3{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)} .tl-3 > :last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--border);padding:22px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px} .tl-3 > :last-child > section{margin:0}  .tl-3 > :nth-child(2){padding-right:0}
+  .tl-next{padding:0 28px} .tl-b .h7due .btn.primary{order:0} .tl-face{display:block} .tl-face > .tl-pic{display:block;width:230px;margin:18px auto 0} .tl-top{display:block} .tl-top .tl-hill{width:min(100%,460px);margin-top:16px} .tl-rest{padding-left:26px;padding-right:26px} .tl-pair{display:block} .tl-pair > * + *{margin-top:24px}
+  .tl-set{flex-basis:350px;padding:24px;margin-right:20px} .tl-pick{padding-right:30px} .tl-top{gap:20px} .three .tl-qs{grid-template-columns:1fr} .tl-stop .tl-pic{flex-basis:150px}
+  .tl-cdr{display:block} .tl-cdr .tl-hill{margin-top:4px} .tl-ground{padding-left:32px;padding-right:32px}
+}
+@container tl (max-width:760px){
+  .tl-main,.tl-2{display:block} .tl-side{border-left:0;border-top:1px solid var(--border)} .tl-side .tl-hill{max-width:420px}
+  .tl-nx{position:static;min-height:0;padding:10px 0 28px} .tl-next .tl-q{min-height:0;padding:22px 0 26px} .tl-j .tl-main{display:flex;flex-direction:column;padding:26px 28px} .tl-pick{display:contents} .tl-set{position:static;align-self:stretch;flex:none;order:2;min-height:0;margin:26px 0 0} .tl-pick .tl-plan{order:3} .tl-bl{flex-basis:54%}
+ 
+}
+@container tl (max-width:560px){
+  .ty.tl{--tyx:20px} .tl-band{display:block} .tl-bl{padding:22px 20px 0} .tl-bl .h7due{width:100%} .tl-br{display:block;margin-top:20px} .tl-br .tl-date,.tl-br:has(.wk) .tl-date{display:block;position:static;padding:0 20px}
+  .tl-3,.tl-3 > :last-child{display:block} .tl-3{padding:0 20px} .tl-3 > *,.tl-3 > :nth-child(2){padding:20px 0;border-left:0} .tl-3 > * + *{border-top:1px solid var(--border)} .tl-3 > :last-child > section + section{margin-top:24px}
+  .tl-side,.tl-rest{padding:22px 20px 26px} .tl-next{padding:0 20px} .tl-nx{padding:4px 0 24px} .tl-next .ty-q{font-size:22px} .tl-next .tl-pic{margin-top:18px;width:200px} .tl-b.ty .h7due .h7go{width:100%} .tl-b .h7due .btn.primary{order:0}
+  .tl-ground{padding:20px 16px 26px} .tl-card{padding:18px 18px 16px;min-height:320px} .tl-face{display:block} .tl-face .front .qtext{font-size:19px} .tl-face > .tl-pic{width:190px;margin:16px auto 0;display:block} .tl-rates{flex-basis:100%;max-width:none}
+  .tl-path{padding:20px 20px 28px 16px} .tl-ph h1{font-size:23px} .tl-path li{padding-left:34px} .tl-stop{padding:18px 18px 20px} .tl-stop .tl-pic,.tl-ss{display:none} .tl-stop h2{font-size:23px} .tl-sn{font-size:16px} .tl-at{width:auto}
+  .tl-mid{padding:20px} .tl-j .tl-main{padding:20px} .tl-g .ty-up{display:block} .tl-g .ty-upf{display:flex} .tl-g .ty-pic{display:none} .tl-g .ty-row{min-height:46px;font-size:15px} .tl-tasks.two{display:block} .tl-set{margin:24px -4px 0;padding:22px 20px}
+}
+/* fingers */
+@media (pointer:coarse){
+  .tl .ty-row,.tl .ty-cr,.tl.ty .h7pt,.tl-tt{min-height:44px} .tl.ty .h7pt{padding:12px 0} html.lh .tl .link,html.lh .tl .tl-h .link.ty-ss,html.lh .tl-date .link{min-height:44px} .tl-mv .abi{width:44px;height:44px} html.lh .tl .btn.primary{height:46px} .tl-h{align-items:center} .tl-tt{align-items:center}
+}
+html.lh body:not(.desktop) .tl .tl-next .stabs.h7tabs{position:static;margin:0;background:none}
+html.lh body:not(.desktop) .tl.ty .h7pt{margin:0;padding:12px 0;width:100%} html.lh body:not(.desktop) .tl .tl-go .btn.primary{height:46px}
+html.lh body:not(.desktop) .page.v-decks > .tl{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body:not(.desktop) .tl > .ty-in{display:block;padding:0 20px}
+@media (prefers-reduced-motion:reduce){ .tl *{transition:none !important} }
+/* the chooser in Settings */
+.tlset{margin-top:22px}
+.tlsub{font-size:13px;color:var(--fg-3)}
+.tlset .h7sh{display:flex;align-items:baseline;gap:12px}
+.tlgrid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:18px 14px;margin-top:10px}
+.tlopt{display:block;padding:0;border:0;background:none;color:var(--fg);font:13px/1.4 var(--ui);text-align:left;cursor:pointer}
+.tlopt svg{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:7px;background:var(--bg);box-shadow:0 0 0 1px var(--border-2);overflow:hidden}
+.tlopt:hover svg{box-shadow:0 0 0 1px var(--fg-3)}
+.tlopt[aria-checked="true"] svg{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent-btn)}
+.tlopt b{display:block;font-weight:500} .tlopt[aria-checked="true"] b{font-weight:600} .tlopt small{display:block;font-size:12px;color:var(--fg-3)}
+.tlopt:focus-visible{outline:none} .tlopt:focus-visible b{outline:2px solid var(--accent-btn);outline-offset:2px;border-radius:2px}
+.tlopt .l{fill:color-mix(in srgb,var(--fg) 28%,var(--bg))} .tlopt .f{fill:color-mix(in srgb,var(--fg) 70%,var(--bg))} .tlopt .s,.tlopt .h.s{fill:var(--accent-btn)} .tlopt .h{fill:color-mix(in srgb,var(--accent-btn) 45%,var(--bg))} .tlopt .g{fill:color-mix(in srgb,var(--fg) 11%,var(--bg))} .tlopt .k{fill:#182322} .tlopt .w{fill:#f3f7f6} .tlopt .p{fill:color-mix(in srgb,var(--accent-btn) 46%,#fff)} .tlopt .c{fill:var(--bg);stroke:color-mix(in srgb,var(--fg) 40%,var(--bg));stroke-width:.7} .tlopt .o{fill:var(--bg);stroke:var(--accent-btn);stroke-width:1.4} .tlopt .v{stroke:color-mix(in srgb,var(--fg) 40%,var(--bg));stroke-dasharray:1.5 1.5}
+html.dk .tlopt .k{fill:color-mix(in srgb,var(--fg) 16%,var(--bg))}
+@media (max-width:620px){ .tlgrid{grid-template-columns:1fr 1fr} }
 </style>
 
 <div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-m"><svg viewBox="0 0 32 32"><defs><linearGradient id="gxilg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#121212"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#gxilg)"/><rect x=".5" y=".5" width="31" height="31" rx="7" fill="none" stroke="rgba(255,255,255,.12)"/></svg><svg class="gxi-r" viewBox="0 0 32 32"><path transform="translate(5.35 22.10) scale(0.01778 -0.01778)" d="M858 95C858 117 844 117 834 117C813 117 812 107 811 94C806 47 777 25 747 25C687 25 678 96 673 138C671 149 663 218 662 223C648 293 593 324 550 340C666 370 717 435 717 501C717 602 607 686 419 686H39V639H147V47H39V0C75 3 173 3 215 3C257 3 355 3 391 0V47H283V325H400C414 325 458 325 489 291C521 256 521 237 521 164C521 98 521 49 591 15C635 -7 697 -11 738 -11C845 -11 858 79 858 95ZM564 500C564 444 564 361 399 361H283V639H401C562 639 564 561 564 500Z" fill="#ececec"/></svg><svg class="gxi-cur" viewBox="0 0 32 32"><rect x="21.69" y="20.44" width="4.27" height="1.60" rx=".4" style="fill:var(--gxa)"/></svg></div></div>
@@ -15494,7 +15706,7 @@ function tyWrong(c){
   const rs = (c.revs || []).filter(r => r.r).slice(-5), w = rs.filter(r => r.r === 1).length;
   return w > 1 ? (w === rs.length ? `Wrong the last ${w} times` : `Wrong ${w} of the last ${rs.length} times`) : `Wrong ${failCount(c) === 1 ? 'once' : failCount(c) + ' times'}`;
 }
-function tyTopicHtml(subj){
+function tyTopicHtml(subj, o = {}){
   const { ts, cur } = tyTopics(subj);
   if (!cur) return `<section class="ty-top" aria-label="Topics"><p class="h7none">No topics yet. <button class="link" data-act="add-child" data-id="${subj.id}">Make the first one</button></p></section>`;
   const subs = tySubs(cur.id), cs = cardsIn(cur.id), due = toStudy(counts(cur.id)), all = ls.get('md-tyall', []).includes(cur.id), rows = subs.length > 7 && !all ? subs.slice(0, 6) : subs;
@@ -15502,8 +15714,8 @@ function tyTopicHtml(subj){
   const row = (id, name, n, k, d, sub) => `<button class="ty-row${sub ? '' : ' one'}" data-act="open" data-id="${esc(id)}" data-drop="${esc(id)}"><span class="ty-n">${esc(name)}</span><span class="ty-k">${k} of ${n} known</span><span class="ty-d">${d || ''}</span></button>`;
   return `<section class="ty-top" aria-label="Topics">
     <div class="ty-tabs ${ts.length > 4 || ts.reduce((a, t) => a + (t.id === cur.id ? t.name : tyShort(t.name)).length + 5, 0) > 62 ? 'many' : ''}"><div class="ty-tl" role="tablist" aria-label="Topics">${ts.map(t => { const d = toStudy(counts(t.id)), on = t.id === cur.id; return `<button class="ty-tab" role="tab" aria-selected="${on}" data-act="ty-topic" data-id="${t.id}" data-drop="${t.id}" title="${esc(t.name)}">${t.emoji ? esc(t.emoji) + ' ' : ''}${esc(on ? t.name : tyShort(t.name))}${d ? `<span>${d}</span>` : ''}</button>`; }).join('')}</div>
-      <span class="ty-tr"><button class="link" data-act="ty-pic" data-id="${cur.id}" title="Choose the diagram beside these topics">Diagram</button><button class="abi" data-act="gear" data-id="${cur.id}" aria-label="Options for ${esc(cur.name)}" title="Rename, add subtopics, delete…" aria-haspopup="true">${MO_DOTS}</button></span></div>
-    <div class="ty-mid"><div class="ty-rows">${rows.map(x => row(x.s.id, x.s.name, x.n, x.k, x.d, 1)).join('') || (cs.length ? row(cur.id, 'All cards', cs.length, h7Known(cs), due) : `<p class="h7none">No cards in ${esc(cur.name)} yet. <button class="link" data-act="add-here" data-id="${cur.id}">Add the first one</button></p>`)}${rows.length < subs.length ? `<button class="link ty-more" data-act="ty-all" data-id="${cur.id}">Show ${subs.length - rows.length} more</button>` : ''}</div>${up || cs.length ? `<div class="ty-up">${up ? `<button class="ty-upb" data-act="study-one" data-id="${up.id}" title="Start with this question"><span class="ty-uph">Up next<span><b>${esc(up.label || 'Card')}</b> ${esc(upn)}</span></span>${tyQ(up)}</button>` : `<p class="ty-upb none">Nothing left to study in ${esc(cur.name)} today.</p>`}
+      <span class="ty-tr">${o.bare ? '' : `<button class="link" data-act="ty-pic" data-id="${cur.id}" title="Choose the diagram beside these topics">Diagram</button>`}<button class="abi" data-act="gear" data-id="${cur.id}" aria-label="Options for ${esc(cur.name)}" title="Rename, add subtopics, delete…" aria-haspopup="true">${MO_DOTS}</button></span></div>
+    <div class="ty-mid"><div class="ty-rows">${rows.map(x => row(x.s.id, x.s.name, x.n, x.k, x.d, 1)).join('') || (cs.length ? row(cur.id, 'All cards', cs.length, h7Known(cs), due) : `<p class="h7none">No cards in ${esc(cur.name)} yet. <button class="link" data-act="add-here" data-id="${cur.id}">Add the first one</button></p>`)}${rows.length < subs.length ? `<button class="link ty-more" data-act="ty-all" data-id="${cur.id}">Show ${subs.length - rows.length} more</button>` : ''}</div>${!o.bare && (up || cs.length) ? `<div class="ty-up">${up ? `<button class="ty-upb" data-act="study-one" data-id="${up.id}" title="Start with this question"><span class="ty-uph">Up next<span><b>${esc(up.label || 'Card')}</b> ${esc(upn)}</span></span>${tyQ(up)}</button>` : `<p class="ty-upb none">Nothing left to study in ${esc(cur.name)} today.</p>`}
       <div class="ty-upf"><button class="ty-go" data-act="${due ? 'study' : 'practise'}" data-id="${cur.id}">${due ? `Study ${due} due` : 'Practise anyway'}</button>${pic ? `<div class="ty-pic" data-pic="${pic}">${tySvg(pic)}</div>` : ''}</div></div>` : ''}</div>
   </section>`;
 }
@@ -15545,7 +15757,7 @@ let tyScroll = 0;   // where the plan was scrolled to, kept when the page is dra
 function renderDecks(){
   const subjects = kids(null);
   const banner = S.mode === 'local' && !cloudOn() ? (cloudConfigured() ? (Object.keys(S.cards).length && !ls.get('md-nobanner', 0) ? '<div class="banner"><span>Your cards are only on this device. Make an account to back them up and use them on your other ones.</span><button class="link" data-act="cloud">Sign in or make an account</button><button class="link" data-ll="bannerx">Not now</button></div>' : '') : '<div class="banner">Cards are saved in this browser only. Open this page from claude.ai while signed in to keep them across devices.</div>') : '';
-  const sj = curSubj(), foot = `<div class="hfoot h7foot" hidden>${sj ? `<button class="link" data-act="ty-subj" data-id="${sj.id}">${esc(sj.name)} options…</button><button class="link" data-act="add-child" data-id="${sj.id}">New topic</button>${kids(sj.id).length ? `<button class="link" data-act="manage" data-id="${sj.id}">Rename or delete topics</button>` : ''}` : ''}<button class="link" data-act="sy-open">Set up decks</button><button class="link" data-act="new-deck">New subject</button><button class="link" data-act="pdf-import">Cards from a PDF</button>${S.settings.cdHide ? '<button class="link h7cdshow" data-act="cd-show">Show exam countdown</button>' : `<button class="link" data-act="cd-edit">${cdManual() && cdOn() && !cdGet()?.auto ? 'Edit the exam countdown' : 'Exam countdown'}</button>`}<button class="link" data-act="import">Import</button><button class="link" data-act="export-all">Export all</button><button class="link" data-act="options">Options</button><button class="link hfkeys" data-act="keys">Keyboard shortcuts</button></div>`;
+  const sj = curSubj(), foot = `<div class="hfoot h7foot" hidden>${sj ? `<button class="link" data-act="ty-subj" data-id="${sj.id}">${esc(sj.name)} options…</button><button class="link" data-act="add-child" data-id="${sj.id}">New topic</button>${kids(sj.id).length ? `<button class="link" data-act="manage" data-id="${sj.id}">Rename or delete topics</button>` : ''}` : ''}<button class="link" data-act="sy-open">Set up decks</button><button class="link" data-act="new-deck">New subject</button><button class="link" data-act="pdf-import">Cards from a PDF</button>${S.settings.cdHide ? '<button class="link h7cdshow" data-act="cd-show">Show exam countdown</button>' : `<button class="link" data-act="cd-edit">${cdManual() && cdOn() && !cdGet()?.auto ? 'Edit the exam countdown' : 'Exam countdown'}</button>`}<button class="link" data-act="import">Import</button><button class="link" data-act="export-all">Export all</button><button class="link" data-act="tl-choose">Change how Today looks</button><button class="link" data-act="options">Options</button><button class="link hfkeys" data-act="keys">Keyboard shortcuts</button></div>`;
   if (!subjects.length){
     $('#root').innerHTML = `<div class="h7home">${banner}<div class="h7empty"><h1>What are you studying?</h1><p>Tick your subjects and Recall sets up the topics. Then try five questions: any you miss become your first cards, and keep coming back until you know them.</p><div class="h7go"><button class="btn primary big" data-act="sy-open">Choose my subjects</button><button class="link" data-act="new-deck">Make my own subject</button><button class="link" data-act="import">Import from Anki</button></div>${cloudConfigured() && !cloudOn() ? '<p class="ll-have">Used Recall before? <button class="link" data-act="cloud">Sign in to get your cards</button></p>' : ''}</div></div>`;
     return;
@@ -15559,6 +15771,7 @@ function renderDecks(){
   const t0 = today0(), wrongToday = cs.filter(x => (x.revs || []).some(r => r.r === 1 && r.t >= t0)).sort((a, b) => lastMissed(b) - lastMissed(a));
   const slip = forgotIn(subj.id).filter(x => !wrongToday.includes(x)).slice(0, 4), recent = h7SideKind(subj).k === 'carry' ? [] : tyRecent(subj).slice(0, 3);
   const atTime = x => { const r = [...(x.revs || [])].reverse().find(v => v.r === 1); return r ? 'Again at ' + new Date(r.t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (x.srs?.due > Date.now() ? ', back in ' + fmtIvl(x.srs.due - Date.now()) : ', due now') : ''; };
+  if (tlLook()) return tlRender({ subj, c, cs, n, due, known, banner, foot, tabs: tabsHtml, ex, wk, slip: forgotIn(subj.id).filter(x => !wrongToday.includes(x)), wrong: wrongToday });   /* another layout, picked in Settings */
   const old = $('#root .ty-sb.plan'); tyScroll = old ? old.scrollTop : 0;
   $('#root').innerHTML = `<div class="h7home ty">${banner}
     ${tabsHtml}
@@ -25961,6 +26174,256 @@ function plAction(act, a, e){
     case 'pl-ndel': { const k = a.dataset.d; return dnSave(k, dnOn(k).filter(x => x.id !== id), 'remove note').then(() => { render(); toast('Removed the note · ⌘Z to undo'); }); }
   }
 }
+
+/* ===== Today, six other layouts (25 Dec 2026), chosen in Settings (S.settings.todayLook, synced; none = the standard page above).
+   From the canvas "Recall Today page": a = round 1 A, b = round 1 B, d = round 2 D, f = round 2 F, g = round 3 G, j = round 3 J.
+   Each is its own page: don't blend them. renderDecks works out the counts, dates and lists, then hands them to tlRender.
+   The parts (plan, topics, keeps slipping, hill) are shared; a look is one function in TL. JS prefix tl, classes tl-. ===== */
+const TL_LOOKS = [
+  ['', 'Standard', 'Count and countdown on top, topics as tabs'],
+  ['a', 'Colour band', 'A solid band on top, then three columns'],
+  ['b', 'Next question', 'Your next question on a dark panel'],
+  ['d', 'Pile of cards', 'Answer cards without leaving Today'],
+  ['f', 'Path', 'Cards and tasks in one order, with times'],
+  ['g', 'Side panel', 'Topics in the middle, your plan down the side'],
+  ['j', 'Pick your topics', 'Tick what you want to study, then start']
+];
+const tlLook = () => { const v = S.settings?.todayLook; return v && TL[v] ? v : ''; };
+let tlD = null;                                             // what renderDecks last worked out
+let tlCard = null, tlShown = false, tlT0 = 0, tlSkips = new Set(), tlHist = [];   // the pile (d)
+let tlEdit = false;                                         // the path (f): changing the order
+const tlLast = id => pathOf(id).slice(-1)[0]?.name || '';
+const tlTopicOf = c => pathOf(c.nodeId)[1]?.id || c.nodeId;
+/* today's cards for a subject, in the order a study session would give them */
+function tlQueue(sid, keep = null){ const was = study; study = { node: sid, practise: false, ex: null, keep }; try { return buildQueue(); } finally { study = was; } }
+/* minutes for n cards, from how long this subject's last answers took (a minute each until there are some) */
+function tlMins(n, sid){
+  const ms = []; for (const c of cardsIn(sid)) for (const r of c.revs || []) if (r.ms > 2000) ms.push([r.t, Math.min(r.ms, 6 * MIN)]);
+  ms.sort((a, b) => b[0] - a[0]); const xs = ms.slice(0, 60).map(x => x[1]).sort((a, b) => a - b), one = xs.length < 8 ? MIN : Math.max(15e3, xs[Math.floor(xs.length / 2)]);
+  return n ? Math.max(1, Math.round(n * one / MIN)) : 0;
+}
+const tlRound = m => m < 10 ? m : Math.round(m / 5) * 5;
+const tlClock = t => new Date(t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+
+/* ---- shared parts ---- */
+const tlHead = (t, sub = '', end = '') => `<div class="tl-h"><h2>${t}</h2>${sub}<span class="grow"></span>${end}</div>`;
+/* the hills: a dotted climb to your date with a dot for today, or your last seven days */
+function tlHill(w, h, d){
+  const out = [], P = p => `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}` + p.slice(0, -1).map((a, i) => { const z = p[Math.max(0, i - 1)], b = p[i + 1], n = p[Math.min(p.length - 1, i + 2)]; return `C${(a[0] + (b[0] - z[0]) / 6).toFixed(1)} ${(a[1] + (b[1] - z[1]) / 6).toFixed(1)} ${(b[0] - (n[0] - a[0]) / 6).toFixed(1)} ${(b[1] - (n[1] - a[1]) / 6).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`; }).join('');
+  if (d.ex){
+    const e = t => t * t * (3 - 2 * t), tp = t => e(Math.min(1, t / .2)), at = (t, a) => h - h * a(t) * tp(t), xs = [...Array(25)].map((_, i) => i / 24), lay = (a, c) => out.push(`<path class="${c}" d="${P(xs.map(t => [w * t, at(t, a)]))}L${w} ${h}L0 ${h}Z"/>`), g = (t, c, s) => Math.exp(-(((t - c) / s) ** 2));
+    const fr = t => .06 + .8 * e(Math.min(1, t / .9)) - (t > .9 ? .1 * ((t - .9) / .1) ** 2 : 0), seg = (a, b, n) => [...Array(n + 1)].map((_, i) => { const t = a + (b - a) * i / n; return [w * t, at(t, fr)]; });
+    lay(t => .72 * g(t, .42, .17) + .3 * g(t, .98, .3), 'h1'); lay(t => .5 * g(t, .2, .16) + .55 * e(tyClamp((t - .35) / .65)), 'h2'); lay(fr, 'h3');
+    const p = Math.max(.03, tyClimb(d.ex)) * .9, A = seg(0, p, 14), B = seg(p, .9, 22), me = A[14], end = B[22];
+    out.push(`<path class="go" d="${P(A)}"/>`, p < .88 ? `<path class="to" d="${P(B)}"/><circle class="end" cx="${end[0].toFixed(1)}" cy="${end[1].toFixed(1)}" r="7"/>` : '', `<circle class="me" cx="${me[0].toFixed(1)}" cy="${me[1].toFixed(1)}" r="6.5"/>`);
+    return `<svg class="tl-hill" viewBox="0 0 ${w} ${h}" aria-hidden="true">${out.join('')}</svg>`;
+  }
+  const n = d.wk.n, g = h - 24, top = Math.max(1, ...n), xy = n.map((v, i) => [w * (i + .5) / 7, g - (g - 26) * v / top - 3]), l = tySmooth([[0, xy[0][1]], ...xy, [w, xy[6][1]]]);
+  return `<svg class="tl-hill wk" viewBox="0 0 ${w} ${h}" role="img" aria-label="Cards reviewed on each of the last seven days: ${n.join(', ')}"><path class="h2" d="${l}L${w} ${h}L0 ${h}Z"/><path class="go" d="${l}"/>${xy.map(([x, y], i) => `<circle class="me" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === 6 ? 5.5 : 3.5}"/><text x="${x.toFixed(1)}" y="${(y - 11).toFixed(1)}">${n[i]}</text><text class="wd" x="${x.toFixed(1)}" y="${h - 7}">${d.wk.wd[i]}</text>`).join('')}</svg>`;
+}
+/* the date, or this week's count when there's no date to show */
+function tlDate(d){
+  const x = d.ex; if (x) return `<div class="tl-date"><button class="ty-cd" data-act="cd-edit" title="Change the exam countdown"><span class="ty-big">${x.days ? h7Plural(x.days, 'day') : 'Today'}</span><span class="ty-cdn">${x.days ? 'to ' : ''}${esc(x.name)}${x.days ? ', ' + esc(cdDay(x.date).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })) : ''}</span></button><button class="link" data-act="cd-hide">Hide countdown</button></div>`;
+  return `<div class="tl-date"><div class="ty-cd"><span class="ty-big">${h7Plural(d.wk.total, 'card')}</span><span class="ty-cdn">reviewed in the last 7 days</span></div><button class="link" data-act="${S.settings.cdHide ? 'cd-show' : 'cd-edit'}">${S.settings.cdHide ? 'Show countdown' : 'Add a countdown'}</button></div>`;
+}
+function tlDue(d, o = {}){
+  const s = d.subj, go = `<div class="h7go">${d.n ? `<button class="btn primary big" data-act="${d.due ? 'study' : 'practise'}" data-id="${s.id}">${d.due ? 'Start studying' : 'Practise anyway'}</button>` : `<button class="btn primary big" data-act="add-here" data-id="${s.id}">Add a card</button>`}
+    ${kids(s.id).length && d.c.total ? `<button class="link" data-act="study-pick" data-id="${s.id}">Choose topics</button>` : ''}${kids(null).filter(x => cardsIn(x.id).length).length > 1 ? '<button class="link" data-act="study-mix">Mix subjects</button>' : ''}${d.n > 1 ? `<button class="link" data-act="study-shuffle" data-id="${s.id}" title="Start studying in a new random order">Shuffle</button>` : ''}</div>`;
+  return `<section class="h7due" aria-label="Due today"><div class="h7big"><span class="h7n tick" data-n="${d.due}">${d.due}</span><span class="h7bl"><h1>due today</h1><p>${o.short ? `${d.known} of ${d.n} known` : `${h7Plural(d.n, 'card')} in ${esc(s.name)}, ${d.known} known`}</p></span></div>${go}</section>`;
+}
+const tlTask = x => `<button type="button" class="h7pt${x.done ? ' h7ptd' : ''}" role="checkbox" aria-checked="${!!x.done}" data-act="h7-tick" data-tid="${esc(x.id)}"><span class="h7ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 6.4 5 8.7 9.4 3.6"/></svg></span><span class="h7ptt"><span>${esc(x.t)}</span></span></button>`;
+const tlNotes = () => dnOn(dayKey()).map(n => `<p class="h7dn">${esc(n.t)}</p>`).join('');
+function tlPlan(o = {}){
+  const all = h7PlanTasks(), rows = document.body.classList.contains('desktop') ? all : h7PlanRows(all), left = all.filter(x => !x.done).length, more = all.slice(rows.length).filter(x => !x.done).length, notes = tlNotes();
+  return `<section class="h7side tl-plan" aria-label="Today’s plan">${tlHead('Today’s plan', all.length ? `<button class="link ty-ss" data-nav="todo" title="Open Plan">${left ? left + ' to do' : 'All done'}</button>` : '', '<button class="link" data-nav="todo">Open Plan</button>')}${notes}<div class="tl-tasks${o.two ? ' two' : ''}">${rows.map(tlTask).join('')}</div>${more ? `<button class="link h7tdmore" data-nav="todo">${more} more in Plan</button>` : ''}${!notes && !all.length ? '<p class="h7none">Nothing planned for today.</p>' : ''}</section>`;
+}
+const tlQa = (x, meta) => `<button class="ty-c" data-act="study-one" data-id="${x.id}"><span class="ty-cm"><span><b>${esc(x.label || 'Card')}</b> ${esc(tlLast(x.nodeId))}</span><small>${meta}</small></span>${tyQ(x)}</button>`;
+const tlSlip = (d, n, cls = '') => d.slip.length ? `<section class="tl-slip ${cls}" aria-label="Keeps slipping">${tlHead('Keeps slipping', '', `<button class="link" data-act="practise-forgot" data-id="${d.subj.id}">Practise these</button>`)}<div class="tl-qs">${d.slip.slice(0, n).map(x => tlQa(x, tyWrong(x))).join('')}</div></section>` : '';
+const tlWrong = (d, n) => d.wrong.length ? `<section aria-label="Got wrong today">${tlHead('Got wrong today', `<span class="ty-ss">${d.wrong.length}</span>`)}<div class="tl-qs">${d.wrong.slice(0, n).map(x => tlQa(x, x.srs?.due > Date.now() ? 'back in ' + fmtIvl(x.srs.due - Date.now()) : 'due now')).join('')}</div></section>` : '';
+const tlCarry = (d, n = 3) => { const r = tyRecent(d.subj).slice(0, n); return r.length ? `<section aria-label="Carry on">${tlHead('Carry on')}${tyCarry(r)}</section>` : ''; };
+const tlRow = (id, name, n, k, due) => `<button class="ty-row" data-act="open" data-id="${esc(id)}" data-drop="${esc(id)}"><span class="ty-n">${esc(name)}</span><span class="ty-k">${k} of ${n} known</span><span class="ty-d">${due || ''}</span></button>`;
+/* the drawing that goes with a question; a question that is already a picture doesn't get one */
+function tlPic(c){ if (!c || c.qImg) return ''; const t = tlTopicOf(c), p = tyPicFor(t, c.nodeId); return p ? `<button type="button" class="tl-pic" data-act="ty-pic" data-id="${esc(t)}" title="Choose the diagram for ${esc(nodeOf(t)?.name || 'this topic')}" aria-label="Choose the diagram">${tySvg(p)}</button>` : ''; }
+const tlEx = '<div class="ty-ex" hidden></div>';
+
+const TL = {
+  /* ---- a: a solid band, then topics, next question and plan side by side ---- */
+  a(d){
+    const up = h7NextUp(d.subj.id), ts = kids(d.subj.id), open = ls.get('md-tyall', []), cap = ts.length > 3 ? 4 : 6;
+    const topics = ts.map(t => { const subs = tySubs(t.id), due = toStudy(counts(t.id)), cs = cardsIn(t.id); if (!cs.length) return ''; const rows = open.includes(t.id) || subs.length <= cap + 1 ? subs : subs.slice(0, cap);
+      return `<div class="tl-tg"><button class="tl-tt" data-act="open" data-id="${t.id}" data-drop="${t.id}"><span>${esc(t.name)}</span><b>${due || ''}</b></button>${rows.map(x => tlRow(x.s.id, x.s.name, x.n, x.k, x.d)).join('')}${rows.length < subs.length ? `<button class="link ty-more" data-act="ty-all" data-id="${t.id}">Show ${subs.length - rows.length} more</button>` : ''}</div>`; }).join('');
+    return `${d.tabs}<div class="tl-band tl-solid"><div class="tl-bl">${tlDue(d)}</div><div class="tl-br">${tlDate(d)}${tlHill(760, 190, d)}</div></div>${d.mkl}${tlEx}
+      <div class="tl-3"><section aria-label="Topics">${topics || `<p class="h7none">No cards in ${esc(d.subj.name)} yet.</p>`}</section>
+      <div><section aria-label="Up next">${tlHead('Up next', up ? `<span class="ty-ss">${esc(up.label || 'Card')} ${esc(tlLast(up.nodeId))}</span>` : '')}${up ? `<button class="tl-up" data-act="study-one" data-id="${up.id}" title="Start with this question">${tyQ(up)}</button>${tlPic(up)}` : `<p class="h7none">Nothing left to study in ${esc(d.subj.name)} today.</p>`}</section>${tlSlip(d, 3)}</div>
+      <div>${tlPlan()}${tlWrong(d, 2)}${tlCarry(d)}</div></div>`;
+  },
+  /* ---- b: the next question is half the page ---- */
+  b(d){
+    const up = h7NextUp(d.subj.id);
+    return `<div class="tl-2"><section class="tl-dark tl-next" aria-label="Up next"><div class="tl-nx">${d.tabs}<div class="tl-q">${up ? `<p class="tl-m">Up next, <b>${esc(up.label || 'Card')}</b> ${esc(tlLast(up.nodeId))}</p><button class="tl-up" data-act="study-one" data-id="${up.id}" title="Start with this question">${tyQ(up)}</button>${tlPic(up)}` : `<p class="tl-m">${esc(d.subj.name)}</p><p class="ty-q">${d.n ? 'Nothing left to study today.' : 'No cards here yet.'}</p>`}</div>${tlDue(d, { short: 1 })}</div></section>
+      <div class="tl-rest"><div class="tl-cdr">${tlDate(d)}${tlHill(d.ex ? 400 : 560, d.ex ? 86 : 104, d)}</div>${d.mkl}${tlEx}${tyTopicHtml(d.subj, { bare: 1 })}<div class="tl-pair"><div>${tlPlan()}${tlCarry(d)}</div><div>${tlSlip(d, 2)}${tlWrong(d, 2)}</div></div></div></div>`;
+  },
+  /* ---- d: the pile. You can answer and rate here; it's the same rating as a study session ---- */
+  d(d){
+    const q = tlQueue(d.subj.id).filter(id => S.cards[id]), live = q.filter(id => !tlSkips.has(id)); if (!live.length && q.length){ tlSkips.clear(); live.push(...q); }
+    if (!live.includes(tlCard)){ tlCard = live[0] || null; tlShown = false; tlT0 = Date.now(); }
+    const c = tlCard && S.cards[tlCard], now = Date.now(), lay = Math.min(6, Math.ceil(q.length / 6)), subs = tlSubs(d.subj).filter(x => x.d).slice(0, 6), nt = kids(d.subj.id).length;
+    const face = c ? `<p class="tl-m"><b>${esc(c.label || 'Card')}</b> ${esc(tlLast(c.nodeId))}${c.flag ? '<span>Flagged</span>' : ''}</p><div class="tl-face"><div class="qa">${front(c)}${tlShown ? '<hr>' + back(c) : ''}</div>${tlShown ? '' : tlPic(c)}</div>
+      <div class="tl-act">${tlShown ? `<div class="tl-rates" role="group" aria-label="How well did you know it?">${[1, 2, 3, 4].map(r => `<button data-act="tl-rate" data-r="${r}" class="r${r}"><b>${RATES[r][0]}</b><small>${fmtIvl(schedule(c.srs || freshSrs(), r, now).due - now)}</small></button>`).join('')}</div>` : `<button class="btn primary big" data-act="tl-show">${c.kind === 'learn' ? 'Show explanation' : 'Show answer'}</button>${q.length > 1 ? '<button class="link" data-act="tl-skip">Skip for now</button>' : ''}`}<span class="grow"></span>${tlHist.length ? '<button class="link" data-act="tl-back">Previous card</button>' : ''}<button class="link" data-act="edit" data-id="${c.id}">Edit</button><button class="link" data-act="study" data-id="${d.subj.id}">Study full screen</button></div>`
+      : `<div class="tl-none"><h2>${d.n ? `That’s every ${esc(d.subj.name)} card for today` : `No cards in ${esc(d.subj.name)} yet`}</h2><p>${d.n ? 'More come back tomorrow.' : 'Add the first question you got wrong.'}</p><div class="tl-act"><button class="btn primary big" data-act="${d.n ? 'practise' : 'add-here'}" data-id="${d.subj.id}">${d.n ? 'Practise anyway' : 'Add a card'}</button>${tlHist.length ? '<button class="link" data-act="tl-back">Previous card</button>' : ''}</div></div>`;
+    return `${d.tabs}<div class="tl-main"><div class="tl-ground">${tlDue(d)}${d.mkl}${tlEx}<div class="tl-pile${c ? '' : ' empty'}">${[6, 5, 4, 3, 2, 1].filter(i => i <= lay).map(i => `<i class="l${i}" aria-hidden="true"></i>`).join('')}<article class="tl-card" aria-label="Your next card">${face}</article></div>${tlSlip(d, 3, 'three')}</div>
+      <aside class="tl-side">${tlDate(d)}${tlHill(310, d.ex ? 84 : 108, d)}${subs.length ? `<section aria-label="In this pile">${tlHead('In this pile', '', nt ? `<button class="link" data-act="open" data-id="${d.subj.id}">All ${h7Plural(nt, 'topic')}</button>` : '')}${subs.map(x => tlRow(x.s.id, x.s.name, x.n, x.k, x.d)).join('')}</section>` : ''}${tlPlan()}${tlWrong(d, 2)}</aside></div>`;
+  },
+  /* ---- f: cards and tasks as one path, with the time each would start ---- */
+  f(d){
+    const all = tlAll(), st = tlStops(d.subj, all), left = st.stops, now = Date.now(); let off = 0;
+    const cards = left.filter(x => x.n).reduce((a, x) => a + x.n, 0), tasks = left.filter(x => !x.n).length, mins = left.reduce((a, x) => a + x.min, 0), bits = [cards ? h7Plural(cards, 'card') : '', tasks ? h7Plural(tasks, 'task') : ''].filter(Boolean).join(' and ');
+    const mv = (x, i) => tlEdit ? `<span class="tl-mv"><button class="abi" data-act="tl-move" data-k="${esc(x.k)}" data-d="-1" aria-label="Move ${esc(x.t)} up" ${i ? '' : 'disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10 8 5.5l4.5 4.5"/></svg></button><button class="abi" data-act="tl-move" data-k="${esc(x.k)}" data-d="1" aria-label="Move ${esc(x.t)} down" ${i < left.length - 1 ? '' : 'disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg></button></span>` : '';
+    const li = left.map((x, i) => { const at = off; off += x.min; const col = `style="--sc:${x.s ? scol(x.s) : 'var(--fg-3)'}"`, sn = x.s ? nodeOf(x.s)?.name || '' : '';
+      if (!i && !tlEdit) return `<li class="now" ${col}><div class="tl-solid tl-stop"><div><p class="tl-m">${esc([sn, plMin(tlRound(x.min))].filter(Boolean).join(', '))}</p><h2>${esc(x.t)}</h2><p class="tl-m">${esc(x.d)}</p><div class="tl-go">${x.n ? `<button class="btn primary big" data-act="tl-start" data-k="${esc(x.k)}">Start studying</button>` : `<button class="btn primary big" data-act="tl-done" data-id="${esc(x.id)}">Mark done</button>`}${left.length > 1 ? `<button class="link" data-act="tl-later" data-k="${esc(x.k)}">Do it later</button>` : ''}${x.n ? `<button class="link" data-act="tl-out" data-k="${esc(x.k)}">Not today</button>` : ''}</div></div>${x.pic ? `<div class="tl-pic">${tySvg(x.pic)}</div>` : ''}</div></li>`;
+      return `<li ${col}><div class="tl-st"><button class="tl-sn" data-act="tl-first" data-k="${esc(x.k)}" title="Do this one now">${esc(x.t)}</button><span class="tl-ss">${esc(sn)}</span>${mv(x, i) || `<span class="tl-at" data-off="${at}">${tlClock(now + at * MIN)}</span>`}</div></li>`; }).join('');
+    const tabs = d.tabs.replace(/(<span class="tabl"[^>]*>)/, `$1<button class="stab" role="tab" aria-selected="${all}" data-act="tl-all">Everything<span class="stabn">${kids(null).reduce((a, s) => a + toStudy(counts(s.id)), 0) || ''}</span></button>`), any = h7PlanTasks().filter(x => !x.m && (all || !x.s || pathOf(x.s)[0]?.id === d.subj.id));
+    return `${all ? tabs.replace(/aria-selected="true"( data-act="subj-tab")/, 'aria-selected="false"$1') : tabs}<div class="tl-main"><div class="tl-path">${d.mkl}${tlEx}<div class="tl-ph"><h1>${left.length ? `Start now, done by <span data-off="${mins}">${tlClock(now + mins * MIN)}</span>` : 'All done for today'}</h1><span class="tl-m">${left.length ? `${bits}, about ${plMin(tlRound(mins))}` : ''}</span><span class="grow"></span>${left.length > 1 ? `<button class="link" data-act="tl-edit">${tlEdit ? 'Done' : 'Change order'}</button>` : ''}</div>
+      <ol>${st.done.map(x => `<li class="was" style="--sc:${x.s ? scol(x.s) : 'var(--fg-3)'}"><div class="tl-st"><span class="tl-sn">${esc(x.t)}</span><button class="link" data-act="tl-done" data-id="${esc(x.id)}">Not done</button></div></li>`).join('')}${li}<li class="end"><div class="tl-st"><span class="tl-sn">${left.length ? 'Done for the day' : 'Nothing left on your path'}</span>${st.out ? `<button class="link" data-act="tl-in">Bring back ${st.out} you left out</button>` : ''}</div></li></ol></div>
+      <aside class="tl-side">${tlDate(d)}${tlHill(310, d.ex ? 92 : 112, d)}${tlNotes() ? `<div class="h7side">${tlNotes()}</div>` : ''}<section class="h7side" aria-label="Any time">${tlHead('Any time', '<span class="ty-ss">no time set</span>', '<button class="link" data-nav="todo">Open Plan</button>')}${any.map(tlTask).join('') || '<p class="h7none">Tasks without a time go here.</p>'}</section>${tlSlip(d, 3)}${tlCarry(d)}</aside></div>`;
+  },
+  /* ---- g: topics in the middle, a grey panel down the side ---- */
+  g(d){
+    return `${d.tabs}<div class="tl-main"><div class="tl-mid"><div class="tl-top">${tlDue(d)}${tlHill(440, 150, d)}</div>${d.mkl}${tlEx}${tyTopicHtml(d.subj)}${tlSlip(d, 3, 'three')}</div><aside class="tl-side grey">${tlDate(d)}${tlPlan()}${tlWrong(d, 2)}${tlCarry(d)}</aside></div>`;
+  },
+  /* ---- j: tick topics; the dark panel is what you'd be starting ---- */
+  j(d){
+    const p = tlPicks(d.subj), first = p.ids[0] && S.cards[p.ids[0]], when = new Date().getHours() >= 17 ? 'tonight' : 'today', m = tlMins(p.ids.length, d.subj.id), all = p.rows.every(r => r.on);
+    const tick = '<span class="tl-ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.5 5 9l4.5-6"/></svg></span>', gs = [...new Set(p.rows.map(r => r.g))];
+    return `${d.tabs}<div class="tl-main"><div class="tl-pick">${d.mkl}${tlEx}<div class="tl-ph"><h1>What are you studying ${when}?</h1><span class="grow"></span>${p.rows.length ? `<button class="link" data-act="tl-pall">${all ? 'Clear all' : 'Pick all'}</button>` : ''}${kids(null).filter(x => cardsIn(x.id).length).length > 1 ? '<button class="link" data-act="study-mix">Mix subjects</button>' : ''}</div>
+      ${gs.map(g => `<section aria-label="${esc(g)}"><h3>${esc(g)}</h3>${p.rows.filter(r => r.g === g).map(r => `<button class="tl-pr" role="checkbox" aria-checked="${r.on}" data-act="tl-pick" data-id="${esc(r.id)}">${tick}<span>${esc(r.name)}</span><b>${r.n}</b></button>`).join('')}</section>`).join('') || `<p class="h7none">${d.n ? `Nothing left to study in ${esc(d.subj.name)} today.` : `No cards in ${esc(d.subj.name)} yet. <button class="link" data-act="add-here" data-id="${d.subj.id}">Add the first one</button>`}</p>`}${tlPlan({ two: 1 })}</div>
+      <section class="tl-dark tl-set" aria-label="Your set"><div class="h7big"><span class="h7n">${p.ids.length}</span><span class="h7bl"><h2>${p.ids.length === 1 ? 'card' : 'cards'} ${when}</h2><p>${m ? 'about ' + plMin(tlRound(m)) : 'nothing picked'}</p></span></div><div class="tl-q">${first ? `<p class="tl-m">First, ${esc(tlLast(first.nodeId))}</p>${tyQ(first)}${tlPic(first)}` : `<p class="tl-m">${p.rows.length ? 'Tick a topic to add its cards.' : 'You can still practise cards that aren’t due.'}</p>`}</div>${tlDate(d)}<button class="btn primary big" data-act="${p.rows.length ? 'tl-go' : d.n ? 'practise' : 'add-here'}" data-id="${d.subj.id}" ${p.rows.length && !p.ids.length ? 'disabled' : ''}>${p.rows.length ? 'Start studying' : d.n ? 'Practise anyway' : 'Add a card'}</button></section></div>`;
+  }
+};
+
+/* every subtopic of a subject with its counts, most due first (a topic with no subtopics counts as one) */
+const tlSubs = subj => kids(subj.id).flatMap(t => { const s = tySubs(t.id), cs = s.length ? [] : cardsIn(t.id); return s.length ? s : cs.length ? [{ s: t, n: cs.length, k: h7Known(cs), d: toStudy(counts(t.id)) }] : []; }).sort((a, b) => b.d - a.d);
+
+/* ---- j: what's ticked. Today's cards, each counted once, under the subtopic it belongs to. Unticked ones are kept for the day ---- */
+function tlPicks(subj){
+  const q = tlQueue(subj.id), rows = [], used = new Set(), st = ls.get('md-tlpick', null), ex = new Set(st?.day === dayKey() ? st.ex?.[subj.id] || [] : []);
+  const take = (id, name, g) => { const ids = new Set(cardsIn(id).map(c => c.id)), mine = q.filter(x => ids.has(x) && !used.has(x)); mine.forEach(x => used.add(x)); if (mine.length) rows.push({ id, name, g, ids: mine, n: mine.length, on: !ex.has(id) }); };
+  for (const t of kids(subj.id)){ const s = tySubs(t.id); s.forEach(x => take(x.s.id, x.s.name, t.name)); take(t.id, s.length ? 'Other cards' : 'All cards', t.name); }
+  take(subj.id, 'Other cards', subj.name);
+  const on = new Set(rows.filter(r => r.on).flatMap(r => r.ids)); return { rows, ids: q.filter(x => on.has(x)) };
+}
+function tlPickSet(subj, ex){ const st = ls.get('md-tlpick', null), same = st?.day === dayKey(); ls.set('md-tlpick', { day: dayKey(), ex: { ...(same ? st.ex : {}), [subj.id]: ex } }); }
+
+/* ---- f: the stops. A subject's cards are one stop, or its biggest topic and the rest when there are a lot; one subject on its own
+   goes topic by topic. Plan tasks with a time are stops too. Order, "do it later" and "not today" are kept for the day ---- */
+const tlAll = () => kids(null).length > 1 && ls.get('md-tlall', true) !== false;
+const tlDay = () => { const o = ls.get('md-tlday', null); return o?.day === dayKey() ? o : { day: dayKey(), ks: [], out: [] }; };
+function tlStops(subj, all){
+  const day = tlDay(), by = [], subs = all ? kids(null) : [subj];
+  const stop = (s, k, name, n, ids, not) => { const src = ids ? tySubs(ids) : tlSubs(s).filter(x => !not || !subtree(not).has(String(x.s.id).split('::')[0])), top = src.filter(x => x.d).sort((a, b) => b.d - a.d), t = ids || pathOf(top[0]?.s.id || '')[1]?.id;
+    return { k, s: s.id, t: ids ? `${name}: ${h7Plural(n, 'card')}` : `${n} ${name} card${n === 1 ? '' : 's'}`, n, min: tlMins(n, s.id), d: top.slice(0, 3).map(x => `${x.s.name} ${x.d}`).join(', ') + (top.length > 3 ? ` and ${top.length - 3} more` : ''), pic: t ? tyPicFor(t, top[0]?.s.id) : '', keep: () => { const no = not ? new Set(cardsIn(not).map(c => c.id)) : null; return ids ? new Set(cardsIn(ids).map(c => c.id)) : no ? new Set(cardsIn(s.id).map(c => c.id).filter(x => !no.has(x))) : null; } }; };
+  const tasks = h7PlanTasks().filter(x => x.m), sub = x => x.s ? pathOf(x.s)[0]?.id : null, task = x => ({ k: 't:' + x.id, id: x.id, s: sub(x), t: x.t, min: +x.m || 0, d: 'From your plan', done: x.done });
+  for (const s of subs){
+    const due = toStudy(counts(s.id)), ts = kids(s.id).map(t => ({ t, d: toStudy(counts(t.id)) })).filter(x => x.d).sort((a, b) => b.d - a.d), mine = [];
+    if (due && all && due > 35 && ts.length > 1 && ts[0].d < due) mine.push(stop(s, 'c:' + ts[0].t.id, tyShort(ts[0].t.name), ts[0].d, ts[0].t.id), stop(s, 'r:' + s.id, 'other ' + s.name, due - ts[0].d, null, ts[0].t.id));
+    else if (due && !all && ts.length > 1) mine.push(...ts.map(x => stop(s, 'c:' + x.t.id, tyShort(x.t.name), x.d, x.t.id)));
+    else if (due) mine.push(stop(s, 's:' + s.id, s.name, due));
+    by.push({ s, mine, tk: tasks.filter(x => !x.done && sub(x) === s.id).map(task) });
+  }
+  const list = [...by.flatMap(b => [...b.mine.slice(0, 1), ...b.tk]), ...tasks.filter(x => !x.done && !sub(x)).map(task), ...by.flatMap(b => b.mine.slice(1))], out = list.filter(x => day.out.includes(x.k)).length;
+  const at = k => { const i = day.ks.indexOf(k); return i < 0 ? 1e3 : i; }, stops = list.filter(x => !day.out.includes(x.k)).map((x, i) => [x, i]).sort((a, b) => at(a[0].k) - at(b[0].k) || a[1] - b[1]).map(x => x[0]);
+  return { stops, out, done: tasks.filter(x => x.done && (all || sub(x) === subj.id)).map(task) };
+}
+function tlOrder(fn){ const ks = tlStops(tlD.subj, tlAll()).stops.map(x => x.k), o = tlDay(); ls.set('md-tlday', { ...o, ks: fn(ks) }); }
+setInterval(() => { if (view.name !== 'decks' || tlLook() !== 'f' || document.hidden) return; document.querySelectorAll('.tl-f [data-off]').forEach(e => { e.textContent = tlClock(Date.now() + e.dataset.off * MIN); }); }, 20e3);
+
+/* ---- drawing ---- */
+function tlRender(d){
+  const k = tlLook(); tlD = d; try { d.mkl = mklTodayCard(d.subj.id); } catch { d.mkl = ''; }
+  $('#root').innerHTML = `<div class="h7home ty tl tl-${k}">${d.banner}${TL[k](d)}<div class="ty-in">${d.foot}</div></div>`;
+  { const tl = $('#root .ty-tl'), on = tl?.querySelector('[aria-selected="true"]'); if (on && tl.scrollWidth > tl.clientWidth) tl.scrollLeft = on.offsetLeft - tl.offsetLeft - 24; }
+  placeTabInd(tabFrom); tabFrom = null; tyWatch(null);
+  if (deckSwap){ deckSwap = false; tickCounts(); }
+}
+function tlDraw(focus){ const y = scrollY; render(); scrollTo(0, y); if (focus) $('#root ' + focus)?.focus({ preventScroll: true }); }
+
+/* rating a card on the pile: what rate() does in a study session, for a card that isn't in one */
+function tlRate(r){
+  const c = S.cards[tlCard]; if (!c || !tlShown) return;
+  tlHist.push({ id: c.id, srs: c.srs ? clone(c.srs) : null, revs: c.revs ? [...c.revs] : null, flag: !!c.flag, day: dayKey() }); if (tlHist.length > 50) tlHist.shift();
+  const srs = capForExam(c, schedule(c.srs, r)); logReview();
+  const leech = !isLeech(c) && !c.leechOk && Math.max(srs.lapses || 0, srs.again || 0) >= LEECH_N, revs = [...(c.revs || []), { t: Date.now(), r, ms: Math.min(30 * MIN, Date.now() - tlT0) }].slice(-40);
+  undoMute = true; put('cards', { ...c, srs, revs, ...(r === 1 ? { flag: true } : {}) }); undoMute = false;
+  tlCard = null; tlShown = false; tlDraw('[data-act="tl-show"]');
+  toast(leech ? `Leech: you’ve missed this card ${LEECH_N} times. Try rewriting it or splitting it up.` : `${RATES[r][0]}, back in ${fmtIvl(srs.due - Date.now())}`, leech ? 5000 : 1500);
+}
+function tlBack(){
+  let h = tlHist.pop(); while (h && !S.cards[h.id]) h = tlHist.pop(); if (!h) return tlDraw();
+  const c = S.cards[h.id], log = reviewLog(); if (log[h.day] > 0){ log[h.day]--; clearTimeout(logTimer); logTimer = setTimeout(saveSettings, 800); }
+  const b = { ...c }; if (h.srs) b.srs = h.srs; else delete b.srs; if (h.revs) b.revs = h.revs; else delete b.revs; if (h.flag) b.flag = true; else delete b.flag;
+  undoMute = true; put('cards', b); undoMute = false; const s = pathOf(c.nodeId)[0]?.id; if (s) ls.set('md-subj', s);
+  tlSkips.delete(h.id); tlCard = h.id; tlShown = false; tlT0 = Date.now(); tlDraw('[data-act="tl-show"]');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-act^="tl-"]');
+  if (!b){ const t = e.target.closest?.('[data-act="subj-tab"],[data-act="side-subj"]'); if (t && tlLook() === 'f' && view.name === 'decks' && tlAll()){ ls.set('md-tlall', false); if (ls.get('md-subj', null) === t.dataset.id || curSubj()?.id === t.dataset.id){ e.preventDefault(); e.stopPropagation(); ls.set('md-subj', t.dataset.id); render(); } } return; }
+  e.preventDefault(); e.stopPropagation(); const a = b.dataset.act, id = b.dataset.id, k = b.dataset.k, subj = curSubj();
+  if (a === 'tl-look') return tlSet(b.dataset.v);
+  if (a === 'tl-choose'){ closeMenu(); go('themes'); $('#tlset')?.scrollIntoView({ block: 'start' }); return $('#tlset [aria-checked="true"]')?.focus({ preventScroll: true }); }
+  if (!subj) return;
+  if (a === 'tl-show'){ tlShown = true; return tlDraw('.tl-rates .r3'); }
+  if (a === 'tl-rate') return tlRate(+b.dataset.r);
+  if (a === 'tl-back') return tlBack();
+  if (a === 'tl-skip'){ tlSkips.add(tlCard); tlCard = null; return tlDraw('[data-act="tl-show"]'); }
+  if (a === 'tl-pick'){ const ex = new Set(tlPicks(subj).rows.filter(r => !r.on).map(r => r.id)); ex.has(id) ? ex.delete(id) : ex.add(id); tlPickSet(subj, [...ex]); return tlDraw(`[data-act="tl-pick"][data-id="${CSS.escape(id)}"]`); }
+  if (a === 'tl-pall'){ const r = tlPicks(subj).rows; tlPickSet(subj, r.every(x => x.on) ? r.map(x => x.id) : []); return tlDraw('[data-act="tl-pall"]'); }
+  if (a === 'tl-go'){ const p = tlPicks(subj); if (p.ids.length) startStudy(subj.id, false, null, null, null, p.rows.every(r => r.on) ? null : new Set(p.ids)); return; }
+  if (a === 'tl-all'){ const on = $('.stab[aria-selected="true"]'); tabFrom = on ? { x: on.offsetLeft, w: on.offsetWidth } : null; ls.set('md-tlall', true); return render(); }
+  if (a === 'tl-start'){ const x = tlStops(subj, tlAll()).stops.find(z => z.k === k); if (x){ ls.set('md-subj', x.s); startStudy(x.s, false, null, null, null, x.keep()); } return; }
+  if (a === 'tl-later'){ tlOrder(ks => [...ks.filter(x => x !== k), k]); return tlDraw('.tl-stop .btn'); }
+  if (a === 'tl-first'){ tlOrder(ks => [k, ...ks.filter(x => x !== k)]); return tlDraw('.tl-stop .btn'); }
+  if (a === 'tl-move'){ tlOrder(ks => { const i = ks.indexOf(k), j = i + +b.dataset.d; if (i >= 0 && j >= 0 && j < ks.length) [ks[i], ks[j]] = [ks[j], ks[i]]; return ks; }); return tlDraw(`[data-act="tl-move"][data-k="${CSS.escape(k)}"][data-d="${b.dataset.d}"]:not([disabled])`); }
+  if (a === 'tl-edit'){ tlEdit = !tlEdit; return tlDraw('[data-act="tl-edit"]'); }
+  if (a === 'tl-out'){ const o = tlDay(); ls.set('md-tlday', { ...o, out: [...o.out, k] }); return tlDraw('.tl-stop .btn'); }
+  if (a === 'tl-in'){ ls.set('md-tlday', { ...tlDay(), out: [] }); return tlDraw(); }
+  if (a === 'tl-done'){ todoDone(id); return tlDraw('.tl-stop .btn'); }
+}, true);
+/* leaving Today: next time the pile starts with its question again, and the path isn't being rearranged */
+{ const g = go; go = function(n){ if (n !== 'decks'){ tlEdit = false; tlShown = false; } return g.apply(this, arguments); }; }
+
+/* the arrow keys step through Everything too */
+{ const o = subjStep; subjStep = function(dir){ if (tlLook() !== 'f' || kids(null).length < 2) return o.apply(this, arguments);
+  const subs = kids(null), i = tlAll() ? -1 : subs.findIndex(s => s.id === curSubj()?.id), j = i + dir; if (j < -1 || j >= subs.length) return false;
+  ls.set('md-tlall', j < 0); if (j >= 0) ls.set('md-subj', subs[j].id); render(); return true; }; }
+
+/* ---- choosing, in Settings ---- */
+function tlSet(v){
+  const cur = tlLook(); if (v === cur) return; undoTx = null; undoLabel = 'change the Today page';
+  const s = { ...S.settings }; if (v) s.todayLook = v; else delete s.todayLook; undoRecordSettings(); S.settings = s; saveSettings();
+  const box = $('#tlset'); if (box){ box.outerHTML = tlSetHtml(); $('#tlset [aria-checked="true"]')?.focus({ preventScroll: true }); }
+  toast(`Today now uses ${TL_LOOKS.find(x => x[0] === v)[1]}`, 1800);
+}
+/* a small plan of each layout: s = solid colour, k = dark panel, g = grey, l = lines of text */
+function tlThumb(k){
+  const r = (x, y, w, h, c, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${c === 'l' ? .8 : 1.5}" class="${c}" opacity="${o}"/>`, L = (x, y, w, n, g = 5) => [...Array(n)].map((_, i) => r(x, y + i * g, w * (i % 3 === 1 ? .8 : 1), 1.7, 'l')).join(''), T = r(6, 5, 24, 1.8, 'l');
+  const m = {
+    '': T + r(6, 14, 14, 8, 'f') + r(6, 26, 16, 4, 's') + `<path class="h" d="M50 30C60 30 66 16 76 16S88 30 94 30Z"/>` + L(6, 38, 34, 4) + L(48, 38, 18, 3) + L(74, 38, 20, 4),
+    a: T + r(0, 11, 100, 20, 's') + r(6, 16, 12, 8, 'w') + L(6, 37, 26, 5) + L(38, 37, 24, 5) + L(69, 37, 25, 5),
+    b: r(0, 0, 47, 64, 'k') + r(6, 22, 32, 2.4, 'w') + r(6, 27, 26, 2.4, 'w') + r(6, 52, 14, 6, 'w', .5) + r(27, 53, 14, 5, 'p') + `<path class="h" d="M53 14C62 14 68 5 78 5S90 12 95 14Z"/>` + L(53, 20, 41, 3) + L(53, 39, 18, 4) + L(76, 39, 18, 4),
+    d: T + r(0, 10, 68, 54, 'g') + r(9, 18, 52, 33, 'c') + r(7, 16, 52, 33, 'c') + r(12, 21, 26, 2.4, 'f') + r(12, 26, 20, 2.4, 'f') + r(12, 40, 14, 5, 's') + L(74, 16, 20, 8),
+    f: T + `<path class="v" d="M10 16V58"/>` + r(17, 13, 46, 16, 's') + r(21, 17, 20, 3, 'w') + [35, 43, 51].map(y => `<circle cx="10" cy="${y + 1}" r="2" class="o"/>` + r(17, y, 34, 2, 'f')).join('') + '<circle cx="10" cy="19" r="2.6" class="o"/>' + L(72, 15, 22, 7, 6),
+    g: T + r(70, 10, 30, 54, 'g') + r(6, 14, 12, 7, 'f') + r(6, 24, 14, 4, 's') + `<path class="h s" d="M30 28C42 28 48 14 57 14S63 20 64 22V28Z"/>` + L(6, 34, 58, 3) + L(6, 52, 26, 2) + r(48, 50, 14, 9, 'p', .4) + L(75, 16, 20, 8),
+    j: T + [15, 22, 29, 36, 43, 50].map(y => `<circle cx="9" cy="${y + 1}" r="2" class="s"/>` + r(15, y, 34, 2, 'f')).join('') + r(60, 11, 36, 49, 'k') + r(65, 16, 12, 7, 'w') + r(65, 28, 24, 2, 'w', .7) + r(65, 32, 18, 2, 'w', .7) + r(65, 51, 26, 5, 'p')
+  };
+  return `<svg viewBox="0 0 100 64" aria-hidden="true">${m[k]}</svg>`;
+}
+const tlSetHtml = () => `<section class="tlset" id="tlset" aria-label="Today page"><div class="h7sh"><h2>Today page</h2><span class="tlsub">How Today is laid out, on all your devices</span></div><div class="tlgrid" role="radiogroup" aria-label="Today layout">${TL_LOOKS.map(([k, n, s]) => `<button type="button" role="radio" class="tlopt" data-act="tl-look" data-v="${k}" aria-checked="${tlLook() === k}" tabindex="${tlLook() === k ? 0 : -1}">${tlThumb(k)}<b>${n}</b><small>${s}</small></button>`).join('')}</div></section>`;
+{ const o = renderThemes; renderThemes = function(){ const r = o.apply(this, arguments); try { const at = $('.h7set .h7ths'); if (at && !$('#tlset')) at.insertAdjacentHTML('beforebegin', tlSetHtml()); } catch (e){ console.warn(e); } return r; }; }
+document.addEventListener('keydown', e => {
+  const t = e.target.closest?.('.tlopt'), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!t || !d) return;
+  e.preventDefault(); e.stopImmediatePropagation(); const i = TL_LOOKS.findIndex(x => x[0] === t.dataset.v); tlSet(TL_LOOKS[(i + d + TL_LOOKS.length) % TL_LOOKS.length][0]);
+}, true);
+
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
 render();
