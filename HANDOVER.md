@@ -1019,6 +1019,8 @@ From Claude's critique as a normal user; Jeremy approved all of it ("add everyth
 - **Today redesign in progress** on the canvas https://claude.ai/artifact/JPyYq8Nqwzjfp64GU2c5c9 (round 1 mostly rejected; nothing built yet).
 
 ## 23 Dec 2026 (afternoon): the new Today page (page build stamped by release.py)
+**Taken out on 25 Dec 2026 (last section). Kept here only as history; its code, patches and tests are gone.**
+
 Jeremy's design, from 19 rounds on the canvas "Recall Today page" (https://claude.ai/artifact/JPyYq8Nqwzjfp64GU2c5c9, pages "Round 19" and "Top bar"). It replaces the H7 Today (two numbers, strip of days, topic rows that open). Code: `tools/today_page/` (today.js, today.css, diagrams.json), applied by `tools/patch_today_page.py`, which runs after `patch_plan_tick.py` and `patch_cdpill.py`. JS prefix `ty`, classes `ty-`; the page is still `renderDecks`.
 - **What he rejected on the way (don't bring back):** filling rectangles for the countdown, two big headings competing, lots of small boxes, sky or whole-page pictures, moving drawings, the question bank's drawings, 3D surfaces ("uni level"), a flag, equal plain columns.
 - **Top:** due count, study buttons, and `.ty-hill` (canvas, `tyPaint`): two grey hills and one in the theme's attention colour. With a countdown, a dotted climb runs along the front hill to the date; the dot is today. `tyClimb` starts it the day the date is first seen, at least 8 weeks out (ls `md-tyfrom`). With none (`cdHide`, or no date), the hill is the last 7 days of reviews. Drawn once, not animated; redrawn on resize and theme change.
@@ -1035,6 +1037,8 @@ Jeremy's design, from 19 rounds on the canvas "Recall Today page" (https://claud
 - It counts exact time, so it can say 40d while Today says 41 days (calendar days). He knows. Test: `tools/tests/cdpill_t.js`.
 
 ## 23 Dec 2026 (3 pm): Today made smaller and pared back
+**Taken out on 25 Dec 2026 (last section). Kept here only as history; its code, patches and tests are gone.**
+
 Jeremy found the new Today "a bit big and bulging out". From two drafts (canvas "Recall Today page", page "Smaller") he chose **B**, with card pictures recoloured like everywhere else. Patch: `tools/patch_today_small.py` (after `patch_today_page.py`), styles in `tools/today_page/today_small.css`, used in place of `today.css`. This section wins over the 23 Dec one above where they differ.
 - **Sizes:** back to the app's own scale: 13 to 14px text (12 is the smallest), due count 60px, buttons 28 to 32px, radii 6 to 8. One flat ground (`--bg`): no raised sheet, no panel behind the plan. Touch screens get 44px targets (`pointer:coarse`, and the phone rules).
 - **Top:** due count left; `.ty-next` right holds `.ty-hill` (400 x 104) and the date. `tyPaint` draws 800 units of hills, then rubs out the ground and both ends, so nothing is painted behind it and it works on any theme or pattern.
@@ -1121,6 +1125,8 @@ Jeremy picked draft G (round 3) with draft L's next 10 days, but **under** the c
 - Drafts canvas: https://claude.ai/artifact/JPyYq8Nqwzjfp64GU2c5c9
 
 ## 25 Dec 2026 (late): six Today layouts, chosen in Settings
+**Taken out on 25 Dec 2026 (last section). Kept here only as history; its code, patches and tests are gone.**
+
 After seven rounds Jeremy didn't want one winner: he asked for six of the drafts to be built and for people to pick in Settings. The old page stays as **Standard** and is the default.
 
 | Setting | Name | Draft | What it is |
@@ -1154,3 +1160,11 @@ Jeremy's own spec: round 2 Plan E, with the subject shown as a coloured box (rou
 - **Subjects made on Plan** (`S.settings.todoCats`, called subtopics in the code, "subjects" on screen) now have an `icon`; none = `todoCatIcon` picks from the name, then from the subject it's part of. Edit one from the pencil beside its tab (or right-click it), or "Edit ..." in a task's subject menu. The pencil on a Recall subject opens Customise. Finished tasks keep `tc` in `todoDone`, so their circle keeps the colour.
 - `closeMenu` fades the menu out and the button you pressed is no longer inside `#menu` when its action runs, so don't test `a.closest('#menu')` in a `pl-*` action.
 - Tests: `node tools/tests/plan_t.js [W H]` (`MOBILE=1`, `DARK=1`, `SHOT=`, `AXE=`). Try 1440x900, 1366x680, 1024x768, 820x1180 and the phone.
+
+## 25 Dec 2026 (11 pm): the old Today page is back, all the redesigns are gone
+After nine rounds Jeremy asked for "the today page that we had for quite a while" and for the new ones to be deleted. Today is the H7 page as it was in the build of 23 Dec 00:22 (commit 82df349): due count and exam countdown, a strip of days, topic rows that open, and the panel (Today's plan, This week, Keeps slipping) when the countdown is hidden.
+- **Don't redesign Today again unless he asks.** The 23 Dec page (hills, topic tabs, diagrams) and the six layouts are deleted: `tools/today_page/`, `tools/today_looks/`, their patches and `looks_t.js`. They're in git history before this commit if ever wanted. `S.settings.todayLook` and `S.settings.typic` may still be in people's settings; nothing reads them.
+- How it was done: the source before `patch_today_page.py` was rebuilt from 82df349 with `patch_plan_tick`, `patch_cdpill` and `patch_cdroll`, then merged three ways into the current source (base 80f8ffc), so everything added since stayed. There's no patch script for it: `src` is the truth. Old patch scripts can't be replayed from the start any more.
+- Kept from the redesign, because they were fixes: `role="tablist"` round the tabs only, the `#duo` rounding, recoloured `.h7th` pictures, snoozed cards left out of Next up, and yesterday's exam no longer showing as Today.
+- The toolbar countdown shows on Today again beside the page's own, as it did then. The toolbar counts exact time, the page counts calendar days, so they can differ by one.
+- `today_t.js` was rewritten for this page (`[W H]`, `MOBILE=1`, `DARK=1`, `SHOT=`, `AXE=`).
