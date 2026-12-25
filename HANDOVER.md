@@ -1102,6 +1102,8 @@ From Claude's comparison with Tim's site; Jeremy asked for 1 to 3 of its list bu
 7. [x] Search questions.
 
 ## 25 Dec 2026 (night): the new Plan
+**The layout below was replaced later the same night by Plan M (last section).** The day dialog, the C key, the phone trap and what he's turned down still hold.
+
 Jeremy picked draft G (round 3) with draft L's next 10 days, but **under** the columns. Code: `tools/plan_page/plan.js` + `plan.css`, put in by `tools/patch_plan_page.py` (already applied to `src`; it won't apply twice). Everything is named `pl*`.
 - **Layout:** the first open task is a solid block (time, subject icon, Mark done, Pick another, the usual menu); the rest of Today is under it. Beside it, the other lists. One Lists / Calendar switch (`md-plside`, kept per device) swaps them for a 7-week calendar, and the other lists fold into names and counts. The 10-day strip runs along the bottom in Lists view only, since the calendar already shows those days.
 - **Subjects are small line icons** (`plIc`), not coloured dots or labels: he said those "make it look a bit worse".
@@ -1141,3 +1143,13 @@ After seven rounds Jeremy didn't want one winner: he asked for six of the drafts
 - Widths are container queries on `.tl` (1040, 760, 560). A new part of a layout must be tried at all three.
 - Test: `node tools/tests/looks_t.js [W H]` (`MOBILE=1`, `DARK=1`, `SHOT=`, `AXE=`). Run it after any change to Today, rating or the plan.
 
+## 25 Dec 2026 (late night): Plan M replaces the new Plan, and your own Plan subjects can be edited
+Jeremy's own spec: round 2 Plan E, with the subject shown as a coloured box (round 3 F) **or** an icon (round 3 G), an optional bar on top (round 2 D), and long lists that scroll in a box so the next 10 days stay in view. He approved the draft on the canvas page "Plan, round 8". Code: `tools/plan_page/plan.js` + `plan.css` (rewritten), put in by `tools/patch_plan_m.py`, which runs after `patch_plan_page.py` and `patch_today_looks.py` (already applied to `src`).
+- **Two settings, both synced and undoable:** `S.settings.planSubj` (`'icons'`, or none = coloured boxes, the default) and `S.settings.planBar` (true = bar, off by default). They're in Settings > Appearance > Plan page (`plSetHtml`) and in Plan's menu (`plMenu`). Change them with `plSet(key, value)`.
+- **One screen tall** on a window with room for two columns (`.plpg`, container 701px and up, window 600px tall and up). Only `.plbx` boxes scroll: today's list, and the other lists together. `todoRefresh` puts each box back where it was. Narrower than that (phones, an iPad held upright) the page scrolls as normal and the 10 days come first.
+- **Dragging:** a row inside a scrolling box would be cut off, so a copy (`.plghost`, on `body`) follows the pointer and the real row is invisible but still moves, because the reorder code measures it. Holding near a box's edge scrolls it. Drop targets: a list, a list's tab, today, or the bar.
+- With the calendar open the lists are tabs (`plTab`, not saved). The calendar shows seven weeks or a month (`plMon`).
+- In coloured-box mode the tick box also has the subject's name as its tooltip and in its label, so colour isn't the only sign.
+- **Subjects made on Plan** (`S.settings.todoCats`, called subtopics in the code, "subjects" on screen) now have an `icon`; none = `todoCatIcon` picks from the name, then from the subject it's part of. Edit one from the pencil beside its tab (or right-click it), or "Edit ..." in a task's subject menu. The pencil on a Recall subject opens Customise. Finished tasks keep `tc` in `todoDone`, so their circle keeps the colour.
+- `closeMenu` fades the menu out and the button you pressed is no longer inside `#menu` when its action runs, so don't test `a.closest('#menu')` in a `pl-*` action.
+- Tests: `node tools/tests/plan_t.js [W H]` (`MOBILE=1`, `DARK=1`, `SHOT=`, `AXE=`). Try 1440x900, 1366x680, 1024x768, 820x1180 and the phone.

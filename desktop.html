@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261225220953 min-shell:1.27.0 -->
+<!-- recall-build:20261225223245 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6255,68 +6255,88 @@ aside.hq-sheet .hq-sht{white-space:normal;display:-webkit-box;-webkit-box-orient
 /* tabs sit in their own list, with buttons like + beside it, not inside it. The wrapper takes no space. */
 .tabl{display:contents}
 
-/* ===== Plan (25 Dec 2026): today, your lists or the calendar beside it, the next 10 days along the bottom ===== */
+/* ===== Plan M (25 Dec 2026, late): subjects along the top, today, your lists in a box that scrolls (or a calendar), the next 10 days fixed below ===== */
 html.lh body.desktop .page.v-todo,html.lh .page.v-todo{padding-left:0;padding-right:0}
 html.lh body.desktop .page.v-todo{padding-top:0;padding-bottom:0;display:flex;flex-direction:column}
 .tdo.pl{container-type:inline-size;margin:0;display:flex;flex-direction:column;flex:1;min-height:0;font:400 14px/1.45 var(--ui)}
-.pltop{display:flex;align-items:center;gap:12px;padding:20px 28px 16px;border-bottom:1px solid var(--border)}
-.pltop h1{margin:0;font:400 28px/1.2 var(--ui);letter-spacing:-.015em}
-.pltop .plmore{opacity:1}
-.plsw{display:inline-flex;border:1px solid var(--border-2);border-radius:8px;overflow:hidden}
-.plsw button{height:34px;padding:0 16px;border:0;background:none;color:var(--fg-2);font:400 13px var(--ui);cursor:pointer}
-.plsw button:hover{background:var(--hover)}
-.plsw button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:600}
-.plnav{display:flex;align-items:center;gap:2px;color:var(--fg-2);font-size:13px;font-variant-numeric:tabular-nums}
-.plnav .plq{margin-right:10px}
-.plq{padding:4px 0;border:0;background:none;color:var(--fg-3);font:400 13px var(--ui);cursor:pointer;text-align:left}
+.plpg{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+.pltop{display:flex;align-items:center;gap:20px;padding:8px 28px;border-bottom:1px solid var(--border);flex:none}
+.plsubs{display:flex;align-items:center;gap:22px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 24px),transparent);padding-right:24px}
+.plsubs::-webkit-scrollbar{display:none}
+.plsubs > span{display:flex;align-items:center;flex:none}
+.plsubs button{display:flex;align-items:center;gap:7px;height:34px;padding:0;border:0;background:none;color:var(--fg-2);font:400 14px var(--ui);white-space:nowrap;cursor:pointer}
+.plsubs button:hover{color:var(--fg)}
+.plsubs [aria-pressed="true"]{color:var(--fg);font-weight:600}
+.plsubs small{font-size:13px;font-weight:400;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.plsubs i{width:9px;height:9px;border-radius:50%;flex:none}
+.plsubs .plic{color:inherit}
+.plsubs .plic svg{width:16px;height:16px}
+.plsubs .plpen,.plsubs .plsadd{width:28px;justify-content:center;color:var(--fg-3);border-radius:6px;margin-left:2px}
+.plsubs .plpen svg,.plsubs .plsadd svg{width:15px;height:15px}
+.plsubs :focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
+.placts{display:flex;align-items:center;gap:14px;flex:none}
+.plcb{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--border-2);border-radius:8px;background:none;color:var(--fg);font:400 13px var(--ui);white-space:nowrap;cursor:pointer}
+.plcb:hover{background:var(--hover)}
+.plcb svg{width:15px;height:15px}
+.plcb.plmore{width:34px;padding:0;justify-content:center}
+.plq{padding:4px 0;border:0;background:none;color:var(--fg-2);font:400 13px var(--ui);cursor:pointer;text-align:left;white-space:nowrap}
 .plq:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
-.plflt{color:var(--fg);font-weight:600}
 .plcols{display:flex;flex:1;align-items:stretch;min-height:0}
-.pll1{flex:1.35 1 0;min-width:0;padding:22px 28px 26px}
-.plls{flex:1 1 0;min-width:0;padding:26px 28px 26px 36px;border-left:1px solid var(--border)}
-.plc .pll1{flex:0 0 452px}
-.plsum{margin:0;color:var(--fg-3)}
+.pll1{flex:1.4 1 0;min-width:0;min-height:0;box-sizing:border-box;padding:20px 40px 16px 28px;display:flex;flex-direction:column}
+.pll1 > *{flex:none}
+.pll1 h1{margin:0;font:400 26px/1.2 var(--ui);letter-spacing:-.015em}
+.pll1 > .plh{margin-top:10px}
+.plls{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;border-left:1px solid var(--border);padding-left:28px;margin-right:6px}
+.plc .pll1{flex:0 0 476px;padding-right:28px}
+.plsum{margin:2px 0 12px;color:var(--fg-2)}
 .plsum .plq{margin-left:14px;padding:0}
+/* the boxes that scroll: a shadow at an edge means there's more that way */
+.plbx{--bs:color-mix(in srgb,var(--fg) 17%,transparent);min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 34%,transparent) transparent;
+  background:linear-gradient(var(--bg) 30%,transparent) 0 0/100% 34px no-repeat local,linear-gradient(transparent,var(--bg) 70%) 0 100%/100% 34px no-repeat local,linear-gradient(var(--bt,var(--bs)),transparent) 0 0/100% 7px no-repeat scroll,linear-gradient(transparent,var(--bs)) 0 100%/100% 7px no-repeat scroll}
+.pll1 > .plbx.pltd{flex:0 1 auto;margin:4px -10px 0 -26px;padding:0 10px 0 26px}
+.pltd .g{margin:14px 0 4px;color:var(--fg-3)}
+.plls .plbx{--bt:transparent;flex:1;padding:0 14px 14px 0}
+.plbx:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
+/* the bar on top (off to begin with) */
+.plbar{display:flex;align-items:center;gap:8px 22px;padding:18px 28px;flex:none;background:var(--accent-btn);color:var(--btn-fg);--kb:var(--btn-fg);--kf:var(--accent-btn)}
+html.dk .plbar{background:color-mix(in srgb,var(--accent-btn) 17%,var(--bg));color:var(--fg);--kb:var(--accent-btn);--kf:var(--btn-fg)}
+.plbar > div{flex:1;min-width:0}
+.plbar p{display:flex;align-items:center;gap:10px;margin:0;font-size:14px}
+.plbar .plic{color:inherit}
+.plbar h2{margin:0;font:400 28px/1.25 var(--ui);letter-spacing:-.015em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plbar button{flex:none;padding:6px 0;border:0;background:none;color:inherit;font:400 14px var(--ui);white-space:nowrap;cursor:pointer}
+.plbar button:hover{text-decoration:underline;text-underline-offset:3px}
+.plbar .plfd,.plbar .plfd:hover{height:40px;padding:0 18px;border-radius:8px;background:var(--kb);color:var(--kf);font-weight:600;text-decoration:none}
+.plbar .plfd:hover{background:color-mix(in srgb,var(--kb) 88%,var(--kf))}
+.plbar :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.plbar .plfd:focus-visible{outline-color:var(--kb)}
+.plbar.tddrop{box-shadow:inset 0 0 0 3px currentColor}
 /* notes */
-.dncard.plnote{gap:0;margin:0 0 10px;padding:0;border:0;border-radius:0;background:none}
-.plnote .dnt:not(.vh){flex:none;align-self:flex-start;padding:8px 0 0;font-weight:600;text-align:left}
+.dncard.plnote{display:flex;flex-direction:row;align-items:flex-start;gap:0;margin:0;padding:6px 6px 6px 14px;border:0;border-radius:8px;background:var(--surface)}
+.plnl{flex:0 1 auto;min-width:0}
+.plnote.has .plnl{flex:1 1 auto;padding-right:14px}
+.plnote .dnt:not(.vh){padding:5px 14px 5px 0;font-weight:600;text-align:left}
 .plnote .dnrow{padding:5px 0;border:0;align-items:center}
-.plnote .dntx,.plnote .dnin.dned{font:400 14px/1.45 var(--ui);color:var(--fg-2)}
-.plna{display:flex;align-items:center;gap:4px;min-height:30px}
+.plnote .dntx,.plnote .dnin.dned{font:400 14px/1.45 var(--ui);color:var(--fg)}
+.plna{display:flex;align-items:center;gap:4px;min-height:32px;flex:1 1 160px;min-width:120px}
+.plnote.has .plna{flex:0 1 190px}
 .plna .dnin{flex:1;min-width:0;padding:4px 0;border:0;font-size:13px}
-.plna .dnin::placeholder{color:var(--fg-3);opacity:1}
+.plna .dnin::placeholder{color:var(--fg-2);opacity:1}
 .plna .dnarr{opacity:0}
 .plnote:hover .dnarr,.plnote:focus-within .dnarr,.plnote .dnarr:focus-visible{opacity:1}
 @media (hover:none){ .plna .dnarr{opacity:1} }
-/* the first task */
-.tdo.tdpg.pl .plfirst.tdr{display:block;min-height:0;margin:0 0 8px;padding:20px 22px 22px;border:0;border-radius:12px;background:var(--accent-btn);color:var(--btn-fg);--k2:color-mix(in srgb,var(--btn-fg) 86%,var(--accent-btn));--kb:var(--btn-fg);--kf:var(--accent-btn)}
-html.dk .tdo.tdpg.pl .plfirst.tdr{background:color-mix(in srgb,var(--accent-btn) 17%,var(--bg));color:var(--fg);--k2:color-mix(in srgb,var(--fg) 76%,var(--bg));--kb:var(--accent-btn);--kf:var(--btn-fg)}
-.plft{display:flex;align-items:center;gap:4px;margin:-4px -8px 0 0}
-.plfk{flex:1;color:var(--k2)}
-.plfirst button{border:0;background:none;color:inherit;font:400 14px var(--ui);cursor:pointer}
-.plfirst .plfm{margin-left:8px;padding:2px 0;color:inherit}
-.plfirst .plfs{height:30px;min-width:30px;padding:0 6px;border-radius:6px;display:grid;place-items:center;color:var(--k2);font-size:13px}
-.plfirst .tdmore2{color:var(--k2);opacity:1}
-.plfirst .plfs:hover,.plfirst .tdmore2:hover{background:color-mix(in srgb,currentColor 16%,transparent);color:inherit}
-.plfirst .plfm:hover,.plfirst .plfn:hover{text-decoration:underline;text-underline-offset:3px}
-.tdo.pl .plfirst .tdt{display:block;margin:2px 0 18px;font:400 23px/1.3 var(--ui);letter-spacing:-.01em;color:inherit;overflow-wrap:anywhere}
-.plfirst .tdedit{height:36px;margin:-3px 0;font:400 20px var(--ui);background:var(--bg);color:var(--fg);border-color:transparent}
-.plfb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
-.plfirst .plfd{height:36px;padding:0 18px;border-radius:8px;background:var(--kb);color:var(--kf);font-weight:600}
-.plfirst .plfn{padding:6px 0}
-.plfirst :focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.plfirst.ticking{opacity:.55;transition:opacity .4s}
-.tdo.pl .plfirst.ticking .tdt{color:inherit}
-.plbox.tddrop .plfirst{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
 /* rows */
 .tdo.pl .tdl{padding:0;min-height:8px}
-.tdo.pl .tdr{--sc:var(--accent-btn) !important}
-.tdo.pl .tdl > .tdr{min-height:48px;padding:6px 0;gap:11px;border-radius:0}
+.tdo.plico .tdr{--sc:var(--accent-btn) !important}
+.tdo.plcol .tdck .tdcq{stroke:var(--sc);stroke-width:2.2}
+.tdo.plcol .tdr.tdon .tdck .tdcq,.tdo.plcol .tdr.ticking .tdck .tdcq{fill:var(--sc)}
+.tdo.pl.plcol .tdmeta .tdsub{display:none}
+.tdo.pl .tdl > .tdr{min-height:47px;padding:6px 0;gap:11px;border-radius:0}
 .tdo.pl .tdl > .tdr:last-child{border-bottom:1px solid var(--border)}
 .tdo.pl .tdl > .tdr:not(:first-child)::before{left:0 !important}
-.tdo.pl .tdt{font-size:16px}
-.tdo.pl .plls .tdt,.plc.pl .tdt{font-size:15px}
-.tdo.pl .plls .tdl > .tdr,.plc.pl .tdl > .tdr{min-height:43px}
+.tdo.pl .tdt{font-size:17px}
+.tdo.pl .plls .tdt,.plc.pl .tdt,.plghost.pls .tdt{font-size:15px}
+.tdo.pl .plls .tdl > .tdr,.plc.pl .tdl > .tdr{min-height:42px}
 .tdo.pl .tdl > .tdr.tdh{min-height:40px;padding:18px 0 4px}
 .tdo.pl .tdl > .tdr.tdh:first-child{padding-top:8px}
 .tdo.pl .tdh .tdt{font:600 15px var(--ui)}
@@ -6333,95 +6353,132 @@ html.dk .tdo.tdpg.pl .plfirst.tdr{background:color-mix(in srgb,var(--accent-btn)
 .tdo.pl .tdtime{padding:0 6px}
 .plic{display:block;color:var(--fg-3)}
 .plic svg{width:17px;height:17px;display:block}
-.plfirst .plic{color:inherit}
 .tdo.pl .tdl .tdmore2{order:8;width:26px;margin:0 -8px 0 0}
 .tdo.pl .tdl > .tdr:not(.tdh):not(.tdgap) > .tdmeta{order:9}
 .tdo.pl .tdh .tdmore2,.tdo.pl .tdgap .tdmore2{margin:0}
-.plfirst .none{opacity:0}
-.plfirst:hover .none,.plfirst .none:focus-visible{opacity:1}
-@media (hover:none){ .plfirst .none{opacity:1} }
-.tdo.pl .tdadd{height:auto;min-height:44px;margin-top:16px;padding:0 12px;border:1px solid var(--border-2);border-radius:8px;flex-wrap:wrap}
+.tdo.pl .tdadd{height:auto;min-height:44px;margin-top:14px;padding:0 12px;border:1px solid var(--border-2);border-radius:8px;flex-wrap:wrap}
 .tdo.pl .tdadd:focus-within{border-color:var(--accent)}
 .tdo.pl .tdadd > svg{display:none}
 .tdo.pl #tdoin{flex:1 1 160px;min-width:0;height:42px;font-size:15px}
 .tdo.pl #tdoin::placeholder{color:var(--fg-3);opacity:1}
 .tdo.pl .tdadd.act .tdaddx{margin:6px 0}
 .tdo.pl .tdrepdays{padding-left:0}
-.pldn{margin-top:14px}
-.pldn ul{margin:6px 0 8px;padding:0;list-style:none}
-.pldn li{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--border);color:var(--fg-3)}
-.pldn li > :first-child{flex:1;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;overflow-wrap:anywhere}
+.pldn{margin-top:auto;padding-top:18px}
+.pldh{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
+.pldh h2{margin:0;font:600 14px var(--ui)}
+.pldh small{font-size:13px;color:var(--fg-3)}
+.pldh .grow{flex:1}
+.pldn ul{margin:0;padding:0;list-style:none}
+.pldn li{display:flex;align-items:center;gap:10px;height:34px;border-top:1px solid var(--border);color:var(--fg-3)}
+.pldn li > i{width:9px;height:9px;border-radius:50%;flex:none}
+.pldn li > i + *{flex:1;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pldn li button{cursor:pointer}
 .pldn li button:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .pldn li small{font-size:13px}
-.pldn p{display:flex;gap:18px;margin:0}
+/* the copy that follows your pointer while you drag */
+.plghost{position:fixed !important;z-index:60;flex:none !important;pointer-events:none}
+.plghost .tdl{background:var(--bg);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.22),0 0 0 1px var(--border-2);padding:0 10px !important;margin:0 -10px}
+.plghost .tdl > .tdr{border:0 !important;box-shadow:none !important}
+.tdo.pl .tdr.plgone{opacity:0 !important}
 @container tdo (max-width:460px){
   .tdo.pl .tdr:not(.tdh):not(.tdgap){flex-wrap:nowrap;align-items:center}
-  .tdo.pl .plfirst.tdr{display:block}
   .tdo.pl .tdr .tdmeta,.tdo.pl .tdr:hover .tdmeta{flex:none;padding-left:0}
   .tdo.pl .tdr .tdt{flex:1 1 0}
   .tdo.pl .tdadd.act .tdaddx{flex:1 0 100%;justify-content:flex-start;flex-wrap:wrap;padding-left:0}   /* stays put until the tap has landed */
 }
 /* the other lists */
-.plx{margin-bottom:26px;border-radius:8px}
-.plh{display:flex;align-items:baseline;gap:12px;padding-bottom:6px;border-bottom:1px solid var(--border-2)}
+.plx{padding-bottom:24px;border-radius:8px}
+.plh{display:flex;align-items:baseline;gap:8px;padding-bottom:7px;border-bottom:1px solid var(--border-2)}
+.plls .plh{position:sticky;top:0;z-index:2;padding-top:20px;background:var(--bg)}
+.plh small{font-size:13px;color:var(--fg-3)}
 .plh h2{margin:0;font:600 16px var(--ui)}
 .plh h2 button{padding:0;border:0;background:none;color:var(--fg);font:inherit;cursor:pointer;text-align:left}
 .plh h2 button:hover{text-decoration:underline;text-underline-offset:3px}
 .plh .grow{flex:1}
-.plwip{padding:0;border:0;background:none;color:var(--fg-3);font:400 13px var(--ui);cursor:pointer}
+.plwip{margin-left:6px;padding:0;border:0;background:none;color:var(--fg-3);font:400 13px var(--ui);cursor:pointer}
 .plwip:hover{color:var(--fg)}
 .plwip.over{color:var(--again);font-weight:600}
 .pl .tdtabin{height:32px;padding:0 8px;border:1px solid var(--accent);border-radius:6px;background:var(--bg);color:var(--fg);font:600 15px var(--ui);outline:none;max-width:100%}
 .plin{width:100%;height:40px;margin-top:10px;box-sizing:border-box;font:400 15px var(--ui)}
-.pll1.tddrop,.plx.tddrop{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px}
-.pll1.tddrop{outline-offset:-8px}
-.tdo.pl .tdr.tdtotab{opacity:.7}
-.plfs2{margin-top:22px;border-top:1px solid var(--border-2)}
-.plfs2 .plx{margin:0;border-bottom:1px solid var(--border);border-radius:0}
-.plfs2 .plx > .plq{padding:8px 0 12px}
-.plfs2 .plin{margin:8px 0 12px}
-.plfold{display:flex;width:100%;padding:10px 0;border:0;background:none;color:var(--fg);font:400 14px var(--ui);cursor:pointer;text-align:left}
-.plfold span{flex:1}
-.plfold small{color:var(--fg-3);font-size:14px}
-.plfold[aria-expanded="true"]{font-weight:600}
+.pll1.tddrop,.plx.tddrop{background:color-mix(in srgb,var(--accent) 9%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.plx.tddrop .plh{background:color-mix(in srgb,var(--accent) 9%,var(--bg))}
+.pltabs{display:flex;align-items:center;gap:12px;margin-top:14px;border-bottom:1px solid var(--border-2);overflow-x:auto;scrollbar-width:none}
+.pltabs::-webkit-scrollbar{display:none}
+.pltabs > span{display:flex;gap:16px}
+.pltabs button{display:flex;gap:6px;padding:4px 0 9px;border:0;border-bottom:2px solid transparent;background:none;color:var(--fg-2);font:400 13px var(--ui);white-space:nowrap;cursor:pointer}
+.pltabs button:hover{color:var(--fg)}
+.pltabs button[aria-selected="true"]{border-color:var(--accent);color:var(--fg);font-weight:600}
+.pltabs small{font-size:13px;font-weight:400;color:var(--fg-3)}
+.pltabs button.tddrop{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.pltabs :focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 /* the calendar */
-.plcal{flex:1;min-width:0;display:flex;flex-direction:column;border-left:1px solid var(--border)}
-.plcw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-top:8px;border-bottom:1px solid var(--border);color:var(--fg-3);font-size:12px}
+.plcal{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;border-left:1px solid var(--border)}
+.plch{display:flex;align-items:center;gap:6px 14px;padding:10px 14px 6px 20px}
+.plch h2{margin:0;font:600 16px var(--ui)}
+.plch .grow{flex:1}
+.plch .calnavb + .calnavb{margin-left:-10px}
+.plchs{color:var(--fg-3);font-size:13px}
+.plcw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:none;border-bottom:1px solid var(--border);color:var(--fg-3);font-size:12px}
 .plcw span{padding:4px 10px}
-.plcg{display:grid;flex:1;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(80px,1fr)}
-.plcg button{display:flex;flex-direction:column;gap:1px;min-width:0;padding:8px 10px;border:0;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:none;color:var(--fg);font:400 13px/1.35 var(--ui);text-align:left;cursor:pointer;overflow:hidden}
+.plcg{display:grid;flex:1;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-height:0}
+.plcg button{display:flex;flex-direction:column;gap:1px;min-width:0;min-height:0;padding:7px 10px;border:0;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:none;color:var(--fg);font:400 13px/1.35 var(--ui);text-align:left;cursor:pointer;overflow:hidden}
 .plcg button:nth-child(7n){border-right:0}
 .plcg b{font:400 14px var(--ui);font-variant-numeric:tabular-nums}
-.plcg span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.plcg button > *{flex:none}
+.plcg span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plcg span i{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px}
 .plcg span.task{color:var(--fg-3)}
 .plcg .we{background:var(--surface)}
 .plcg .old b{color:var(--fg-3)}
 .plcg button:hover{background:var(--hover)}
-.plcg .now,.plcg .now:hover{background:var(--fg);color:var(--bg)}
+.plcg .now{background:color-mix(in srgb,var(--accent) 12%,var(--bg));box-shadow:inset 0 0 0 2px var(--accent)}
+.plcg .now:hover{background:color-mix(in srgb,var(--accent) 18%,var(--bg))}
+.plcg .now span.task{color:inherit}
 .plcg .exam,.plcg .exam:hover{background:var(--accent-btn);color:var(--btn-fg)}
 .plcg .now b,.plcg .exam b,.plcg .exam span.exam{font-weight:600;color:inherit}
 .plcg button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-.plcg .now:focus-visible,.plcg .exam:focus-visible{outline-color:currentColor}
+.plcg .exam:focus-visible{outline-color:currentColor}
 /* the next 10 days */
-.pldays{padding:12px 28px 14px;border-top:1px solid var(--border)}
+.pldays{flex:none;padding:9px 28px 10px;border-top:1px solid var(--border-2)}
 .pldays ul{display:flex;gap:6px;margin:0;padding:0;list-style:none}
 .pldays li{flex:1 1 0;min-width:0}
-.pldays button{display:block;width:100%;height:88px;box-sizing:border-box;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--fg);font:400 13px var(--ui);text-align:left;cursor:pointer}
+.pldays button{display:flex;flex-direction:column;width:100%;height:74px;box-sizing:border-box;padding:7px 12px;border:0;border-radius:10px;background:none;color:var(--fg);font:400 13px var(--ui);text-align:left;cursor:pointer}
 .pldays button:hover{background:var(--hover)}
-.pldays small{display:block;font-size:13px;color:var(--fg-3)}
-.pldays b{display:block;font:300 24px/1.25 var(--ui);font-variant-numeric:tabular-nums}
-.pldw{display:flex;align-items:center;gap:6px;height:18px;min-width:0}
-.pldw em{font-style:normal;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pldw i{display:flex;gap:4px;flex:none}
-.pldw u{width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.pldays .exam b{font-weight:600;color:var(--accent)}
-.pldays .exam em{font-weight:600;color:var(--accent)}
+.pldays small{font-size:13px;color:var(--fg-3)}
+.pldays b{font:300 22px/1.2 var(--ui);font-variant-numeric:tabular-nums}
+.pldays em{max-width:100%;font-style:normal;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pldays .exam b,.pldays .exam em{font-weight:600;color:var(--accent)}
 .pldays .now,.pldays .now:hover{background:var(--accent-btn);color:var(--btn-fg)}
 html.dk .pldays .now,html.dk .pldays .now:hover{background:color-mix(in srgb,var(--accent-btn) 17%,var(--bg));color:var(--fg)}
-.pldays .now b{font-weight:400;color:inherit}
-.pldays .now small,.pldays .now em{color:inherit}
-.pldays .now u{background:currentColor}
+.pldays .now b{font-weight:400}
+.pldays .now b,.pldays .now small,.pldays .now em{color:inherit}
+.pldays :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* how Plan looks: the menu and Settings */
+.plmenu{width:268px}
+.plseg{display:flex;margin:2px 8px 6px;border:1px solid var(--border-2);border-radius:8px;overflow:hidden}
+.menu .plseg button{flex:1;width:auto;height:34px;padding:0;justify-content:center;border-radius:0;text-align:center;font:400 13px var(--ui)}
+.menu .plseg button[aria-pressed="true"],.menu .plseg button[aria-pressed="true"]:is(:hover,:focus,:focus-visible){background:var(--fg);color:var(--bg);font-weight:600}
+.menu .plswt{display:flex;align-items:center;gap:12px}
+.menu .plseg button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.plswt span{flex:1}
+.plswt i{position:relative;width:34px;height:20px;border-radius:10px;background:color-mix(in srgb,var(--fg) 40%,var(--bg));flex:none}
+.plswt i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.plswt[aria-checked="true"] i{background:var(--accent-btn)}
+.plswt[aria-checked="true"] i::after{transform:translateX(14px)}
+.pltiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:680px;margin:12px 0 18px}
+.pltile{padding:10px 16px 14px;border:1px solid var(--border-2);border-radius:10px;background:none;color:var(--fg);font:400 14px var(--ui);text-align:left;cursor:pointer}
+.pltile:hover{background:var(--hover)}
+.pltile[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pltile:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pltile b{display:block;margin-top:12px;font-weight:600}
+.pltile > small{display:block;font-size:13px;color:var(--fg-3)}
+.plsm{display:flex;align-items:center;gap:10px;height:36px;border-bottom:1px solid var(--border)}
+.plsm > span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plsm small{font-size:13px;color:var(--fg-3);white-space:nowrap}
+.plsm i{width:16px;height:16px;box-sizing:border-box;border:2px solid var(--c);border-radius:5px;flex:none}
+.pltile.ico .plsm i{border-color:color-mix(in srgb,var(--fg) 40%,transparent)}
+.plsm .sic{display:block;width:16px;height:16px;color:var(--fg-3);flex:none}
+#plset .thsw{max-width:680px;padding:12px 0;border-top:1px solid var(--border)}
 /* a day */
 .plday .cald,.plday .calleft{display:none}
 .plday .calr{padding-left:12px}
@@ -6433,47 +6490,79 @@ html.dk .pldays .now,html.dk .pldays .now:hover{background:color-mix(in srgb,var
 .plnr span{flex:1;min-width:0;overflow-wrap:anywhere}
 .plnr small{color:var(--fg-3)}
 .plnr .dnx{opacity:1}
-/* narrow windows and phones */
-@container (max-width:860px){
-  .pll1{flex:1.15 1 0;padding:18px 20px 22px}
-  .plls{padding:22px 20px 22px 24px}
-  .plc .plcols{flex-direction:column}
-  .plc .pll1{flex:none}
+/* wide enough for two columns: one screen tall, and only the boxes scroll */
+@media (min-height:600px){ @container (min-width:701px){
+  body.desktop .plpg{height:calc(100vh - var(--appbar) - var(--sat));flex:none;overflow:hidden}
+  body.desktop .plbx{overflow-y:auto}
+  body.desktop .pll1 > .plbx.pltd:has(.tdr:nth-child(3)){min-height:94px}
+} }
+@media (max-height:719px){ .pldn li:nth-child(n+2){display:none} .pldays button{height:66px;padding-top:4px} }
+@container (max-width:980px){
+  .pll1,.plc .pll1{padding:18px 20px 14px 20px}
+  .plls{padding-left:20px;margin-right:4px}
+  .plc .pll1{flex:0 0 340px}
+  .pltop{padding:8px 20px;gap:14px}
+  .plchs{display:none}
+  .pldays{padding:8px 20px}
+  .pldays ul{gap:2px}
+  .pldays button{padding:7px 8px}
+  .plcg button{padding:6px}
+  .plbar{padding:16px 20px}
+}
+/* one column (phones, and an iPad held upright): the page scrolls and the days come first */
+@container (max-width:700px){
+  .plcols{flex-direction:column;flex:none;order:2}
+  .pltop{flex-wrap:wrap;gap:4px 14px}
+  .plsubs{flex:1 1 100%;margin-right:-20px}
+  .placts{flex:1 1 100%}
+  .placts .plcb:not(.plmore){margin-left:auto}
+  .pll1,.plc .pll1{flex:none;padding:16px 20px 24px}
+  .plls{flex:none;margin:0;padding:0 20px 8px;border-left:0;border-top:1px solid var(--border)}
+  .plls .plbx{padding:0}
+  .plls .plh{position:static}
+  .plbx{background:none}
+  .pldays{order:1;padding:8px 14px;border-top:0;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+  .pldays li{flex:0 0 84px}
+  .pldn{margin-top:0}
   .plcal{flex:none;order:-1;border-left:0;border-bottom:1px solid var(--border)}
   .plcg{grid-auto-rows:minmax(58px,auto)}
-  .pltop{padding:16px 20px 14px;flex-wrap:wrap}
-  .pldays{padding:10px 14px 12px;overflow-x:auto;scrollbar-width:none}
-  .pldays li{flex:0 0 82px}
-}
-@container (max-width:680px){
-  .plcols{flex-direction:column}
-  .pll1{flex:none}
-  .plls{flex:none;border-left:0;border-top:1px solid var(--border);padding:22px 20px 4px}
 }
 @container (max-width:560px){
-  .pltop{padding:4px 16px 14px;gap:8px 10px}
-  .pltop h1{font-size:24px;flex:1 1 60%}
-  .pltop > .grow{display:none}
-  .pltop .plsw{flex:1 1 100%;order:5}
-  .pltop .plsw button{flex:1;height:40px}
-  .plnav{order:6;flex:1 1 100%;justify-content:space-between}
-  .pll1,.plc .pll1{padding:14px 16px 20px}
-  .plls{padding:20px 16px 4px}
+  .pltop{padding:0 16px 8px}
+  .plsubs{margin-right:-16px}
+  .dncard.plnote.has{flex-wrap:wrap}
+  .plnote.has .plnl,.plnote.has .plna{flex:1 1 100%}
+  .plbar{flex-wrap:wrap;padding:14px 16px}
+  .plbar > div{flex:1 1 100%}
+  .plbar h2{font-size:22px}
+  .pll1,.plc .pll1{padding:14px 16px 22px}
+  .pll1 h1{font-size:23px}
+  .plls{padding:0 16px 4px}
+  .plch{padding:8px 8px 4px 16px}
   .plcg{grid-auto-rows:52px}
   .plcg button{padding:6px 4px;align-items:center}
   .plcg b{font-size:14px;white-space:nowrap}
   .plcg span{display:none}
   .plcg .has:not(.exam) b::after{content:"";display:block;width:5px;height:5px;margin:4px auto 0;border-radius:50%;background:var(--accent)}
-  .plcg .now b::after{background:currentColor !important}
   .plcw span{padding:4px 0;text-align:center}
 }
+@media (max-width:560px){ .pltiles{grid-template-columns:minmax(0,1fr)} }
 @media (pointer:coarse){
   .tdo.pl .tdl > .tdr,.tdo.pl .plls .tdl > .tdr,.plc.pl .tdl > .tdr{min-height:52px}
-  .plfirst .plfd{height:44px} .plfirst .plfn,.plfirst .plfm{min-height:44px} .plfirst .plfs,.plfirst .tdmore2{width:44px;height:44px}
-  .plq,.plwip,.plfold{min-height:44px} .plsw button{height:44px} .tdo.pl #tdoin,.plin,.plna .dnin{font-size:16px}
+  .plq,.plwip,.plbar button,.plbar .plfd{min-height:44px} .plcb,.plsubs button,.pltabs button,.menu .plseg button{height:44px} .plcb.plmore,.plsubs .plpen,.plsubs .plsadd{width:44px} .pltabs button{align-items:center;padding-top:9px}
+  .tdo.pl #tdoin,.plin,.plna .dnin{font-size:16px}
   .tdo.pl .tdck{width:44px;height:44px;margin:0 -10px 0 -12px}
+  .pldn li{height:44px} .pldn li button{min-height:44px}
 }
-@media (prefers-reduced-motion:reduce){ .plfirst.ticking{transition:none} }
+@media (prefers-reduced-motion:reduce){ .plswt i::after{transition:none} }
+/* a subject you made on Plan: its window, and icons in the subject menus */
+.tdsubi{display:grid;place-items:center;width:16px;flex:none}
+.tdsubi .sic{display:block;width:16px;height:16px}
+.tdcatplus svg{width:14px;height:14px;display:block}
+.tdcatd .tdcatprev{display:flex;align-items:center;gap:11px;height:44px;margin:0 0 18px;padding:0 14px;border-radius:8px;background:var(--bg);color:var(--fg);font:400 16px var(--ui)}
+.tdcatprev i{width:18px;height:18px;box-sizing:border-box;border:2px solid var(--sc);border-radius:5px;flex:none}
+.tdcatprev #tdcatpn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdcatprev .sic{display:block;width:18px;height:18px;color:var(--fg-3)}
 
 /* ===== Sidebar C hubs and the Today side panel (17 Dec 2026) ===== */
 html:root body .toolbar nav button.navspoke{display:none}
@@ -12190,7 +12279,7 @@ const todoCat = id => todoCats().find(c => c.id === id) || null;
 const todoMatch = (x, f) => !f ? true : f.startsWith('tc:') ? x.tc === f.slice(3) : x.s === f;
 const todoFCol = f => !f ? 'var(--accent)' : f.startsWith('tc:') ? (todoCat(f.slice(3))?.color || 'var(--fg-3)') : scol(f);
 const todoFName = f => !f ? '' : f.startsWith('tc:') ? (todoCat(f.slice(3))?.name || 'Subtopic') : (nodeOf(f)?.name || 'Subject');
-const todoXCol = x => (x.tc && todoCat(x.tc)?.color) || (x.s ? scol(x.s) : 'var(--accent)');
+const todoXCol = x => (x.tc && todoCat(x.tc)?.color) || (x.s ? scol(x.s) : plOn() ? 'color-mix(in srgb,var(--fg) 48%,var(--bg))' : 'var(--accent)');
 const todoL0 = x => x.l === 'today' || x.l === 'hw' || x.l === 'doing' || x.l === 'later' || (x.l && todoULists().some(u => u.id === x.l)) ? x.l : 'all';
 const todoL = x => { const l = todoL0(x); return todoHid().includes(l) ? (todoKeys()[0] || 'all') : l; };
 /* in progress: how many things you're actively working on, across every subject, against a limit you set */
@@ -12299,10 +12388,10 @@ function todoRow(x, i){
     ${tdMoreBtn(x, x.t)}
   </div>`;
   const sn = x.s && nodeOf(x.s), late = todoLate(x), fNow = todoEff($('#tdo')?.dataset.subj || todoRowSubj || null), cat = x.tc && todoCat(x.tc);
-  const pt = plOn() && plTag(x), tag = cat && fNow !== 'tc:' + cat.id ? { c: cat.color, n: cat.name } : !fNow && sn ? { c: scol(x.s), n: sn.name } : null;
+  const pt = plOn() && plTag(x), tag = plOn() ? pt && { c: todoXCol(x), n: pt.n } : cat && fNow !== 'tc:' + cat.id ? { c: cat.color, n: cat.name } : !fNow && sn ? { c: scol(x.s), n: sn.name } : null;
   const dot = t => pt ? plIc(pt) : `<span class="sdot2" style="--sc:${t.c}"></span>`;
   return `<div class="tdr ${x.done ? 'tdon' : ''} ${sel}" data-tid="${x.id}" ${x.done ? '' : 'title="Drag to reorder"'} style="--sc:${todoXCol(x)};--i:${Math.min(i || 0, 12)}">
-    ${x.done ? '<span class="tdselb ghost" aria-hidden="true"></span>' : `<button class="tdselb" data-act="todo-sel" data-id="${x.id}" role="checkbox" aria-checked="${todoSel.has(x.id)}" aria-label="Select ${esc(x.t || 'blank space')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.3 6.8 11 12 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}<button class="tdck" data-act="todo-tick" data-id="${x.id}" role="checkbox" aria-checked="${!!x.done}" aria-label="${x.done ? 'Untick' : 'Tick off'}: ${esc(x.t)}"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="tdcr" cx="11" cy="11" r="9"/><rect class="tdcr tdcq" x="2" y="2" width="18" height="18" rx="5"/><path class="tdcv" d="M6.6 11.4 9.6 14.3 15.6 8"/></svg><span class="tdburst" aria-hidden="true">${'<i></i>'.repeat(8)}</span></button>
+    ${x.done ? '<span class="tdselb ghost" aria-hidden="true"></span>' : `<button class="tdselb" data-act="todo-sel" data-id="${x.id}" role="checkbox" aria-checked="${todoSel.has(x.id)}" aria-label="Select ${esc(x.t || 'blank space')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.3 6.8 11 12 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}<button class="tdck" data-act="todo-tick" data-id="${x.id}" role="checkbox" aria-checked="${!!x.done}" aria-label="${x.done ? 'Untick' : 'Tick off'}: ${esc(x.t)}${pt ? ', ' + esc(pt.n) : ''}" ${pt ? `title="${esc(pt.n)}"` : ''}><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="tdcr" cx="11" cy="11" r="9"/><rect class="tdcr tdcq" x="2" y="2" width="18" height="18" rx="5"/><path class="tdcv" d="M6.6 11.4 9.6 14.3 15.6 8"/></svg><span class="tdburst" aria-hidden="true">${'<i></i>'.repeat(8)}</span></button>
     <span class="tdt" data-tedit="${x.id}" title="Click to edit"><span class="tdtx">${esc(x.t)}</span></span>${x.pp ? `<button class="tdpp" data-act="pp-open" data-k="${esc(x.pp)}" title="Open the paper" aria-label="Open the paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.2L12 5.3v8.2H4z M9.2 2.5v2.8H12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button>` : ''}
     ${x.r && todoRule(x.r) ? `<span class="tdrep" title="Repeats every ${esc(repWords(todoRule(x.r).days))}">${REP_IC}${esc(repShort(todoRule(x.r).days))}</span>` : ''}
     ${todoAlso(x) ? `<span class="tdalso" title="${todoTab === 'today' ? 'Also in ' + esc(todoTabName(todoL(x))) + '. Ticking it here ticks it there' : 'Also in ' + esc(todoTabName('today'))}">${todoTab === 'today' ? esc(todoTabName(todoL(x))) : 'In ' + esc(todoTabName('today'))}</span>` : ''}${late ? `<span class="tdodue late">From ${todoDay(x.due).toLowerCase()}</span>` : ''}${x.day && !x.done ? `<button class="tdday ${x.day < dayKey() ? 'late' : ''}" data-act="cal-edit" data-id="${x.id}" title="On the calendar · click to change the day">${x.day < dayKey() ? 'From ' : ''}${esc(todoDay(x.day))}</button>` : ''}
@@ -12364,7 +12453,7 @@ function todoFMenu(anchor){
   const catsOf = pid => todoCats().filter(c => (c.parent || null) === pid).map(c => item('tc:' + c.id, c.name, c.color, true)).join('');
   m.innerHTML = `<div class="mlabel">Show tasks for</div><button class="tdsubm" data-act="todo-f" data-v="all" role="menuitemradio" aria-checked="${!f}">All subjects<span class="grow"></span><small>${n(null) || ''}</small>${!f ? ' ✓' : ''}</button>`
     + subs.map(sn => item(sn.id, sn.name, scol(sn.id)) + catsOf(sn.id)).join('') + catsOf(null)
-    + `<hr><button class="tdsubm tdcatnew" data-act="todo-catnew"><span class="tdcatplus">+</span>New subtopic, like 3U Maths</button>`;
+    + `<hr><button class="tdsubm tdcatnew" data-act="todo-catnew"><span class="tdcatplus">+</span>New subject, like 3U Maths</button>`;
   document.body.appendChild(m); const r = anchor.getBoundingClientRect(), wd = m.offsetWidth;
   m.style.left = Math.max(8, Math.min(innerWidth - wd - 8, r.right - wd)) + 'px'; m.style.top = Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6) + 'px'; m.querySelector('[aria-checked="true"]')?.focus();
 }
@@ -12510,7 +12599,7 @@ function todoBatchAct(act, a){
   if (act === 'todo-btick'){
     const now = Date.now(), xs = todoAll().filter(z => ids.has(z.id) && !z.k && !z.done); if (!xs.length) return toast('Headings and spaces can’t be ticked', 1600);
     undoTx = null; undoLabel = 'tick off tasks'; undoRecordSettings(); const xi = new Set(xs.map(x => x.id));
-    S.settings = { ...S.settings, todos: todoAll().map(z => xi.has(z.id) ? { ...z, done: now } : z), todoDone: [...todoDoneLog(), ...xs.map(x => ({ id: x.id, s: x.s || null, t: now, l: todoL(x), n: String(x.t || '').slice(0, 120) }))].slice(-1000) }; saveSettings();
+    S.settings = { ...S.settings, todos: todoAll().map(z => xi.has(z.id) ? { ...z, done: now } : z), todoDone: [...todoDoneLog(), ...xs.map(x => ({ id: x.id, s: x.s || null, ...(x.tc ? { tc: x.tc } : {}), t: now, l: todoL(x), n: String(x.t || '').slice(0, 120) }))].slice(-1000) }; saveSettings();
     xs.forEach(x => { if (x.pp) ppTodoTicked(x, true); });
     todoSel.clear(); todoSelMode = false; todoRefresh(); return toast(`Ticked off ${xs.length} · ⌘Z to undo`, 1800);
   }
@@ -12564,7 +12653,7 @@ function tdDragMove(y, x){
 }
 function tdDragEnd(){
   const d = tdDrag; tdDrag = null; if (!d) return;
-  document.body.classList.remove('tddragging'); d.row.classList.remove('tddrag', 'tdmulti'); d.row.style.transform = ''; d.row.style.transition = '';
+  d.g?.remove(); d.row.classList.remove('plgone'); document.body.classList.remove('tddragging'); d.row.classList.remove('tddrag', 'tdmulti'); d.row.style.transform = ''; d.row.style.transition = '';
   d.row.classList.remove('tdtotab'); const tab = $('#tdo .tddrop'); tab?.classList.remove('tddrop'); if (d.l.dataset.pl) todoTab = d.l.dataset.pl;
   if (!d.on) return;
   const carried = d.carry && d.carry.length > 1;
@@ -12660,7 +12749,7 @@ function todoSetKind(id, k){
 function todoDone(id){
   const list = todoAll(), x = list.find(z => z.id === id); if (!x) return;
   undoTx = null; undoLabel = x.done ? 'untick task' : 'tick off task'; undoRecordSettings();
-  const now = Date.now(), log = x.done ? todoDoneLog().filter(d => d.id !== id) : [...todoDoneLog(), { id, s: x.s || null, t: now, l: todoL(x), n: String(x.t || '').slice(0, 120) }].slice(-1000);
+  const now = Date.now(), log = x.done ? todoDoneLog().filter(d => d.id !== id) : [...todoDoneLog(), { id, s: x.s || null, ...(x.tc ? { tc: x.tc } : {}), t: now, l: todoL(x), n: String(x.t || '').slice(0, 120) }].slice(-1000);
   S.settings = { ...S.settings, todos: list.map(z => z.id === id ? (z.done ? (({ ppAuto, ...y }) => ({ ...y, done: 0 }))(z) : { ...z, done: now }) : z), todoDone: log }; saveSettings();
   if (x.pp) ppTodoTicked(x, !x.done);
 }
@@ -12723,7 +12812,7 @@ function todoMoveMenu(id, anchor){
 /* subjects with their subtopics under them, for the ⋯ menu and the selection's Subject… menu */
 function todoSubjOpts(x, attrs){
   const on = v => x ? (v.startsWith('tc:') ? x.tc === v.slice(3) : !x.tc && x.s === v) : false;
-  const b = (v, name, col, sub) => `<button class="tdsubm ${sub ? 'tdcatm' : ''}" ${attrs} data-s="${v}" role="menuitemradio" aria-checked="${on(v)}"><span class="sdot2" style="--sc:${col}"></span>${esc(name)}${on(v) ? '<span class="grow"></span>✓' : ''}</button>`;
+  const b = (v, name, col, sub) => `<button class="tdsubm ${sub ? 'tdcatm' : ''}" ${attrs} data-s="${v}" role="menuitemradio" aria-checked="${on(v)}"><span class="tdsubi" style="color:${col}">${subjIconSvg(sub ? todoCatIcon(todoCat(v.slice(3))) : subjIconKey(nodeOf(v)))}</span>${esc(name)}${on(v) ? '<span class="grow"></span>✓' : ''}</button>`;
   const catsOf = pid => todoCats().filter(c => (c.parent || null) === pid).map(c => b('tc:' + c.id, c.name, c.color, true)).join('');
   return kids(null).map(sn => b(sn.id, sn.name, scol(sn.id)) + catsOf(sn.id)).join('') + catsOf(null);
 }
@@ -12735,7 +12824,7 @@ function todoSubjMenu(id, anchor){
   const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu tdfmenu'; m.setAttribute('role', 'menu');
   m.innerHTML = `<div class="mlabel">Subject</div>` + todoSubjOpts(x, `data-act="todo-subj" data-id="${id}"`)
     + `<button class="tdsubm" data-act="todo-subj" data-id="${id}" data-s="" role="menuitemradio" aria-checked="${!x.s && !x.tc}"><span class="sdot2" style="--sc:var(--fg-3)"></span>No subject${!x.s && !x.tc ? '<span class="grow"></span>✓' : ''}</button>`
-    + `<hr><button class="tdsubm tdcatnew" data-act="todo-catnew" data-id="${id}"><span class="tdcatplus">+</span>New subtopic…</button>`;
+    + `<hr><button class="tdsubm tdcatnew" data-act="todo-catnew" data-id="${id}"><span class="tdcatplus">+</span>New subject, like 3U Maths…</button>${x.tc && todoCat(x.tc) ? `<button class="tdsubm" data-act="todo-catedit" data-c="${x.tc}"><span class="tdcatplus">${PL_PEN}</span>Edit ${esc(todoCat(x.tc).name)}…</button>` : ''}`;
   document.body.appendChild(m); const r = anchor.getBoundingClientRect(), w = m.offsetWidth;
   m.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px'; m.style.top = (r.bottom + 6 + m.offsetHeight > innerHeight - 8 ? Math.max(8, r.top - m.offsetHeight - 6) : r.bottom + 6) + 'px';
   (m.querySelector('[aria-checked="true"]') || m.querySelector('button'))?.focus();
@@ -12752,17 +12841,20 @@ let tdNextTc = null; // a subtopic just made from the new-task row: the next tas
 function todoCatDialog(id, forTask){
   closeMenu(); const old = id ? todoCat(id) : null, page = $('#tdo')?.dataset.subj || null, f = todoEff(page), task = forTask ? todoAll().find(z => z.id === forTask) : null;
   const parent = old ? old.parent || '' : (f && !f.startsWith('tc:') ? f : f?.startsWith('tc:') ? todoCat(f.slice(3))?.parent || '' : '');
-  tdCat = { id: old?.id || null, color: old?.color || TD_CAT_COLS[6], task: task?.id || null };
-  openDialog(`<div class="dialog tdcatd" role="dialog" aria-modal="true" aria-labelledby="tdcath" style="max-width:440px"><header><h2 id="tdcath">${old ? 'Edit subtopic' : 'New subtopic'}</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
+  tdCat = { id: old?.id || null, icon: SUBJ_ICONS[old?.icon] ? old.icon : '', color: old?.color || TD_CAT_COLS[6], task: task?.id || null };
+  openDialog(`<div class="dialog tdcatd" role="dialog" aria-modal="true" aria-labelledby="tdcath" style="max-width:440px"><header><h2 id="tdcath">${old ? 'Edit ' + esc(old.name) : 'New subject for Plan'}</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
     <div class="body">
+      <div class="tdcatprev" id="tdcatdot" style="--sc:${tdCat.color}"><i aria-hidden="true"></i><span id="tdcatpn">${esc(old?.name || '3U Maths')}</span><span id="tdcatpi" aria-hidden="true"></span></div>
       <div class="field"><label for="tdcatn">Name</label><input class="in" id="tdcatn" maxlength="40" autocomplete="off" placeholder="3U Maths" value="${esc(old?.name || '')}"></div>
-      <div class="field"><label for="tdcatp">Under</label><select class="in" id="tdcatp"><option value="">No subject</option>${kids(null).map(sn => `<option value="${sn.id}" ${sn.id === parent ? 'selected' : ''}>${esc(sn.name)}</option>`).join('')}</select><span class="hint">Its tasks also show when you pick that subject.</span></div>
+      <div class="field"><label for="tdcatp">Part of</label><select class="in" id="tdcatp"><option value="">Nothing, it’s its own subject</option>${kids(null).map(sn => `<option value="${sn.id}" ${sn.id === parent ? 'selected' : ''}>${esc(sn.name)}</option>`).join('')}</select><span class="hint">Its tasks also show when you pick that subject.</span></div>
       <div class="field"><span class="lbl">Colour</span><div class="tdcatcols" role="radiogroup" aria-label="Colour">${TD_CAT_COLS.map(c => `<button type="button" class="tdcatsw" data-act="todo-catcol" data-c="${c}" style="--c:${c}" role="radio" aria-checked="${c === tdCat.color}" aria-label="${c}"></button>`).join('')}<label class="tdcatsw tdcatown" title="Pick any colour" style="--c:${TD_CAT_COLS.includes(tdCat.color) ? 'transparent' : tdCat.color}" aria-checked="${!TD_CAT_COLS.includes(tdCat.color)}"><input type="color" id="tdcatc" value="${tdCat.color}" aria-label="Pick any colour"><span>+</span></label></div></div>
-      <div class="tdcatprev"><span class="sdot2" id="tdcatdot" style="--sc:${tdCat.color}"></span><span id="tdcatpn">${esc(old?.name || '3U Maths')}</span></div>
+      <div class="field"><span class="lbl">Icon</span>${subjIconGrid(tdCat.icon, old?.name || '')}</div>
     </div>
-    <footer>${old ? `<button class="btn danger" data-act="todo-catdel">Delete</button>` : ''}<span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="todo-catsave">${old ? 'Save' : 'Add subtopic'}</button></footer></div>`, d => {
+    <footer>${old ? `<button class="btn danger" data-act="todo-catdel">Delete</button>` : ''}<span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="todo-catsave">${old ? 'Save' : 'Add subject'}</button></footer></div>`, d => {
       const nm = d.querySelector('#tdcatn'); nm.focus();
-      nm.addEventListener('input', () => { d.querySelector('#tdcatpn').textContent = nm.value.trim() || '3U Maths'; });
+      const draw = () => { const v = nm.value.trim(); d.querySelector('#tdcatpn').textContent = v || '3U Maths'; subjIconGridSync(d, tdCat.icon, v); d.querySelector('#tdcatpi').innerHTML = subjIconSvg(todoCatIcon({ icon: tdCat.icon, name: v, parent: d.querySelector('#tdcatp').value })); const au = d.querySelector('.sicopt.auto .sic'); if (au) au.outerHTML = subjIconSvg(todoCatIcon({ name: v, parent: d.querySelector('#tdcatp').value })); };
+      nm.addEventListener('input', draw); d.querySelector('#tdcatp').addEventListener('change', draw); draw();
+      d.addEventListener('click', e => { const b = e.target.closest('[data-sicon]'); if (b && tdCat){ tdCat.icon = b.dataset.sicon; draw(); } });
       nm.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); todoCatSave(); } });
       d.querySelector('#tdcatc').addEventListener('input', e => todoCatColour(e.target.value));
     });
@@ -12776,10 +12868,10 @@ function todoCatColour(c){
 function todoCatSave(){
   const name = ($('#tdcatn')?.value || '').replace(/\s+/g, ' ').trim(); if (!name){ toast('Give it a name'); return $('#tdcatn')?.focus(); }
   const parent = $('#tdcatp')?.value || null, cats = [...todoCats()];
-  undoTx = null; undoLabel = tdCat.id ? 'edit subtopic' : 'add subtopic'; undoRecordSettings();
+  undoTx = null; undoLabel = tdCat.id ? 'edit subject' : 'add subject'; undoRecordSettings();
   let id = tdCat.id;
-  if (id){ const i = cats.findIndex(c => c.id === id); if (i >= 0) cats[i] = { ...cats[i], name, parent, color: tdCat.color }; }
-  else { id = uid('tc'); cats.push({ id, name, parent, color: tdCat.color, at: Date.now() }); }
+  if (id){ const i = cats.findIndex(c => c.id === id); if (i >= 0){ const { icon: _i, ...c } = cats[i]; cats[i] = { ...c, name, parent, color: tdCat.color, ...(tdCat.icon ? { icon: tdCat.icon } : {}) }; } }
+  else { id = uid('tc'); cats.push({ id, name, parent, color: tdCat.color, ...(tdCat.icon ? { icon: tdCat.icon } : {}), at: Date.now() }); }
   /* tasks in it follow it if it moves to another subject */
   const todos = todoAll().map(z => z.tc === id ? { ...z, s: parent } : z);
   S.settings = { ...S.settings, todoCats: cats, todos }; saveSettings();
@@ -12791,7 +12883,7 @@ function todoCatSave(){
 }
 function todoCatDel(){
   const id = tdCat?.id, c = id && todoCat(id); if (!c) return closeDialog();
-  undoTx = null; undoLabel = 'delete subtopic'; undoRecordSettings();
+  undoTx = null; undoLabel = 'delete subject'; undoRecordSettings();
   const strip = z => { if (z.tc !== id) return z; const { tc, ...y } = z; return y; };
   S.settings = { ...S.settings, todoCats: todoCats().filter(x => x.id !== id), todos: todoAll().map(strip), todoRepeat: todoRules().map(strip) }; saveSettings();
   if (todoF.v === 'tc:' + id) todoF = { at: todoF.at, v: '' };
@@ -26092,111 +26184,110 @@ document.addEventListener('keydown', e => { if (e.target.classList?.contains('ll
 { const o = renderStudy; renderStudy = function(){ const r = o.apply(this, arguments); renderSideSubjects(); h7NavCounts(); return r; }; }
 
 
-/* ---------- Plan (25 Dec 2026): today's list with its first task as a solid block, your other lists or a 7-week calendar beside it
-   (one switch), and the next 10 days along the bottom. Every row is still a todoRow inside #tdo, so ticking, dragging, editing, selecting,
-   swiping and ⌘Z are the to-do code's own. `todoTab` means "the list you're acting in": plWith sets it while a list is drawn, and
-   plCtx sets it to the list under your pointer or focus. The page's own state is `pl*`; actions are `pl-*`. ---------- */
-let plSide = ls.get('md-plside', 'lists') === 'cal' ? 'cal' : 'lists', plWk = 0, plFold = '', plAddTo = '', plDone = false, plTop = null;
-const plOn = () => view.name === 'todo';
+/* ---------- Plan M (25 Dec 2026, late): round 2 E from the canvas. Subjects along the top, today on the left, your other lists beside it (they
+   scroll in their own box) or a calendar, and the next 10 days fixed along the bottom. Two settings: a task's subject shows as the colour of
+   its tick box or as an icon (S.settings.planSubj = 'icons'), and a bar on top with the first task (S.settings.planBar).
+   Every row is still a todoRow inside #tdo, so ticking, dragging, editing, selecting, swiping and ⌘Z are the to-do code's own. `todoTab` means
+   "the list you're acting in": plWith sets it while a list is drawn, and it follows your pointer or focus. State is `pl*`; actions are `pl-*`. ---------- */
+let plSide = ls.get('md-plside', 'lists') === 'cal' ? 'cal' : 'lists', plWk = 0, plMon = false, plTab = '', plAddTo = '', plTop = null;
+const plOn = () => view.name === 'todo', plIcons = () => S.settings?.planSubj === 'icons', plBarOn = () => !!S.settings?.planBar;
 const plLead = () => { const k = todoKeys(); return k.includes('today') ? 'today' : k[0] || 'today'; };
 const plWith = (tab, fn) => { const t = todoTab; todoTab = tab; try { return fn(); } finally { todoTab = t; } };
 const plMin = m => { m = Math.round(m); if (m < 60) return m + ' min'; const h = Math.floor(m / 60), x = m % 60; return h + ' h' + (x ? ' ' + x + ' min' : ''); };
 const PL_CAL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>', PL_NXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-/* the subject's own icon, for a task on Plan: k = icon key, n = its name (a subtopic says its own name and shows its subject's icon) */
+/* a subject you made on Plan: the icon you picked, or one that fits its name, or the icon of the subject it's under */
+function todoCatIcon(c){ if (SUBJ_ICONS[c.icon]) return c.icon; const a = subjAutoIcon(c.name), p = c.parent && nodeOf(c.parent); return a !== 'stack' || !p ? a : subjIconKey(p); }
+/* a task's subject on Plan: k = icon key, n = its name */
 function plTag(x){
   const cat = x.tc && todoCat(x.tc), sn = nodeOf(cat ? cat.parent : x.s) || (x.s && nodeOf(x.s)); if (!cat && !sn) return null;
-  return { k: sn ? subjIconKey(sn) : 'stack', n: cat ? cat.name : sn.name };
+  return { k: cat ? todoCatIcon(cat) : subjIconKey(sn), n: cat ? cat.name : sn.name };
 }
 const plIc = t => `<span class="plic" aria-hidden="true">${subjIconSvg(t.k)}</span>`;
-/* the task in the block: the one you picked today, or the first one still open */
+/* the task in the bar on top: the one you picked today, or the first one still open */
 const plCand = () => plWith(plLead(), () => todoTasks(todoList(null)));
 function plFirst(){ const c = plCand(); return (plTop?.d === dayKey() && c.find(x => x.id === plTop.id)) || c[0] || null; }
 function plSetFirst(id){ const x = todoAll().find(z => z.id === id); if (!x || x.k || x.done) return; if (!todoIn(x, plLead())){ if (plLead() !== 'today') return; todoAddToday([id]); } plTop = { d: dayKey(), id }; todoRefresh(); }
-/* one list's rows. The block's task is left out, and so is a heading that would have nothing under it */
-function plRows(tab, skip){
-  return plWith(tab, () => { const l = todoShown(todoListShow(null)); let at = 0;
-    return l.filter((x, i) => { if (skip && x.id === skip) return false; if (skip && x.k === 'h' && !x.c && l[i + 1]?.id === skip && (!l[i + 2] || l[i + 2].k)) return false; return true; }).map(x => todoRow(x, at++)).join(''); });
+/* one list's rows */
+const plRows = tab => plWith(tab, () => todoShown(todoListShow(null)).map((x, i) => todoRow(x, i)).join(''));
+function plBar(){
+  const x = plFirst(), t = x && plTag(x), n = plCand().length; if (!x) return `<section class="plbar plbox"><div><p>Today</p><h2>${todoAll().some(z => z.done >= today0()) ? 'All done' : 'Nothing to do yet'}</h2></div></section>`;
+  return `<section class="plbar plbox" data-pl="${plLead()}" aria-label="First up"><div><p>First up${x.m ? ', ' + plMin(x.m) : ''}${t && plIcons() ? `<span title="${esc(t.n)}">${plIc(t)}</span>` : ''}</p><h2>${esc(x.t)}</h2></div>${x.pp ? `<button type="button" data-act="pp-open" data-k="${esc(x.pp)}">Open the paper</button>` : ''}${n > 1 ? '<button type="button" class="plfn" data-act="pl-next">Pick another</button>' : ''}<button type="button" class="plfd" data-act="pl-first" data-id="${x.id}">Mark done</button></section>`;
 }
-function plBlock(x, n){
-  const t = plTag(x);
-  return `<div class="plbox" data-pl="${plLead()}"><div class="tdr plfirst" data-tid="${x.id}">
-    <div class="plft"><span class="plfk">First up<button type="button" class="plfm ${x.m ? '' : 'none'}" data-act="todo-time" data-id="${x.id}" aria-haspopup="true" title="How long it will take">${x.m ? plMin(x.m) : 'Set a time'}</button></span>
-      <button type="button" class="plfs ${t ? '' : 'none'}" data-act="todo-subjmenu" data-id="${x.id}" aria-haspopup="true" title="${t ? esc(t.n) : 'Set a subject'}" aria-label="${t ? 'Subject: ' + esc(t.n) + ', change' : 'Set a subject'}">${t ? plIc(t) : 'Subject'}</button>
-      <button type="button" class="tdmore2" data-act="todo-move" data-id="${x.id}" title="More" aria-label="More for ${esc(x.t)}" aria-haspopup="true">${TD_MORE_IC}</button></div>
-    <span class="tdt" data-tedit="${x.id}" title="Click to edit"><span class="tdtx">${esc(x.t)}</span></span>
-    <div class="plfb"><button type="button" class="plfd" data-act="todo-tick" data-id="${x.id}">Mark done</button>${n > 1 ? '<button type="button" class="plfn" data-act="pl-next">Pick another</button>' : ''}${x.pp ? `<button type="button" class="plfn" data-act="pp-open" data-k="${esc(x.pp)}">Open the paper</button>` : ''}</div></div></div>`;
-}
-/* your other lists: a heading each on "Lists", rows that fold on "Calendar" */
-function plListHead(k, fold){
+/* your other lists: a heading each, in one box that scrolls */
+function plListHead(k){
   const nm = todoTabName(k), n = plWith(k, () => todoTasks(todoList(null)).length);
   if (todoTabRen === k) return `<div class="plh"><input class="tdtabin" data-ren="${k}" maxlength="40" value="${esc(nm)}" aria-label="Rename list" size="${Math.max(6, nm.length + 1)}"></div>`;
-  if (fold) return `<button type="button" class="plfold" data-act="pl-fold" data-v="${k}" aria-expanded="${plFold === k}"><span>${esc(nm)}</span><small>${n || ''}</small></button>`;
   const w = todoWip(), nd = todoDoing(), over = w && nd > w;
-  return `<div class="plh"><h2><button type="button" data-act="pl-list" data-v="${k}" aria-haspopup="true" title="Rename, move or delete this list">${esc(nm)}</button></h2>${k === 'doing' ? `<button type="button" class="plwip ${over ? 'over' : ''}" data-act="todo-wip" aria-haspopup="true" title="How many to have on the go at once">${w ? `${nd} of ${w} at once` : 'Set a limit'}</button>` : ''}<span class="grow"></span><button type="button" class="plq" data-act="pl-add" data-v="${k}" aria-label="Add to ${esc(nm)}">Add</button></div>`;
+  return `<div class="plh"><h2><button type="button" data-act="pl-list" data-v="${k}" aria-haspopup="true" title="Rename, move or delete this list">${esc(nm)}</button></h2><small>${k === 'doing' && w ? '' : n || ''}</small>${k === 'doing' ? `<button type="button" class="plwip ${over ? 'over' : ''}" data-act="todo-wip" aria-haspopup="true" title="How many to have on the go at once">${w ? `${nd} of ${w} at once` : 'Set a limit'}</button>` : ''}<span class="grow"></span><button type="button" class="plq" data-act="pl-add" data-v="${k}" aria-label="Add to ${esc(nm)}">Add</button></div>`;
 }
 const plAddBox = k => plAddTo === k ? `<input class="in plin" data-l="${k}" maxlength="200" autocomplete="off" placeholder="Add to ${esc(todoTabName(k))}" aria-label="Add to ${esc(todoTabName(k))}">` : '';
 const plNewList = () => todoTabNew ? `<div class="plh"><input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="16"></div>` : `<button type="button" class="plq plnew" data-act="pl-newlist">New list</button>`;
 function plLists(){
-  return `<section class="plr plls" aria-label="Your other lists">${todoKeys().filter(k => k !== plLead()).map(k => `<div class="plx" data-pl="${k}" data-v="${k}">${plListHead(k)}<div class="tdl" data-pl="${k}">${plRows(k)}</div>${plAddBox(k)}</div>`).join('')}${plNewList()}</section>`;
+  return `<section class="plr plls"><div class="plbx" tabindex="0" role="region" aria-label="Your other lists">${todoKeys().filter(k => k !== plLead()).map(k => `<div class="plx" data-pl="${k}" data-v="${k}">${plListHead(k)}<div class="tdl" data-pl="${k}">${plRows(k)}</div>${plAddBox(k)}</div>`).join('')}${plNewList()}</div></section>`;
 }
-const plFolded = () => { const ks = todoKeys().filter(k => k !== plLead()); return ks.length ? `<div class="plfs2">${ks.map(k => `<div class="plx" data-pl="${k}" data-v="${k}">${plListHead(k, true)}${plFold === k ? `<div class="tdl" data-pl="${k}">${plRows(k)}</div>${plAddBox(k) || `<button type="button" class="plq" data-act="pl-add" data-v="${k}">Add</button>`}` : ''}</div>`).join('')}</div>` : ''; };
-/* ticked off in the last 7 days, newest first; one that's still in its list can be unticked */
+/* beside the calendar: the same lists as tabs. The open one's tab opens its menu, and a task can be dropped on any of them */
+const plTabs = main => `<div class="pltabs"><span role="tablist" aria-label="Lists">${todoTabs().map(([k, l]) => { const n = plWith(k, () => todoTasks(todoList(null)).length); return todoTabRen === k ? `<input class="tdtabin" data-ren="${k}" maxlength="40" value="${esc(l)}" aria-label="Rename list" size="${Math.max(6, l.length + 1)}">` : `<button type="button" role="tab" data-act="${k === main ? 'pl-list' : 'pl-tab'}" data-v="${k}" aria-selected="${k === main}" ${k === main ? 'aria-haspopup="true" title="Rename, move or delete this list"' : ''}>${esc(l)}${n ? `<small>${n}</small>` : ''}</button>`; }).join('')}</span>${todoTabNew ? '<input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="12">' : ''}</div>`;
+/* ticked off in the last 7 days: the latest three, each with its subject's colour. One that's still in its list can be put back */
 function plDoneHtml(f){
-  const a = today0() - 6 * DAY, l = todoDoneLog().filter(x => x.t >= a && (!f || (f.startsWith('tc:') ? todoAll().find(z => z.id === x.id)?.tc === f.slice(3) : x.s === f))).reverse(), nd = todoAll().filter(x => x.done && todoMatch(x, f)).length; if (!l.length && !nd) return '';
-  const have = new Set(todoAll().filter(x => x.done).map(x => x.id));
-  return `<div class="pldn"><button type="button" class="plq" data-act="pl-done" aria-expanded="${plDone}">${l.length} done this week</button>${plDone ? `<ul>${l.slice(0, 40).map(x => `<li>${have.has(x.id) ? `<button type="button" data-act="pl-untick" data-id="${x.id}" title="Put it back">${esc(x.n || 'A task')}</button>` : `<span>${esc(x.n || 'A task you’ve since deleted')}</span>`}<small>${x.t >= today0() ? 'today' : esc(todoDay(dayKey(x.t)).toLowerCase().replace(/^\w{3}$/, c => new Date(x.t).toLocaleDateString(undefined, { weekday: 'long' })))}</small></li>`).join('')}</ul><p>${nd ? `<button type="button" class="plq" data-act="pl-clear">Clear ${nd} done</button>` : ''}<button type="button" class="plq" data-act="tsk-open">See them all in Progress</button></p>` : ''}</div>`;
+  const a = today0() - 6 * DAY, tcOf = x => x.tc || todoAll().find(z => z.id === x.id)?.tc, l = todoDoneLog().filter(x => x.t >= a && (!f || (f.startsWith('tc:') ? tcOf(x) === f.slice(3) : x.s === f))).reverse(); if (!l.length) return '';
+  const have = new Set(todoAll().filter(x => x.done).map(x => x.id)), col = x => { const c = tcOf(x); return (c && todoCat(c)?.color) || (x.s && nodeOf(x.s) ? scol(x.s) : 'var(--fg-3)'); };
+  return `<section class="pldn" aria-label="Done this week"><div class="pldh"><h2>Done this week</h2><small>${l.length}</small><span class="grow"></span><button type="button" class="plq" data-act="tsk-open">See all</button></div><ul>${l.slice(0, 3).map(x => `<li><i style="background:${col(x)}" aria-hidden="true"></i>${have.has(x.id) ? `<button type="button" data-act="pl-untick" data-id="${x.id}" title="Put it back">${esc(x.n || 'A task')}</button>` : `<span>${esc(x.n || 'A task you’ve since deleted')}</span>`}<small>${x.t >= today0() ? 'today' : x.t >= today0() - DAY ? 'yesterday' : new Date(x.t).toLocaleDateString(undefined, { weekday: 'long' })}</small></li>`).join('')}</ul></section>`;
 }
-/* day notes, as plain lines under the date (dnRefresh and dnAction still drive them) */
+/* day notes, in a tinted box under the date (dnRefresh and dnAction still drive them) */
 { const o = dnCard; dnCard = function(){ if (!plOn()) return o.apply(this, arguments);
   const tk = dayKey(), k = dnDay || tk, xs = dnOn(k), tom = dnShift(tk, 1), nTom = k === tk ? dnOn(tom).length : 0;
-  return `<section class="dncard plnote" aria-label="${esc(dnTitle(k))}">
+  return `<section class="dncard plnote ${xs.length ? 'has' : ''}" aria-label="${esc(dnTitle(k))}"><div class="plnl">
     <button class="dnt ${k === tk ? 'vh' : ''}" data-act="dn-day" data-v="0" ${k === tk ? 'tabindex="-1"' : 'title="Back to today"'}>${esc(dnTitle(k))}</button>
     ${xs.map(x => dnEditing === x.id ? `<div class="dnrow"><input class="dnin dned" id="dned" data-id="${esc(x.id)}" value="${esc(x.t)}" maxlength="240" aria-label="Edit note" autocomplete="off"></div>` : `<div class="dnrow"><button class="dntx" data-act="dn-edit" data-id="${esc(x.id)}" title="Click to edit">${esc(x.t)}</button><button class="dnx" data-act="dn-del" data-id="${esc(x.id)}" aria-label="Remove note" title="Remove">×</button></div>`).join('')}
-    <div class="plna"><input class="dnin" id="dnin" maxlength="240" placeholder="Add a note${k === tk ? '' : ' for ' + esc(dnPlace(k))}" aria-label="Add a note for ${esc(dnPlace(k))}" autocomplete="off">${nTom ? `<span class="dnfoot"><button class="plq" data-act="dn-day" data-v="1">${h7Plural(nTom, 'note')} tomorrow</button></span>` : k !== tk ? '<span class="dnfoot"><button class="plq" data-act="dn-day" data-v="0">Back to today</button></span>' : ''}
+    </div><div class="plna"><input class="dnin" id="dnin" maxlength="240" placeholder="Add a note${k === tk ? '' : ' for ' + esc(dnPlace(k))}" aria-label="Add a note for ${esc(dnPlace(k))}" autocomplete="off">${nTom ? `<span class="dnfoot"><button class="plq" data-act="dn-day" data-v="1">${h7Plural(nTom, 'note')} tomorrow</button></span>` : k !== tk ? '<span class="dnfoot"><button class="plq" data-act="dn-day" data-v="0">Back to today</button></span>' : ''}
       <button class="dnarr" data-act="dn-day" data-v="-1" aria-label="Notes for the day before" title="Day before">${PL_CAL}</button><button class="dnarr" data-act="dn-day" data-v="1" aria-label="Notes for the day after" title="Day after">${PL_NXT}</button></div></section>`; }; }
 const plByDay = () => { const f = todoEff(null), by = {}; calItems().forEach(x => { if (f && (f.startsWith('tc:') ? !(x.src === 'task' && todoAll().find(z => z.id === x.id)?.tc === f.slice(3)) : x.s !== f)) return; (by[x.d] = by[x.d] || []).push(x); }); return by; };
 const plDate = (k, o) => new Date(k + 'T00:00').toLocaleDateString(undefined, o);
 const plSay = (k, xs) => `${plDate(k, { weekday: 'long', day: 'numeric', month: 'long' })}${xs.length ? ': ' + xs.map(x => x.t).join(', ') : ''}`;
-/* seven weeks from this one; ‹ › moves four at a time */
+/* seven weeks from this one (‹ › moves four at a time), or one month */
+const plNum = f => { let n = 0; for (const x of todoAll()) if (!x.done && !x.k && todoMatch(x, f)) n++; return n; };
+function plCalFrom(){ const d = new Date(); d.setHours(0, 0, 0, 0); if (plMon){ d.setDate(1); d.setMonth(d.getMonth() + plWk); } const m = d.getMonth(), t = new Date(d); d.setDate(d.getDate() - (d.getDay() + 6) % 7 + (plMon ? 0 : plWk * 7)); return { d, m, name: t.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) }; }
 function plCal(){
-  const tk = dayKey(), by = plByDay(), d0 = new Date(); d0.setHours(0, 0, 0, 0); d0.setDate(d0.getDate() - (d0.getDay() + 6) % 7 + plWk * 7);
-  const ks = [...Array(49)].map((_, i) => { const d = new Date(d0); d.setDate(d.getDate() + i); return dayKey(d.getTime() + 2 * HOUR); });
-  const cell = (k, i) => { const xs = (by[k] || []).filter(x => k !== tk || x.k !== 'task'), ex = xs.find(x => x.k === 'exam'), nt = dnOn(k).length, dd = +k.slice(8), wd = i % 7, shown = xs.slice(0, 2), more = xs.length - shown.length;
-    return `<button type="button" class="${k === tk ? 'now' : ''} ${ex ? 'exam' : ''} ${k < tk ? 'old' : ''} ${wd > 4 ? 'we' : ''} ${xs.length ? 'has' : ''}" data-act="pl-day" data-d="${k}" aria-label="${esc(plSay(k, xs))}${nt ? ', ' + h7Plural(nt, 'note') : ''}"><b>${dd}${dd === 1 || !i ? ' ' + plDate(k, { month: 'short' }) : ''}</b>${k === tk ? '<span>Today</span>' : ''}${shown.map(x => `<span class="${x.k}">${esc(x.t)}</span>`).join('')}${more > 0 ? `<span>${more} more</span>` : nt && !xs.length ? `<span>${h7Plural(nt, 'note')}</span>` : ''}</button>`; };
-  return `<section class="plr plcal" aria-label="Calendar"><div class="plcw" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<span>${x}</span>`).join('')}</div><div class="plcg">${ks.map(cell).join('')}</div></section>`;
+  const tk = dayKey(), by = plByDay(), { d: d0, m, name } = plCalFrom(); let n = 49; if (plMon){ const z = new Date(d0); z.setDate(z.getDate() + 35); n = z.getMonth() === m ? 42 : 35; { const y = new Date(d0); y.setDate(y.getDate() + 28); if (y.getMonth() !== m) n = 28; } }
+  const ks = [...Array(n)].map((_, i) => { const d = new Date(d0); d.setDate(d.getDate() + i); return dayKey(d.getTime() + 2 * HOUR); }), end = new Date(ks[n - 1] + 'T00:00'), sd = d => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }), open = plCand().length;
+  const cell = (k, i) => { const now = k === tk, xs = (by[k] || []).filter(x => !now || x.k !== 'task'), ex = xs.find(x => x.k === 'exam'), nt = dnOn(k).length, dd = +k.slice(8), wd = i % 7, room = now ? 1 : 2, shown = xs.slice(0, room), more = xs.length - shown.length, out = plMon && +k.slice(5, 7) - 1 !== m;
+    return `<button type="button" class="${now ? 'now' : ''} ${ex ? 'exam' : ''} ${k < tk || out ? 'old' : ''} ${wd > 4 ? 'we' : ''} ${xs.length ? 'has' : ''}" data-act="pl-day" data-d="${k}" aria-label="${now ? 'Today, ' : ''}${esc(plSay(k, xs))}${nt ? ', ' + h7Plural(nt, 'note') : ''}"><b>${dd}${dd === 1 || !i ? ' ' + plDate(k, { month: 'short' }) : ''}</b>${now ? `<span>${open} to do${nt ? ', ' + h7Plural(nt, 'note') : ''}</span>` : ''}${shown.map(x => `<span class="${x.k}">${x.s && !ex && nodeOf(x.s) ? `<i style="background:${scol(x.s)}"></i>` : ''}${esc(x.t)}</span>`).join('')}${more > 0 ? `<span>${more} more</span>` : nt && !xs.length && !now ? `<span>${h7Plural(nt, 'note')}</span>` : ''}</button>`; };
+  return `<section class="plr plcal" aria-label="Calendar"><header class="plch"><h2>${plMon ? esc(name) : plWk ? `${sd(d0)} to ${sd(end)}` : 'Next 7 weeks'}</h2><span class="plchs">Click a day to add to it</span><span class="grow"></span>${plWk ? '<button type="button" class="plq" data-act="pl-wk" data-v="0">Back to today</button>' : ''}<button type="button" class="plq" data-act="pl-mon">${plMon ? 'By 7 weeks' : 'By month'}</button><button type="button" class="calnavb" data-act="pl-wk" data-v="${plMon ? -1 : -4}" aria-label="${plMon ? 'Month before' : 'Four weeks earlier'}" title="Earlier">${PL_CAL}</button><button type="button" class="calnavb" data-act="pl-wk" data-v="${plMon ? 1 : 4}" aria-label="${plMon ? 'Month after' : 'Four weeks later'}" title="Later">${PL_NXT}</button></header>
+    <div class="plcw" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<span>${x}</span>`).join('')}</div><div class="plcg">${ks.map(cell).join('')}</div></section>`;
 }
-function plCalNav(){
-  const a = new Date(); a.setDate(a.getDate() - (a.getDay() + 6) % 7 + plWk * 7); const b = new Date(a); b.setDate(b.getDate() + 48); const s = d => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
-  return `<div class="plnav">${plWk ? '<button type="button" class="plq" data-act="pl-wk" data-v="0">Back to today</button>' : ''}<button type="button" class="calnavb" data-act="pl-wk" data-v="-4" aria-label="Four weeks earlier" title="Earlier">${PL_CAL}</button><span>${s(a)} to ${s(b)}</span><button type="button" class="calnavb" data-act="pl-wk" data-v="4" aria-label="Four weeks later" title="Later">${PL_NXT}</button></div>`;
-}
-/* the next 10 days: a dot for each task on that day, or what's on */
+/* the next 10 days: what's on, or how many tasks */
 function plDays(){
   const tk = dayKey(), by = plByDay(), n0 = plCand().length;
-  return `<section class="pldays" aria-label="The next 10 days"><ul>${[...Array(10)].map((_, i) => { const k = dnShift(tk, i), xs = by[k] || [], ev = xs.filter(x => x.k !== 'task'), ex = ev.find(x => x.k === 'exam'), n = i ? xs.length - ev.length : n0, say = `${plSay(k, ev)}${n ? `, ${h7Plural(n, 'task')}` : ''}`;
-    return `<li><button type="button" class="${i ? '' : 'now'} ${ex ? 'exam' : ''}" data-act="pl-day" data-d="${k}" aria-label="${esc(say)}"><small>${i ? plDate(k, { weekday: 'short' }) : 'Today'}</small><b>${+k.slice(8)}</b><span class="pldw">${ev.length ? `<em>${esc((ex || ev[0]).t)}</em>` : ''}${n ? `<i aria-hidden="true">${'<u></u>'.repeat(Math.min(n, ev.length ? 3 : 6))}</i>` : ''}</span></button></li>`; }).join('')}</ul></section>`;
+  return `<section class="pldays" aria-label="The next 10 days"><ul>${[...Array(10)].map((_, i) => { const k = dnShift(tk, i), xs = by[k] || [], ev = xs.filter(x => x.k !== 'task').sort((a, b) => (b.k === 'exam') - (a.k === 'exam')), n = i ? xs.length - ev.length : 0, say = [...ev.map(x => x.t), n ? h7Plural(n, 'task') : ''].filter(Boolean).join(', ');
+    return `<li><button type="button" class="${i ? '' : 'now'} ${ev[0]?.k === 'exam' ? 'exam' : ''}" data-act="pl-day" data-d="${k}" aria-label="${esc(plSay(k, ev))}${n || !i ? `, ${i ? h7Plural(n, 'task') : n0 + ' to do'}` : ''}"><small>${i ? plDate(k, { weekday: 'short' }) : 'Today'}</small><b>${+k.slice(8)}</b><em>${esc(say || (i ? '' : n0 + ' to do'))}</em></button></li>`; }).join('')}</ul></section>`;
+}
+/* the subjects along the top: yours from Recall, and the ones you made here (under their subject, or on their own at the end) */
+const PL_PEN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.9 13.1 5.4 5.7 12.8l-3.1.6.6-3.1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>', PL_CI = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.2 1.6v2.6M10.8 1.6v2.6"/></svg>';
+function plSubs(f){
+  const b = (v, name, col, k) => { const on = (f || 'all') === v, n = plNum(v === 'all' ? null : v); return `<span class="${on ? 'on' : ''}"><button type="button" data-act="todo-f" data-v="${v}" aria-pressed="${on}">${!col ? '' : plIcons() ? `<span style="color:${col}">${plIc({ k })}</span>` : `<i style="background:${col}" aria-hidden="true"></i>`}${esc(name)}${n ? `<small>${n}</small>` : ''}</button>${on && v !== 'all' ? `<button type="button" class="plpen" data-act="pl-sedit" data-v="${v}" aria-label="Edit ${esc(name)}: name, icon and colour" title="Name, icon and colour">${PL_PEN}</button>` : ''}</span>`; };
+  const own = pid => todoCats().filter(c => (c.parent && nodeOf(c.parent) ? c.parent : null) === pid).map(c => b('tc:' + c.id, c.name, c.color, todoCatIcon(c))).join('');
+  return `<div class="plsubs" role="group" aria-label="Which subject to show">${b('all', 'All subjects', '')}${kids(null).map(s => b(s.id, s.name, scol(s.id), subjIconKey(s)) + own(s.id)).join('')}${own(null)}<button type="button" class="plsadd" data-act="todo-catnew" aria-label="New subject for Plan" title="New subject for Plan, like 3U Maths"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>`;
 }
 function plHtml(){
-  todoSpawn(); calRoll(); todoRowSubj = null; const lead = plLead(), cal = plSide === 'cal', f = todoEff(null), d = new Date();
-  if (!todoKeys().includes(todoTab)) todoTab = lead;
-  const vis = new Set(todoKeys().filter(k => k === lead || !cal || plFold === k).flatMap(k => plWith(k, () => todoShown(todoListShow(null)).map(x => x.id)))); for (const id of [...todoSel]) if (!vis.has(id)) todoSel.delete(id);
-  const nSel = todoSel.size, selOn = todoSelMode || nSel > 0, open = plCand(), first = selOn ? null : plFirst(), mins = todoMins(open), nr = todoRules().filter(r => todoMatch(r, f)).length, anyDone = plWith(lead, () => todoDoneList(null)).some(x => x.done >= today0());
+  todoSpawn(); calRoll(); todoRowSubj = null; const lead = plLead(), cal = plSide === 'cal', f = todoEff(null), d = new Date(), keys = todoKeys(), main = cal && keys.includes(plTab) ? plTab : lead;
+  if (!keys.includes(todoTab)) todoTab = lead;
+  const vis = new Set(keys.filter(k => k === main || !cal).flatMap(k => plWith(k, () => todoShown(todoListShow(null)).map(x => x.id)))); for (const id of [...todoSel]) if (!vis.has(id)) todoSel.delete(id);
+  const nSel = todoSel.size, selOn = todoSelMode || nSel > 0, open = plCand(), mins = todoMins(open), nr = todoRules().filter(r => todoMatch(r, f)).length, anyDone = plWith(lead, () => todoDoneList(null)).some(x => x.done >= today0());
   const say = open.length ? `${open.length} to do${mins ? ', about ' + plMin(mins) : ''}` : anyDone ? 'All done for today' : lead === 'today' ? 'Nothing for today yet' : 'Nothing here yet';
-  const act = todoNewKind || todoNewMin || todoRepDays.size || todoRepOpen, anName = todoFName(f), rows = plRows(lead, first?.id);
-  return `<div class="tdo calm tdpg pl ${cal ? 'plc' : 'pll'} ${selOn ? 'selmode' : ''}" id="tdo" data-subj="" data-page="1" style="--sc:${todoFCol(f)}">
-    <header class="pltop"><h1>${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</h1><span class="grow"></span>${cal ? plCalNav() : ''}
-      ${f ? `<button type="button" class="plq plflt" data-act="todo-fmenu" aria-haspopup="true" title="Which subject's tasks to show">${esc(todoFName(f))}</button>` : ''}
-      <button type="button" class="tdmore2 plmore" data-act="pl-more" aria-haspopup="true" aria-label="More for Plan" title="More">${TD_MORE_IC}</button>
-      <div class="plsw" role="group" aria-label="Beside today"><button type="button" data-act="pl-side" data-v="lists" aria-pressed="${!cal}">Lists</button><button type="button" data-act="pl-side" data-v="cal" aria-pressed="${cal}">Calendar</button></div></header>
-    <div class="plcols"><section class="pll1" data-pl="${lead}" data-v="${lead}" aria-label="${esc(todoTabName(lead))}">
+  const act = todoNewKind || todoNewMin || todoRepDays.size || todoRepOpen, anName = todoFName(f), rows = plRows(main);
+  return `<div class="tdo calm tdpg pl ${cal ? 'plc' : 'pll'} ${plIcons() ? 'plico' : 'plcol'} ${selOn ? 'selmode' : ''}" id="tdo" data-subj="" data-page="1" style="--sc:${todoFCol(f)}"><div class="plpg">
+    ${plBarOn() ? plBar() : ''}
+    <header class="pltop">${plSubs(f)}<div class="placts"><button type="button" class="plq" data-act="todo-selmode" aria-pressed="${selOn}" title="Select several tasks to move, tick or delete together">${selOn ? 'Done' : 'Select'}</button><button type="button" class="plcb" data-act="pl-side" aria-pressed="${cal}">${PL_CI}<span>${cal ? 'Hide calendar' : 'Show calendar'}</span></button><button type="button" class="plcb plmore" data-act="pl-more" aria-haspopup="true" aria-label="More for Plan" title="How Plan looks, and more">${TD_MORE_IC}</button></div></header>
+    <div class="plcols"><section class="pll1" data-pl="${main}" data-v="${main}" aria-label="${esc(todoTabName(main))}">
       ${selOn ? `<div class="tdselbar" role="toolbar" aria-label="Selected tasks"><b>${nSel} selected</b>${nSel ? '<button type="button" data-act="todo-bmove" aria-haspopup="true">Move to…</button><button type="button" data-act="todo-bsubj" aria-haspopup="true">Subject…</button><button type="button" data-act="todo-btick">Tick off</button><button type="button" class="danger" data-act="todo-bdel">Delete</button>' : ''}<span class="grow"></span><button type="button" data-act="todo-selclear">Done</button></div>` : ''}
-      ${todoTabRen === lead ? plListHead(lead) : ''}<p class="plsum">${lead === 'today' ? '' : esc(todoTabName(lead)) + ': '}${say}${nr ? `<button type="button" class="plq" data-act="todo-reps">${nr} repeating</button>` : ''}</p>
-      ${dnCard()}${first ? plBlock(first, open.length) : ''}
-      <div class="tdl" data-pl="${lead}">${rows}</div>
+      <h1>${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</h1>${!cal && todoTabRen === lead ? plListHead(lead) : ''}<p class="plsum">${lead === 'today' ? '' : esc(todoTabName(lead)) + ': '}${say}${nr ? `<button type="button" class="plq" data-act="todo-reps">${nr} repeating</button>` : ''}</p>
+      ${dnCard()}${cal ? plTabs(main) : ''}
+      <div class="plbx pltd"><div class="tdl" data-pl="${main}">${rows}</div>${!rows && cal ? `<p class="g">Nothing in ${esc(todoTabName(main))}.</p>` : ''}</div>
       <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : 'New task'}${anName && todoNewKind !== 'h' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
       ${todoRepOpen && todoNewKind !== 'h' ? `<div class="tdrepdays" role="group" aria-label="Repeat on"><span>Every</span>${REP_DAYS.map(([d, l]) => `<button type="button" data-act="todo-repday" data-d="${d}" aria-pressed="${todoRepDays.has(d)}" title="${REP_NAMES[d]}">${l}</button>`).join('')}<span class="grow"></span><span class="tdrephint">${todoRepDays.size ? 'It shows up in Today on those days' : 'Pick the days it should show up'}</span></div>` : ''}
-      ${plDoneHtml(f)}${cal ? plFolded() : ''}</section>
+      ${plDoneHtml(f)}</section>
       ${cal ? plCal() : plLists()}</div>
-    ${cal ? '' : plDays()}</div>`;
+    ${cal ? '' : plDays()}</div></div>`;
 }
 renderTodo = function(){ $('#root').innerHTML = plHtml(); };
 /* a change to the list redraws the page and keeps what you were typing */
@@ -26204,24 +26295,37 @@ renderTodo = function(){ $('#root').innerHTML = plHtml(); };
   const el = $('#tdo.pl'); if (!plOn() || !el) return o.apply(this, arguments);
   const q = $('#root .plin'), n = $('#dnin'), qv = q?.value || '', nv = n?.value || '', a = document.activeElement, was = a?.id === 'dnin' ? '#dnin' : a?.classList?.contains('plin') ? '.plin' : '';
   /* a list you've just made opens ready for its first task */
-  if (focus && todoTab !== plLead() && todoKeys().includes(todoTab) && !q && !$('#tdoin')?.value && plMade){ plAddTo = todoTab; focus = false; if (plSide === 'cal') plFold = todoTab; }
-  const made = plMade; plMade = false;
-  el.outerHTML = plHtml(); if (q && $('#root .plin')) $('#root .plin').value = qv; if (n && $('#dnin')) $('#dnin').value = nv;
-  if (focus) $('#tdoin')?.focus(); else if (made) $('#root .plin')?.focus(); else if (was) $('#root ' + was)?.focus();
+  if (focus && todoTab !== plLead() && todoKeys().includes(todoTab) && !q && !$('#tdoin')?.value && plMade){ if (plSide === 'cal'){ plTab = todoTab; focus = true; } else { plAddTo = todoTab; focus = false; } }
+  const made = plMade, at = [...el.querySelectorAll('.plbx, .plsubs')].map(b => [b.scrollTop, b.scrollLeft]); plMade = false;
+  el.outerHTML = plHtml(); if ((at.length === 3) === !!$('#root .plls')) document.querySelectorAll('#tdo .plbx, #tdo .plsubs').forEach((b, i) => { if (at[i]) [b.scrollTop, b.scrollLeft] = at[i]; }); if (q && $('#root .plin')) $('#root .plin').value = qv; if (n && $('#dnin')) $('#dnin').value = nv;
+  if (focus) $('#tdoin')?.focus(); else if (made) $('#root .plin')?.focus(); if (made && $('#root .plin')) $('#root .plin').scrollIntoView({ block: 'nearest' }); if (focus || made) {}  else if (was) $('#root ' + was)?.focus();
   try { h7NavCounts(); typeset?.($('#tdo')); miInsSoon?.(); } catch {}
 }; }
 let plMade = false;
 { const o = todoTabSave; todoTabSave = function(i){ plMade = plOn() && !i.dataset.ren && !!i.value.trim(); return o.apply(this, arguments); }; }
 /* the list you're acting in is the one under your pointer or focus */
 ['pointerdown', 'focusin', 'contextmenu'].forEach(t => document.addEventListener(t, e => { const el = plOn() && e.target.closest?.('#tdo.pl'); if (!el) return; const v = e.target.closest('[data-pl]')?.dataset.pl || plLead(); if (todoKeys().includes(v)) todoTab = v; }, true));
-/* dragging: over another list (or the block at the top) lets go there */
+/* dragging: over another list, its tab, or the bar on top lets go there. The boxes scroll, so what follows your pointer is a copy above the
+   page (the row itself would be cut off at the edge), and a box scrolls when you hold a task near its top or bottom */
 function tdDropAt(x, y){
-  const hit = el => { const r = el.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top - 8 && y <= r.bottom + 8; };
-  if (!$('#tdo.pl')) return [...document.querySelectorAll('#tdo .tdtabs button[data-own]')].find(b => b.dataset.v !== todoTab && hit(b));
-  const own = tdDrag.l.dataset.pl, b = $('#tdo .plbox'); if (b && hit(b)) return b;
-  return [...document.querySelectorAll('#tdo .plx[data-v], #tdo .pll1[data-v]')].find(el => el.dataset.v !== own && hit(el));
+  const hit = (el, m = 0) => { const r = el.getBoundingClientRect(); return r.width && x >= r.left && x <= r.right && y >= r.top - m && y <= r.bottom + m; };
+  if (!$('#tdo.pl')) return [...document.querySelectorAll('#tdo .tdtabs button[data-own]')].find(b => b.dataset.v !== todoTab && hit(b, 8));
+  const own = tdDrag.l.dataset.pl, b = $('#tdo .plbox[data-pl]'); if (b && hit(b)) return b;
+  const tab = [...document.querySelectorAll('#tdo .pltabs [data-v]')].find(t => t.dataset.v !== own && hit(t, 6)); if (tab) return tab;
+  const side = $('#tdo .plls .plbx'); return [...document.querySelectorAll('#tdo .plx[data-v], #tdo .pll1[data-v]')].find(el => el.dataset.v !== own && hit(el, el.classList.contains('plx') ? 8 : 0) && (!side?.contains(el) || hit(side)));
 }
-const tdShift = (d, x, dy) => { if (!plOn() || x == null) return `translateY(${dy}px)`; d.x0 = d.x0 ?? x; return `translate(${x - d.x0}px, ${dy}px)`; };
+function tdShift(d, x, dy){
+  if (!plOn() || x == null) return `translateY(${dy}px)`; const y = dy + d.y0; d.px = x; d.py = y; d.x0 = d.x0 ?? x;
+  if (!d.g){
+    const r = d.row.getBoundingClientRect(), c = d.row.cloneNode(true), g = document.createElement('div'); c.removeAttribute('data-tid'); c.style.transform = '';
+    g.className = $('#tdo').className + ' plghost' + (d.l.closest('.plls') ? ' pls' : ''); g.setAttribute('aria-hidden', 'true'); g.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px`; g.innerHTML = '<div class="tdl"></div>'; g.firstChild.append(c); document.body.append(g); d.g = g; d.g0 = [x, y]; d.row.classList.add('plgone');
+    const roll = () => { if (tdDrag !== d) return; requestAnimationFrame(roll);
+      const box = [...document.querySelectorAll('#tdo .plbx')].find(b => { const q = b.getBoundingClientRect(); return b.scrollHeight > b.clientHeight + 1 && d.px >= q.left && d.px <= q.right && d.py >= q.top - 20 && d.py <= q.bottom + 20; }); if (!box) return;
+      const q = box.getBoundingClientRect(), v = d.py < q.top + 34 ? -7 : d.py > q.bottom - 34 ? 7 : 0; if (!v) return; const s0 = box.scrollTop, max = box.contains(d.row) ? Math.max(0, [...box.children].reduce((a, e) => a + e.offsetHeight, 0) + 24 - box.clientHeight) : 1e9; box.scrollTop = Math.max(0, Math.min(max, s0 + v)); const m = box.scrollTop - s0; if (!m) return; if (box.contains(d.row)) d.y0 -= m; tdDragMove(d.py, d.px); };
+    requestAnimationFrame(roll);
+  }
+  d.g.style.transform = `translate(${x - d.g0[0]}px, ${y - d.g0[1]}px)`; return `translate(${x - d.x0}px, ${dy}px)`;
+}
 /* a day: what's on, its notes, and one form to add an event, exam, due date, task or note */
 const plKinds = [['event', 'Event'], ['exam', 'Exam'], ['due', 'Due date'], ['task', 'To-do task'], ['note', 'Note']];
 function plDayList(k){
@@ -26254,30 +26358,47 @@ document.addEventListener('keydown', e => { const i = e.target; if (!i?.classLis
   if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); e.stopPropagation(); const v = i.value.replace(/\s+/g, ' ').trim(); if (v) plQuick(i.dataset.l, v); }
   else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); plAddTo = ''; i.value = ''; todoRefresh(); } }, true);
 document.addEventListener('focusout', e => { const i = e.target; if (!i?.classList?.contains('plin')) return; setTimeout(() => { if (plAddTo === i.dataset.l && !document.activeElement?.classList?.contains('plin') && !$('#root .plin')?.value.trim() && plOn()){ plAddTo = ''; todoRefresh(); } }, 150); });
-document.addEventListener('contextmenu', e => { const b = e.target.closest?.('#tdo.pl .plh [data-act="pl-list"], #tdo.pl .plfold'); if (!b) return; e.preventDefault(); e.stopPropagation(); todoTabMenu(b.dataset.v, b); });
+document.addEventListener('contextmenu', e => { const t = e.target.closest?.('#tdo.pl .plsubs [data-v]'); if (t && t.dataset.v !== 'all'){ e.preventDefault(); e.stopPropagation(); return plSubjEdit(t.dataset.v); } const b = e.target.closest?.('#tdo.pl .plh [data-act="pl-list"], #tdo.pl .pltabs [data-v]'); if (!b) return; e.preventDefault(); e.stopPropagation(); todoTabMenu(b.dataset.v, b); });
+/* name, icon and colour: a subject made on Plan has its own window; a Recall subject opens Customise, so it changes everywhere */
+function plSubjEdit(v){ closeMenu(); return v.startsWith('tc:') ? todoCatDialog(v.slice(3)) : nodeOf(v) ? customiseDialog(v) : null; }
 document.addEventListener('dblclick', e => { const b = e.target.closest?.('#tdo.pl .plh [data-act="pl-list"]'); if (!b) return; e.preventDefault(); closeMenu(); plRename(b.dataset.v); });
 function plRename(k){ todoTabRen = k; todoTabNew = false; todoRefresh(); const i = $('.tdtabin[data-ren]'); i?.focus(); i?.select(); }
-function plMenu(anchor){
-  closeMenu(); const lead = plLead(), nd = todoAll().filter(x => x.done && todoMatch(x, todoEff(null))).length, nr = todoRules().length, m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
-  m.innerHTML = `<button data-act="pl-select" role="menuitem">Select tasks</button>${kids(null).length > 1 || todoCats().length ? '<button data-act="pl-subjects" role="menuitem">Show one subject…</button>' : ''}${nr ? `<button data-act="todo-reps" role="menuitem">Repeating tasks <small>${nr}</small></button>` : ''}<hr><button data-act="pl-list" data-v="${lead}" role="menuitem">Rename or move “${esc(todoTabName(lead))}”…</button><button data-act="pl-newlist" role="menuitem">New list</button>${todoHid().map(k => `<button data-act="todo-tabback" data-v="${k}" role="menuitem">Bring back ${esc(TODO_TABS0.find(t => t[0] === k)[1])}</button>`).join('')}${nd ? `<hr><button data-act="pl-clear" role="menuitem">Clear ${nd} done</button>` : ''}`;
-  document.body.appendChild(m); const r = anchor.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.right - m.offsetWidth)) + 'px'; m.style.top = Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6) + 'px'; m.querySelector('button').focus();
+const plLookHtml = () => `<div class="mlabel">Show subjects as</div><div class="plseg" role="group" aria-label="Show subjects as"><button type="button" data-act="pl-look" data-v="" aria-pressed="${!plIcons()}">Coloured boxes</button><button type="button" data-act="pl-look" data-v="icons" aria-pressed="${plIcons()}">Icons</button></div><button type="button" class="plswt" role="switch" aria-checked="${plBarOn()}" data-act="pl-barset"><span>First task in a bar on top</span><i aria-hidden="true"></i></button>`;
+function plMenu(anchor, at){
+  closeMenu(); const lead = plLead(), nd = todoAll().filter(x => x.done && todoMatch(x, todoEff(null))).length, nr = todoRules().length, m = document.createElement('div'); m.id = 'menu'; m.className = 'menu plmenu'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'More for Plan');
+  m.innerHTML = `${plLookHtml()}<hr>${nr ? `<button data-act="todo-reps">Repeating tasks <small>${nr}</small></button>` : ''}<button data-act="pl-newlist">New list</button><button data-act="todo-catnew">New subject for Plan</button><button data-act="pl-list" data-v="${lead}">Rename or move “${esc(todoTabName(lead))}”…</button>${todoHid().map(k => `<button data-act="todo-tabback" data-v="${k}">Bring back ${esc(TODO_TABS0.find(t => t[0] === k)[1])}</button>`).join('')}${nd ? `<hr><button data-act="pl-clear">Clear ${nd} done</button>` : ''}`;
+  document.body.appendChild(m); const r = anchor.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.right - m.offsetWidth)) + 'px'; m.style.top = Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6) + 'px'; (m.querySelector(at || 'button') || m.querySelector('button')).focus();
 }
+/* the two settings, from Plan's menu or from Settings */
+function plSet(k, v){
+  undoTx = null; undoLabel = 'change how Plan looks'; undoRecordSettings(); const s = { ...S.settings }; if (v) s[k] = v; else delete s[k]; S.settings = s; saveSettings();
+  if (plOn()) todoRefresh(); const box = $('#plset'); if (box) box.outerHTML = plSetHtml();
+}
+function plSetHtml(){
+  const d = [['Cambridge Ex 5B', '45 min'], ['Projectile worksheet', '30 min'], ['Essay intro', '25 min']], subs = kids(null).slice(0, 3), c = i => subs[i] ? scol(subs[i].id) : PALETTE[i], ic = i => subs[i] ? subjIcon(subs[i]) : subjIconSvg(['calculator', 'atom', 'chart'][i]);
+  const tile = (v, n, t) => `<button type="button" role="radio" class="pltile ${v ? 'ico' : ''}" data-act="pl-look" data-v="${v}" aria-checked="${plIcons() === !!v}" tabindex="${plIcons() === !!v ? 0 : -1}"><span aria-hidden="true">${d.map(([a, m], i) => `<span class="plsm"><i style="--c:${c(i)}"></i><span>${a}</span><small>${m}</small>${v ? ic(i) : ''}</span>`).join('')}</span><b>${n}</b><small>${t}</small></button>`;
+  return `<section class="tlset" id="plset" aria-label="Plan page"><div class="h7sh"><h2>Plan page</h2><span class="tlsub">How a task’s subject shows, on all your devices</span></div><div class="pltiles" role="radiogroup" aria-label="How a task’s subject shows">${tile('', 'Coloured boxes', 'The tick box is the subject’s colour')}${tile('icons', 'Icons', 'A small icon at the end of the line')}</div><button type="button" class="thsw" role="switch" aria-checked="${plBarOn()}" data-act="pl-barset"><span>Bar on top with your first task<small>Mark it done or pick another from there.</small></span><i aria-hidden="true"></i></button></section>`;
+}
+{ const o = renderThemes; renderThemes = function(){ const r = o.apply(this, arguments); try { const at = $('.h7set .h7ths'); if (at && !$('#plset')) at.insertAdjacentHTML('beforebegin', plSetHtml()); } catch (e){ console.warn(e); } return r; }; }
+document.addEventListener('keydown', e => { const t = e.target.closest?.('.pltile'); if (!t || !/^Arrow/.test(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); plSet('planSubj', plIcons() ? '' : 'icons'); $('.pltile[aria-checked="true"]')?.focus(); }, true);
 function plAction(act, a, e){
   const v = a.dataset.v, id = a.dataset.id, more = () => $('#root .plmore') || a;
   switch (act){
-    case 'pl-side': plSide = v === 'cal' ? 'cal' : 'lists'; ls.set('md-plside', plSide); plAddTo = ''; todoRefresh(); return $(`#root .plsw [data-v="${plSide}"]`)?.focus();
-    case 'pl-wk': plWk = +v ? plWk + +v : 0; todoRefresh(); return $(`#root .plnav [data-v="${+v || 4}"]`)?.focus();
+    case 'pl-side': plSide = plSide === 'cal' ? 'lists' : 'cal'; ls.set('md-plside', plSide); plAddTo = ''; plTab = ''; todoTab = plLead(); todoRefresh(); return $('#root .plcb')?.focus();
+    case 'pl-wk': plWk = +v ? plWk + +v : 0; todoRefresh(); return $(`#root .plch [data-v="${+v || (plMon ? 1 : 4)}"]`)?.focus();
+    case 'pl-mon': plMon = !plMon; plWk = 0; todoRefresh(); return $('#root [data-act="pl-mon"]')?.focus();
+    case 'pl-tab': plTab = v; todoTab = v; todoRefresh(); return $(`#root .pltabs [data-v="${v}"]`)?.focus();
     case 'pl-next': { const c = plCand(), i = c.findIndex(x => x.id === plFirst()?.id); plTop = { d: dayKey(), id: c[(i + 1) % c.length]?.id }; todoRefresh(); return $('#root .plfn')?.focus(); }
-    case 'pl-fold': plFold = plFold === v ? '' : v; plAddTo = ''; todoRefresh(); return $(`#root .plfold[data-v="${v}"]`)?.focus();
+    case 'pl-first': { const b = document.querySelector(`#tdo .tdl .tdr[data-tid="${id}"] .tdck`); todoTab = plLead(); if (b) return b.click(); todoDone(id); return todoRefresh(); }
+    case 'pl-look': { const inM = !a.closest('#plset'); plSet('planSubj', v); if (inM) return plMenu(more(), `[data-act="pl-look"][data-v="${v}"]`); return $('.pltile[aria-checked="true"]')?.focus(); }
+    case 'pl-barset': { const inM = !a.closest('#plset'); plSet('planBar', !plBarOn()); if (inM) return plMenu(more(), '[data-act="pl-barset"]'); return $('#plset [data-act="pl-barset"]')?.focus(); }
+    case 'pl-sedit': return plSubjEdit(v);
     case 'pl-add': plAddTo = v; todoTab = v; todoRefresh(); return $('#root .plin')?.focus();
-    case 'pl-done': plDone = !plDone; todoRefresh(); return $('#root .pldn [data-act="pl-done"]')?.focus();
     case 'pl-untick': todoDone(id); todoRefresh(); return toast('Put back · ⌘Z to undo', 1800);
     case 'pl-clear': { closeMenu(); const f = todoEff(null), gone = todoAll().filter(x => x.done && todoMatch(x, f)).length; if (!gone) return; todoSave(todoAll().filter(x => !(x.done && todoMatch(x, f))), 'clear done tasks'); todoRefresh(); return toast(`Cleared ${gone} done · ⌘Z to undo`, 1800); }
-    case 'pl-list': e.stopPropagation(); if (a.closest('#menu')) return todoTabMenu(v, more()); return $('#menu') ? closeMenu() : todoTabMenu(v, a);
-    case 'pl-newlist': closeMenu(); if (plSide === 'cal'){ plSide = 'lists'; ls.set('md-plside', plSide); } todoTabNew = true; todoTabRen = null; todoRefresh(); return $('.tdtabin[data-new]')?.focus();
+    case 'pl-list': e.stopPropagation(); if (!a.closest('#tdo')) return todoTabMenu(v, more()); return $('#menu') ? closeMenu() : todoTabMenu(v, a);
+    case 'pl-newlist': closeMenu(); todoTabNew = true; todoTabRen = null; todoRefresh(); $('.tdtabin[data-new]')?.scrollIntoView({ block: 'nearest' }); return $('.tdtabin[data-new]')?.focus({ preventScroll: true });
     case 'pl-more': e.stopPropagation(); return $('#menu') ? closeMenu() : plMenu(a);
-    case 'pl-select': closeMenu(); todoSelMode = true; return todoRefresh();
-    case 'pl-subjects': e.stopPropagation(); todoTab = plLead(); return todoFMenu(more());
     case 'pl-day': return plDayOpen(a.dataset.d);
     case 'pl-ndel': { const k = a.dataset.d; return dnSave(k, dnOn(k).filter(x => x.id !== id), 'remove note').then(() => { render(); toast('Removed the note · ⌘Z to undo'); }); }
   }
