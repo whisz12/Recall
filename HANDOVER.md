@@ -1213,3 +1213,7 @@ Jeremy wanted the app cleaner and every tab to feel like one app, modelled on ht
 - `#railpin` is hidden when an iPad is turned upright.
 - `tools/one_theme/` is now history only: `src` has moved on from it.
 - Test: `tools/tests/acct_motion_t.js`.
+
+## 26 Dec 2026 (2 am): Questions panel, and a check for cramped words
+- The paper panel on Questions is 344 px (was 280) and its choices never get narrower than their words: they'd go onto a second line instead. Links under the button keep a gap. Year 11 / Year 12 look like the other tabs; chosen topics have the gold edge like every picked row.
+- `tools/tests/hfit_t.js` opens every page at seven sizes with the real question bank and fails if words spill out of a button or two links touch. Run it after any change to type, padding or button labels.

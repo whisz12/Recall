@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261226015141 min-shell:1.27.0 -->
+<!-- recall-build:20261226020559 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7238,6 +7238,23 @@ html:is(.lh,#_#__) .tdck:is([aria-checked="true"],[aria-pressed="true"]){color:v
 /* the day you are on in Plan's next 10 days, and section numbers in lists */
 html:is(.lh,#_#__) ::marker{color:var(--gold)}
 html:is(.lh,#_#__) body:not(.desktop) [id="railpin"]{display:none}
+/* Questions: room for every word in the paper panel. Choices never squeeze below their own words: they go onto a second line instead */
+html:is(.lh,#_#__) .hqb-panel{flex-basis:344px}
+html:is(.lh,#_#__) .hqb-os:not(.wrap){flex-wrap:wrap}
+html:is(.lh,#_#__) .hqb-os{gap:6px}
+html:is(.lh,#_#__) .hqb-os button{min-width:max-content;padding:0 10px}
+html:is(.lh,#_#__) .hqb-foot{flex-wrap:wrap;justify-content:flex-start;gap:0 20px}
+html:is(.lh,#_#__) .hqb-foot .hq-lk{white-space:nowrap}
+html:is(.lh,#_#__) .hqb-foot .hq-lk[data-hq="b-clear"]{margin-left:auto}
+html:is(.lh,#_#__) .hqb-lines li span:first-child:not(:last-child){width:32px}
+html:is(.lh,#_#__) .hqb-row.on{background:var(--sel-2);box-shadow:inset 2px 0 0 var(--accent)}
+html:is(.lh,#_#__) .hqb-t .hqb-yr{gap:22px}
+html:is(.lh,#_#__) .hqb-t .hqb-yr button{height:auto;min-height:0;padding:0 0 10px;margin:0 0 -1px;border-bottom:1px solid transparent;font:400 15px var(--ui)}
+html:is(.lh,#_#__) .hqb-t .hqb-yr button[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+html:is(.lh,#_#__) body:not(.desktop) .hqb-t{align-items:center}
+html:is(.lh,#_#__) body:not(.desktop) .hqb-t .hqb-yr button{padding:0 0 10px;margin:0;border:0;font-size:14px}
+html:is(.lh,#_#__) body:not(.desktop) .hqb-t .hqb-links{padding-bottom:0}
+html:is(.lh,#_#__) body:not(.desktop) .hqb-t .h7ppsubj{margin:0}
 /* Plan's next 10 days: Computer Modern stands taller, so the box grows with its three lines instead of cutting the last one */
 html:is(.lh,#_#__) .pldays button{height:100%;min-height:82px;padding-bottom:9px;justify-content:flex-start}
 html:is(.lh,#_#__) .pldays small{line-height:18px}
