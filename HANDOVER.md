@@ -1114,5 +1114,6 @@ Jeremy picked draft G (round 3) with draft L's next 10 days, but **under** the c
 
 **What he's turned down, so don't bring it back:**
 - Plan: the study timer dial, coloured subject dots and labels, the 10-day strip on top.
+- Today, round 6 (S to V: a big hill picture, hills as topics, J with things deleted, a fanned pile): "stop making most of the thing visuals", he wants **the functionality on the page and it still to look good**. Deleting parts of a draft doesn't count as changing it. Round 7 (W session builder, X set out like the new Plan, Y study on the page) has no pictures and everything works; waiting for his pick. Generator logic is in the boards themselves.
 - Today: every round 4 and 5 draft. He liked round 1 A best ("a bit too convoluted and could be more unique"), and parts of J (round 3, the setting out), D (round 2) and C (round 1, but hard to navigate). **Liking several does not mean combine them**: "combine them all into convoluted slop". Take one, keep its idea, remove things.
 - Drafts canvas: https://claude.ai/artifact/JPyYq8Nqwzjfp64GU2c5c9
