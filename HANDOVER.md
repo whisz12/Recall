@@ -1101,7 +1101,7 @@ From Claude's comparison with Tim's site; Jeremy asked for 1 to 3 of its list bu
 2. [x] Skip link for keyboard users.
 3. [x] Mislabelled cards for screen readers.
 4. [x] (26 Dec, see the last sections) "New" tags in Library less faint (3.9:1, needs 4.5:1), and contrast through the whole app. **Run it by him before finalising.** The due count in the sidebar (4:1) is the other one the scan finds.
-5. [ ] Link to a single question.
+5. [x] Link to a single question.
 6. [ ] The rest of the phone app less convoluted (Questions is done).
 7. [x] Search questions.
 
@@ -1175,3 +1175,11 @@ From Jeremy's 25 Dec plan. He said "do everything else i planned and lmk when ur
 - Section headings are the text colour at 600 (they were the palest text on the page). Due counts on topic rows are the attention colour. The open page's icon in the sidebar is too, and the counts there are darker.
 - Progress: "Study 48" is a button.
 - `tools/tests/contrast_t.js [desk|mob]` (needs `AXE=`) checks 17 pages in all six themes. 685 bits of text failed before, none now.
+
+## 26 Dec 2026: links to single questions
+`https://whisz12.github.io/Recall/#q=<subject>/<question id>`. Code: `tools/question_link/link.js` (`ql*`), put in by `tools/patch_question_link.py` (applied, after `patch_contrast.py`).
+- The Copy button on a question has "Copy link" first ("Share link" with the phone's own share sheet). Links from the Mac and Windows apps point at the hosted app. Links open in the browser, not in the desktop app.
+- `qlCheck` runs after `initStore` and on `hashchange`: reads the address, tidies it (so a refresh opens Recall as usual) and shows a set of one. No account or cards needed. A paper already open is kept behind "Back to your paper" (`hq.kept`), otherwise "Make a paper".
+- `hq.link` waits until the bank is loaded, so "Try again" after being offline still opens it. A question that's gone, or removed by an admin, says so. Community questions have a link only once approved (`qlCan`).
+- **Question ids must stay the same when a bank is rebuilt**, or old links stop working.
+- Test: `node tools/tests/qlink_t.js` (`MOBILE=1`, `KX=<katex dist>`, `SHOT=`).

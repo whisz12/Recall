@@ -23208,12 +23208,14 @@ function hqCopyPic(card){
 }
 function hqCopyMenu(btn){
   const r = btn.getBoundingClientRect();
+  { const id = btn.closest('.hq-q').dataset.id, q = hqD()?.byId.get(id); if (qlCan(q)) return menuAt(`<button data-hqm="link" data-id="${esc(id)}">${qlShares() ? 'Share link' : 'Copy link'}</button><button data-hqm="text" data-id="${esc(id)}">Copy as text</button><button data-hqm="pic" data-id="${esc(id)}">Copy as picture</button>`, { x: r.left, y: r.bottom + 4 }); }
   menuAt(`<button data-hqm="text" data-id="${esc(btn.closest('.hq-q').dataset.id)}">Copy as text</button><button data-hqm="pic" data-id="${esc(btn.closest('.hq-q').dataset.id)}">Copy as picture</button>`, { x: r.left, y: r.bottom + 4 });
 }
 document.addEventListener('click', e => {
   const b = e.target.closest?.('#menu [data-hqm]'); if (!b) return;
   e.preventDefault(); e.stopPropagation(); closeMenu();
   const card = $(`#root .hq-q[data-id="${CSS.escape(b.dataset.id)}"]`); if (!card) return;
+  if (b.dataset.hqm === 'link') return qlSend(b.dataset.id);
   if (b.dataset.hqm === 'text') hqCopyText(card); else hqCopyPic(card);
 }, true);
 
@@ -23478,7 +23480,7 @@ function hqQHtml(q, i){
     `<button type="button" class="hq-try${hqInked(id) ? ' inked' : ''}" data-hq="try" title="Work it out by hand">${HQ_IC.pen}Try</button>` +
     `<button type="button" class="hq-ic hq-done" data-hq="tick" aria-pressed="${hqDone(id)}" aria-label="Tick off" title="Tick off: never drawn again (T)">${HQ_IC.tick}</button>` +
     `<button type="button" class="hq-ic hq-flag" data-hq="flag" aria-pressed="${hqFlagged(id)}" aria-label="Flag" title="Flag: keep under Flagged (F)">${HQ_IC.flag}</button>` +
-    `<button type="button" class="hq-ic hq-copy" data-hq="copy" aria-haspopup="menu" aria-label="Copy" title="Copy as text or a picture">${HQ_IC.copy}</button>` +
+    `<button type="button" class="hq-ic hq-copy" data-hq="copy" aria-haspopup="menu" aria-label="Copy" title="Copy a link, the text or a picture">${HQ_IC.copy}</button>` +
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="edq">Edit question</button>` : '') +
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) || hqR(q).solsrc != null ? 'Edit answer' : 'Add answer'}</button>` : '') +
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') + (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + (hqAdmin() ? (hqGone(q) ? `<button type="button" class="btn sm" data-hq="unrm">Put back</button>` : `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>`) : '') + `</header>` +
@@ -23755,7 +23757,7 @@ function hqbHtml(){
 }
 /* above a finished paper */
 function hqbSetBar(){
-  return `<div class="hqb-setbar">${hq.from[hq.subj] === 'find' ? '<button type="button" class="btn" data-hq="f-back">Back to the search</button>' : '<button type="button" class="btn" data-hq="build">Change the paper</button><button type="button" class="btn" data-hq="go" id="hqgo">Different questions</button>'}<span class="grow"></span>${hqc.off ? '' : `<button type="button" class="hq-lk hqc-tog" data-cm="hide">${hqcHid() ? 'Show comments' : 'Hide comments'}</button>`}</div>${hq.byType[hq.subj] && hq.typeMsg ? `<p class="hq-match" role="status">${esc(hq.typeMsg)}</p>` : ''}`;
+  return `<div class="hqb-setbar">${hq.from[hq.subj] === 'find' ? '<button type="button" class="btn" data-hq="f-back">Back to the search</button>' : hq.from[hq.subj] === 'link' ? (hq.kept?.[hq.subj] ? '<button type="button" class="btn" data-hq="l-back">Back to your paper</button>' : '<button type="button" class="btn" data-hq="build">Make a paper</button>') : '<button type="button" class="btn" data-hq="build">Change the paper</button><button type="button" class="btn" data-hq="go" id="hqgo">Different questions</button>'}<span class="grow"></span>${hqc.off ? '' : `<button type="button" class="hq-lk hqc-tog" data-cm="hide">${hqcHid() ? 'Show comments' : 'Hide comments'}</button>`}</div>${hq.byType[hq.subj] && hq.typeMsg ? `<p class="hq-match" role="status">${esc(hq.typeMsg)}</p>` : ''}`;
 }
 /* taps on the start screen; true when it was one of ours */
 function hqbAct(a, k, s){
@@ -23774,6 +23776,7 @@ function hqbAct(a, k, s){
     hqRedraw(); return true; }
   if (a === 'b-panel'){ $('#hqbpanel')?.scrollIntoView({ block: 'start', behavior: hqStill() ? 'auto' : 'smooth' }); return true; }
   if (a === 'b-go'){ $('#hqgo')?.click(); return true; }
+  if (a === 'l-back'){ qlBack(); return true; }
   if (a === 'build'){ hq.building[s] = true; hq.ph = 'home'; hq.bq = ''; hqRedraw(); scrollTo(0, 0); return true; }
   return false;
 }
@@ -23868,7 +23871,7 @@ function hqFindGo(q){
   hq.bq = q; hq.fn = 20; hq.fErr = null; hq.tab = 'pick'; hq.typing = false; hq.ph = 'find'; hq.building = Object.fromEntries(Object.keys(HQ_SUBJ).map(k => [k, true]));
   if (view.name === 'questions') renderQuestions(); else { study = null; go('questions'); } scrollTo(0, 0);
 }
-async function hqfShow(s, list){ const d = hq.D[s]; hq.recErr = 0; hq.solsOpen = false; hq.byType[s] = false; await hqPreload(s, list); hq.wait = false; hq.first = null; hq.at[s] = Date.now(); hq.set[s] = list.map(q => d.byId.get(q.id) || q); hq.building[s] = false; hq.from[s] = 'find'; hq.enter = true; if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); scrollTo(0, 0); }
+async function hqfShow(s, list, from = 'find'){ const d = hq.D[s]; hq.recErr = 0; hq.solsOpen = false; hq.byType[s] = false; await hqPreload(s, list); hq.wait = false; hq.first = null; hq.at[s] = Date.now(); hq.set[s] = list.map(q => d.byId.get(q.id) || q); hq.building[s] = false; hq.from[s] = from; hq.enter = true; if (view.name !== 'questions' || hq.subj !== s) return; hqDraw(); scrollTo(0, 0); }
 
 /* ---------- the start screen on a phone (25 Dec 2026): one big button, and everything else a tap behind it ---------- */
 /* what the paper will be, in a few words */
@@ -24223,7 +24226,7 @@ function hqPaperQ(q, i){
     `<button type="button" class="hq-lk hq-try${hqInked(id) ? ' inked' : ''}" data-hq="work" aria-expanded="false">Work it out</button>` +
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="edq">Edit question</button>` : '') +
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-lk hq-ansb" data-hq="ans">${hqAns.has(q.id) || hqR(q).solsrc != null ? 'Edit answer' : 'Add answer'}</button>` : '') +
-    `<button type="button" class="hq-ic hq-copy" data-hq="copy" aria-haspopup="menu" aria-label="Copy" title="Copy as text or a picture">${HQ_IC.copy}</button>` +
+    `<button type="button" class="hq-ic hq-copy" data-hq="copy" aria-haspopup="menu" aria-label="Copy" title="Copy a link, the text or a picture">${HQ_IC.copy}</button>` +
     (hqAdmin() && hquIsU(q.id) && !hqGone(q) ? `<button type="button" class="hq-ic" data-hqu="uedit" aria-label="Edit" title="Edit this question (admin)">${HQ_IC.pen}</button>` : '') +
     (hqAdmin() && hqFixable(q) && !hqGone(q) ? `<button type="button" class="hq-ic hq-fix${q.fixed ? ' on' : ''}" data-hq="fix" aria-label="Re-sort" title="${esc(hqFixTitle(q))}">${HQ_IC.sort}</button>` : '') + 
     (hqAdmin() ? `<button type="button" class="hq-ic hq-rm" data-hq="rm" aria-label="Remove from the bank" title="Remove from the bank for everyone (admin)">${HQ_IC.bin}</button>` : '') +
@@ -25729,6 +25732,40 @@ function plAction(act, a, e){
   }
 }
 
-initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); });
+/* ---------- a link to one question (26 Dec 2026): …/Recall/#q=maths/68db3a81f709. Copy > Copy link (Share link on a phone). Opening one
+   shows just that question, with or without an account; a paper you had going is kept behind "Back to your paper". ---------- */
+const QL_HOME = 'https://whisz12.github.io/Recall/';
+/* the hosted copy links to itself, the Mac and Windows apps link to the hosted one */
+const qlUrl = (s, id) => (window.RECALL_HOSTED && /^https:$/.test(location.protocol) ? location.origin + location.pathname : QL_HOME) + '#q=' + s + '/' + encodeURIComponent(id);
+const qlCan = q => !!q && !hqGone(q) && (!hquIsU(q.id) || q.u?.status === 'approved');   /* one still waiting for an admin can't be opened by anyone else */
+const qlShares = () => !!navigator.share && matchMedia('(pointer:coarse)').matches;
+async function qlSend(id){
+  const s = hq.subj, url = qlUrl(s, id);
+  if (qlShares()){ try { await navigator.share({ url }); return; } catch (e){ if (e?.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast('Link copied', 1600); } catch { toast(url, 6000); }
+}
+function qlRead(h){ const m = /^#q=([a-z]+)\/([^&/]{1,80})$/.exec(h || ''); if (!m || !Object.hasOwn(HQ_SUBJ, m[1])) return null; try { return { s: m[1], id: decodeURIComponent(m[2]) }; } catch { return null; } }
+function qlOpen(l){
+  const s = l.s; hq.link = l; hq.subj = s; ls.set('md-hq-subj', s); hq.tab = 'pick'; hq.open = null; hq.query = ''; hq.typing = false; hq.err[s] = 0;
+  if (hq.set[s]?.length && hq.from[s] !== 'link') hq.kept = { ...(hq.kept || {}), [s]: { set: hq.set[s], from: hq.from[s], building: !!hq.building[s] } };
+  hq.wait = true; hq.building[s] = false; go('questions');
+}
+async function qlShow(l){
+  const s = l.s, find = () => { const d = hq.D[s], q = d.byId.get(l.id) || d.Q.find(x => x.dup === l.id); return q && !(hqGone(q) && !hqAdmin()) ? q : null; };
+  const here = () => view.name === 'questions' && hq.subj === s;
+  /* one somebody sent in lives on the server, which may still be connecting */
+  if (!find() && hquIsU(l.id)){ for (let i = 0; i < 40 && !hquSb() && cloudConfigured(); i++) await new Promise(r => setTimeout(r, 200)); await hquLoad(s, true); }
+  const q = find();
+  if (!q){ hq.wait = false; hq.building[s] = true; if (here()) hqDraw(); return toast(navigator.onLine === false ? 'You’re offline, so that question can’t be opened yet.' : 'That question isn’t in the bank any more.', 4000); }
+  try { await hqfShow(s, [q], 'link'); }
+  catch { hq.wait = false; hq.set[s] = [q]; hq.from[s] = 'link'; hq.building[s] = false; hq.recErr = 1; if (here()) hqDraw(); }
+}
+{ const o = hqDraw; hqDraw = function(){ const l = hq.link, r = o.apply(this, arguments); if (l && l.s === hq.subj && hqD() && view.name === 'questions'){ hq.link = null; qlShow(l); } return r; }; }
+function qlBack(){ const s = hq.subj, k = hq.kept?.[s]; if (!k) return; delete hq.kept[s]; hq.set[s] = k.set; hq.from[s] = k.from; hq.building[s] = k.building; hq.recErr = 0; hqDraw(); scrollTo(0, 0); }
+/* the address is read once and tidied, so a later refresh opens Recall as usual */
+function qlCheck(){ const l = qlRead(location.hash); if (!l) return; history.replaceState(null, '', location.pathname + location.search); qlOpen(l); }
+addEventListener('hashchange', qlCheck);
+
+initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); qlCheck(); });
 render();
 </script>
