@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261226180806";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261226190449";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -7577,9 +7577,14 @@ html:is(.lh,#_#__) .mka.nlg.nlg .mkaex{width:auto;margin:-12px 0 32px;padding:0;
 .nlm{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px;align-items:start}.nlm > div{display:flex;flex-direction:column;gap:24px;min-width:0}
 .nlc{display:flex;flex-direction:column;width:100%;box-sizing:border-box;padding:22px 24px 18px;border:1px solid var(--line);background:var(--lift);color:var(--fg);font:400 15px/1.6 var(--ui);text-align:left;cursor:pointer;transition:border-color .14s,background .14s,transform .14s}
 .nlc:hover{border-color:var(--line-2);background:var(--surface);transform:translateY(-2px)}@media (prefers-reduced-motion:reduce){.nlc:hover{transform:none}}
-.nlc > img{display:block;max-width:none;width:calc(100% + 48px);margin:-22px -24px 20px;height:170px;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}html.imgduo .nlc > img{filter:url(#duo)}
+.nlpv{display:flex;flex-direction:column;align-items:center;gap:12px;margin:-22px -24px 20px;padding:16px;box-sizing:border-box;border-bottom:1px solid var(--line);background:var(--bg)}
+.nlpv img{display:block;max-width:100%;width:auto;height:auto;max-height:480px}.nlpv small{font-size:13px;color:var(--fg-3)}html.imgduo .nlpv img{filter:url(#duo)}
+.nlc,.nlfig{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html:is(.lh,#_#__) .nl .nl-body:has(+ .mkapics),html:is(.lh,#_#__) .mka.nlg.nlg .nl .nl-body:has(+ .mkapics){min-height:72px}.nlfig{margin:0;max-width:100%}.nlfig figcaption{display:flex;gap:24px;margin-top:4px}.nlfig .mkapic img{max-height:560px}html:is(.lh,#_#__) .nl .mkapics{gap:20px}
+.mklpt{position:absolute;left:0;right:0;bottom:0;display:flex}.mklpt button{flex:1;height:24px;padding:0 8px;border:0;background:rgba(0,0,0,.72);color:#fff;font:400 13px var(--ui);cursor:pointer}.mklpt button:hover{background:#000}html:is(.lh,#_#__) .mklpic{height:112px;min-width:112px}
+@media (pointer:coarse){.nlfig .cm-q{height:44px}.mklpt button{height:36px}}
 .nlct{font-size:18px;line-height:1.38;overflow-wrap:anywhere}.nlcn{margin-top:10px;color:var(--fg-2);white-space:pre-line;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow-wrap:anywhere}.nlcn i{font-style:normal;color:var(--fg-3);margin-right:4px}
-.nlcm{display:flex;align-items:center;gap:9px;margin-top:20px;font-size:13px;line-height:18px;color:var(--fg-3)}.nlcm > span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nlcm > i{flex:none;width:7px;height:7px;border-radius:50%}.nlcm b{display:flex;color:var(--accent)}.nlcm b svg{width:14px;height:14px}
+.nlcm{display:flex;align-items:center;gap:9px;margin-top:20px;font-size:13px;line-height:18px;color:var(--fg-3)}.nlcm > span{flex:1;min-width:0;overflow-wrap:anywhere}.nlcm > i{flex:none;width:7px;height:7px;border-radius:50%}.nlcm b{display:flex;color:var(--accent)}.nlcm b svg{width:14px;height:14px}
 .nlh{margin:56px 0 20px;font:400 18px var(--ui)}.mkal0 > .nlh:first-child{margin-top:0}.nlh small{margin-left:8px;font-size:13px;color:var(--fg-3)}
 .nlrh{display:flex;align-items:baseline;gap:20px;margin:0 0 32px}.nlrh p{flex:1;margin:0;font-size:15px;color:var(--fg-3)}
 html:is(.lh,#_#__) .mka.nlg.nlg .mkad{width:auto;max-width:720px;margin:0 auto;padding:0 0 120px;border:0;position:static;max-height:none;overflow:visible;display:block}
@@ -7587,7 +7592,7 @@ html:is(.lh,#_#__) .mka.nlg.nlg .mkaback{display:inline-flex;align-items:center;
 html:is(.lh,#_#__) .mka.nlg.nlg .mkadmt{display:flex;align-items:center;gap:14px;flex-wrap:wrap}html:is(.lh,#_#__) .nl-s{height:28px;padding:0 20px 0 0;border:0;background-color:transparent;color:var(--fg-2);font:400 13px var(--ui);width:auto;field-sizing:content}
 html:is(.lh,#_#__) .mka.nlg.nlg .nl-title{font-size:24px}html:is(.lh,#_#__) .mka.nlg.nlg .nl-body{min-height:300px}html:is(.lh,#_#__) .nl-in::placeholder{color:var(--fg-3)}
 html:is(.lh,#_#__) .mka.nlg.nlg .mkadt{font:400 24px/1.35 var(--ui)}html:is(.lh,#_#__) .mka.nlg.nlg :is(.mkasec,.mkatiles,.mkaacts,.mkabig){margin-top:32px}
-@media (max-width:700px){html:is(.lh,#_#__) .mka.nlg.nlg .mkxnew{gap:0 14px;margin-bottom:28px}.nlm,.nlm > div{gap:16px}.nlc{padding:18px 18px 14px}.nlc > img{width:calc(100% + 36px);margin:-18px -18px 16px}.nlrh{flex-wrap:wrap}.nlrh p{flex:1 0 100%}html:is(.lh,#_#__) .mka.nlg.nlg .mkaback{height:44px;margin-bottom:16px}html:is(.lh,#_#__) .nl-s{height:44px}}
+@media (max-width:700px){html:is(.lh,#_#__) .mka.nlg.nlg .mkxnew{gap:0 14px;margin-bottom:28px}.nlm,.nlm > div{gap:16px}.nlc{padding:18px 18px 14px}.nlpv{margin:-18px -18px 16px;padding:12px}.nlrh{flex-wrap:wrap}.nlrh p{flex:1 0 100%}html:is(.lh,#_#__) .mka.nlg.nlg .mkaback{height:44px;margin-bottom:16px}html:is(.lh,#_#__) .nl-s{height:44px}}
 html:is(.lh,#_#__) .mka.nlg.nlg .mkxnew{position:relative}html:is(.lh,#_#__) .mka.nlg.nlg .mkxdd{top:calc(100% + 1px);bottom:auto}
 /* end part 7 */
 
@@ -13663,7 +13668,7 @@ document.addEventListener('click', async e => {
   if (act.startsWith('hrs-')) return hrsAction(act, a, e);
   if (act.startsWith('tsk-')) return tskAction(act, a, e);
   if (act.startsWith('prs-')) return prsAction(act, a, e);
-  if (act.startsWith('mkl-') || act.startsWith('mkx-')) return mklAction(act, a, e);
+  if (act.startsWith('mkl-') || act.startsWith('mkx-') || act === 'nl-pic' || act === 'nl-edit') return mklAction(act, a, e);
   if (act.startsWith('rs-')) return rsAction(act, a, e);
   if (act.startsWith('mo-')) return moAction(act, a, e);
   if (act.startsWith('dn-')) return dnAction(act, a, e);
@@ -14046,7 +14051,7 @@ function confirmCardDelete(id){
 let lpress = null, lpressAt = 0, lpressXY = [0, 0];
 document.addEventListener('pointerdown', e => {
   clearTimeout(lpress?.t); lpress = null;
-  if (e.pointerType !== 'touch' || !['decks', 'papers', 'overview'].includes(view.name) || !e.target.closest('#root .home, #root .h7home, #root .h7ov, #root .ppsit') || dialogOpen()) return;
+  if (e.pointerType !== 'touch' || !['decks', 'papers', 'overview', 'mistakes'].includes(view.name) || !e.target.closest('#root .home, #root .h7home, #root .h7ov, #root .ppsit, #root .nlc, #root .nlfig') || dialogOpen()) return;
   const x = e.clientX, y = e.clientY, tgt = e.target;
   lpress = { x, y, t: setTimeout(() => { lpress = null; lpressAt = Date.now(); lpressXY = [x, y]; tgt.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: x, clientY: y })); }, 520) };
 }, true);
@@ -17748,10 +17753,10 @@ function mkaEntHtml(x){
       <button type="button" class="mkaflag" data-act="mkl-flag" data-id="${esc(x.id)}" aria-pressed="${!!x.f}" title="${x.f ? 'Unflag' : 'Flag'} (⌘⇧F)">${MKX_FLAG}<span class="flf">${x.f ? 'Flagged' : 'Flag'}</span></button>
       <button type="button" class="mkamore" data-act="mkl-aemenu" data-id="${esc(x.id)}" aria-label="More" title="More">${MKA_DOTS}</button></div>
     <textarea class="nl-in nl-title" data-k="t" data-id="${esc(x.id)}" rows="1" maxlength="600" aria-label="Title">${esc(x.t)}</textarea>
-    <textarea class="nl-in nl-body" data-k="n" data-id="${esc(x.id)}" rows="6" maxlength="20000" placeholder="Write anything here" aria-label="Note">${esc(x.n || '')}</textarea>
-    ${im.length ? `<div class="mkapics"><button type="button" class="mkapic" data-act="mkl-img" data-id="${esc(x.id)}" data-i="0" aria-label="View picture"><img src="${esc(imgSrc(im[0]))}" alt="Picture 1${im.length > 1 ? ' of ' + im.length : ''}"></button>${im.length > 1 ? `<div class="mkathumbs">${im.slice(1, 6).map((o, k) => `<button type="button" data-act="mkl-img" data-id="${esc(x.id)}" data-i="${k + 1}" aria-label="Picture ${k + 2}"><img src="${esc(imgSrc(o))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>` : ''}
+    <textarea class="nl-in nl-body" data-k="n" data-id="${esc(x.id)}" rows="${im.length ? 2 : 6}" maxlength="20000" placeholder="Write anything here" aria-label="Note">${esc(x.n || '')}</textarea>
+    ${im.length ? `<div class="mkapics">${im.map((o, k) => `<figure class="nlfig" data-id="${esc(x.id)}" data-i="${k}"><button type="button" class="mkapic" data-act="mkl-img" data-id="${esc(x.id)}" data-i="${k}" aria-label="View picture${im.length > 1 ? ' ' + (k + 1) : ''}"><img src="${esc(imgSrc(o))}" alt="Picture ${k + 1}${im.length > 1 ? ' of ' + im.length : ''}"></button><figcaption>${[['crop', 'Crop'], ['clean', 'Clean'], ['rm', 'Remove']].map(([v, l]) => `<button type="button" class="cm-q" data-act="nl-pic" data-v="${v}" data-id="${esc(x.id)}" data-i="${k}" aria-label="${l} picture ${k + 1}">${l}</button>`).join('')}</figcaption></figure>`).join('')}</div>` : ''}
     ${h?.r ? `<p class="nl-next"><span>Next time</span>${esc(h.r)}</p>` : ''}
-    <div class="nl-acts"><button type="button" class="cm-q" data-act="mkl-open" data-id="${esc(x.id)}">Add a picture</button>${c ? '' : `<button type="button" class="cm-q" data-act="mkl-mkcard" data-id="${esc(x.id)}">Make a card</button>`}${paper ? `<button type="button" class="cm-q" data-act="pp-go" data-id="${esc(paper.id)}">Open the paper</button>` : ''}<span class="grow"></span></div>
+    <div class="nl-acts"><button type="button" class="cm-q" data-act="nl-pic" data-v="add" data-id="${esc(x.id)}">Add a picture</button>${c ? '' : `<button type="button" class="cm-q" data-act="mkl-mkcard" data-id="${esc(x.id)}">Make a card</button>`}${paper ? `<button type="button" class="cm-q" data-act="pp-go" data-id="${esc(paper.id)}">Open the paper</button>` : ''}<span class="grow"></span></div>
     <details class="nl-more"${nlOpen ? ' open' : ''}><summary>Marks, habit and card${CM_CHEV}</summary><div>
     <div class="mkatiles">
       ${mkaTile('Marks lost', +x.m ? String(x.m) : '–', +x.m ? '' : `<button class="link" data-act="mkl-open" data-id="${esc(x.id)}">Add</button>`)}
@@ -17888,12 +17893,13 @@ function mklThumbs(x){
 }
 function mklImgsDraw(){
   const box = $('#mkdimg'); if (!box || !mkd) return;
-  box.innerHTML = mkd.img.map((o, i) => `<span class="mklpic"><button type="button" class="mklpv" data-act="mkl-img" data-i="${i}" aria-label="View picture ${i + 1}"><img src="${esc(imgSrc(o))}" alt=""></button><button type="button" class="mklpx" data-act="mkl-imgx" data-i="${i}" aria-label="Remove picture ${i + 1}" title="Remove">${I.x}</button></span>`).join('')
+  box.innerHTML = mkd.img.map((o, i) => `<span class="mklpic"><button type="button" class="mklpv" data-act="mkl-img" data-i="${i}" aria-label="View picture ${i + 1}"><img src="${esc(imgSrc(o))}" alt=""></button><button type="button" class="mklpx" data-act="mkl-imgx" data-i="${i}" aria-label="Remove picture ${i + 1}" title="Remove">${I.x}</button><span class="mklpt"><button type="button" data-act="nl-pic" data-v="crop" data-i="${i}">Crop</button><button type="button" data-act="nl-pic" data-v="clean" data-i="${i}">Clean</button></span></span>`).join('')
     + '<span class="mklpic loading">Adding…</span>'.repeat(mkd.pend)
     + `<span class="mklpa"><button type="button" class="btn sm" data-act="mkl-imgadd">Add picture</button><span class="hint">${mkd.img.length || mkd.pend ? 'or paste or drop more in' : 'or paste or drop one in: your working, an example, the equation'}</span></span>`;
 }
 async function mklAddPics(files){
   files = (files || []).filter(f => f && (f.type?.startsWith('image/') || isHeic(f))); if (!files.length) return;
+  if (!$('.mkldlg') && nlOpenId()) return nlAddPics(nlOpenId(), files);
   if (!$('.mkldlg') || !mkd){ const q = $('#mklnew'), t = (q?.value || '').trim(); if (q){ q.value = ''; mklFit(q); } mklDialog({ t }); }
   const d = mkd; if (!d) return;
   d.pend += files.length; mklImgsDraw();
@@ -17970,8 +17976,8 @@ async function mklSave(andCard){
 }
 function mklDelete(id, s){
   const ent = mklEntries('all').find(x => x.id === id); if (!ent) return;
-  mlogPut(ent.s, mlogOf(ent.s).filter(x => x.id !== id), 'delete mistake');
-  closeDialog(); if (view.name === 'mistakes') renderMistakes(); toast('Deleted · ⌘Z to undo');
+  mlogPut(ent.s, mlogOf(ent.s).filter(x => x.id !== id), 'delete note');
+  closeDialog(); closeMenu(); if (view.name === 'mistakes') renderMistakes(); toast('Deleted · ⌘Z to undo');
 }
 /* ---------- Edit subjects (22 Nov 2026): pick which decks are subjects here, e.g. Extension 2 inside Maths.
    Saved in S.settings.mklSubs (syncs). Unticking a subject hides its mistakes, it never deletes them. */
@@ -18046,8 +18052,38 @@ async function mklExport(){
   }
   const r = await saveBytes('Recall mistakes.txt', new TextEncoder().encode(lines.join('\n')), 'text/plain'); if (r === 'saved') toast('Exported Recall mistakes.txt');
 }
+/* pictures on a note: crop, clean (the card builder's own editor), remove, add. With no id it's the picture in the open dialog */
+const nlOpenId = () => view.name === 'mistakes' && mka.open && $('#root .nl-title')?.dataset.id || null;
+const nlFind = id => mklEntries('all').find(y => y.id === id);
+function nlPics(id, fn, label){ nlFlush(); const x = nlFind(id); if (!x) return false; const img = fn(x.img || []), { img: was, ...y } = x; mlogPut(x.s, mlogOf(x.s).map(z => z.id === id ? (img.length ? { ...y, img } : y) : z), label); if (view.name === 'mistakes'){ const t = scrollY; renderMistakes(); scrollTo(0, t); } return true; }
+async function nlAddPics(id, files){
+  const got = []; toast(files.length > 1 ? 'Adding pictures…' : 'Adding the picture…', 8000);
+  for (const f of files){ try { got.push(await storeImage(await normaliseFile(f))); } catch (err){ toast(String(err?.message) === 'heic' ? 'HEIC photos can only be added in the Mac app. Export the photo as JPEG and try again.' : 'That file could not be read as an image.', 4000); } }
+  if (got.length && nlPics(id, l => [...l, ...got], 'add picture')) toast(`${got.length > 1 ? got.length + ' pictures' : 'Picture'} added · ⌘Z to undo`);
+}
+function nlPicAct(v, id, i){
+  closeMenu();
+  if (v === 'add'){ const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.multiple = true; f.onchange = () => { const fs = [...f.files].filter(x => x.type.startsWith('image/') || isHeic(x)); if (fs.length) nlAddPics(id, fs); }; return f.click(); }
+  const d = id ? null : mkd, im = (id ? nlFind(id)?.img : d?.img)?.[i]; if (!im) return;
+  const swap = (l, n) => l.map(o => o === im || nlKey(o) && nlKey(o) === nlKey(im) ? n : o).filter(Boolean);
+  if (v === 'rm'){ nlPics(id, l => l.filter((_, k) => k !== i), 'remove picture'); return toast('Picture removed · ⌘Z to undo'); }
+  cleanerDialog(im, async f => {
+    try { const n = await storeImage(f); if (id){ if (!nlPics(id, l => swap(l, n), v === 'crop' ? 'crop picture' : 'clean picture')) return; } else { d.img = swap(d.img, n); if (mkd === d) mklImgsDraw(); } toast(v === 'crop' ? 'Picture updated' : 'Picture cleaned'); }
+    catch { toast('Could not save the picture.'); } }, { enhance: v !== 'crop' });
+}
+/* right-click (or hold, on a touch screen) a note, or a picture in an open one */
+function nlMenu(id, at, pic){
+  const x = nlFind(id); if (!x) return; const n = x.img?.length || 0, i = Math.min(pic ?? 0, n - 1), B = (act, l, more = '', cls = '') => `<button data-act="${act}" data-id="${esc(id)}"${more}${cls ? ` class="${cls}"` : ''}>${l}</button>`, P = (v, l) => B('nl-pic', l, ` data-v="${v}" data-i="${i}"`), nth = n > 1 && pic != null ? ` ${i + 1}` : '';
+  menuAt((mka.open ? '' : B('nl-edit', 'Edit') + B('mkl-flag', x.f ? 'Remove flag' : 'Flag') + '<hr>') + (n ? P('crop', `Crop picture${nth}…`) + P('clean', `Clean picture${nth}…`) + P('rm', `Remove picture${nth}`) : '') + B('nl-pic', 'Add a picture…', ' data-v="add"') + '<hr>' + (x.c && S.cards[x.c] ? `<button data-act="edit" data-id="${esc(x.c)}">Open its card</button>` : B('mkl-mkcard', 'Make a card')) + '<hr>' + B('mkl-adel', 'Delete note', '', 'danger'), at);
+}
+document.addEventListener('contextmenu', e => {
+  if (view.name !== 'mistakes' || dialogOpen()) return; const c = e.target.closest?.('#root .nlc[data-act="mkl-apick"], #root .nlfig'); if (!c) return;
+  e.preventDefault(); e.stopPropagation(); const p = e.target.closest('.nlpv img, .nlfig'), b = c.getBoundingClientRect(); nlFlush(); nlMenu(c.dataset.id, e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : { x: b.left + 24, y: b.top + 24 }, p ? +p.dataset.i : null);
+}, true);
 function mklAction(act, a){
   switch (act){
+    case 'nl-pic': return nlPicAct(a.dataset.v, a.dataset.id || '', +a.dataset.i || 0);
+    case 'nl-edit': { closeMenu(); mka.sel = a.dataset.id; mka.open = true; renderMistakes(); scrollTo(0, 0); const t = $('#root .nl-title'); if (t){ t.focus(); t.setSelectionRange(t.value.length, t.value.length); } return; }
     case 'mkl-tab': { mkl.tab = a.dataset.id; ls.set('md-mkl-tab', mkl.tab); if (!MKX_TABS.includes(mkl.tab)) ls.set('md-mkl-subj', mkl.tab); mka.open = false; if (mkl.tab === 'flag') mka.sel = null; renderMistakes(); scrollTo(0, 0); return; }
     case 'mkl-apick': { mka.sel = a.dataset.id; mka.open = true; renderMistakes(); if (mkaNarrow()) scrollTo(0, 0); return; }
     case 'mkl-ahpick': { mka.hsel = a.dataset.id; mka.open = true; renderMistakes(); if (mkaNarrow()) scrollTo(0, 0); return; }
@@ -18058,7 +18094,7 @@ function mklAction(act, a){
     case 'mkl-ahfix': { const h = mhab(a.dataset.id); if (!h) return; mklSet({ mhab: mhabAll().map(x => x.id !== h.id ? x : h.fx ? (({ fx, ...y }) => y)(x) : { ...x, fx: Date.now() }) }, h.fx ? 'unfix habit' : 'fix habit'); renderMistakes(); return toast(h.fx ? 'Back in your rules' : 'Marked as fixed. It leaves your rules and keeps its history · ⌘Z to undo'); }
     case 'mkl-ahdel': { if (a.dataset.confirm !== '1'){ a.dataset.confirm = '1'; a.textContent = 'Delete it?'; return; } mklHabitDelete(a.dataset.id); mka.hsel = null; return renderMistakes(); }
     case 'mkl-amenu': { const r = a.getBoundingClientRect(); return menuAt(`${mkl.tab === 'all' ? `<button data-act="mkl-by">${mkl.by === 'subject' ? 'Newest first' : 'Group by subject'}</button><hr>` : ''}<button data-act="mkl-subs">Edit subjects…</button><button data-act="mkl-habits" data-v="all">Edit rules…</button><button data-act="mkl-print" data-v="all">Print your rules</button><button data-act="mkl-export">Export as text…</button>`, { x: r.right - 200, y: r.bottom + 4 }); }
-    case 'mkl-aemenu': { const id = a.dataset.id, x = mklEntries('all').find(y => y.id === id); if (!x) return; const r = a.getBoundingClientRect(); return menuAt(`<button data-act="mkl-open" data-id="${esc(id)}">Edit…</button><button data-act="mkl-open" data-id="${esc(id)}" data-f="h">Link a habit…</button><button data-act="mkl-open" data-id="${esc(id)}">Add a picture…</button>${x.c && S.cards[x.c] ? `<button data-act="edit" data-id="${esc(x.c)}">Open its card</button>` : `<button data-act="mkl-mkcard" data-id="${esc(id)}">Make a card</button>`}<hr><button class="danger" data-act="mkl-adel" data-id="${esc(id)}">Delete</button>`, { x: r.right - 200, y: r.bottom + 4 }); }
+    case 'mkl-aemenu': { const id = a.dataset.id, x = mklEntries('all').find(y => y.id === id); if (!x) return; const r = a.getBoundingClientRect(); return menuAt(`<button data-act="mkl-open" data-id="${esc(id)}">Edit…</button><button data-act="mkl-open" data-id="${esc(id)}" data-f="h">Link a habit…</button><button data-act="nl-pic" data-v="add" data-id="${esc(id)}">Add a picture…</button>${x.c && S.cards[x.c] ? `<button data-act="edit" data-id="${esc(x.c)}">Open its card</button>` : `<button data-act="mkl-mkcard" data-id="${esc(id)}">Make a card</button>`}<hr><button class="danger" data-act="mkl-adel" data-id="${esc(id)}">Delete</button>`, { x: r.right - 200, y: r.bottom + 4 }); }
     case 'mkl-by': mkl.by = mkl.by === 'subject' ? 'week' : 'subject'; ls.set('md-mkl-by', mkl.by); return renderMistakes();
     case 'mkl-flag': return mklFlag(a.dataset.id);
     case 'mkl-dflag': { if (!mkd) return; mkd.f = mkd.f ? 0 : Date.now(); a.setAttribute('aria-pressed', String(!!mkd.f)); a.querySelector('span').textContent = mkd.f ? 'Flagged' : 'Flag'; return; }
@@ -26798,16 +26834,22 @@ document.addEventListener('click', e => { const b = e.target.closest?.('.tdck')?
    whole page to write on; Notes (or Esc) goes back. Computer, iPad and phone share it: three, two or one across. Styles: nl* in part 7. */
 mkaNarrow = () => true;
 const nlCols = () => { const w = $('#root')?.clientWidth || innerWidth; return w >= 1000 ? 3 : w >= 600 ? 2 : 1; };
+/* pictures on the wall are shown whole. Their sizes are remembered on this device (md-nldim), so the columns even out and nothing jumps */
+const NL_PICS = 4, nlDim = ls.get('md-nldim', {}), nlKey = o => String(o?.file || o?.id || (o?.url || o?.data || '').slice(-60) || '');
+const nlPicH = o => { const d = nlDim[nlKey(o)]; if (!d) return 170; const w = Math.min(d[0], 300); return Math.min(480, w * d[1] / d[0]); };
+let nlDimT = 0;
+document.addEventListener('load', e => { const g = e.target; if (g.tagName !== 'IMG' || !g.dataset.k || !g.naturalWidth || !g.closest('.nlpv')) return; const d = nlDim[g.dataset.k]; if (d && d[0] === g.naturalWidth && d[1] === g.naturalHeight) return;
+  nlDim[g.dataset.k] = [g.naturalWidth, g.naturalHeight]; clearTimeout(nlDimT); nlDimT = setTimeout(() => { const ks = Object.keys(nlDim); ks.slice(0, Math.max(0, ks.length - 600)).forEach(k => delete nlDim[k]); ls.set('md-nldim', nlDim); }, 600); }, true);
 /* newest first across the page: each note goes to the shortest column so far */
 function nlWall(xs, card, est){
   const n = nlCols(), cs = [...Array(n)].map(() => ({ h: 0, l: [] })); xs.forEach(x => { const c = cs.reduce((a, b) => b.h < a.h - 24 ? b : a); c.l.push(card(x)); c.h += est(x) + 24; });
   return `<div class="nlm" data-n="${n}" style="--n:${n}">${cs.map(c => `<div>${c.l.join('')}</div>`).join('')}</div>`;
 }
 const nlLines = (t, w) => String(t || '').split('\n').reduce((a, l) => a + Math.max(1, Math.ceil(l.length / w)), 0);
-const nlEst = x => 88 + nlLines(x.t, 30) * 25 + (x.n ? 10 + Math.min(8, nlLines(x.n, 38)) * 24 : 0) + (x.img?.length ? 190 : 0);
+const nlEst = x => 88 + nlLines(x.t, 30) * 25 + (x.n ? 10 + Math.min(8, nlLines(x.n, 38)) * 24 : 0) + (x.img || []).slice(0, NL_PICS).reduce((a, o) => a + nlPicH(o) + 12, x.img?.length ? 12 : 0);
 function nlCard(x, subj = true){
-  const h = x.h && mhab(x.h), im = x.img?.[0], meta = [subj ? esc(nodeOf(x.s)?.name || '') : '', esc(mklDate(x.at)), x.w ? esc(x.w) : '', +x.m ? `−${x.m}` : ''].filter(Boolean).join(' · ');
-  return `<button type="button" class="nlc${x.f ? ' f' : ''}" data-act="mkl-apick" data-id="${esc(x.id)}">${im ? `<img src="${esc(imgSrc(im))}" alt="" loading="lazy">` : ''}<span class="nlct">${esc(x.t || 'Untitled')}</span>${x.n ? `<span class="nlcn">${esc(x.n.trim().slice(0, 600))}</span>` : h?.r ? `<span class="nlcn"><i>Next time</i> ${esc(h.r)}</span>` : ''}<span class="nlcm"><i style="background:${scol(x.s)}"></i><span>${meta}</span>${x.f ? `<b role="img" aria-label="Flagged">${MKX_FLAG}</b>` : ''}</span></button>`;
+  const h = x.h && mhab(x.h), im = x.img || [], meta = [subj ? esc(nodeOf(x.s)?.name || '') : '', esc(mklDate(x.at)), x.w ? esc(x.w) : '', +x.m ? `−${x.m}` : ''].filter(Boolean).join(' · ');
+  return `<button type="button" class="nlc${x.f ? ' f' : ''}" data-act="mkl-apick" data-id="${esc(x.id)}">${im.length ? `<span class="nlpv">${im.slice(0, NL_PICS).map((o, i) => { const d = nlDim[nlKey(o)]; return `<img src="${esc(imgSrc(o))}" alt="" loading="lazy" data-i="${i}" data-k="${esc(nlKey(o))}"${d ? ` width="${d[0]}" height="${d[1]}"` : ''}>`; }).join('')}${im.length > NL_PICS ? `<small>${h7Plural(im.length - NL_PICS, 'more picture')}</small>` : ''}</span>` : ''}<span class="nlct">${esc(x.t || 'Untitled')}</span>${x.n ? `<span class="nlcn">${esc(x.n.trim().slice(0, 600))}</span>` : h?.r ? `<span class="nlcn"><i>Next time</i> ${esc(h.r)}</span>` : ''}<span class="nlcm"><i style="background:${scol(x.s)}"></i><span>${meta}</span>${x.f ? `<b role="img" aria-label="Flagged">${MKX_FLAG}</b>` : ''}</span></button>`;
 }
 mkaListHtml = function(){
   if (mkl.tab === 'rules') return mkaRulesList();

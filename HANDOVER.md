@@ -1255,3 +1255,11 @@ Jeremy's notes on the calmer build. Styles: "part 7" at the end of the `<style>`
 - **The circle** when a theme changes had been switched off by `pageStill()`. `themeReveal` and the light/dark fade now ask `reducedMotion()`. From the keyboard it starts at the button (`thFrom`).
 - **Resources:** covers no longer go through the `#duo` filter. The stored pictures were always in colour, so nothing needs making again.
 - **Tests:** `look_t`, `calm_t`, `phone_t`, `today_t`, `contrast_t`, `hfit_t` updated and passing. `calm_t` and `hfit_t` need `web/qbank`. Not tried on a real iPad, phone or Mac.
+
+## 26 Dec 2026 (late): pictures in Notes, and a right-click menu
+- **The wall shows pictures whole**, up to four a note (`NL_PICS`), at most 480 px tall. Sizes are kept per device in `md-nldim` so the columns come out even and nothing jumps the next time.
+- **Crop, Clean, Remove** sit under each picture in an open note, and Crop and Clean are on the pictures in Note details. They use the card builder's editor (`cleanerDialog`) through `nlPicAct`; the picture is swapped by its file, not its place, so a note changed meanwhile is safe.
+- **Add a picture**, paste and drop go straight into the note that's open (`nlAddPics`). Pasting used to start a second note.
+- **Right-click a note** (hold on a touch screen): Edit, Flag, the picture's Crop, Clean and Remove, Add a picture, Make a card, Delete note (`nlMenu`). On a picture it acts on that one.
+- The line under a note wraps instead of running out of the card.
+- Test: `notes_pics_t.js`, also with `MOBILE=1`.
