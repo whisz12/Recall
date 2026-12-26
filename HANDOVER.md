@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 26 December 2026 (one theme for everyone: last section) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 26 December 2026 (calmer pages, Notes, faster: last section) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -1217,3 +1217,30 @@ Jeremy wanted the app cleaner and every tab to feel like one app, modelled on ht
 ## 26 Dec 2026 (2 am): Questions panel, and a check for cramped words
 - The paper panel on Questions is 344 px (was 280) and its choices never get narrower than their words: they'd go onto a second line instead. Links under the button keep a gap. Year 11 / Year 12 look like the other tabs; chosen topics have the gold edge like every picked row.
 - `tools/tests/hfit_t.js` opens every page at seven sizes with the real question bank and fails if words spill out of a button or two links touch. Run it after any change to type, padding or button labels.
+
+## 26 Dec 2026 (3 am): calmer pages, Mistakes is Notes, and why it was slow
+A friend looked through the app: "no structure", "text is just random sizes", "too much in my face", "cramped", and the yellow was ugly. Jeremy asked for all of it to be taken on. Styles: "part 6: calmer" at the end of the `<style>`; code: the `cm*` block at the end of the script. Both came from `tools/calm/`, put in by `tools/patch_calm.py` (applied, can't run twice): edit `src` from now on.
+- **Computer and iPad on its side only** (`cmWide()` = `body.desktop`). Phones and an iPad held upright keep their own layouts, but get the colours, text sizes and Notes.
+- **Nothing was removed.** Buttons that moved behind a ⋯ or a named menu are still in the page, hidden, and the menu presses them (`cmPress`, `cmMenu`).
+- **Colour:** the main button is off-white (`--accent-btn`), picked things are grey. The pale gold (`#dccfae`) is only the current tab, what's due, the next exam and progress. He'd asked for more gold the day before; this wins.
+- **Text:** 24 title, 18 section, 15 body, 13 details, 64 for the one big number. `calm_t.js` fails if anything else turns up on Today, Plan, Notes or Questions.
+- **Today:** Start studying, "Other ways to study", New topic and ⋯. With no exam coming up, today's plan takes the empty half.
+- **Plan:** today, then one other list open at a time (`md-plopen`), then the 10 days. Subjects are one filter. Notes show when there is one. A long list with headings starts with only its first open, once per account (`S.settings.cmFold`).
+- **Cards:** wider rows and picture, filters behind Filter, Flag and Move in the card's menu. **Papers:** filters behind Filters.
+- **Questions:** topics in one column with − and +; type, level and source are one line that opens (`md-qf`).
+- **Notes** is the old Mistakes page (`data-nav` and `mlog` keep their names). An entry has a new field `n`, the writing under its title. It saves 0.9 s after you stop and before you leave (`nlFlush`). Marks, habit and card are under "Marks, habit and card".
+- **Speed:** `body:has(...)` rules made the browser restyle every element on every change. They're classes now (`h-over`, `h-study`..., kept by `hasSync`). **Never put `:has()` on `html` or `body`, or `*` under `.pagein`;** `patch_calm.py` checked for it. Cards draws the rows on screen first and the rest while idle (`brRest`).
+- **Start-up trap:** a page can be drawn before the end of the script has run, so code in the older render functions may only use later things if they're `function` or `var`. `cmReady` marks when it's safe.
+- **Tests:** `calm_t.js [W H]` (new). `plan_t.js` is for `MOBILE=1` now; the computer's Plan is in `calm_t.js`.
+
+## 26 Dec 2026 (evening): Calendar page, themes back, Progress and Notes redone
+Jeremy's notes on the calmer build. Styles: "part 7" at the end of the `<style>`. Code: the blocks headed "Settings › Appearance", "Progress, on the same plan" and "Notes as a wall of notes" near the end of the script. `tools/round2/` holds the pieces as they were put in (history only: edit `src`).
+- **No limit on In progress.** `todoWip` and everything that used it are gone, on every device. Old settings for it are ignored.
+- **Calendar is a page beside Plan** (`view.name === 'cal'`, `plCalPage`), in the top bar's tabs. A month or seven weeks (`md-plmon`); each day shows as many lines as fit (`plCalRoom`). On a phone or an iPad held upright it's a small month with "Coming up" under it. The strip of the next 10 days is gone from Plan. `plSide`, `plTabs` and `plDays` are gone.
+- **The flag in "This set"** is always visible.
+- **Themes:** see `CLAUDE.md`, Themes. Every fixed colour in style layers 5 and 6 became a theme colour.
+- **Progress:** `renderStats`, `renderHours`, `renderTasksDone` and `renderQRes` are new; the old versions were deleted. The Papers page is the same, minus its row of tabs, which moved to the top bar for all five. The to-do box at the bottom of Cards is gone (Tasks has it).
+- **Notes:** a wall of notes (`nlWall`, `nlCard`), three, two or one across. One opens on a page of its own; Esc goes back. New note (L) starts a blank one; one left blank is thrown away (`nlSweep`). The line on top still takes `!`, `#habit` and `−2`. The subject can be changed on the page. Phones get the same.
+- **Found by a test:** removing the limit broke every topic page until its to-do box was fixed. `look_t.js` now opens every page, and there's a check worth running after any removal: ESLint `no-undef` over the script (only `outerWidth`, `outerHeight` and the unused `fontSlot` should come up).
+- **Tests:** `look_t.js [W H]`, also with `MOBILE=1` (new); `contrast_t.js` covers eight themes; `mkx_t.js` is for the new Notes; `hrs_t.js` and `tsk_t.js` were deleted (their pages are in `look_t.js`). `qs_t.js` needs the KaTeX files in a checkout of the live site, or its three maths checks fail.
+- Not tried on a real iPad, phone or Windows machine.
