@@ -467,7 +467,7 @@ Notes:
 - **Memorised %** = word-weighted best (accuracy × mode/difficulty weight `MM_W`) over 60 days. Points/level: `mmLevel(pts) = 1 + floor(sqrt(pts/40))`.
 - **Speak** uses the Web Speech API. It's disabled with a reason in the Mac/Windows app (Electron's built-in recognition returns "network") and where the browser has none. In an iPad home-screen web app WebKit may refuse it; the mode then shows a message suggesting Safari. **Listen** uses `speechSynthesis`.
 - **Phone (≤700px):** projects list → project (chips + one Practise button) → bottom sheet with mode tiles. Bottom bar hidden while practising (`body.mmrun`). Windows under 1100px hide the project column and show a Switch button.
-- **Rubric guide** (Memorise › Rubric guide): Tim Lin's RecallHSC guide (North Sydney Boys resources, used with permission), wrapped as `MG` with every class prefixed `g-` and restyled; exemplars can be turned into projects ("Memorise this"); the writing booklet PDF is inline (`BOOKLET_B64`).
+- **Rubric guide** (deleted 26 Dec 2026, see the end; older kits in git have it): Tim Lin's RecallHSC guide (North Sydney Boys resources, used with permission), wrapped as `MG` with every class prefixed `g-` and restyled; exemplars can be turned into projects ("Memorise this"); the writing booklet PDF is inline (`BOOKLET_B64`).
 - Tests: `tools/tests/mm_t.js` (every mode × difficulty answered perfectly, wrong answers, formatting, undo, edits, due, guide, phone, iPad, narrow window, plus everything in the 25 Nov second round below) and `tools/tests/mm_desk_t.js` (inside the Mac app page). Set `LIVE=1` to print results as they run. The Memorise source lives in `tools/memorise/` (`mm.js`, `mm.css`, `mg.js`, `mg.css`); `integrate.py` splices them into a source that doesn't have them yet.
 
 ### Memorise, second round (25 Nov 2026)
@@ -1263,3 +1263,11 @@ Jeremy's notes on the calmer build. Styles: "part 7" at the end of the `<style>`
 - **Right-click a note** (hold on a touch screen): Edit, Flag, the picture's Crop, Clean and Remove, Add a picture, Make a card, Delete note (`nlMenu`). On a picture it acts on that one.
 - The line under a note wraps instead of running out of the card.
 - Test: `notes_pics_t.js`, also with `MOBILE=1`.
+
+## 26 Dec 2026 (8 pm): pictures that are already dark are left alone
+- On a dark theme, a picture that is more than 60% dark (`duoDark`) no longer goes through the `#duo` filter, which was turning dark-mode screenshots light. It works in cards, the card builder, Browse, Library, Today and Notes. "Theme colours" picked by hand on a picture still wins. On a light theme nothing changed.
+- Notes and Today's little pictures only get the dark check, not "Keep coloured diagrams".
+- Test: `dark_pics_t.js`.
+
+## 26 Dec 2026 (8 pm): rubric guide deleted
+- Jeremy doesn't need it. Memorise is Projects, Banks and Drill. The `MG` content, the booklet PDF, the exemplars, the page and its styles are out of the file. Anyone whose last tab was the guide opens on Projects. Projects people made from an exemplar are their own copies and stay.
