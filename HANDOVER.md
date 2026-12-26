@@ -1271,3 +1271,10 @@ Jeremy's notes on the calmer build. Styles: "part 7" at the end of the `<style>`
 
 ## 26 Dec 2026 (8 pm): rubric guide deleted
 - Jeremy doesn't need it. Memorise is Projects, Banks and Drill. The `MG` content, the booklet PDF, the exemplars, the page and its styles are out of the file. Anyone whose last tab was the guide opens on Projects. Projects people made from an exemplar are their own copies and stay.
+
+## 26 Dec 2026 (night): the old font as a choice (page build 20261226224714)
+- Settings > Appearance > Display > **Font**: Computer Modern (default) or IBM Plex, the font before the single look. Stored as `font: 'plex'` in `S.settings.theme`, so it syncs and stays when the theme changes; Computer Modern stores nothing.
+- `applyTheme` sets `--ui`, `--serif` and the new `--paper` (question papers: STIX with Plex, as before). The Plex files are embedded again (nine faces, no weight 300), about 230 KB on the page.
+- The opening animation and printed question papers don't follow the setting. **Known gap, older than this:** `hqPrint` only copies the STIX faces into the print window while its styles ask for `Recall CM`, so prints fall back to another serif.
+- **The kit on the Mac was three days old** (23 Dec) while GitHub had the current one. Check `web/version.json` in the kit against the live one before building.
+- Patch: `tools/patch_old_font.py`. Test: `font_t.js`, also with `MOBILE=1`. Not tried on a real iPad, phone or Windows machine.
