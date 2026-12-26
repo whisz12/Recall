@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261226165224 min-shell:1.27.0 -->
+<!-- recall-build:20261226180806 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -2096,11 +2096,6 @@ html.lh body.desktop .page.v-overview{padding-top:0}
 .mrates span{height:22px;border-radius:0;border:1px solid var(--border-2);background:var(--surface);display:grid;place-items:center;font:600 9px var(--ui)}
 .mrates .r1{color:var(--again)}.mrates .r2{color:var(--hard)}.mrates .r3{color:var(--good)}.mrates .r4{color:var(--easy)}
 
-/* ---------- background patterns (Themes › Pattern) ---------- */
-html.lh.pat-graph body .page,html.lh.pat-graph .msheet{background-image:linear-gradient(rgba(var(--ovr),.05) 1px, transparent 1px),linear-gradient(90deg, rgba(var(--ovr),.05) 1px, transparent 1px);background-size:24px 24px;background-position:-1px -1px}
-html.lh.pat-dots body .page,html.lh.pat-dots .msheet{background-image:radial-gradient(rgba(var(--ovr),.13) 1px, transparent 1.5px);background-size:20px 20px}
-html.lh.pat-contour body .page,html.lh.pat-contour .msheet{background-image:var(--pat-contour);background-repeat:no-repeat;background-position:right -60px bottom -60px;background-size:1000px auto;background-attachment:fixed}
-html.lh.pat-contour .msheet{background-attachment:scroll;background-size:520px auto;background-position:right -40px bottom -40px}
 
 @media (max-width:700px){ .stabs{width:100%;box-sizing:border-box;overflow-x:auto} .stab{flex:none} }
 @media (prefers-reduced-motion:reduce){ html.lh .qa.justrev .answer,.thed,html.lh body.desktop .appbar .sidesres{animation:none !important} html.lh .qa .front{transition:none} }
@@ -2334,11 +2329,7 @@ body.tddragging .tdl > .tdr:not(.tddrag) .tdmove,body.tddragging .tdl > .tdr:not
 .brhit{background:rgba(var(--ovr),.14);color:var(--fg);font-weight:600;border-radius:0;padding:0 2px}
 .brocrst{margin-left:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
 
-/* patterns: exercise book and stars; and the subject stripe */
-html.lh.pat-book body .page,html.lh.pat-book .msheet{background-image:linear-gradient(90deg,transparent 0 26px,rgba(214,69,69,.42) 26px 27.5px,transparent 27.5px),repeating-linear-gradient(180deg,transparent 0 31px,color-mix(in srgb,var(--accent-2) 22%,transparent) 31px 32px)}
-html.lh.pat-book .msheet{background-image:linear-gradient(90deg,transparent 0 22px,rgba(214,69,69,.42) 22px 23px,transparent 23px),repeating-linear-gradient(180deg,transparent 0 19px,color-mix(in srgb,var(--accent-2) 22%,transparent) 19px 20px)}
-html.lh.pat-stars body .page,html.lh.pat-stars .msheet{background-image:var(--pat-stars);background-size:1200px auto;background-repeat:repeat;background-position:center top}
-html.lh.pat-stars .msheet{background-size:600px auto}
+/* the subject stripe */
 html.stripe body.desktop .page::before{content:"";position:sticky;top:var(--appbar);z-index:6;display:block;height:4px;margin:-28px var(--pgx,0px) 24px;border-radius:0;background:var(--stripe);transition:background .4s}
 @media (max-width:700px){ .tdadd{height:46px} .sttdr{grid-template-columns:8px minmax(0,1fr) auto} .sttdr .stmini{display:none} }
 @media (prefers-reduced-motion:reduce){ .tdr *,.tdr,.sttdbars i,.brfig img,.brans{animation:none !important;transition:none !important} }
@@ -3270,9 +3261,6 @@ html.lh .h7tabs .stabadd svg{width:14px;height:14px}
 @keyframes h7in{from{opacity:0;transform:translateY(4px)}}
 .h7due{flex:1 1 380px;min-width:0}
 .h7exam{flex:1 1 420px;min-width:0}
-.h7next{margin:20px 0 0;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.h7next span{color:var(--fg-3);padding-right:12px}
-.h7next b{font-weight:500}
 .h7due .h7go{margin-top:16px}
 .h7exb{border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .h7exb:hover .h7exn{text-decoration:underline}
@@ -5409,15 +5397,7 @@ body:not(.desktop) #answerbar.mo-thumb .dock-show .btn{height:52px;border-radius
 body:not(.desktop) #answerbar.mo-thumb .dock-show .btn.primary{flex:1;font-size:15px}
 body:not(.desktop).h-thumb #root.reviewer{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 /* 9 · phone Today: one big Start, the rest behind "Other ways to study" and a ⋯ */
-.mo-ways,.mo-tmore{display:none}
-body:not(.desktop) .h7home .h7go{gap:12px 16px}
-body:not(.desktop) .h7home .h7go > .btn.primary{flex:1 1 100%;height:52px;border-radius:0;font-size:15px;justify-content:center}
-body:not(.desktop) .h7home .h7go > .link:not(.mo-ways){display:none}
-body:not(.desktop) .h7home .h7go.open > .link:not(.mo-ways){display:inline-flex}
-body:not(.desktop) .h7home .h7go .mo-ways{display:inline-flex;align-items:center;gap:5px;margin:0 auto}
-body:not(.desktop) .h7home .h7go.open .mo-ways{flex:1 1 100%;justify-content:center;order:9}
-.mo-ways svg{width:10px;height:10px;transition:transform .2s var(--ease)}
-.h7go.open .mo-ways svg{transform:rotate(180deg)}
+.mo-tmore{display:none}
 body:not(.desktop) .h7home .h7sech{align-items:center}
 body:not(.desktop) .h7home .h7sech > span{display:none}
 body:not(.desktop) .h7home .h7sech .mo-tmore{display:inline-flex;margin-left:auto}
@@ -6790,13 +6770,7 @@ html.lh :is(.h7sech,.h7lh,.stx .sth,.h7sttodo .sth,.stx .glhead) h2,html.lh .gxs
   body:not(.desktop) .h7tn b,body:not(.desktop) .h7ovr > b{white-space:normal;overflow:visible}
   body:not(.desktop) .h7tr{padding:12px 0}
   /* a topic page: one big button, "Other ways to study", and a ⋯ for the rest, the same as Today */
-  body:not(.desktop) .h7ov .h7ovh,body:not(.desktop) .h7ov .h7go{width:100%}
-  body:not(.desktop) .h7ov .h7go{gap:12px 16px}
-  body:not(.desktop) .h7ov .h7go > .btn.primary{flex:1 1 100%;height:52px;border-radius:0;font-size:15px;justify-content:center}
-  body:not(.desktop) .h7ov .h7go > .link:not(.mo-ways),body:not(.desktop) .h7ov .h7go.open > .link:is([data-act="add-here"],[data-act="gear"]){display:none}
-  body:not(.desktop) .h7ov .h7go.open > .link:not(.mo-ways):not([data-act="add-here"]):not([data-act="gear"]){display:inline-flex}
-  body:not(.desktop) .h7ov .h7go .mo-ways{display:inline-flex;align-items:center;gap:5px;margin:0 auto}
-  body:not(.desktop) .h7ov .h7go.open .mo-ways{flex:1 1 100%;justify-content:center;order:9}
+  body:not(.desktop) .h7ov .h7ovh{width:100%}
   body:not(.desktop) .h7ov .h7sech{align-items:center}
   body:not(.desktop) .h7ov .h7sech > span{display:none}
   body:not(.desktop) .h7ov .h7sech .mo-tmore{display:inline-flex;margin-left:auto}
@@ -7088,7 +7062,6 @@ html:is(.lh,#_#__) .h7cover i{background:var(--edge)}
 html:is(.lh,#_#__) :is(.rscvi,.rspci){background:var(--surface);border:1px solid var(--line);box-shadow:none}
 html:is(.lh,#_#__) .rscvph{background:none}
 html:is(.lh,#_#__) .rscvph i{background:var(--edge)}
-html:is(.lh,#_#__).imgduo :is(.rscvi,.rspci,.rsth) img{filter:url(#duo)}
 html:is(.lh,#_#__) .rschips{padding:0;margin-bottom:8px;align-items:flex-end}
 html:is(.lh,#_#__) .rsbody{padding:24px 0 0}
 html:is(.lh,#_#__) :is(.rspc,.rspin,.rspcard){background:var(--lift);border:1px solid var(--line);box-shadow:none}
@@ -7321,11 +7294,28 @@ html:is(.lh,#_#__) .h7n{font-size:64px;line-height:1;color:var(--fg)}
 html:is(.lh,#_#__) .h7n.acc{color:var(--accent)}
 html:is(.lh,#_#__) .h7bl :is(h1,.h7exn,.h7sideh2){margin:0;font-size:18px;line-height:1.35}
 html:is(.lh,#_#__) .h7bl :is(p,small){margin:2px 0 0;font-size:13px;color:var(--fg-3)}
-html:is(.lh,#_#__) .h7next{margin:24px 0 0;font-size:15px;color:var(--fg-2)}
-html:is(.lh,#_#__) .h7next span{margin-right:10px;color:var(--fg-3)}
-html:is(.lh,#_#__) .h7next b{color:var(--fg)}
 html:is(.lh,#_#__) body.desktop .h7go{display:flex;align-items:center;gap:12px;margin:28px 0 0}
-html:is(.lh,#_#__) .cm-ways{gap:10px;color:var(--fg-2)}
+/* the greeting, and the start row: the same row as a topic, with an arrow */
+.tdgreet{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin:0 0 40px}
+.tdgreet :is(p,time){margin:0;font:400 24px/1.25 var(--ui);color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tdgreet small{display:block;margin-top:4px;font-size:13px;color:var(--fg-3)}
+.tdgo{margin-top:28px}
+.tdstart{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:72px;padding:12px 0;border:0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);border-radius:0;background:none;color:var(--fg);font:400 18px/1.35 var(--ui);text-align:left;cursor:pointer;transition:border-color .14s}
+.tdstart > span{min-width:0}.tdstart b{display:block;font-weight:400}
+.tdstart small{display:block;margin-top:2px;font-size:13px;color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdstart svg{width:24px;height:24px;flex:none;margin-right:-4px;color:var(--accent);transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+.tdstart:hover{border-color:var(--fg-3)}.tdstart:hover svg{transform:translateX(4px)}.tdstart:active svg{transform:translateX(7px)}
+.tdstart:disabled{color:var(--fg-3);cursor:default}.tdstart:disabled svg{color:var(--zero);transform:none}
+html:is(.lh,#_#__) .tdways{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:8px;min-height:34px}
+html:is(.lh,#_#__) .tdways .link{height:34px;padding:0;font-size:13px;color:var(--fg-3)}html:is(.lh,#_#__) .tdways .link:hover{color:var(--fg)}html:is(.lh,#_#__) .tdways .link[hidden]{display:none}
+html:is(.lh,#_#__) .tdways .link.on{color:var(--accent)}html:is(.lh,#_#__) .tdways .cm-dots{margin-left:-8px}
+html:is(.lh,#_#__) body.desktop .h7ov .tdgo{max-width:532px}
+@media (prefers-reduced-motion:reduce){.tdstart svg{transition:none}.tdstart:is(:hover,:active) svg{transform:none}}
+html.gx-low .tdstart svg{transition:none}
+@media (max-width:700px){.tdgreet{margin-bottom:28px}.tdgo{margin-top:20px}.h7ov .tdgo{width:100%}}
+html:is(.lh,#_#__) body:not(.desktop) .tdways .link{height:44px}
+.h7exam{position:relative}.h7cdx{position:absolute;top:2px;right:0}html:is(.lh,#_#__) .h7exam .h7exb{padding-right:56px;box-sizing:border-box}
+@media (pointer:coarse){.h7cdx{top:-4px;height:44px;min-width:44px;justify-content:flex-end}}
 html:is(.lh,#_#__) .h7strip{margin-top:30px}html:is(.lh,#_#__) .h7strip i{height:6px}
 html:is(.lh,#_#__) .h7striplab{margin-top:12px;font-size:13px}
 html:is(.lh,#_#__) body.desktop .h7home .h7sech{display:flex;align-items:center;gap:18px;padding:0 0 14px;border-bottom:1px solid var(--line-2)}
@@ -7349,7 +7339,7 @@ html:is(.lh,#_#__) .h7side .h7pt{min-height:44px;font-size:15px}
 html:is(.lh,#_#__) .h7boxes{display:none}
 html:is(.lh,#_#__) body.desktop .h7ov .h7ovh{display:block;margin-bottom:64px}
 html:is(.lh,#_#__) body.desktop .h7ov .h7sech{padding-bottom:14px;border-bottom:1px solid var(--line-2)}
-html:is(.lh,#_#__) body.desktop .h7ov .mo-ways,html:is(.lh,#_#__) body.desktop .h7ov .mo-tmore{display:none}
+html:is(.lh,#_#__) body.desktop .h7ov .mo-tmore{display:none}
 html:is(.lh,#_#__) body.desktop .h7ovr{min-height:60px;display:grid;grid-template-columns:minmax(0,1fr) 140px 110px 64px;gap:0 24px;align-items:center;font-size:15px}
 html:is(.lh,#_#__) .h7ovb{gap:72px}
 
@@ -7553,6 +7543,7 @@ html:not(.dk){--line:rgba(0,0,0,.11);--line-2:rgba(0,0,0,.22);--gold:var(--accen
 .thtp b{font:700 17px/1 var(--ui);margin-bottom:6px}.thtp b u{display:inline-block;width:8px;height:2px;margin-left:2px;text-decoration:none}
 .thtp > i{height:3px}.thtp > em{width:34px;height:12px;margin-top:auto}
 .tht:hover .thtp{box-shadow:inset 0 0 0 1px var(--fg-3)}.tht[aria-checked="true"] .thtp{box-shadow:inset 0 0 0 2px var(--accent)}.tht[aria-checked="true"]{color:var(--fg)}
+.thbox{border-top:1px solid var(--line);margin-bottom:24px}.stbox > .thed{margin-bottom:28px !important}html:is(.lh,#_#__) .thpick .chex{width:104px}.thmake .thtp{align-items:center;justify-content:center;color:var(--fg-3)}.thmake svg{width:22px;height:22px}.thmake:hover .thtp{color:var(--fg)}
 .thtn{display:block;padding-top:10px}.thsub{margin:20px 0 0;font:400 15px var(--ui);color:var(--fg-3)}
 .thnew{display:flex;gap:24px;padding:16px 0 12px}html:is(.lh,#_#__) .thnew .link{padding:0;font-size:15px;color:var(--fg-2)}html:is(.lh,#_#__) .thnew .link:hover{color:var(--fg)}
 html:is(.lh,#_#__) .thed{margin:20px 0 0;padding:20px 0 0;border:0;border-top:1px solid var(--line);background:none;gap:20px;animation:none}html:is(.lh,#_#__) .thedh .in{height:38px;font:400 15px var(--ui)}
@@ -10368,19 +10359,14 @@ const THEMES = {
     again: '#e59a92', hard: '#dfa673', good: '#a9c99a', easy: '#a3bbdc',
     x: { surface2: '#1b1b19', hover: '#171716', inset: '#0d0d0d', border: '#262626', border2: '#3a3a38', fg2: '#c4c4c0', fg3: '#9b9b97', zero: '#6a6a66', mkB: '#262626', soB: '#262626', exB: '#262626', newc: '#a3bbdc', learn: '#e59a92', review: '#a9c99a', focus: '#dccfae' } },
   /* the same look on white paper: near-black ink, a black button, dark gold where the dark one is pale gold */
-  recallday: { name: 'Recall light', dark: false, bg: '#ffffff', surface: '#f7f7f5', side: '#ffffff', fg: '#1a1a18', accent: '#75602a', acc2: '#6b5d38', btn: '#1a1a18', btnF: '#ffffff',
+  recallday: { name: 'Light', dark: false, bg: '#ffffff', surface: '#f7f7f5', side: '#ffffff', fg: '#1a1a18', accent: '#75602a', acc2: '#6b5d38', btn: '#1a1a18', btnF: '#ffffff',
     qa: '#ffffff', qaF: '#1a1a18', mk: '#ffffff', mkT: '#a8392d', mkF: '#1a1a18', so: '#ffffff', soT: '#3d6b2c', soF: '#1a1a18', ex: '#ffffff', exT: '#2f5794', exF: '#1a1a18',
     again: '#a8392d', hard: '#8a5200', good: '#3d6b2c', easy: '#2f5794',
     x: { surface2: '#f0f0ed', hover: '#ebebe7', inset: '#ffffff', border: '#e4e4e0', border2: '#cfcfc9', fg2: '#45453f', fg3: '#66665f', zero: '#a3a39c', mkB: '#e4e4e0', soB: '#e4e4e0', exB: '#e4e4e0', newc: '#2f5794', learn: '#a8392d', review: '#3d6b2c', focus: '#75602a' } },
-  slate: {"name": "Slate", "tag": "Default dark", "dark": true, "stark": false, "pal": ["#171B22", "#E6E9EE", "#6FCFBF"], "bg": "#171B22", "surface": "#1F242D", "side": "#12161C", "fg": "#E6E9EE", "accent": "#6FCFBF", "acc2": "#9AA3B0", "btn": "#6FCFBF", "btnF": "#10201D", "qa": "#171B22", "qaF": "#E6E9EE", "mk": "#171B22", "mkT": "#F2958C", "mkF": "#E6E9EE", "so": "#171B22", "soT": "#A6D98F", "soF": "#E6E9EE", "ex": "#171B22", "exT": "#8FB4F5", "exF": "#E6E9EE", "again": "#F2958C", "hard": "#E5B567", "good": "#A6D98F", "easy": "#8FB4F5", "x": {"surface2": "#262C36", "hover": "#2A303A", "inset": "#14181E", "border": "#2A303A", "border2": "#3A4250", "fg2": "#C3C9D3", "fg3": "#9AA3B0", "zero": "#5C6574", "mkB": "#2A303A", "soB": "#2A303A", "exB": "#2A303A", "newc": "#8FB4F5", "learn": "#F2958C", "review": "#A6D98F", "focus": "#6FCFBF"}},
-  graphite: {"name": "Graphite", "tag": "Dark", "dark": true, "stark": false, "pal": ["#141414", "#EDEDED", "#E8B84A"], "bg": "#141414", "surface": "#1E1E1F", "side": "#0E0E0F", "fg": "#EDEDED", "accent": "#E8B84A", "acc2": "#A0A0A6", "btn": "#E8B84A", "btnF": "#1A1405", "qa": "#141414", "qaF": "#EDEDED", "mk": "#141414", "mkT": "#F2958C", "mkF": "#EDEDED", "so": "#141414", "soT": "#A6D98F", "soF": "#EDEDED", "ex": "#141414", "exT": "#8FB4F5", "exF": "#EDEDED", "again": "#F2958C", "hard": "#E5B567", "good": "#A6D98F", "easy": "#8FB4F5", "x": {"surface2": "#262628", "hover": "#2C2C2E", "inset": "#101010", "border": "#2A2A2C", "border2": "#3A3A3D", "fg2": "#CFCFD2", "fg3": "#A0A0A6", "zero": "#6A6A70", "mkB": "#2A2A2C", "soB": "#2A2A2C", "exB": "#2A2A2C", "newc": "#8FB4F5", "learn": "#F2958C", "review": "#A6D98F", "focus": "#E8B84A"}},
-  midnight: {"name": "Midnight", "tag": "Dark", "dark": true, "stark": false, "pal": ["#101727", "#E3E8F2", "#8FB4F5"], "bg": "#101727", "surface": "#172036", "side": "#0B1120", "fg": "#E3E8F2", "accent": "#8FB4F5", "acc2": "#97A2B8", "btn": "#8FB4F5", "btnF": "#0B1426", "qa": "#101727", "qaF": "#E3E8F2", "mk": "#101727", "mkT": "#F2958C", "mkF": "#E3E8F2", "so": "#101727", "soT": "#A6D98F", "soF": "#E3E8F2", "ex": "#101727", "exT": "#8FB4F5", "exF": "#E3E8F2", "again": "#F2958C", "hard": "#E5B567", "good": "#A6D98F", "easy": "#8FB4F5", "x": {"surface2": "#1E2842", "hover": "#232E4A", "inset": "#0D1322", "border": "#222C40", "border2": "#2F3A55", "fg2": "#C2CADB", "fg3": "#97A2B8", "zero": "#5A6580", "mkB": "#222C40", "soB": "#222C40", "exB": "#222C40", "newc": "#8FB4F5", "learn": "#F2958C", "review": "#A6D98F", "focus": "#8FB4F5"}},
-  paper: {"name": "Paper", "tag": "Default light", "dark": false, "stark": false, "pal": ["#FFFFFF", "#1D1F23", "#0E6B63"], "bg": "#FFFFFF", "surface": "#F5F6F7", "side": "#EEF0F2", "fg": "#1D1F23", "accent": "#0E6B63", "acc2": "#646A73", "btn": "#0E6B63", "btnF": "#FFFFFF", "qa": "#FFFFFF", "qaF": "#1D1F23", "mk": "#FFFFFF", "mkT": "#C0362C", "mkF": "#1D1F23", "so": "#FFFFFF", "soT": "#2E7D32", "soF": "#1D1F23", "ex": "#FFFFFF", "exT": "#2457C5", "exF": "#1D1F23", "again": "#C0362C", "hard": "#9A5B00", "good": "#2E7D32", "easy": "#2457C5", "x": {"surface2": "#EEF0F2", "hover": "#E9EBEE", "inset": "#FFFFFF", "border": "#E6E8EB", "border2": "#D5D8DD", "fg2": "#3C4049", "fg3": "#646A73", "zero": "#A3A8B0", "mkB": "#E6E8EB", "soB": "#E6E8EB", "exB": "#E6E8EB", "newc": "#2457C5", "learn": "#C0362C", "review": "#2E7D32", "focus": "#0E6B63"}},
-  fog: {"name": "Fog", "tag": "Light", "dark": false, "stark": false, "pal": ["#EEF1F4", "#1B2230", "#2F5BD3"], "bg": "#EEF1F4", "surface": "#F7F8FA", "side": "#E3E7EC", "fg": "#1B2230", "accent": "#2F5BD3", "acc2": "#5D6676", "btn": "#2F5BD3", "btnF": "#FFFFFF", "qa": "#EEF1F4", "qaF": "#1B2230", "mk": "#EEF1F4", "mkT": "#C0362C", "mkF": "#1B2230", "so": "#EEF1F4", "soT": "#2E7D32", "soF": "#1B2230", "ex": "#EEF1F4", "exT": "#2457C5", "exF": "#1B2230", "again": "#C0362C", "hard": "#9A5B00", "good": "#2E7D32", "easy": "#2457C5", "x": {"surface2": "#E9EDF1", "hover": "#E3E7EC", "inset": "#FFFFFF", "border": "#D7DCE3", "border2": "#C5CCD6", "fg2": "#394252", "fg3": "#5D6676", "zero": "#9AA3B0", "mkB": "#D7DCE3", "soB": "#D7DCE3", "exB": "#D7DCE3", "newc": "#2457C5", "learn": "#C0362C", "review": "#2E7D32", "focus": "#2F5BD3"}},
-  hc: {"name": "Contrast", "tag": "Light", "dark": false, "stark": false, "pal": ["#FFFFFF", "#000000", "#005F57"], "bg": "#FFFFFF", "surface": "#F2F3F5", "side": "#E9EBEE", "fg": "#000000", "accent": "#005F57", "acc2": "#3D4148", "btn": "#005F57", "btnF": "#FFFFFF", "qa": "#FFFFFF", "qaF": "#000000", "mk": "#FFFFFF", "mkT": "#B3261E", "mkF": "#000000", "so": "#FFFFFF", "soT": "#1B6B2A", "soF": "#000000", "ex": "#FFFFFF", "exT": "#1A4FB8", "exF": "#000000", "again": "#B3261E", "hard": "#8A4B00", "good": "#1B6B2A", "easy": "#1A4FB8", "x": {"surface2": "#E9EBEE", "hover": "#E1E4E8", "inset": "#FFFFFF", "border": "#8A8F98", "border2": "#5D636D", "fg2": "#23262B", "fg3": "#3D4148", "zero": "#6B7079", "mkB": "#8A8F98", "soB": "#8A8F98", "exB": "#8A8F98", "newc": "#1A4FB8", "learn": "#B3261E", "review": "#1B6B2A", "focus": "#005F57"}}
+  graphite: {"name": "Graphite", "tag": "Dark", "dark": true, "stark": false, "pal": ["#141414", "#EDEDED", "#E8B84A"], "bg": "#141414", "surface": "#1E1E1F", "side": "#0E0E0F", "fg": "#EDEDED", "accent": "#E8B84A", "acc2": "#A0A0A6", "btn": "#E8B84A", "btnF": "#1A1405", "qa": "#141414", "qaF": "#EDEDED", "mk": "#141414", "mkT": "#F2958C", "mkF": "#EDEDED", "so": "#141414", "soT": "#A6D98F", "soF": "#EDEDED", "ex": "#141414", "exT": "#8FB4F5", "exF": "#EDEDED", "again": "#F2958C", "hard": "#E5B567", "good": "#A6D98F", "easy": "#8FB4F5", "x": {"surface2": "#262628", "hover": "#2C2C2E", "inset": "#101010", "border": "#2A2A2C", "border2": "#3A3A3D", "fg2": "#CFCFD2", "fg3": "#A0A0A6", "zero": "#6A6A70", "mkB": "#2A2A2C", "soB": "#2A2A2C", "exB": "#2A2A2C", "newc": "#8FB4F5", "learn": "#F2958C", "review": "#A6D98F", "focus": "#E8B84A"}}
 };
-const THEME_ALIAS = { harness: 'slate', appledark: 'slate', nord: 'midnight', mocha: 'midnight', sky: 'midnight', ink: 'graphite', klein: 'midnight', applelight: 'paper', solarized: 'fog', sepia: 'fog', cloud: 'fog', latte: 'paper', swiss: 'hc', riso: 'paper', book: 'paper', contrast: 'slate' };
-const H7_OLD = new Set(Object.keys(THEME_ALIAS));
+/* themes that were on offer for part of 26 Dec 2026. Whoever picked one gets the nearest of the three; Contrast also turns on Higher contrast */
+const TH_GONE = { slate: 'recall', midnight: 'recall', paper: 'recallday', fog: 'recallday', hc: 'recallday' };
 const FONTS = [
   { id:'system', name:'System', css:'-apple-system, BlinkMacSystemFont, "Segoe UI"', kind:'San Francisco on Apple devices' },
   { id:'newyork', name:'New York', css:'ui-serif, "New York"', kind:'Apple serif', serif:true },
@@ -10421,7 +10407,7 @@ const rgbaOf = (h, a) => `rgba(${hex2rgb(h).join(',')},${a})`;
 const isHex = v => /^#[0-9a-f]{6}$/i.test(v || '');
 /* v: 2 marks a theme picked since themes came back (26 Dec 2026). An older setting is one from before the single look, so only its screenshot
    and contrast switches count, and everybody starts on Recall. There is no background picture any more */
-function themeSettings(){ const { img, dim, blur, panel, stripe, layout, ...t } = S.settings?.theme || ls.get('md-theme', null) || {}; if (t.v === 2) return t; const o = { v: 2, base: 'recall', over: {}, mode: 'dark', dark: 'recall', light: 'recallday' }; for (const k of ['imgMatch', 'keepCol', 'hc']) if (t[k] !== undefined) o[k] = t[k]; return o; }
+function themeSettings(){ const { img, dim, blur, panel, stripe, layout, pattern, patterns, ...t } = S.settings?.theme || ls.get('md-theme', null) || {}; if (t.v === 2){ if (TH_GONE[t.base]){ if (t.base === 'hc') t.hc = true; t.base = TH_GONE[t.base]; t.over = {}; } for (const k of ['dark', 'light']) if (TH_GONE[t[k]]) t[k] = k === 'dark' ? 'recall' : 'recallday'; return t; } const o = { v: 2, base: 'recall', over: {}, mode: 'dark', dark: 'recall', light: 'recallday' }; for (const k of ['imgMatch', 'keepCol', 'hc']) if (t[k] !== undefined) o[k] = t[k]; return o; }
 function themeColours(ts){ const t = { ...(THEMES[activeBase(ts)] || THEMES.recall), ...(ts.over || {}) }; if (isHex(ts.acc)){ t.btn = ts.acc; t.accent = ts.acc; delete t.btnF; } return t; }
 const contrastOf = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
 function readable(c, on, fg){ let out = c; for (let i = 1; i <= 10 && contrastOf(out, on) < 4.5; i++) out = mixc(c, fg, i / 10); return out; }
@@ -10465,11 +10451,7 @@ function applyTheme(ts){
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.bg);
   window.desktop?.setAppearance?.(ts.mode === 'system' ? 'system' : dark ? 'dark' : 'light', t.surface, t.fg);
   duoUpdate(t.qaF || t.fg, t.qa || t.bg); document.documentElement.classList.toggle('imgduo', ts.imgMatch !== false); document.documentElement.classList.toggle('dk', dark);
-  const pat = patOf(ts); ['graph', 'contour', 'dots', 'book', 'stars'].forEach(p => document.documentElement.classList.toggle('pat-' + p, p === pat)); document.documentElement.classList.remove('stripe');
-  if (pat === 'stars') r.setProperty('--pat-stars', starsSvg(t, dark));
-  if (pat === 'contour'){ const pc = mixc(t.bg, t.fg, dark ? .16 : .18), d = ['M600 1000 C 620 820 800 760 900 680 S 1000 540 1000 500', 'M680 1000 C 700 860 860 800 950 730 S 1000 640 1000 610', 'M760 1000 C 780 900 920 850 1000 790', 'M520 1000 C 540 780 740 700 860 610 S 1000 420 1000 380', 'M440 1000 C 460 740 680 640 820 540 S 980 330 1000 270', 'M360 1000 C 380 700 620 580 780 470 S 950 230 1000 160', 'M880 940 a 60 34 0 1 0 1 0 Z', 'M900 940 a 30 16 0 1 0 1 0 Z'];
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><g fill='none' stroke='${pc}' stroke-width='1.6'>${d.map(p => `<path d='${p}'/>`).join('')}</g></svg>`;
-    r.setProperty('--pat-contour', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`); }
+  document.documentElement.classList.remove('stripe');
   if ($('#padwrap')) padRefresh();
 }
 /* screenshots take on the theme: luminance mapped from the theme's text (ink) to its background (paper) */
@@ -10488,8 +10470,6 @@ function activeBase(ts){
   return ok(ts.base) || (ts.mode === 'light' ? 'recallday' : 'recall');
 }
 const ACCENTS = [['#6FCFBF', 'Teal'], ['#E8B84A', 'Gold'], ['#8FB4F5', 'Sky'], ['#F2958C', 'Coral'], ['#B9D98A', 'Lime'], ['#C4C9D2', 'Grey']];
-const PATTERNS = [['none', 'None'], ['graph', 'Graph paper'], ['book', 'Exercise book'], ['stars', 'Stars']];
-function patOf(ts){ const b = activeBase(ts), p = ts.patterns?.[b] ?? THEMES[b]?.pat ?? (ts.patterns ? null : ts.pattern) ?? 'none'; return PATTERNS.some(([k]) => k === p) ? p : 'none'; }
 
 /* ---------- custom themes: three colours in (background, text, attention), a whole layered theme out ---------- */
 function ensureContrast(c, on, toward, min = 4.5){ let out = c; for (let i = 1; i <= 12 && contrastOf(out, on) < min; i++) out = mixc(c, toward, i / 12); return out; }
@@ -10530,7 +10510,7 @@ function renderThemes(){
   setTimeout(updAbout, 0);
   const ts = themeSettings(), cur = activeBase(ts), t = themeColours(ts), o = ts.over || {}, nOver = Object.keys(o).length;
   const row = ([k, label]) => `<div class="crow" data-k="${k}"><span class="${o[k] ? 'ov' : ''}">${esc(label)}</span><input type="color" class="cpick" data-ck="${k}" value="${t[k]}" aria-label="${esc(label)} colour"><input class="in chex" data-hk="${k}" value="${t[k]}" spellcheck="false" aria-label="${esc(label)} hex code"><button class="creset" data-act="th-reset1" data-k="${k}" title="Back to the theme's colour" aria-label="Reset ${esc(label)}" ${o[k] ? '' : 'hidden'}>↺</button></div>`;
-  const img = ts.img ? imgSrc(ts.img) : '', acc = ts.acc || '', pat = patOf(ts), dstyle = ls.get('md-decks', 'minimal');
+  const img = ts.img ? imgSrc(ts.img) : '', acc = ts.acc || '', dstyle = ls.get('md-decks', 'minimal');
   const list = f => Object.entries(THEMES).filter(([, th]) => f(th)).map(([id, th]) => themeRow(id, th, cur)).join('');
   const ed = thEdit && S.settings?.customThemes?.[thEdit] ? { id: thEdit, ...S.settings.customThemes[thEdit] } : null;
   const mode = ts.mode || 'fixed', segM = `<div class="seg" role="group" aria-label="Light or dark">${[['system', 'Match system', 'Match your computer’s light or dark setting'], ['dark', 'Dark', 'Always dark'], ['light', 'Light', 'Always light']].map(([k, l, tt]) => `<button type="button" data-act="th-mode" data-m="${k}" title="${tt}" aria-pressed="${mode === k || (mode === 'fixed' && k === (lum(t.bg) < .3 ? 'dark' : 'light'))}">${l}</button>`).join('')}</div>`;
@@ -10544,7 +10524,6 @@ function renderThemes(){
         <div class="thed3">${[['base', 'Background', 'The page and sidebar are made from this'], ['fg', 'Text', 'Also used for quiet highlights'], ['acc', 'Attention', 'Main button, progress, what is due']].map(([k, l, h]) => `<label class="thpick"><span class="thpk" style="background:${ed[k]}"><input type="color" data-cdef="${k}" value="${ed[k]}" aria-label="${l} colour"></span><span><b>${l}</b><small>${h}</small></span><input class="in chex" data-cdefhex="${k}" value="${ed[k]}" spellcheck="false" aria-label="${l} hex code"></label>`).join('')}</div></section>` : ''}
       <div class="thopts">
         <section><h3>Light or dark</h3>${segM}</section>
-        <section><h3>Pattern</h3><div class="seg thpat" role="group" aria-label="Background pattern">${PATTERNS.map(([k, l]) => `<button type="button" data-act="th-pattern" data-p="${k}" aria-pressed="${pat === k}">${l}</button>`).join('')}</div></section>
         <section><h3>Accent</h3><div class="swrow" role="radiogroup" aria-label="Accent colour"><button class="sw swth ${acc ? '' : 'on'}" data-act="th-acc" data-c="" role="radio" aria-checked="${!acc}" title="The theme's own" aria-label="The theme's own accent" style="--c:${(THEMES[cur] || THEMES.slate).btn}"></button>${ACCENTS.map(([c, l]) => `<button class="sw ${acc === c ? 'on' : ''}" data-act="th-acc" data-c="${c}" role="radio" aria-checked="${acc === c}" title="${l}" aria-label="${l}" style="--c:${c}"></button>`).join('')}</div></section>
         <section><button class="thsw" data-act="th-stripe" role="switch" aria-checked="${!!ts.stripe}"><span>Subject stripe<small>A thin band along the top of the page, split by what's due in each subject.</small></span><i aria-hidden="true"></i></button></section>
         <section><button class="thsw" data-act="th-imgmatch" role="switch" aria-checked="${ts.imgMatch !== false}"><span>Recolour screenshots to match the theme<small>Tap an image while studying to see the original.</small></span><i aria-hidden="true"></i></button>${ts.imgMatch !== false ? `<button class="thsw" data-act="th-keepcol" role="switch" aria-checked="${ts.keepCol !== false}"><span>Keep coloured diagrams in colour<small>Finds colour pictures and diagrams inside screenshots and leaves them as they are. Turn off to recolour everything. You can still set a single picture in the card builder.</small></span><i aria-hidden="true"></i></button>` : ''}</section>
@@ -10602,12 +10581,14 @@ function themeReveal(fn, x, y){
   const vt = document.startViewTransition(fn);
   vt.ready.then(() => document.documentElement.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 560, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
 }
+/* where the circle starts: the pointer, or the middle of the button when it was pressed from the keyboard */
+function thFrom(a, e){ if (e.clientX || e.clientY) return [e.clientX, e.clientY]; const b = a.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }
 function themePick(id, x, y){
   const th = THEMES[id]; if (!th) return;
   const ts = { ...themeSettings(), base: id, over: {} };
   if (th.dark) ts.dark = id; else ts.light = id;
   if (ts.mode === 'system'){ if (sysDark() !== !!th.dark) ts.mode = th.dark ? 'dark' : 'light'; } else ts.mode = th.dark ? 'dark' : 'light';
-  if (thEdit && thEdit !== id) thEdit = null; delete ts.acc;
+  if (thEdit && thEdit !== id) thEdit = null; delete ts.acc; if (activeBase(themeSettings()) === id) x = null;   /* already on it: nothing to spread */
   themeReveal(() => { saveTheme(ts); if (view.name === 'themes') renderThemes(); renderAppbar(); }, x, y);
 }
 function themeMode(m, x, y){
@@ -13162,16 +13143,6 @@ function todoStatsCard(){
     ${subs.length ? `<div class="sttdsub">${subs.map(r => `<div class="sttdr" style="--sc:${scol(r.s.id)}"><span class="sdot2"></span><span class="sttdn">${esc(r.s.name)}</span><span class="stmini"><i style="width:${r.d / (r.o + r.d) * 100}%"></i></span><span class="sttdc">${r.d} done · ${r.o} open</span></div>`).join('')}</div>` : ''}
   </section>`;
 }
-/* stars pattern: a fixed, seeded sky so it never shifts between visits */
-function starsSvg(t, dark){
-  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const ln = mixc(t.bg, t.fg, dark ? .12 : .14), st = mixc(t.bg, t.fg, dark ? .48 : .36), hi = t.btn || t.accent || t.fg;
-  const pts = [...Array(48)].map(() => [Math.round(rnd() * 1200), Math.round(rnd() * 900), rnd()]), used = new Set(), lines = [];
-  for (let k = 0; k < 9; k++){ let a = pts[k * 5]; used.add(a); for (let j = 0; j < 4; j++){ const b = pts.filter(p => !used.has(p)).sort((p, q) => Math.hypot(p[0] - a[0], p[1] - a[1]) - Math.hypot(q[0] - a[0], q[1] - a[1]))[0]; if (!b || Math.hypot(b[0] - a[0], b[1] - a[1]) > 210) break; lines.push([a, b]); used.add(b); a = b; } }
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'><g stroke='${ln}' stroke-width='1'>${lines.map(([a, b]) => `<line x1='${a[0]}' y1='${a[1]}' x2='${b[0]}' y2='${b[1]}'/>`).join('')}</g>${pts.map(([x, y, z]) => `<circle cx='${x}' cy='${y}' r='${z > .87 ? 2.6 : z > .5 ? 1.6 : 1.1}' fill='${z > .87 ? hi : st}'/>`).join('')}</svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-}
-
 function todoMoveMenu(id, anchor){
   closeMenu(); const x = todoAll().find(z => z.id === id); if (!x) return;
   const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
@@ -13876,7 +13847,6 @@ document.addEventListener('click', async e => {
     case 'th-edit': { e.stopPropagation(); thEdit = a.dataset.th; return themePick(a.dataset.th, null, null); }
     case 'th-cdel': e.stopPropagation(); return customDelete(a.dataset.th);
     case 'th-cdone': thEdit = null; return renderThemes();
-    case 'th-pattern': { const ts0 = themeSettings(), ts = { ...ts0, patterns: { ...(ts0.patterns || {}), [activeBase(ts0)]: a.dataset.p } }; return themeReveal(() => { saveTheme(ts); renderThemes(); }, e.clientX || null, e.clientY || null); }
     case 'hist-fwd': return histGo(1);
     case 'subj-tab': { if (ls.get('md-subj', null) === id && $('.stab[aria-selected="true"]')?.dataset.id === id) return; const on = $('.stab[aria-selected="true"]'); tabFrom = on ? { x: on.offsetLeft, w: on.offsetWidth } : null; ls.set('md-subj', id); deckSwap = true; subjSwapDraw(); return; }
     case 'study-one': return startStudy(null, true, id);
@@ -13884,7 +13854,7 @@ document.addEventListener('click', async e => {
     case 'timer-menu': { if ($('#tpop')){ $('#tpop').remove(); return; } return timerMenu(a); }
     case 'tmr': { tmrSet({ [a.dataset.k]: a.dataset.v }); if (study){ study.autoShown = false; } return timerRefresh(); }
     case 'tmr-step': { const st = tmrGet(); tmrSet({ fixed: Math.max(30, Math.min(3600, (st.fixed || 180) + +a.dataset.d)), src: 'fixed' }); return timerRefresh(); }
-    case 'th-mode': return themeMode(a.dataset.m, e.clientX || null, e.clientY || null);
+    case 'th-mode': return themeMode(a.dataset.m, ...thFrom(a, e));
     case 'th-keepcol': { const ts = { ...themeSettings() }; ts.keepCol = ts.keepCol === false; saveTheme(ts); renderThemes(); return duoScan(); }
     case 'th-imgmatch': { const ts = { ...themeSettings() }; ts.imgMatch = ts.imgMatch === false; saveTheme(ts); return renderThemes(); }
     case 'th-acc': { const ts = { ...themeSettings() }; if (a.dataset.c) ts.acc = a.dataset.c; else delete ts.acc; saveTheme(ts); renderAppbar(); return renderThemes(); }
@@ -13894,7 +13864,7 @@ document.addEventListener('click', async e => {
     case 'td-type': { if (!td) return; const k = a.dataset.k; td.touched = true; td.types.has(k) ? td.types.delete(k) : td.types.add(k); return tdDraw(); }
     case 'td-custom': { const w = $('#tdcust'); w.innerHTML = '<input class="in tdcin" id="tdcin" placeholder="Name, then Enter" autocomplete="off">'; const inp = $('#tdcin'); inp.focus(); inp.addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); ev.stopPropagation(); const v = inp.value.replace(/::/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); if (v && !td.custom.includes(v)){ td.custom.push(v); td.types.add('c:' + v); td.touched = true; } tdDraw(); } else if (ev.key === 'Escape'){ ev.stopPropagation(); tdDraw(); } }); inp.addEventListener('blur', () => setTimeout(() => { if ($('#tdcin')) tdDraw(); }, 150)); return; }
     case 'create-topic': return tdCreate();
-    case 'th-pick': return themePick(a.dataset.th, e.clientX || null, e.clientY || null);
+    case 'th-pick': return themePick(a.dataset.th, ...thFrom(a, e));
     case 'font-slot': fontSlot = a.dataset.slot; return renderThemes();
     case 'font-pick': { const ts = { ...themeSettings() }, f = a.dataset.font;
       (fontSlot === 'all' ? Object.keys(FONT_DEF) : [fontSlot]).forEach(slot => { if (f === FONT_DEF[slot]) delete ts[FONT_KEY[slot]]; else ts[FONT_KEY[slot]] = f; });
@@ -16170,21 +16140,30 @@ function h7Topic(t, maxN){
 }
 const h7Thumb = c => c.qImg ? `<span class="h7th"><img src="${esc(imgSrc(c.qImg))}" alt="" data-col="${esc(c.qImg.col || '')}"></span>` : `<span class="h7th txt">${esc(plainMd(c.qText || '').slice(0, 90))}</span>`;
 /* the countdown half of Today (moved out of renderDecks so it can be swapped for the side panel) */
+const cdAt3 = () => S.settings.cdHide ? 'off' : S.settings.cdTop ? 'top' : 'on';
 function h7ExamHtml(ex){
   return `<section class="h7exam" aria-label="Next exam">
         ${ex ? `<button class="h7big h7exb" data-act="cd-edit" title="Change the exam countdown"><span class="h7n acc">${ex.days}</span><span class="h7bl"><span class="h7exn">${ex.days === 0 ? 'Today: ' + esc(ex.name) : `day${ex.days === 1 ? '' : 's'} to ${esc(ex.name)}`}</span><small>${esc(new Date(ex.date + 'T00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }))}</small></span></button>${h7Strip(ex)}`
           : `<div class="h7noex"><p>No exam coming up</p><button class="link" data-act="cd-edit">Add your next exam</button><span>It counts down here, with your plan on the days in between.</span></div>`}
-        <button class="link h7cdhide" data-act="cd-hide">Hide countdown</button>
+        ${ex ? '<button type="button" class="cm-q h7cdx" data-act="cd-top" title="Hide it here. It stays at the top of the page">Hide</button>' : '<button class="link h7cdhide" data-act="cd-top">Hide this</button>'}
       </section>`;
 }
 function h7CardRow(c, meta){
   const ps = pathOf(c.nodeId);
   return `<button class="h7cr" data-act="study-one" data-id="${c.id}">${h7Thumb(c)}<span class="h7crt"><span><b>${esc(c.label || 'Card')}</b> ${esc(ps.slice(-1)[0]?.name || '')}</span><small>${meta}</small></span></button>`;
 }
+/* the top of Today: a greeting, the date and the time. tdTick keeps them right while the page is open */
+const tdHi = (h = new Date().getHours()) => h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 17 ? 'Good afternoon' : 'Good evening';
+const tdSay = () => { const d = new Date(); return [tdHi(d.getHours()), d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }), d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })]; };
+function tdGreet(){ const [hi, day, now] = tdSay(); return `<div class="tdgreet"><div><p>${hi}</p><small>${esc(day)}</small></div><time>${esc(now)}</time></div>`; }
+function tdTick(){ const g = $('.tdgreet'); if (!g || document.hidden) return; const els = [g.querySelector('p'), g.querySelector('small'), g.querySelector('time')]; tdSay().forEach((t, i) => { if (els[i].textContent !== t) els[i].textContent = t; }); }
+setInterval(tdTick, 1000); document.addEventListener('visibilitychange', tdTick);
+/* the one thing to press on Today and on a topic page: a row like the topics under it, with the other ways to study as plain words below */
+const tdStart = (act, id, label, sub, off) => `<button type="button" class="tdstart" data-act="${act}" data-id="${esc(id)}"${off ? ' disabled' : ''}><span><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>`;
 function renderDecks(){
   const subjects = kids(null);
   const banner = S.mode === 'local' && !cloudOn() ? (cloudConfigured() ? (Object.keys(S.cards).length && !ls.get('md-nobanner', 0) ? '<div class="banner"><span>Your cards are only on this device. Make an account to back them up and use them on your other ones.</span><button class="link" data-act="cloud">Sign in or make an account</button><button class="link" data-ll="bannerx">Not now</button></div>' : '') : '<div class="banner">Cards are saved in this browser only. Open this page from claude.ai while signed in to keep them across devices.</div>') : '';
-  const foot = `<div class="hfoot h7foot"><button class="link" data-act="sy-open">Set up decks</button><button class="link" data-act="new-deck">New subject</button><button class="link" data-act="pdf-import">Cards from a PDF</button>${S.settings.cdHide ? '<button class="link h7cdshow" data-act="cd-show">Show exam countdown</button>' : `<button class="link" data-act="cd-edit">${cdManual() && cdOn() && !cdGet()?.auto ? 'Edit the exam countdown' : 'Exam countdown'}</button>`}<button class="link" data-act="import">Import</button><button class="link" data-act="export-all">Export all</button><button class="link" data-act="options">Options</button><button class="link hfkeys" data-act="keys">Keyboard shortcuts</button></div>`;
+  const foot = `<div class="hfoot h7foot"><button class="link" data-act="sy-open">Set up decks</button><button class="link" data-act="new-deck">New subject</button><button class="link" data-act="pdf-import">Cards from a PDF</button>${cdAt3() !== 'on' ? '<button class="link h7cdshow" data-act="cd-show">Show the countdown on Today</button>' : `<button class="link" data-act="cd-edit">${cdManual() && cdOn() && !cdGet()?.auto ? 'Edit the exam countdown' : 'Exam countdown'}</button>`}<button class="link" data-act="import">Import</button><button class="link" data-act="export-all">Export all</button><button class="link" data-act="options">Options</button><button class="link hfkeys" data-act="keys">Keyboard shortcuts</button></div>`;
   if (!subjects.length){
     $('#root').innerHTML = `<div class="h7home">${banner}<div class="h7empty"><h1>What are you studying?</h1><p>Tick your subjects and Recall sets up the topics. Then try five questions: any you miss become your first cards, and keep coming back until you know them.</p><div class="h7go"><button class="btn primary big" data-act="sy-open">Choose my subjects</button><button class="link" data-act="new-deck">Make my own subject</button><button class="link" data-act="import">Import from Anki</button></div>${cloudConfigured() && !cloudOn() ? '<p class="ll-have">Used Recall before? <button class="link" data-act="cloud">Sign in to get your cards</button></p>' : ''}</div></div>`;
     return;
@@ -16193,24 +16172,23 @@ function renderDecks(){
   const tabs = subjects.map(s => { const d = toStudy(counts(s.id)); return `<button class="stab" role="tab" aria-selected="${s.id === subj.id}" data-act="subj-tab" data-id="${s.id}" style="--sc:${scol(s.id)}">${esc(s.name)}${d ? `<span class="stabn">${d}</span>` : ''}</button>`; }).join('');
   const tabsHtml = `<div class="stabs h7tabs"><span class="tabl" role="tablist" aria-label="Subjects">${tabs}</span><button class="stab stabadd" data-act="new-deck" aria-label="New subject" title="New subject"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="stab stabsetup" data-act="sy-open">Set up decks</button><span class="stabind" id="stabind" aria-hidden="true"></span></div>`;
   const next = h7NextUp(subj.id), np = next ? pathOf(next.nodeId) : [], mk = next ? marksOf(next) : 0;
+  const upNext = next ? `Next up: ${esc(next.label || (np.slice(-1)[0]?.name || 'a card'))}${next.label ? ' ' + esc(np.slice(-1)[0]?.name || '') : ''}${mk ? `, ${h7Plural(mk, 'mark')}` : ''}` : '';
   const ex = h7Exam(subj.id);
   const topics = kids(subj.id), withCards = topics.filter(t => cardsIn(t.id).length), noCards = topics.filter(t => !cardsIn(t.id).length);
   const maxN = Math.max(1, ...withCards.map(t => cardsIn(t.id).length));
   const t0 = today0(), wrongToday = cs.filter(x => (x.revs || []).some(r => r.r === 1 && r.t >= t0)).sort((a, b) => lastMissed(b) - lastMissed(a));
-  const side = S.settings.cdHide || (!ex && cmReady && cmWide());   /* no exam coming up: today's plan, this week and what keeps slipping take the space */
+  const side = cdAt3() !== 'on' || (!ex && cmReady && cmWide());   /* no exam coming up: today's plan, this week and what keeps slipping take the space */
   const forgot = side && h7SideKind(subj).k === 'slip' ? [] : forgotIn(subj.id).filter(x => !wrongToday.includes(x)).slice(0, 4);
   const recent = ls.get('md-recent', []).filter(r => nodeOf(r.id) && pathOf(r.id)[0]?.id === subj.id && r.id !== subj.id).slice(0, 3);
   const atTime = x => { const r = [...(x.revs || [])].reverse().find(v => v.r === 1); return r ? 'Again at ' + new Date(r.t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (x.srs?.due > Date.now() ? ', back in ' + fmtIvl(x.srs.due - Date.now()) : ', due now') : ''; };
   $('#root').innerHTML = `<div class="h7home">${banner}
+    ${tdGreet()}
     ${tabsHtml}
     <div class="h7hero ${deckSwap ? 'swap' : ''}">
       <section class="h7due" aria-label="Due today">
         <div class="h7big"><span class="h7n tick" data-n="${due}">${due}</span><span class="h7bl"><h1>due today</h1><p>${h7Plural(n, 'card')} in ${esc(subj.name)}, ${known} known</p></span></div>
-        ${next ? `<p class="h7next"><span>Next up</span><b>${esc(next.label || (np.slice(-1)[0]?.name || 'A card'))}</b>${next.label ? ' ' + esc(np.slice(-1)[0]?.name || '') : ''}${mk ? `, ${h7Plural(mk, 'mark')}` : ''}</p>` : ''}
-        <div class="h7go">${n ? `<button class="btn primary big" data-act="${due ? 'study' : 'practise'}" data-id="${subj.id}">${due ? 'Start studying' : 'Practise anyway'}</button>` : `<button class="btn primary big" data-act="add-here" data-id="${subj.id}">Add a card</button>`}
-          ${kids(subj.id).length && c.total ? `<button class="link" data-act="study-pick" data-id="${subj.id}">Choose topics</button>` : ''}
-          ${kids(null).filter(s => cardsIn(s.id).length).length > 1 ? `<button class="link" data-act="study-mix">Mix subjects</button>` : ''}
-          ${n > 1 ? `<button class="link" data-act="study-shuffle" data-id="${subj.id}" title="Start studying in a new random order">Shuffle</button>` : ''}</div>
+        <div class="tdgo">${n ? tdStart(due ? 'study' : 'practise', subj.id, due ? 'Start studying' : 'Practise anyway', upNext) : tdStart('add-here', subj.id, 'Add a card', '')}
+          <div class="tdways">${kids(subj.id).length && c.total ? `<button class="link" data-act="study-pick" data-id="${subj.id}">Choose topics</button>` : ''}${kids(null).filter(s => cardsIn(s.id).length).length > 1 ? `<button class="link" data-act="study-mix">Mix subjects</button>` : ''}${n > 1 ? `<button class="link" data-act="study-shuffle" data-id="${subj.id}" title="Start studying in a new random order">Shuffle</button>` : ''}</div></div>
       </section>
       ${side ? h7SideHtml(subj) : h7ExamHtml(ex)}
     </div>
@@ -16252,12 +16230,8 @@ function renderOverview(){
     <nav class="h7crumb" aria-label="Where you are"><button class="link" data-nav="decks">Today</button>${ps.slice(0, -1).map(p => `<span>/</span><button class="link" data-act="open" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</nav>
     <div class="h7ovh">
       <div class="h7big"><span class="h7n">${any}</span><span class="h7bl"><h1>due in ${esc(n.name)}</h1><p>${h7Plural(cs.length, 'card')}, ${kn} known${last ? ', last studied ' + esc(dayWord(last)) : ''}</p></span></div>
-      <div class="h7go"><button class="btn primary big" data-act="${any ? 'study' : 'practise'}" data-id="${esc(n.id)}" ${c.total ? '' : 'disabled'}>${any ? 'Study ' + any + ' due' : 'Practise'}</button>
-        <button class="link" data-act="practise" data-id="${esc(n.id)}" ${c.total ? '' : 'disabled'}>Practise all ${c.total}</button>
-        ${!n.virtual && kids(n.id).length && c.total ? `<button class="link ${saLeftOut(n.id) ? 'on' : ''}" data-act="study-pick" data-id="${esc(n.id)}">Choose ${n.parentId ? 'subtopics' : 'topics'}</button>` : ''}
-        ${cs.length > 1 ? `<button class="link" data-act="study-shuffle" data-id="${esc(n.id)}" title="Start studying in a new random order">Shuffle</button>` : ''}
-        <button class="link" data-act="add-here" data-id="${esc(n.id)}">Add card</button>
-        <button class="link" data-act="gear" data-id="${esc(n.id)}">Options</button></div>
+      <div class="tdgo">${tdStart(any ? 'study' : 'practise', n.id, any ? 'Study ' + any + ' due' : 'Practise', '', !c.total)}
+        <div class="tdways">${any && c.total ? `<button class="link" data-act="practise" data-id="${esc(n.id)}">Practise all ${c.total}</button>` : ''}${!n.virtual && kids(n.id).length && c.total ? `<button class="link ${saLeftOut(n.id) ? 'on' : ''}" data-act="study-pick" data-id="${esc(n.id)}">Choose ${n.parentId ? 'subtopics' : 'topics'}</button>` : ''}${cs.length > 1 ? `<button class="link" data-act="study-shuffle" data-id="${esc(n.id)}" title="Start studying in a new random order">Shuffle</button>` : ''}<button class="link" hidden data-act="add-here" data-id="${esc(n.id)}">Add card</button><button class="link" hidden data-act="gear" data-id="${esc(n.id)}">Options</button></div></div>
     </div>
     ${next && !any ? `<p class="h7ovnext">${esc(next)}</p>` : ''}
     <div class="h7ovb">
@@ -22590,8 +22564,6 @@ const moRenderDecks0 = renderDecks;
 renderDecks = function(){
   const r = moRenderDecks0.apply(this, arguments);
   try {
-    const go = $('.h7home .h7due .h7go');
-    if (go && go.querySelector('.link') && !go.querySelector('.mo-ways')) go.insertAdjacentHTML('beforeend', '<button type="button" class="link mo-ways" data-act="mo-ways" aria-expanded="false">Other ways to study<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>');
     const sh = $('.h7home .h7sech');
     if (sh && !sh.querySelector('.mo-tmore')) sh.insertAdjacentHTML('beforeend', `<button type="button" class="abi mo-tmore" data-act="mo-tmore" aria-label="Topic, subject and setup options" aria-haspopup="true">${MO_DOTS}</button>`);
   } catch (e){ console.error(e); }
@@ -22603,7 +22575,6 @@ function moAction(act, a, e){
   switch (act){
     case 'mo-more': return moStudyMenu(below, true);
     case 'mo-smore': return moStudyMenu(below, false);
-    case 'mo-ways': { const g = a.closest('.h7go'); if (!g) return; const on = g.classList.toggle('open'); a.setAttribute('aria-expanded', String(on)); return; }
     case 'mo-tmore': {
       const seen = new Set(), top = [...document.querySelectorAll('.h7home .h7sech > span > button')], foot = [...document.querySelectorAll('.h7home .h7foot > button:not(.hfkeys)')];
       const item = b => { const k = b.dataset.act + '|' + (b.dataset.id || ''); if (seen.has(k)) return ''; seen.add(k); return `<button data-act="${esc(b.dataset.act)}"${b.dataset.id ? ` data-id="${esc(b.dataset.id)}"` : ''}>${esc(b.textContent.trim())}</button>`; };
@@ -23246,7 +23217,6 @@ function gxContrast(ts){
   if (isHex(g('--surface'))){ set('--hover', mixc(sf, fg, dark ? .14 : .1)); set('--surface-2', mixc(sf, fg, dark ? .1 : .06)); }
   const acc = g('--accent'); if (isHex(acc)) set('--accent', text(acc, 7));
   ['--again', '--hard', '--good', '--easy', '--mistake', '--solution', '--ex-t', '--new', '--learn', '--review'].forEach(k => { const c = g(k); if (isHex(c)) set(k, text(c, 6)); });
-  ['graph', 'contour', 'dots', 'book', 'stars'].forEach(p => R.classList.remove('pat-' + p));
 }
 
 /* ---------- applyTheme: contrast on top, and a fade when the computer switches light/dark by itself ---------- */
@@ -23254,7 +23224,7 @@ let gxInVT = false;
 { const o = applyTheme; applyTheme = function(ts){
   const args = arguments, me = this, R = document.documentElement;
   const run = () => { const r = o.apply(me, args); try { gxContrast(ts || themeLive || themeSettings()); gxModeIcon(); } catch (e){ console.error(e); } return r; };
-  if (window.__gxSys && Date.now() - window.__gxSys < 500 && !gxInVT && document.startViewTransition && !pageStill() && S.ready){
+  if (window.__gxSys && Date.now() - window.__gxSys < 500 && !gxInVT && document.startViewTransition && !reducedMotion() && S.ready){
     window.__gxSys = 0; gxInVT = true; let r;
     try {
       const vt = document.startViewTransition(() => { r = run(); });
@@ -23272,7 +23242,7 @@ let gxDur = 700;
 const GX_SOFT = !!window.CSS?.registerProperty && /Chrome\/|Electron\//.test(navigator.userAgent) && !/iPad|iPhone/.test(navigator.userAgent) && CSS.supports('mask-image', 'radial-gradient(#000, transparent)');
 themeReveal = function(fn, x, y){
   const D = gxDur; gxDur = 700;
-  if (!document.startViewTransition || pageStill() || x == null || gxInVT){ fn(); return; }
+  if (!document.startViewTransition || reducedMotion() || x == null || gxInVT){ fn(); return; }
   const R = document.documentElement, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   const feather = D > 900 ? 160 : 90, soft = GX_SOFT;
   gxInVT = true;
@@ -25312,11 +25282,12 @@ function h7SideHtml(subj){
       + (more ? `<button class="link h7tdmore" data-nav="todo">${more} more in Plan</button>` : '')
       + (!notes.length && !tasks.length ? `<p class="h7none">Nothing planned for today. <button class="link" data-nav="todo">Add something to Plan</button></p>` : '');
   }
-  return `<section class="h7exam h7side${h7SideAnim ? ' in' + (h7SideAnim > 0 ? 'r' : 'l') : ''}" aria-label="${names[k]}" data-k="${k}">${head}${body}<button class="link h7cdhide" data-act="cd-show">Show exam countdown</button></section>`;
+  return `<section class="h7exam h7side${h7SideAnim ? ' in' + (h7SideAnim > 0 ? 'r' : 'l') : ''}" aria-label="${names[k]}" data-k="${k}">${head}${body}<button class="link h7cdhide" data-act="cd-show">Show the countdown on Today</button></section>`;
 }
 let h7SideAnim = 0;
+function cdPut(v){ undoTx = null; undoLabel = v === 'on' ? 'show countdown' : 'hide countdown'; undoRecordSettings(); const { cdHide, cdTop, ...o } = S.settings; S.settings = { ...o, ...(v === 'off' ? { cdHide: true } : v === 'top' ? { cdTop: true } : {}) }; saveSettings(); render(); }
 document.addEventListener('click', e => {
-  const b = e.target.closest?.('[data-act="h7-side"],[data-act="h7-tick"],[data-act="cd-hide"],[data-act="cd-show"]'); if (!b) return;
+  const b = e.target.closest?.('[data-act="h7-side"],[data-act="h7-tick"],[data-act="cd-hide"],[data-act="cd-top"],[data-act="cd-show"]'); if (!b) return;
   e.preventDefault(); e.stopPropagation(); const a = b.dataset.act;
   if (a === 'h7-side'){ const subj = curSubj(), { k, list } = h7SideKind(subj), to = b.dataset.k || list[(list.indexOf(k) + +b.dataset.d + list.length) % list.length], d = b.dataset.k ? Math.sign(list.indexOf(to) - list.indexOf(k)) : +b.dataset.d; if (to === k) return;
     ls.set('md-h7side', { day: dayKey(), k: to }); h7SideAnim = pageStill() ? 0 : d; render(); h7SideAnim = 0; $(b.dataset.k ? `[data-act="h7-side"][data-k="${to}"]` : `[data-act="h7-side"][data-d="${b.dataset.d}"]`)?.focus({ preventScroll: true }); return; }
@@ -25327,10 +25298,8 @@ document.addEventListener('click', e => {
     /* the fifth of five ticked: bring in the next ones, once this one's line has been drawn */
     if (h7PlanRows(h7PlanTasks()).length > document.querySelectorAll('.h7side .h7pt').length) setTimeout(() => { if (view.name === 'decks' && document.querySelector('.h7side .h7pt')) render(); }, reducedMotion() ? 0 : 420);
     return; }
-  const hide = a === 'cd-hide';
-  undoTx = null; undoLabel = hide ? 'hide countdown' : 'show countdown'; undoRecordSettings();
-  const s2 = { ...S.settings }; if (hide) s2.cdHide = true; else delete s2.cdHide; S.settings = s2; saveSettings(); render();
-  toast(hide ? 'Countdown hidden · ⌘Z to undo' : 'Countdown back on Today');
+  cdPut(a === 'cd-hide' ? 'off' : a === 'cd-top' ? 'top' : 'on');
+  toast(a === 'cd-hide' ? 'Countdown off · ⌘Z to undo' : a === 'cd-top' ? cdOn() && cmWide() ? 'Hidden here, still in the top bar · ⌘Z to undo' : 'Hidden · ⌘Z to undo' : 'Countdown back on Today');
 }, true);
 
 
@@ -26452,7 +26421,7 @@ function qlBack(){ const s = hq.subj, k = hq.kept?.[s]; if (!k) return; delete h
 function qlCheck(){ const l = qlRead(location.hash); if (!l) return; history.replaceState(null, '', location.pathname + location.search); qlOpen(l); }
 addEventListener('hashchange', qlCheck);
 
-/* ---------- phone, simpler (26 Dec 2026): what's behind Filters, "Other ways to study" and the ⋯ buttons. Styles: tools/phone/phone.css ---------- */
+/* ---------- phone, simpler (26 Dec 2026): what's behind Filters and the ⋯ buttons. Styles: tools/phone/phone.css ---------- */
 let phFilt = false;
 /* Papers on a phone: tapping a paper opens it on its own page (its details used to sit below the list, out of sight, so a tap seemed to do
    nothing). phPaper = the one that's open, phTop = where the list was. Coming back from marking or reading it returns to it. */
@@ -26461,8 +26430,6 @@ document.addEventListener('click', e => { const b = e.target.closest?.('#root .h
 { const o = go; go = function(name){ if (!/^pp/.test(view.name)) phPaper = ''; else if (name === 'papers' && view.name === 'papers') phPaper = ''; return o.apply(this, arguments); }; }
 const phCount = () => [pp.school, pp.y, pp.sec, pp.sol, pp.todo].filter(Boolean).length;
 { const o = renderOverview; renderOverview = function(){ const r = o.apply(this, arguments); try {
-  const go = $('.h7ov .h7go'), n = go ? go.querySelectorAll('.link:not([data-act="add-here"]):not([data-act="gear"])').length : 0;
-  if (n && !go.querySelector('.mo-ways')) go.insertAdjacentHTML('beforeend', '<button type="button" class="link mo-ways" data-act="mo-ways" aria-expanded="false">Other ways to study<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>');
   const sh = $('.h7ov .h7sech'); if (sh && !sh.querySelector('.mo-tmore')) sh.insertAdjacentHTML('beforeend', `<button type="button" class="abi mo-tmore" data-act="ph-topic" aria-label="More for this topic" aria-haspopup="true">${MO_DOTS}</button>`);
 } catch (e){ console.error(e); } return r; }; }
 { const o = renderPapers; renderPapers = function(){ const r = o.apply(this, arguments); try { phPapers(); } catch (e){ console.error(e); } return r; }; }
@@ -26482,7 +26449,7 @@ function phAction(act, a){
   if (act === 'ph-list'){ const k = phPaper; phPaper = ''; phPapers(); scrollTo(0, phTop); return document.querySelector(`#root .h7ppr[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
   if (act === 'ph-cards') return menuAt('<button data-act="bm-start">Select cards</button><button data-act="link-list">Add these to a deck…</button>', at);
   if (act === 'ph-gear'){ const b = $('#root .mo-tmore'); return b && gearMenu(a.dataset.id, b); }
-  if (act === 'ph-topic'){ const add = $('.h7ov .h7go [data-act="add-here"]'), gear = $('.h7ov .h7go [data-act="gear"]');
+  if (act === 'ph-topic'){ const add = $('.h7ov .tdways [data-act="add-here"]'), gear = $('.h7ov .tdways [data-act="gear"]');
     return menuAt([add && it(add), ...[...document.querySelectorAll('.h7ov .h7sech > span > button')].map(it), gear && `<hr><button data-act="ph-gear" data-id="${esc(gear.dataset.id)}">More options…</button>`].filter(Boolean).join(''), at); }
 }
 
@@ -26530,7 +26497,7 @@ function setBody(){
   const ts = themeSettings();
   if (setTab === 'study') return setCard('Studying',
       setRow('New cards per day', 'How many unseen questions Start studying brings in each day, across every subject.', `<input class="in stnum" id="stnpd" type="number" min="0" max="999" value="${S.settings.newPerDay ?? 20}" aria-label="New cards per day">`)
-    + setSw('Exam countdown', 'Days to your next exam, on Today and in the top bar.', !S.settings.cdHide, 'data-set="cd"')
+    + setRow('Exam countdown', cmWide() ? 'Where the time to your next exam shows.' : 'The top bar is on computers and an iPad on its side.', setSeg('Exam countdown', cdAt3(), [['on', 'Today and top bar'], ['top', 'Top bar only'], ['off', 'Off']], v => `data-set="cd" data-v="${v}"`))
     + setRow('Exam dates', cdManual() ? 'Your countdown and its exams.' : 'Set a date, or let Recall take it from Plan.', `<button class="btn" data-act="cd-edit">Edit dates</button>`)
     + setRow('Decks from the syllabus', 'Tick your HSC subjects and get a deck for every topic.', `<button class="btn" data-act="sy-open">Set up decks</button>`)
     + (fTouchDev() ? setRow('Study timer', 'Check Recall can tell a locked screen from leaving the app.', '<button class="btn" data-act="ltest">Test it</button>') : ''))
@@ -26575,7 +26542,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-set]'); if (!b) return;
   if (b.dataset.set === 'tab'){ setTab = b.dataset.v; renderThemes(); window.scrollTo(0, 0); return $(`#sttab-${setTab}`)?.focus({ preventScroll: true }); }
   if (b.dataset.set === 'un'){ stUn = undefined; renderThemes(); return; }
-  if (b.dataset.set === 'cd'){ undoTx = null; undoLabel = 'exam countdown'; const s = { ...S.settings }; if (s.cdHide) delete s.cdHide; else s.cdHide = true; S.settings = s; saveSettings(); render(); }
+  if (b.dataset.set === 'cd'){ if (b.dataset.v !== cdAt3()) cdPut(b.dataset.v); return; }
 });
 document.addEventListener('keydown', e => { const t = e.target.closest?.('.stnav [role="tab"]'); if (!t || !/^Arrow(Up|Down|Left|Right)$/.test(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); const i = SET_TABS.findIndex(([k]) => k === setTab), n = SET_TABS.length; setTab = SET_TABS[(i + (/Up|Left/.test(e.key) ? n - 1 : 1)) % n][0]; renderThemes(); $(`#sttab-${setTab}`)?.focus(); }, true);
 document.addEventListener('change', e => { if (e.target.id !== 'stnpd') return; const n = Math.max(0, Math.min(999, Math.round(+e.target.value || 0))); e.target.value = n; undoTx = null; undoLabel = 'new cards per day'; S.settings = { ...S.settings, newPerDay: n }; saveSettings(); toast(`${n} new cards a day`, 1400); });
@@ -26595,23 +26562,22 @@ $('.toolbar')?.addEventListener('pointerleave', () => document.body.classList.re
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); qlCheck(); });
 render();
 
-/* ---------- Settings › Appearance: theme, accent, pattern, your own themes (26 Dec 2026). Colours only: the type, corners and layout stay ---------- */
+/* ---------- Settings › Appearance: three themes, your own, accent (26 Dec 2026). Colours only: the type, corners and layout stay ---------- */
 function setThTile(id, th, cur){
   const acc = th.accent || th.btn, l = (w, c, o) => `<i style="width:${w};background:${c};opacity:${o || 1}"></i>`;
   return `<button type="button" role="radio" class="tht" data-act="th-pick" data-th="${id}" aria-checked="${cur === id}" aria-label="${esc(th.name)}, ${th.dark ? 'dark' : 'light'}"><span class="thtp" aria-hidden="true" style="background:${th.bg};color:${th.fg}"><b>Recall<u style="background:${acc}"></u></b>${l('72%', th.fg, .75)}${l('48%', th.fg, .35)}<em style="background:${th.btn}"></em></span><span class="thtn">${esc(th.name)}</span></button>`;
 }
 function setTheme(ts){
-  const cur = activeBase(ts), t = themeColours(ts), o = ts.over || {}, n = Object.keys(o).length, acc = ts.acc || '', own = (THEMES[cur] || THEMES.recall).btn, all = Object.entries(THEMES), mode = ts.mode === 'system' ? 'system' : t.dark ? 'dark' : 'light';
+  const cur = activeBase(ts), t = themeColours(ts), o = ts.over || {}, n = Object.keys(o).length, acc = ts.acc || '', own = (THEMES[cur] || THEMES.recall).btn, all = Object.entries(THEMES);
   const ed = thEdit && S.settings?.customThemes?.[thEdit] ? { id: thEdit, ...S.settings.customThemes[thEdit] } : null, sw = (c, l) => `<button type="button" role="radio" aria-checked="${acc === c}" data-act="th-acc" data-c="${c}" title="${l}" aria-label="${l}" style="--c:${c || own}"></button>`;
-  const grid = f => `<div class="thts">${all.filter(([, th]) => f(th)).map(([id, th]) => setThTile(id, th, cur)).join('')}</div>`, mine = all.some(([, th]) => th.custom), px = { graph: 'Graph paper', book: 'Exercise book', stars: 'Stars' };
+  const grid = (f, end = '') => `<div class="thts">${all.filter(([, th]) => f(th)).map(([id, th]) => setThTile(id, th, cur)).join('')}${end}</div>`,
+    make = `<button type="button" class="tht thmake" data-act="th-new"><span class="thtp" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3.5v13M3.5 10h13" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="thtn">Make your own</span></button>`, mine = all.some(([, th]) => th.custom);
   const edit = ed ? `<div class="thed"><div class="thedh"><input class="in" id="thname" value="${esc(ed.name || '')}" aria-label="Theme name" maxlength="30"><span class="grow"></span><button type="button" class="btn" data-act="th-cdel" data-th="${ed.id}">Delete</button><button type="button" class="btn primary" data-act="th-cdone">Done</button></div>
     <div class="thed3">${[['base', 'Background'], ['fg', 'Text'], ['acc', 'Accent']].map(([k, l]) => `<label class="thpick"><b>${l}</b><span class="thpk" style="background:${ed[k]}"><input type="color" data-cdef="${k}" value="${ed[k]}" aria-label="${l} colour"></span><input class="in chex" data-cdefhex="${k}" value="${ed[k]}" spellcheck="false" aria-label="${l} hex code"></label>`).join('')}</div></div>` : '';
   const fine = THEME_FIELDS.map(([g, fs]) => `<div class="thfg"><h3>${esc(g.replace(/ \(.*/, ''))}</h3>${fs.map(([k, l]) => `<div class="thfr"><span>${esc(l)}</span>${o[k] ? `<button type="button" class="link" data-act="th-reset1" data-k="${k}" aria-label="Reset ${esc(l)}">Reset</button>` : ''}<input type="color" data-ck="${k}" value="${t[k]}" aria-label="${esc(l)} colour"></div>`).join('')}</div>`).join('');
-  return setCard('Theme', `<div class="thbox" role="radiogroup" aria-label="Theme">${setRow('Light or dark', '', setSeg('Light or dark', mode, [['dark', 'Dark'], ['light', 'Light'], ['system', 'Match device']], v => `data-act="th-mode" data-m="${v}"`))}
-      ${grid(th => !th.custom)}${mine ? `<h3 class="thsub">Yours</h3>${grid(th => th.custom)}` : ''}${edit}
-      <div class="thnew">${ed ? '' : `<button type="button" class="link" data-act="th-new">Make your own</button>${THEMES[cur]?.custom ? `<button type="button" class="link" data-act="th-edit" data-th="${cur}">Edit ${esc(THEMES[cur].name)}</button>` : ''}`}</div></div>`)
-    + setCard('Accent and pattern', `<div class="strow"><div class="stt"><b>Accent</b></div><div class="stc stdots" role="radiogroup" aria-label="Accent colour">${sw('', 'The theme’s own')}${ACCENTS.map(([c, l]) => sw(c, l)).join('')}<label title="Any colour"><input type="color" data-anyacc value="${isHex(acc) ? acc : own}" aria-label="Accent: any colour"><span aria-hidden="true">Other</span></label></div></div>`
-      + setRow('Pattern', 'Behind every page.', setSeg('Pattern', patOf(ts), PATTERNS.map(([k, l]) => [k, l]), v => `data-act="th-pattern" data-p="${v}"`))
+  return setCard('Theme', `<div class="thbox" role="radiogroup" aria-label="Theme">${grid(th => !th.custom, make)}${mine ? `<h3 class="thsub">Yours</h3>${grid(th => th.custom)}` : ''}</div>${THEMES[cur]?.custom && !ed ? `<div class="thnew"><button type="button" class="link" data-act="th-edit" data-th="${cur}">Edit ${esc(THEMES[cur].name)}</button></div>` : ''}${edit}
+      ${setSw('Match device', 'Goes light or dark when your device does.', ts.mode === 'system', `data-act="th-mode" data-m="${ts.mode === 'system' ? t.dark ? 'dark' : 'light' : 'system'}"`)}`)
+    + setCard('Colours', `<div class="strow"><div class="stt"><b>Accent</b></div><div class="stc stdots" role="radiogroup" aria-label="Accent colour">${sw('', 'The theme’s own')}${ACCENTS.map(([c, l]) => sw(c, l)).join('')}<label title="Any colour"><input type="color" data-anyacc value="${isHex(acc) ? acc : own}" aria-label="Accent: any colour"><span aria-hidden="true">Other</span></label></div></div>`
       + `<details class="thfine"${n || setTheme.open ? ' open' : ''}><summary>Change single colours${n ? ` <small>${n} changed</small>` : ''}</summary>${n ? '<button type="button" class="link" data-act="th-resetall">Reset them all</button>' : ''}<div class="thfgs">${fine}</div></details>`);
 }
 document.addEventListener('toggle', e => { if (e.target.classList?.contains('thfine')) setTheme.open = e.target.open; }, true);
@@ -26780,17 +26746,16 @@ document.addEventListener('click', e => {
   requestAnimationFrame(go2);
 }, true);
 
-/* ---- Today and topic pages: one button to start, "Other ways to study", and a ⋯ ---- */
-function cmStudyRow(go){ const ws = go ? [...go.querySelectorAll('.link:not(.mo-ways):not([data-act="add-here"]):not([data-act="gear"]):not(:disabled)')] : []; if (ws.length && !go.querySelector('.cm-ways')) go.insertAdjacentHTML('beforeend', `<button type="button" class="btn big cm-ways" data-act="cm-ways" aria-haspopup="true">Other ways to study${CM_CHEV}</button>`); }
+/* ---- Today and topic pages: New topic and a ⋯ ---- */
 { const o = renderDecks; renderDecks = function(){ const r = o.apply(this, arguments); if (cmWide()) try {
-  cmStudyRow($('.h7home .h7go')); const sh = $('.h7home .h7sech'); if (sh) sh.insertAdjacentHTML('beforeend', `<button type="button" class="cm-q" data-act="cm-newtopic">New topic</button>${cmDots('cm-today', 'More for this page')}`);
+  const sh = $('.h7home .h7sech'); if (sh) sh.insertAdjacentHTML('beforeend', `<button type="button" class="cm-q" data-act="cm-newtopic">New topic</button>${cmDots('cm-today', 'More for this page')}`);
 } catch (e){ console.error(e); } return r; }; }
 { const o = renderOverview; renderOverview = function(){ const r = o.apply(this, arguments); if (cmWide()) try {
-  cmStudyRow($('.h7ov .h7go')); const go = $('.h7ov .h7go'); if (go) go.insertAdjacentHTML('beforeend', cmDots('cm-topic', 'More for this page'));
+  const go = $('.h7ov .tdways'); if (go) go.insertAdjacentHTML('beforeend', cmDots('cm-topic', 'More for this page'));
 } catch (e){ console.error(e); } return r; }; }
 function cmTodayMenu(a){
-  const s = curSubj(), hid = S.settings.cdHide, ex = !hid && h7Exam(s.id), top = [...document.querySelectorAll('.h7home .h7sech > span > .link:not([data-act="add-child"]):not([data-act="gear"])')].map(cmPress);
-  cmMenu(a, [...top, [s.name + ' options…', () => gearMenu(s.id, $('.h7home .cm-dots') || a)], '-', ex ? ['Change the exam countdown…', () => cdEdit()] : !hid && ['Add your next exam…', () => cdEdit()], hid ? ['Show the exam countdown', () => miAct('cd-show')] : ex && ['Hide the exam countdown', () => miAct('cd-hide')], '-', ['Set up decks…', () => miAct('sy-open')]]);
+  const s = curSubj(), at = cdAt3(), hid = at === 'off', ex = !hid && h7Exam(s.id), top = [...document.querySelectorAll('.h7home .h7sech > span > .link:not([data-act="add-child"]):not([data-act="gear"])')].map(cmPress);
+  cmMenu(a, [...top, [s.name + ' options…', () => gearMenu(s.id, $('.h7home .cm-dots') || a)], '-', ex ? ['Change the exam countdown…', () => cdEdit()] : !hid && ['Add your next exam…', () => cdEdit()], at !== 'on' ? ['Show the countdown on Today', () => miAct('cd-show')] : ex && ['Hide the countdown on Today', () => miAct('cd-top')], !hid && ex && ['Turn the countdown off', () => miAct('cd-hide')], '-', ['Set up decks…', () => miAct('sy-open')]]);
 }
 
 /* ---- Cards: the search, which deck, Filter, and a ⋯ ---- */
@@ -26883,10 +26848,9 @@ addEventListener('resize', () => document.querySelectorAll('#root .nl-in').forEa
 /* ---- presses ---- */
 document.addEventListener('click', e => {
   const tg = e.target.closest?.('[data-act="h7-tog"]'); if (tg){ const d = $(`.h7t[data-drop="${CSS.escape(tg.dataset.id)}"] .h7subs`); if (d) cmUnfold(d); return; }
-  const a = e.target.closest?.('[data-act^="cm-"]'); if (!a || !/^cm-(i|ways|newtopic|today|topic|cards|bf|qf|paper|papers|fold|note|subj)$/.test(a.dataset.act)) return;
+  const a = e.target.closest?.('[data-act^="cm-"]'); if (!a || !/^cm-(i|newtopic|today|topic|cards|bf|qf|paper|papers|fold|note|subj)$/.test(a.dataset.act)) return;
   e.preventDefault(); e.stopPropagation(); const act = a.dataset.act;
   if (act === 'cm-i'){ const f = cmFns[+a.dataset.i]; closeMenu(); cmFrom = null; return f?.(); }
-  if (act === 'cm-ways') return cmMenu(a, [...a.parentElement.querySelectorAll('.link:not(.mo-ways):not([data-act="add-here"]):not([data-act="gear"]):not(:disabled)')].map(cmPress));
   if (act === 'cm-newtopic') return miAct('add-child', curSubj().id);
   if (act === 'cm-today') return cmTodayMenu(a);
   if (act === 'cm-topic'){ const g = a.parentElement, gear = g.querySelector('[data-act="gear"]'); return cmMenu(a, [...g.querySelectorAll('[data-act="add-here"]'), ...document.querySelectorAll('.h7ov .h7sech > span > .link')].map(cmPress).concat(['-', gear && ['More options…', () => gearMenu(gear.dataset.id, a)]])); }

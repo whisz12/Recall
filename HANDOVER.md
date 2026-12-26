@@ -1244,3 +1244,14 @@ Jeremy's notes on the calmer build. Styles: "part 7" at the end of the `<style>`
 - **Found by a test:** removing the limit broke every topic page until its to-do box was fixed. `look_t.js` now opens every page, and there's a check worth running after any removal: ESLint `no-undef` over the script (only `outerWidth`, `outerHeight` and the unused `fontSlot` should come up).
 - **Tests:** `look_t.js [W H]`, also with `MOBILE=1` (new); `contrast_t.js` covers eight themes; `mkx_t.js` is for the new Notes; `hrs_t.js` and `tsk_t.js` were deleted (their pages are in `look_t.js`). `qs_t.js` needs the KaTeX files in a checkout of the live site, or its three maths checks fail.
 - Not tried on a real iPad, phone or Windows machine.
+
+## 26 Dec 2026 (night): Today's greeting and start row, three themes, the circle back
+- **Today** opens with Good morning (5 am to noon), Good afternoon (to 5 pm) or Good evening, the date, and the time on the right (`tdGreet`; `tdTick` keeps it right).
+- **Start studying** is a row like the topics (`tdStart`, with what's next up in it); Choose topics, Mix subjects and Shuffle are words under it (`.tdways`). The filled button and the "Other ways to study" menu are gone, on topic pages and phones too (`cm-ways`, `mo-ways`, `cmStudyRow` deleted). On a topic page Add card and Options are still in `.tdways`, hidden, for the ⋯ to press.
+- **Exam countdown, three places** (`cdAt3`, `cdPut`): Today and top bar, top bar only (`S.settings.cdTop`), off (`cdHide`, as before). "Hide" beside the countdown on Today picks top bar only; the ⋯ menu and Settings > Studying have all three. Phones have no top bar, so there it's only on Today or not.
+- **Turned down on the way:** a close copy of Leibniz's home page with one big picking panel, and a boxed "Next up" bar with the off-white button.
+- **Themes:** Recall, Light, Graphite and your own. Slate, Midnight, Paper, Fog and Contrast are gone; `TH_GONE` in `themeSettings` moves people over (Contrast also turns on Higher contrast). "Light or dark" became the Match device switch. Make your own is a tile.
+- **Patterns** are gone, code and all.
+- **The circle** when a theme changes had been switched off by `pageStill()`. `themeReveal` and the light/dark fade now ask `reducedMotion()`. From the keyboard it starts at the button (`thFrom`).
+- **Resources:** covers no longer go through the `#duo` filter. The stored pictures were always in colour, so nothing needs making again.
+- **Tests:** `look_t`, `calm_t`, `phone_t`, `today_t`, `contrast_t`, `hfit_t` updated and passing. `calm_t` and `hfit_t` need `web/qbank`. Not tried on a real iPad, phone or Mac.
