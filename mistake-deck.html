@@ -5908,7 +5908,8 @@ button.hqb-exp{cursor:pointer}button.hqb-exp:hover{color:var(--fg)}
 .hqb-step{display:flex;align-items:center;height:36px;border-radius:0;background:color-mix(in srgb, var(--fg) var(--hqs), var(--surface))}
 .hqb-step button{width:44px;height:36px;padding:0;border:0;background:none;color:var(--fg);font:400 17px var(--ui);cursor:pointer}.hqb-step button:disabled{opacity:.35;cursor:default}
 .hqb-step output{flex:1;text-align:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
-.hqb-cog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2);cursor:pointer}
+.hqb-cog,.hqb-tri{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2);cursor:pointer}
+.hqb-tri small{display:block;font-size:inherit;color:var(--fg-3)}
 .hqb .btn.hqb-go{width:100%;height:42px;justify-content:center;font-size:14px;font-weight:600;background:var(--accent-btn);color:var(--btn-fg)}
 .hqb-foot{display:flex;justify-content:space-between;margin-top:-4px}.hqb-foot .hq-lk{min-height:30px}
 .hqb-bar{display:none}
@@ -5924,7 +5925,7 @@ button.hqb-exp{cursor:pointer}button.hqb-exp:hover{color:var(--fg)}
   .hqb-tiles::-webkit-scrollbar{display:none}
   .hqb-tile{padding:12px;scroll-snap-align:start}.hqb-tile canvas{height:86px}
   .hqb-rows.two{grid-template-columns:minmax(0,1fr)}
-  .hqb-os button,.hqb-step,.hqb-step button{height:44px}.hqb-cog{min-height:44px}.hqb-foot .hq-lk,.hqb-only{min-height:44px}
+  .hqb-os button,.hqb-step,.hqb-step button{height:44px}.hqb-cog,.hqb-tri{min-height:44px}.hqb-foot .hq-lk,.hqb-only{min-height:44px}
   .hqb-head{flex-wrap:wrap}.hqb-head h2{flex-basis:100%}.hqb-acts{width:100%;gap:14px}.hqb-acts .btn{height:40px}.hqb-acts .hq-lk{min-height:40px}.hqb-acts{flex-wrap:wrap}.hqb-acts .in{order:3;flex:1 0 100%;width:100%;height:40px;font-size:16px}
   .hq-top.hqb-t .hqb-links{gap:4px 16px;flex-wrap:wrap;margin-left:0}
   .hqb .btn.hqb-go{display:none}
@@ -22679,7 +22680,10 @@ function hqVerb(html){ const t = String(html || '').replace(/<[^>]+>/g, ' ').toL
 /* where a question comes from (worked out when the bank is packed): an HSC paper, a school's trial or task, or a textbook, workbook or course */
 const hqKind = q => q.comm ? 'comm' : q.kind;   // a community question counts as community only, whatever paper it came from
 const hq = { R: new Map(), lim: 40, subj: ls.get('md-hq-subj', 'maths'), tab: 'pick', D: {}, P: {}, set: {}, open: null, query: '', exp: new Set(), tip: false, enter: false, cur: -1, err: {},
-  group: ls.get('md-hq-group', 'none'), src: ls.get('md-hq-src', true), noCog: ls.get('md-hq-nocog', false) };
+  group: ls.get('md-hq-group', 'none'), src: ls.get('md-hq-src', true), noCog: ls.get('md-hq-nocog', false), trials: ls.get('md-hq-trials', false) === true };
+/* the big set of school trial questions (Maths, 27 Dec 2026): three times the rest of the bank, so they stay out until switched on */
+const hqHid = q => !!q.tr && !hq.trials, hqTrN = s => { const d = hq.D[s]; if (!d) return 0; if (d.trN == null) d.trN = d.Q.reduce((n, q) => n + (q.tr ? 1 : 0), 0); return d.trN; };
+function hqTrSet(on){ hq.trials = on; ls.set('md-hq-trials', on); }
 if (!HQ_SUBJ[hq.subj]) hq.subj = 'maths';
 
 /* ---------- questions an admin removed from the bank, for everyone (18 Dec 2026). Supabase table qbank_removed
@@ -23176,7 +23180,7 @@ const hqTK = q => q.course + '|' + q.topic, hqSK = q => q.course + '|' + q.topic
 const hqAlone = (s, p) => p.c.length === 1 && HQ_SUBJ[s].alone.includes(p.c[0]) ? p.c[0] : null;
 function hqPasses(s, q, p, skip, done){
   skip = skip || '';
-  if (hqGone(q)) return false;
+  if (hqGone(q) || hqHid(q)) return false;
   if (done && done(q.dup || q.id)) return false;
   if (HQ_SUBJ[s].cog && hq.noCog && q.cog) return false;
   if (q.inv && !skip.includes('t') && !(p.s || []).includes(hqSK(q))) return false;
@@ -23285,7 +23289,7 @@ function hqUse(s, ix){
   const T = ix.T, Q = [], byId = new Map();
   const known = HQ_SUBJ[s].course;
   let i = -1; for (const r of ix.Q){ i++; const [id, course, t, st, level, marks, shape, k, f, dup, title, o, n] = r; if (!known[course]) continue;
-    const q = { id, course, topic: T[t], subtopic: T[st] || '', level, marks, shape, kind: HQ_KIND[k] || 'book', oos: !!(f & 1), cog: !!(f & 2), inv: !!(f & 4), dup: dup || '', title: title || '', o, n, i };
+    const q = { id, course, topic: T[t], subtopic: T[st] || '', level, marks, shape, kind: HQ_KIND[k] || 'book', oos: !!(f & 1), cog: !!(f & 2), inv: !!(f & 4), tr: !!(f & 8), dup: dup || '', title: title || '', o, n, i };
     Q.push(q); byId.set(id, q); }
   hq.D[s] = { Q, byId, levels: ix.levels || {}, v: ix.v, text: ix.text, packs: ix.packs || [] };
   hqFixApply(s);
@@ -23677,6 +23681,7 @@ function hqbPanel(s, T, ch, cur){
     (C.types ? row('Type', 'y', p.y || [], ty.map(([k]) => [k, ty.length > 2 ? { mc: 'MC', sa: 'Short', essay: 'Essay' }[k] : { mc: 'Multiple choice', sa: 'Short answer' }[k]])) : '') +
     (C.levels ? row('Level', 'l', p.l, Array.from({ length: C.maxLevel || 6 }, (_, i) => [i + 1, i + 1])) : '') + row('From', 'k', p.k, kinds) +
     `<span></span><button type="button" class="hq-lk hqb-only" data-hq="commonly">${p.k.join() === 'comm' ? 'Show every source' : 'Only community questions'}</button></div>` +
+    (hqTrN(s) ? `<label class="hqb-tri"><input type="checkbox" data-hqbtri="1"${hq.trials ? ' checked' : ''}><span>School trial papers, 2019 to 2026<small>${hqTrN(s).toLocaleString()} more questions</small></span></label>` : '') +
     (C.cog ? `<label class="hqb-cog"><input type="checkbox" data-hqbcog="1"${hq.noCog ? ' checked' : ''}><span>Leave out Cognito’s questions</span></label>` : '') +
     `<button type="button" class="btn primary hqb-go" data-hq="go" id="hqgo">${hqbCta(s, ch)}</button><div class="hqb-foot"><button type="button" class="hq-lk" data-hq="typeon">Type it instead</button>${hqc.off ? '' : `<button type="button" class="hq-lk hqc-tog" data-cm="hide">${hqcHid() ? 'Show comments' : 'Hide comments'}</button>`}${ch.out.length ? '<button type="button" class="hq-lk" data-hq="b-clear">Clear</button>' : ''}</div></aside>`;
 }
@@ -23732,6 +23737,7 @@ function hqbAct(a, k, s){
   if (a === 'build'){ hq.building[s] = true; hq.ph = 'home'; hq.bq = ''; hqRedraw(); scrollTo(0, 0); return true; }
   return false;
 }
+document.addEventListener('change', e => { if (view.name !== 'questions' || !e.target.dataset?.hqbtri) return; hqTrSet(e.target.checked); hqRedraw(); $('#root [data-hqbtri]')?.focus({ preventScroll: true }); });
 document.addEventListener('change', e => { if (view.name !== 'questions' || !e.target.dataset || !e.target.dataset.hqbcog) return; hq.noCog = e.target.checked; ls.set('md-hq-nocog', hq.noCog); hqRedraw(); });
 
 /* the option tips: hover or focus with a mouse or keys, hold with a finger (the hold doesn't also press it) */
@@ -23758,7 +23764,7 @@ hq.F = {}; hq.bq = hq.bq || ''; hq.fn = 20; hq.from = {}; hq.ph = 'home';
 const HQF_GR = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'θ': 'theta', 'λ': 'lambda', 'μ': 'mu', 'ω': 'omega', 'φ': 'phi', 'ρ': 'rho', 'σ': 'sigma', 'τ': 'tau', 'π': 'pi', 'ε': 'epsilon' };
 /* letters and digits only, one space between words: accents, subscripts and capitals don't matter, 0.25 stays one word */
 const hqfNorm = t => ' ' + t.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f'’‘]/g, '').replace(/[α-ω]/g, c => HQF_GR[c] || c).replace(/\.(?!\d)|[^a-z0-9.]+/g, ' ').replace(/ +/g, ' ').trim() + ' ';
-const HQF_SIZE = { maths: '0.5 MB', physics: '0.9 MB', chemistry: '1.3 MB', economics: '0.7 MB' };
+const HQF_SIZE = { maths: '1.7 MB', physics: '0.9 MB', chemistry: '1.3 MB', economics: '0.7 MB' };
 function hqfLoad(s){
   const F = hq.F[s], v = hq.D[s]?.v; if (F && F.v === v && (F.L || F.p)) return F.p || Promise.resolve(F);
   const f = hq.F[s] = { v }; f.p = (async () => {
@@ -23775,10 +23781,10 @@ function hqfLoad(s){
 /* every word has to be there (as the start of a word); an exact phrase comes first, then HSC papers, then the bank's order */
 function hqfHits(s, query){
   const F = hq.F[s], q = hqfNorm(query).trim(); if (!F?.L || q.length < 2) return [];
-  if (F.q === q && F.D === hq.D[s]) return F.hits.filter(x => !hqGone(x.q));
+  if (F.q === q && F.D === hq.D[s]) return F.hits.filter(x => !hqGone(x.q) && !hqHid(x.q));
   const ws = [...new Set(q.split(' '))].map(w => ' ' + w), ph = ' ' + q, many = ws.length > 1, out = [];
   for (const x of hq.D[s].Q){ if (x.i == null) continue; const n = F.N[x.i]; if (n && ws.every(w => n.includes(w))) out.push({ q: x, r: (many && n.includes(ph) ? 2 : 0) + (x.kind === 'hsc' ? 1 : 0) }); }
-  out.sort((a, b) => b.r - a.r || a.q.i - b.q.i); F.q = q; F.D = hq.D[s]; F.hits = out; return out.filter(x => !hqGone(x.q));
+  out.sort((a, b) => b.r - a.r || a.q.i - b.q.i); F.q = q; F.D = hq.D[s]; F.hits = out; return out.filter(x => !hqGone(x.q) && !hqHid(x.q));
 }
 /* the bit of the question around the match, with the words marked. Matching is on the tidied text, so keep where each letter came from. */
 function hqfSnip(t, query){
@@ -23796,13 +23802,14 @@ function hqfHtml(s, T, ch, cur){
   if (hqfNorm(q).trim().length < 2) return `<div class="hqf">${out}</div>`;
   if (!F?.L){ if (!F?.p && hq.fErr !== s) hqfLoad(s).then(() => hqfRefresh(), () => { hq.fErr = s; hqfRefresh(); });
     return `<div class="hqf">${out}<h3 class="hqf-h">Questions</h3>${hq.fErr === s ? '<p class="hq-note">Couldn’t get the questions to search. Check your connection. <button type="button" class="hq-lk" data-hq="f-retry">Try again</button></p>' : `<p class="hq-note" role="status">Getting the ${esc(nm)} questions ready to search (${HQF_SIZE[s]}, just this once)…</p><div class="hqf-wait" aria-hidden="true"><i class="mi-sk"></i><i class="mi-sk"></i><i class="mi-sk"></i></div>`}</div>`; }
-  const H = hqfHits(s, q), n = H.length, some = Math.min(n, 10);
+  const H = hqfHits(s, q), n = H.length, some = Math.min(n, 10), hid = hq.trials ? 0 : F.hits.reduce((a, x) => a + (x.q.tr && !hqGone(x.q) ? 1 : 0), 0), more = hid ? `<p class="hq-note">${hid.toLocaleString()} more in the school trial papers. <button type="button" class="hq-lk" data-hq="f-tri">Show them</button></p>` : '';
+  if (!n && hid) return `<div class="hqf">${out}${more}</div>`;
   if (!n) return `<div class="hqf">${out}<p class="hq-note" role="status">No ${esc(nm)} questions have ${q.includes(' ') ? 'all of those words' : `“${esc(q)}” in them`}. Try fewer words, or another subject above.</p></div>`;
   const pool = H.filter(x => !hqDone(x.q.dup || x.q.id)).length;
   out += `<div class="hqf-top"><h3 class="hqf-h" role="status">${n.toLocaleString()} question${n === 1 ? '' : 's'}</h3>${pool > 1 ? `<button type="button" class="btn sm" data-hq="f-mix">Make a paper from ${pool > 10 ? '10 of these' : 'these'}</button>` : ''}</div><ol class="hqf-l">` +
     H.slice(0, hq.fn).map(({ q: x }) => { const [src, ref, t0] = F.L[x.i].split('\t'), pic = t0[0] === '~', done = hqDone(x.dup || x.id);
       return `<li><button type="button" class="hqf-q" data-hq="f-open" data-k="${esc(x.id)}"><span class="hqf-t">${pic ? '<span class="hqf-p">In a picture of the page:</span> ' : ''}${hqfSnip(pic ? t0.slice(1) : t0, q)}</span><span class="hqf-m">${esc([src, ref].filter(Boolean).join(', '))}<span> · ${esc(x.topic || '')}${x.marks ? ` · ${x.marks} mark${+x.marks === 1 ? '' : 's'}` : ''}${done ? ' · ticked off' : ''}</span></span></button></li>`; }).join('') + '</ol>' +
-    (n > hq.fn ? `<div class="hq-more"><button type="button" class="btn" data-hq="f-more">Show more</button><span>${hq.fn} of ${n.toLocaleString()}</span></div>` : '');
+    (n > hq.fn ? `<div class="hq-more"><button type="button" class="btn" data-hq="f-more">Show more</button><span>${hq.fn} of ${n.toLocaleString()}</span></div>` : '') + more;
   return `<div class="hqf">${out}</div>`;
 }
 const hqfBox = s => `<div class="hqf-box"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" class="in" id="hqbq" placeholder="Search ${esc(HQ_SUBJ[s].name)} questions and topics" aria-label="Search ${esc(HQ_SUBJ[s].name)} questions and topics" value="${esc(hq.bq)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>`;
@@ -23833,6 +23840,7 @@ function hqpPick(s){
   if (lv.length && lv.length < (C.maxLevel || 6)) out.push((lv.length === 1 ? 'level ' : 'levels ') + (lv.length > 2 && lv[lv.length - 1] - lv[0] === lv.length - 1 ? lv[0] + ' to ' + lv[lv.length - 1] : lv.join(', ')));
   const k = p.k.filter(x => ks.includes(x)); if (k.length && k.length < ks.length) out.push(k.map(x => ({ hsc: 'HSC', trial: 'trials', book: C.types ? 'booklets' : 'textbooks', comm: 'community' })[x]).join(', '));
   if (C.cog && hq.noCog) out.push('no Cognito');
+  if (hq.trials && hqTrN(s)) out.push('school trial papers');
   const t = out.join(', '); return t ? t[0].toUpperCase() + t.slice(1) : 'Every kind';
 }
 const HQP_GO = '<svg class="hqp-ch" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -23859,6 +23867,7 @@ function hqfAct(a, k, s){
   if (a === 'f-mix'){ const H = hqfHits(s, hq.bq).filter(x => !hqDone(x.q.dup || x.q.id)).map(x => x.q), seen = new Set(), list = H.filter(q => { const d = q.dup || q.id; return seen.has(d) ? false : seen.add(d); }).slice(0, 10); hqfShow(s, list).catch(() => toast('Couldn’t load those questions. Check your connection.')); return true; }
   if (a === 'f-more'){ hq.fn += 20; hqfRefresh(); return true; }
   if (a === 'f-retry'){ hq.fErr = null; hqfRefresh(); return true; }
+  if (a === 'f-tri'){ hqTrSet(true); hqRedraw(); $('#hqbq')?.focus({ preventScroll: true }); return true; }
   if (a === 'f-back'){ hq.building[s] = true; hq.ph = 'find'; hqRedraw(); scrollTo(0, 0); return true; }
   if (a === 'p-go'){ hq.ph = k; if (k === 'home') hq.bq = ''; hqRedraw(); scrollTo(0, 0); if (k === 'find') $('#hqbq')?.focus(); else $('#root .hqp-back button')?.focus({ preventScroll: true }); return true; }
   return false;
@@ -24090,6 +24099,7 @@ function hqKindPop(){
   const n = hqCounts('k', q => hqKind(q)), p = hqPick(hq.subj), C = hqC();
   return hqPopHtml('k', 'Where from', HQ_KINDS.map(([k, l]) => hqRow('data-hqk', k, esc(hqKindName(k, l)), n.get(k) || 0, !p.k.length || p.k.includes(k))).join('') +
     `<button type="button" class="hq-lk hqu-only" data-hq="commonly">${p.k.join() === 'comm' ? 'Show every source' : 'Only community questions'}</button>` +
+    (hqTrN(hq.subj) ? `<label class="hq-opt hq-optx"><input type="checkbox" data-hqtri="1"${hq.trials ? ' checked' : ''}><span class="hq-optl">School trial papers, 2019 to 2026</span></label>` : '') +
     (C.cog ? `<label class="hq-opt hq-optx"><input type="checkbox" data-hqcog="1"${hq.noCog ? ' checked' : ''}><span class="hq-optl">Leave out Cognito’s questions</span></label>` : ''));
 }
 function hqTypeLabel(){ const y = hqPick(hq.subj).y || []; if (!y.length || y.length === hqTypeList().length) return 'All types'; const L = { mc: 'MC', sa: 'short answer', essay: 'essays' }; if (y.length === 1) return { mc: 'Multiple choice', sa: 'Short answer', essay: 'Essays' }[y[0]]; const t = y.map(x => L[x]).join(' + '); return t[0].toUpperCase() + t.slice(1); }
@@ -24343,6 +24353,7 @@ document.addEventListener('change', e => {
   else if (d.hqt) hqToggleTopic(p, hqTree(s, hqD().Q, p), d.hqt);
   else if (d.hqs) hqToggleSub(p, hqTree(s, hqD().Q, p), d.hqs);
   else if (d.hqk) p.k = hqToggleIn(p.k, HQ_KINDS.map(x => x[0]), d.hqk);
+  else if (d.hqtri) hqTrSet(i.checked);
   else if (d.hqcog){ hq.noCog = i.checked; ls.set('md-hq-nocog', hq.noCog); }
   else return;
   hqRedraw();

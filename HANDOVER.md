@@ -1278,3 +1278,12 @@ Jeremy's notes on the calmer build. Styles: "part 7" at the end of the `<style>`
 - The opening animation and printed question papers don't follow the setting. **Known gap, older than this:** `hqPrint` only copies the STIX faces into the print window while its styles ask for `Recall CM`, so prints fall back to another serif.
 - **The kit on the Mac was three days old** (23 Dec) while GitHub had the current one. Check `web/version.json` in the kit against the live one before building.
 - Patch: `tools/patch_old_font.py`. Test: `font_t.js`, also with `MOBILE=1`. Not tried on a real iPad, phone or Windows machine.
+
+## 27 Dec 2026: Tim's school trial papers in Maths (page build 20261227185003)
+Tim added 19,705 trial questions (2019 to 2026) to Advanced, Ext 1 and Ext 2 on 26 Dec. Jeremy asked for all three courses, without the out-of-syllabus ones and duplicates.
+- **Added 18,480:** Advanced 7,039, Ext 1 5,866, Ext 2 5,575. Left out 349 out of syllabus and 876 copies (of each other or of what Recall had). Maths is now 24,495.
+- `tools/qbank_sources/tim_trials.py <unpacked banks> <hsc-media> <qbank in> <qbank out> [report.json]`: appends to the bank, existing rows and offsets unchanged. Copies are matched on words, signs, numbers and functions; some looser rewordings remain on purpose rather than cut a different question. Run `build_qfind.py` after. Safe to run again.
+- New rows have kind `t` and **flag 8**. The page hides them until **School trial papers, 2019 to 2026** is ticked on the Questions page (`hq.trials`, ls `md-hq-trials`, per device; `hqHid`). Search follows it and offers "Show them". Pages older than this build ignore the flag and mix them in until they update.
+- No Maths question in the bank has a solution or an answer key, old or new.
+- Not brought in: Tim's re-sorting of about 1,200 Physics, Chemistry and Economics questions (mostly written to multiple choice).
+- Patch: `tools/patch_trials.py`. Test: `trials_t.js` (also `WEB=1 MOBILE=1`). `find_t.js` on a phone fails two checks (start button position, 33 px subject tabs); it did before this. Not tried on a real iPad, phone or Windows machine.
