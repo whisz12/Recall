@@ -980,7 +980,7 @@ html.iosapp{--sat:calc(env(safe-area-inset-top,0px) + 32px)}
 body.padding{-webkit-user-select:none;user-select:none}
 /* keep the close button reachable while scrolling a long dialog */
 .dialog > header{position:sticky;top:calc(-1 * max(24px, var(--sat)));z-index:3;background:var(--surface);border-radius:0}
-.dialog > footer{position:sticky;bottom:calc(-1 * max(24px, env(safe-area-inset-bottom, 0px)));z-index:3;background:var(--surface);border-radius:0}
+.dialog > footer{position:sticky;bottom:-40px;padding-bottom:max(12px, env(safe-area-inset-bottom, 0px));z-index:3;background:var(--surface);border-radius:0}
 
 .sidelabrow{display:flex;align-items:center;justify-content:space-between;padding-right:8px !important}
 .sideclr{border:0;background:none;color:var(--fg-3);font-family:var(--chrome);font-size:11px;padding:2px 8px;border-radius:0;-webkit-app-region:no-drag}
