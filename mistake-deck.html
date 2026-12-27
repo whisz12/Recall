@@ -7555,7 +7555,7 @@ html:is(.lh,#_#__) .wbar [data-pad="hl"] svg{margin-bottom:7px}
 html:is(.lh,#_#__) .wbar :is([data-pad="hl"],[data-wb="kins"])::after{display:none}
 .inkpop p{margin:0;color:var(--fg-2);font-size:14px;line-height:1.5}
 /* settings for writing */
-.wbsets{display:grid;gap:4px}
+.wbsets{display:grid;gap:4px;overflow:auto;overscroll-behavior:contain;max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px)}
 .wbsets .field{margin-bottom:8px}
 .wbset{display:flex;align-items:center;gap:16px;padding:10px 0;border-top:1px solid var(--border);cursor:pointer}
 .wbset > span{flex:1;display:grid;gap:2px}
@@ -9057,7 +9057,7 @@ function occFront(c){
 
 /* ---------- ink: the pen and rubber both pads share (27 Dec 2026) ----------
    Kept on the device (ls md-ink): k 'f' fountain or 'b' ballpoint, w thickness, c ink colour, er 'stroke' (whole lines) or 'precise',
-   es rubber size in screen pixels, eb back to the pen after a rub, sc scribbling over something rubs it out (cards only), fg a finger draws even
+   es rubber size in screen pixels, eb back to the pen after a rub, sc scribbling over something rubs it out, fg a finger draws even
    once a Pencil has been used, q the three pens on papers and in the workbook and qi the one in hand (k, w and c are always that pen's), cc colours
    picked lately, h the highlighter (c, w, s always straight), sh hold still for a neat shape, st how much the pen is steadied. A colour is one of the five inks (0 to 4, which follow the page) or '#rrggbb'.
    A stroke is { pts: [[x, y, pressure]], k, w, c } or, for the precise rubber, { e: width, pts }. */
@@ -9138,7 +9138,7 @@ function inkPopHtml(tool, card, cols){
     inkInks(cols) + (inkPen && !card ? ck('fg', 'Draw with a finger too') : '');
   return seg('er', 'What it rubs out', [['stroke', 'Whole lines'], ['precise', 'Precise']]) +
     `<div class="inkrow"><label for="inks">Size</label><output id="inkso">${ink.es}</output><input type="range" id="inks" min="8" max="80" step="2" value="${ink.es}"><div class="inkeg" aria-hidden="true"><i style="width:${Math.min(68, ink.es)}px;height:${Math.min(68, ink.es)}px"></i></div></div>` +
-    ck('eb', 'Go back to the pen after each rub') + (card ? ck('sc', 'Scribble over something to rub it out') : '');
+    ck('eb', 'Go back to the pen after each rub') + ck('sc', 'Scribble with the pen to rub out');
 }
 function inkEg(){ const cv = $('#inkeg'); if (!cv) return; const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; cv.width = w * d; cv.height = h * d;
   const pts = Array.from({ length: 70 }, (_, i) => { const t = i / 69; return [24 + t * (w - 48), h / 2 - Math.sin(t * 13) * 11, .5 + .12 * Math.sin(t * 9)]; }); inkDraw(cv.getContext('2d'), { pts, k: ink.k, c: ink.c }, 1, d, ink.w * d, inkBarCols(cv.closest('.inkbar')), true); }
@@ -9159,6 +9159,24 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('.inkpop')){ e.pr
    opt.w: how many units wide the page is, so ink keeps its place at any zoom (without it a unit is a CSS pixel); opt.nom: units in one
    pixel of the page at its usual size, for the pen's thickness; opt.cols: the ink colours. Once a Pencil has been used on this device, fingers
    scroll instead of drawing, unless "Draw with a finger too" is on. */
+/* scribbling back and forth over some working rubs it out: which strokes of list (null: leave alone) the scribble P covers.
+   k is how many units make 800 pixels, so it takes the same size of scribble at any zoom */
+function inkScribble(P, list, k){
+  if (P.length < 14) return []; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, L = 0;
+  P.forEach((p, i) => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); if (i) L += Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]); });
+  const w = x1 - x0, h = y1 - y0; if (Math.max(w, h) < .012 * k) return [];
+  const turns = a => { const th = Math.max(.006 * k, (a ? h : w) * .4); let d = 0, m = P[0][a], n = 0;
+    for (const p of P){ const v = p[a];
+      if (d === 0){ if (Math.abs(v - m) > th){ d = Math.sign(v - m); m = v; } }
+      else if (d === 1){ if (v > m) m = v; else if (m - v > th){ n++; d = -1; m = v; } }
+      else { if (v < m) m = v; else if (v - m > th){ n++; d = 1; m = v; } } }
+    return n; };
+  if (Math.max(turns(0), turns(1)) < 4 || L < 2.2 * (w + h)) return [];
+  const n2 = (.016 * k) ** 2, e = .012 * k, hits = [];
+  list.forEach((s, i) => { if (!s) return; const Q = s.pts; let inside = 0; for (const q of Q) if (q[0] >= x0 - e && q[0] <= x1 + e && q[1] >= y0 - e && q[1] <= y1 + e) inside++; if (inside / Q.length < .6) return;
+    const step = Math.max(1, Math.floor(Q.length / 30)); let tot = 0, close = 0; for (let j = 0; j < Q.length; j += step){ tot++; for (let q = 1; q < P.length; q++) if (padSegD2(Q[j], P[q - 1], P[q]) < n2){ close++; break; } } if (close / tot >= .2) hits.push(i); });
+  return hits;
+}
 const INK_PALM = 30; let inkPen = !!ls.get('md-pen', false), inkLive = null;
 const inkFinger = () => !inkPen || !!ink.fg, inkTouchCss = () => { const c = document.documentElement.classList; c.toggle('inkpen', !inkFinger()); };
 inkTouchCss();
@@ -9252,7 +9270,8 @@ function inkSurface(cv, strokes, onChange, opt = {}){
     const ease = [0, .42, .2][ink.st | 0];
     for (const ev of evs){ const p = at(ev), l = cur.pts[cur.pts.length - 1]; if (cur.sm){ cur.last = p.slice(); for (const j of [0, 1]) p[j] = cur.sm[j] = r1(cur.sm[j] + (p[j] - cur.sm[j]) * ease); } if (opt.w && Math.hypot(p[0] - l[0], p[1] - l[1]) < .4 * nom) continue; cur.pts.push(p); }
     live(cur); wait(e); Sf.onDraw?.(cur.pts[cur.pts.length - 1][1]); });
-  function end(e){ if (!cur) return; letGo(); if (cur.sm && cur.last && !cur.nt){ cur.pts.push(cur.last); live(cur); letGo(); } const c = cur, was = c.was; cur = null; inkLive = null; delete c.sm; delete c.last; delete c.nt; if (e?.pointerType === 'pen') upAt = Date.now(); delete c.pid; delete c.was; delete c.drawn; delete c.m; if (e?.pointerType === 'touch') Sf.hideRing();
+  function end(e){ if (!cur) return; letGo(); if (cur.sm && cur.last && !cur.nt){ cur.pts.push(cur.last); live(cur); letGo(); } const c = cur, was = c.was, nt = c.nt; cur = null; inkLive = null; delete c.sm; delete c.last; delete c.nt; if (e?.pointerType === 'pen') upAt = Date.now(); delete c.pid; delete c.was; delete c.drawn; delete c.m; if (e?.pointerType === 'touch') Sf.hideRing();
+    if (ink.sc && !c.erase && !c.e && !nt && c.k !== 'h'){ const hits = inkScribble(c.pts, was.map(s => s.e || s.t || s.k === 'h' ? null : s), 800 * (opt.w ? opt.w / cv.getBoundingClientRect().width : 1)); if (hits.length){ Sf.strokes = was.filter((s, i) => !hits.includes(i)); Sf.redraw(); return onChange([[Sf, was, Sf.strokes.slice()]]); } }
     if (!c.erase){ done(c); Sf.redraw(c.b); } if (!c.erase || was.length !== Sf.strokes.length) onChange([[Sf, was, Sf.strokes.slice()]]); if ((c.erase || c.e) && ink.eb) Sf.onRubbed?.(); }
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', e => { if (cur && e.pointerId === cur.pid) cur.erase ? end(e) : Sf.abort(); });
   return Sf;
@@ -9439,27 +9458,7 @@ function padStrokeErase(p){
 }
 /* scribble to erase: scrub back and forth over some working and it disappears (the scribble too). ⌘Z brings it back. */
 function padScribble(c){
-  const P = c.pts; if (P.length < 14) return false;
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, L = 0;
-  P.forEach((p, i) => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); if (i) L += Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]); });
-  const w = x1 - x0, h = y1 - y0; if (Math.max(w, h) < 0.012) return false;
-  const turns = k => { const span = k ? h : w, th = Math.max(0.006, span * 0.4); let d = 0, m = P[0][k], n = 0;
-    for (const p of P){ const v = p[k];
-      if (d === 0){ if (Math.abs(v - m) > th){ d = Math.sign(v - m); m = v; } }
-      else if (d === 1){ if (v > m) m = v; else if (m - v > th){ n++; d = -1; m = v; } }
-      else { if (v < m) m = v; else if (v - m > th){ n++; d = 1; m = v; } } }
-    return n; };
-  if (Math.max(turns(0), turns(1)) < 4 || L < 2.2 * (w + h)) return false;
-  const near = 0.016, n2 = near * near, bx0 = x0 - 0.012, by0 = y0 - 0.012, bx1 = x1 + 0.012, by1 = y1 + 0.012;
-  const hits = [];
-  for (let i = pad.strokes.length - 1; i >= 0; i--){
-    const s = pad.strokes[i]; if (s === c || s.tool === 'eraser') continue;
-    const Q = s.pts; let inside = 0; for (const q of Q) if (q[0] >= bx0 && q[0] <= bx1 && q[1] >= by0 && q[1] <= by1) inside++;
-    if (inside / Q.length < 0.6) continue;
-    const step = Math.max(1, Math.floor(Q.length / 30)); let tot = 0, close = 0;
-    for (let j = 0; j < Q.length; j += step){ tot++; for (let k = 1; k < P.length; k++) if (padSegD2(Q[j], P[k - 1], P[k]) < n2){ close++; break; } }
-    if (close / tot >= 0.2) hits.push(i);
-  }
+  const hits = inkScribble(c.pts, pad.strokes.map(s => s === c || s.tool === 'eraser' || s.e ? null : s), 1).reverse();
   if (!hits.length) return false;
   const ci = pad.strokes.lastIndexOf(c); if (ci >= 0) pad.strokes.splice(ci, 1);
   const items = hits.map(i => { const s = pad.strokes[i]; pad.strokes.splice(i, 1); return { s, i }; });
@@ -26677,10 +26676,10 @@ function wbSettings(){
   const ck = (k, on, l, s) => `<label class="wbset"><span><b>${l}</b><small>${s}</small></span><input type="checkbox" data-wbo="${k}"${on ? ' checked' : ''}></label>`;
   openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wbsh" style="max-width:520px"><header><h2 id="wbsh">Writing settings</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header><div class="body wbsets">
     <div class="field"><span class="lbl">Steady my pen</span><div class="inkseg" role="radiogroup" aria-label="Steady my pen">${['Off', 'A little', 'A lot'].map((l, i) => `<button type="button" role="radio" data-wbst="${i}" aria-checked="${(ink.st || 0) === i}">${l}</button>`).join('')}</div></div>
-    ${ck('sh', ink.sh !== false, 'Neat shapes', 'Hold still at the end of a line, circle, curve or box to tidy it')}${ck('tap', wbo.tap, 'Tap to undo', 'Two fingers undo, three redo')}${ck('fg', ink.fg, 'Draw with a finger too', 'Even after you’ve used a Pencil')}
+    ${ck('sc', ink.sc, 'Scribble to rub out', 'Scribble over some writing with the pen and it goes')}${ck('sh', ink.sh !== false, 'Neat shapes', 'Hold still at the end of a line, circle, curve or box to tidy it')}${ck('tap', wbo.tap, 'Tap to undo', 'Two fingers undo, three redo')}${ck('fg', ink.fg, 'Draw with a finger too', 'Even after you’ve used a Pencil')}
     ${ck('left', wbo.left, 'Left-handed', 'Undo and the pages move to the right')}${ck('big', wbo.big, 'Bigger buttons', 'For the notebook’s tools')}${ck('strong', wbo.strong, 'Darker lines', 'Makes the ruling on the page easier to see')}
     <details class="wbkeys"><summary>Keyboard shortcuts</summary><dl>${WB_KEYS.map(([k, l]) => `<dt>${k}</dt><dd>${l}</dd>`).join('')}</dl></details></div><footer><span class="grow"></span><button class="btn primary" data-act="close">Done</button></footer></div>`, d => {
-    d.addEventListener('change', e => { const k = e.target.dataset?.wbo, on = e.target.checked; if (!k) return; e.stopPropagation(); if (k === 'sh' || k === 'fg'){ ink[k] = on; inkSave(); inkTouchCss(); } else { wbo[k] = on; wboSave(); } wbkOpts(); });
+    d.addEventListener('change', e => { const k = e.target.dataset?.wbo, on = e.target.checked; if (!k) return; e.stopPropagation(); if (['sh', 'sc', 'fg'].includes(k)){ ink[k] = on; inkSave(); inkTouchCss(); } else { wbo[k] = on; wboSave(); } wbkOpts(); });
     d.addEventListener('click', e => { const b = e.target.closest('[data-wbst]'); if (!b) return; ink.st = +b.dataset.wbst; inkSave(); [...b.parentElement.children].forEach(x => x.setAttribute('aria-checked', String(x === b))); }); });
 }
 function wbkOpts(){ const r = wbk?.root; if (!r) return; for (const k of ['left', 'big', 'strong']) r.classList.toggle('wbo-' + k, !!wbo[k]); }
