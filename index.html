@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261227214743";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261228010333";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 if (innerWidth >= 900) document.documentElement.classList.add('desktop', 'hosted');
 // home-screen app on iPad/iPhone: iOS blurs a band under the status bar, so the top bars start below it
@@ -7453,13 +7453,26 @@ html.inkpen :is(.ppink,.wbink){touch-action:pan-x pan-y}
 .ppstage.writing .ppov{visibility:hidden}
 .pppage .padcur{z-index:3}
 .ppm.writing > :is(.pprail,.pppanel){display:none}
-.ppstage.pdark .pppage > canvas:not(.ppink){filter:invert(1) hue-rotate(180deg)}
-.ppstage.pdark .pppage{background:#000;box-shadow:0 0 0 1px var(--border-2)}
-.ppib{box-sizing:border-box;width:100%;max-width:max(820px, min(100%, var(--ppw, 820px)));margin:0 auto;border:1px solid var(--border-2);z-index:7}
+.ppstage.pdark .pppage > canvas:not(.ppink,.wbhl){filter:invert(.851) hue-rotate(180deg)}
+.ppstage.pdark .pppage{background:#262628;box-shadow:0 0 0 1px var(--border-2)}
+.ppstage{--padpg:#fff}.ppstage.pdark{--padpg:#262628}
+.pppage{isolation:isolate}
+.pppage :is(.wbo-txt,.wbta){font-family:var(--wbf)}
+/* a highlighter over print: it tints the paper and leaves the print black (or white, on a dark page) */
+.pphl > .ppink,.pppage > .wbhl{mix-blend-mode:multiply}
+.pdark :is(.pphl > .ppink,.pppage > .wbhl){mix-blend-mode:screen}
+.pppage > .wbhl{position:absolute}
+.ppib{box-sizing:border-box;width:100%;max-width:max(820px, min(100%, var(--ppw, 820px)));margin:0 auto;z-index:7;color:var(--fg);font-family:var(--wbf)}
+.ppib .wbar{grid-template-columns:auto auto auto;justify-content:space-between;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25)}
+.ppib .inksv{flex:none;width:62px;margin-right:4px;color:var(--wbi);opacity:.65;font-size:11.5px;line-height:1.2;text-align:right}
+html:is(.lh,#_#__):not(#_) .ppib .wbar .ppdone{width:auto;padding:0 14px;font-size:15px;background:rgba(255,255,255,.14)}
+html:is(.lh,#_#__) .ppib .wbar .ppdone:hover{background:rgba(255,255,255,.24)}
+html:is(.lh,#_#__) .ppib .wbar .inkb:disabled{opacity:.35}
+.ppib.wbo-left .wbl{order:3;justify-content:flex-end}.ppib.wbo-left .wbr{order:0;flex-direction:row-reverse}.ppib.wbo-left .inkbar{order:1}
 html:is(.lh,#_#__) .ppzbar .ppzwr.on{background:rgba(var(--ovr),.14);color:var(--fg)}
-@media (min-width:901px){ .ppib{position:absolute;top:0;left:0;right:0;border-top:0} .ppstage.writing .ppscroll{padding-top:calc(var(--ppib,54px) + 12px)} }
+@media (min-width:901px){ .ppib{position:absolute;top:8px;left:0;right:0} .ppstage.writing .ppscroll{padding-top:calc(var(--ppib,54px) + 20px)} }
 @media (max-width:480px){ .ppzwr span{display:none} .ppzbar .ppzsep{display:none} }
-@media (max-width:900px){ html:not(.ppfull) .ppib{position:sticky;top:var(--padtop,0px)} html.ppfull .ppib{position:absolute;top:var(--sat);left:0;right:0} html.ppfull .ppstage.writing .ppscroll{padding-top:calc(var(--ppib,54px) + var(--sat) + 12px)} }
+@media (max-width:900px){ html:not(.ppfull) .ppib{position:sticky;top:var(--padtop,0px)} html.ppfull .ppib{position:absolute;top:var(--sat);left:0;right:0} html.ppfull .ppstage.writing .ppscroll{padding-top:calc(var(--ppib,54px) + var(--sat) + 12px)} .ppib .wbar{border-radius:0} .ppib .inksv{display:none} }
 /* the workbook's shelf */
 .wbh{max-width:1240px;margin:0 auto;padding:8px 0 64px}
 .wbtop{display:flex;align-items:center;gap:12px;min-height:40px;margin-bottom:28px}
@@ -7499,10 +7512,11 @@ html:is(.lh,#_#__) :is(.wbn,.wbf){display:grid;gap:3px;align-content:start;min-w
 /* an open notebook: the whole screen, one bar, then pages edge to edge */
 body.wbopen{overflow:hidden}
 body.wbopen:not(.desktop) .toolbar{visibility:hidden}
-.wbv{--wbf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--wbs:#2a4c7f;--wbt:#3362a3;--wbi:#fff;--tile:#e7eff8;--gap:#e3e3e6;position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;background:var(--wbt);color:var(--fg);font-family:var(--wbf);animation:hq-padin .2s cubic-bezier(.2,.7,.2,1)}
+:is(.wbv,.ppstage){--wbf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--wbs:#2a4c7f;--wbt:#3362a3;--wbi:#fff;--tile:#e7eff8;--gap:#e3e3e6;}
+.wbv{position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;background:var(--wbt);color:var(--fg);font-family:var(--wbf);animation:hq-padin .2s cubic-bezier(.2,.7,.2,1)}
 /* dark: greys, not black, for the bars, the page and everything that opens over it */
-html.dk .wbv{--wbs:#1c1c1e;--wbt:#2c2c2e;--wbi:#ececee;--tile:#e9e9ec;--gap:#18181a}
-html.dk :is(.wbv,body.wbopen #menu){--bg:#1f1f21;--surface:#2c2c2e;--surface-2:#3a3a3c;--border:rgba(255,255,255,.1);--border-2:rgba(255,255,255,.16);--hover:rgba(255,255,255,.09)}
+html.dk :is(.wbv,.ppstage){--wbs:#1c1c1e;--wbt:#2c2c2e;--wbi:#ececee;--tile:#e9e9ec;--gap:#18181a}
+html.dk :is(.wbv,body.wbopen #menu,.ppib,.ppstage > .wbsb){--bg:#1f1f21;--surface:#2c2c2e;--surface-2:#3a3a3c;--border:rgba(255,255,255,.1);--border-2:rgba(255,255,255,.16);--hover:rgba(255,255,255,.09)}
 html.dk :is(.wbv,.wbc):not(.wbb-w,.wbb-c),.wbb-k{--padpg:#262628;--padrule:#414145}
 .wbv button{-webkit-tap-highlight-color:transparent}
 .wbstrip{flex:none;display:flex;align-items:flex-end;height:calc(40px + var(--sat));padding:var(--sat) max(12px, env(safe-area-inset-right,0px)) 0 max(6px, env(safe-area-inset-left,0px));background:var(--wbs);color:var(--wbi);-webkit-app-region:drag}
@@ -7544,7 +7558,7 @@ html:is(.lh,#_#__) .wbar .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]::a
 html:is(.lh,#_#__) .wbar .inkq{width:36px}
 html:is(.lh,#_#__) .wbar .inkq svg{display:none}
 .wbar .inkq i{position:static;display:block;width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(128,128,128,.45)}
-html:is(.lh,#_#__) .wbv .wbar .inkt .inkq,html:is(.lh,#_#__) .wbv .wbar .inkt .inkq:hover,html:is(.lh,#_#__) .wbv .wbar .inkt .inkq[aria-pressed="true"]{border:0;background:none}
+html:is(.lh,#_#__) :is(.wbv,.ppib) .wbar .inkt .inkq,html:is(.lh,#_#__) :is(.wbv,.ppib) .wbar .inkt .inkq:hover,html:is(.lh,#_#__) :is(.wbv,.ppib) .wbar .inkt .inkq[aria-pressed="true"]{border:0;background:none}
 .wbar .inkq[aria-pressed="true"] i{box-shadow:inset 0 0 0 1px rgba(128,128,128,.45),0 0 0 3px var(--wbt),0 0 0 5px var(--wbi)}
 .wbar .inkpop{max-width:calc(100vw - 16px);border:1px solid var(--border-2);border-radius:16px;font-family:var(--wbf);box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .wbar .inkpop :is(.inkseg,.inkrow canvas,.inkeg,.btn){border-radius:9px;overflow:hidden}
@@ -7573,7 +7587,10 @@ html:is(.lh,#_#__) body.wbopen #menu :is(button,.wbmh){font-family:-apple-system
 .wbink{position:absolute;inset:0;width:100%;height:100%}
 .wbpage .padcur{z-index:3}
 /* photos and text under the ink, tape over it */
-.wbun,.wbov,.wbhl,.wbloop{position:absolute;inset:0;width:100%;height:100%}
+.wbun,.wbov,.wbhl,.wbloop,.wbtaw{position:absolute;inset:0;width:100%;height:100%}
+.wbun,.wbtaw{container-type:inline-size}
+.wbtaw{z-index:6;pointer-events:none}
+.wbtaw .wbta{pointer-events:auto}
 .wbhl{opacity:.42;pointer-events:none}
 .wbov,.wbloop,.wbun{pointer-events:none}
 .wbo-img{position:absolute;display:grid;place-items:center;overflow:hidden;color:var(--fg-3);font-size:13px;box-shadow:0 0 0 1px var(--padrule)}
@@ -7588,8 +7605,8 @@ html:is(.lh,#_#__) .wbo-tape.open{background:none;box-shadow:none;outline:1px da
 .wbo-tape.open span{display:block;position:absolute;left:100%;top:-1px;width:26px;height:min(26px,100%);background:#e3d197;pointer-events:auto}
 .wbo-tape.open.edge span{left:auto;right:-1px;top:auto;bottom:100%}
 .wbo-tape.open span::after{content:"";position:absolute;inset:-8px}
-.wbv:is([data-tool="lasso"],[data-tool="eraser"]) .wbo-tape{pointer-events:none}
-.wbv:is([data-tool="lasso"],[data-tool="eraser"]) .wbo-tape span{pointer-events:none}
+:is(.wbv,.ppstage):is([data-tool="lasso"],[data-tool="eraser"]) .wbo-tape{pointer-events:none}
+:is(.wbv,.ppstage):is([data-tool="lasso"],[data-tool="eraser"]) .wbo-tape span{pointer-events:none}
 .wbo-tape:focus-visible,.wbsel:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .wbloop path{fill:color-mix(in srgb, var(--fg) 8%, transparent);stroke:var(--fg-2);stroke-width:2;stroke-dasharray:8 6;vector-effect:non-scaling-stroke}
 .wbsel{position:absolute;z-index:4;box-sizing:border-box;outline:0;cursor:move;touch-action:none;--sl:#4d8dff;border:1.5px dashed var(--sl)}
@@ -7604,7 +7621,7 @@ html:is(.lh,#_#__) .wbsb button:hover{background:var(--hover)}
 html:is(.lh,#_#__) .wbsc button{position:relative;width:32px;padding:0}
 .wbsc button::after{content:"";position:absolute;left:7px;top:11px;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--border-2)}
 .wbsay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.wbv[data-tool="lasso"] .wbink{cursor:crosshair}.wbv[data-tool="text"] .wbink{cursor:text}
+.wbv[data-tool="lasso"] .wbink{cursor:crosshair}:is(.wbv,.ppstage)[data-tool="text"] :is(.wbink,.ppink){cursor:text}
 .wbv[data-tool="hand"] .wbink{cursor:default;touch-action:pan-x pan-y}
 .inkpop p{margin:0;color:var(--fg-2);font-size:14px;line-height:1.5}
 /* settings for writing */
@@ -7649,22 +7666,22 @@ html:is(.lh,#_#__) .wbth .wbmore{top:auto;right:0;bottom:-6px;width:32px;height:
 body.desktop .wbtop{display:none}
 body.desktop .wbh{padding-top:20px}
 .abt .abcr.wbover{outline:2px solid var(--fg)}
-html:is(.lh,#_#__) .wbv.wbo-big :is(.wbar .wbb,.wbar .inkb,.wbundo .inkb){width:54px;height:54px}
-html:is(.lh,#_#__) .wbv.wbo-big .wbar .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]{width:68px}
-html:is(.lh,#_#__) .wbv.wbo-big :is(.wbar,.wbundo) :is(.wbb,.inkb) svg{width:31px;height:31px}
+html:is(.lh,#_#__) :is(.wbv,.ppib).wbo-big :is(.wbar .wbb,.wbar .inkb,.wbundo .inkb){width:54px;height:54px}
+html:is(.lh,#_#__) :is(.wbv,.ppib).wbo-big .wbar .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]{width:68px}
+html:is(.lh,#_#__) :is(.wbv,.ppib).wbo-big :is(.wbar,.wbundo) :is(.wbb,.inkb) svg{width:31px;height:31px}
 .wbo-big .inkq i{width:28px;height:28px}
 html:is(.lh,#_#__) .wbo-big .wbsb button{height:50px;font-size:16px}
 html:not(.fs) body.desktop:not(.win):not(.hosted) .wbstrip{padding-left:86px}
 body.desktop.win:not(.hosted) .wbstrip{padding-right:150px}
 @media (min-width:701px) and (max-width:900px){ html:is(.lh,#_#__) body:not(.desktop) .toolbar nav button{font-size:13px;padding:0 4px} }
-@media (pointer:coarse){ html:is(.lh,#_#__) .wbar :is(.wbb,.inkb:not(.inkq)){height:44px} html:is(.lh,#_#__) .wbv:not(.wbo-big) .wbundo .inkb{width:48px;height:44px} html:is(.lh,#_#__) .wbsb button{height:44px} html:is(.lh,#_#__) .wbsc button{width:36px} html:is(.lh,#_#__) .wbth .wbmore{width:42px;height:38px;bottom:-10px} }
+@media (pointer:coarse){ html:is(.lh,#_#__) .wbar :is(.wbb,.inkb:not(.inkq)){height:44px} html:is(.lh,#_#__) :is(.wbv,.ppib):not(.wbo-big) .wbundo .inkb{width:48px;height:44px} html:is(.lh,#_#__) .wbsb button{height:44px} html:is(.lh,#_#__) .wbsc button{width:36px} html:is(.lh,#_#__) .wbth .wbmore{width:42px;height:38px;bottom:-10px} }
 @media (max-width:1180px){ .wbo-big .wbar{grid-template-columns:minmax(0,1fr) auto} .wbo-big .wbar .inkbar{grid-row:2;grid-column:1/3} }
 @media (max-width:860px){ .wbar{grid-template-columns:auto minmax(0,1fr) auto} .wbdiv{margin:0 3px} html:is(.lh,#_#__) .wbar .inkq{width:32px} .wbar .inkt{gap:1px} }
 /* a phone: the pages, add and more sit in the row of tabs, the tools have the next one */
 @media (max-width:700px){ .wbstrip{padding-right:142px} .wbstrip .inksv{display:none} .wbtab{max-width:none} .wbtab:not(.on){display:none} html:is(.lh,#_#__) .wbhome{width:44px}
-  .wbar{display:block} .wbl,.wbr{position:absolute;top:-41px;height:40px} .wbl{right:94px} .wbr{right:2px} html:is(.lh,#_#__) .wbar :is([data-wb="kpaper"],[data-wb="kpdf"],[data-pad="hand"],[data-pad="hand"] + .wbdiv,.wbz){display:none} html:is(.lh,#_#__) .wbl .wbb,html:is(.lh,#_#__) .wbr .wbb{height:40px}
+  .wbv .wbar{display:block} .wbv :is(.wbl,.wbr){position:absolute;top:-41px;height:40px} .wbv .wbl{right:94px} .wbv .wbr{right:2px} body .ppib .wbar{grid-template-columns:auto minmax(0,1fr);gap:2px 8px} .ppib .inkbar{grid-row:2;grid-column:1/3} .ppib .wbl .inkb,html:is(.lh,#_#__) .ppib .wbar .wbl.inkt .inkb:not(.inkq){width:44px} html:is(.lh,#_#__) .wbar :is([data-wb="kpaper"],[data-wb="kpdf"],[data-pad="hand"],[data-pad="hand"] + .wbdiv,.wbz){display:none} html:is(.lh,#_#__) .wbl .wbb,html:is(.lh,#_#__) .wbr .wbb{height:40px}
   html:is(.lh,#_#__) .wbar .inkt .inkb:not(.inkq),html:is(.lh,#_#__) .wbar .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]{width:calc((100vw - 126px) / 7)} html:is(.lh,#_#__) .wbar .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]::after{display:none} .wbdiv{margin:0 2px}
-  html:is(.lh,#_#__) .wbv.wbo-big :is(.wbl,.wbr) .wbb{width:44px;height:40px} html:is(.lh,#_#__) .wbv.wbo-big :is(.wbl,.wbr) .wbb svg{width:26px;height:26px} html:is(.lh,#_#__) .wbv.wbo-big .wbar .inkt .inkb:not(.inkq),html:is(.lh,#_#__) .wbv.wbo-big .wbar .inkt .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]{width:calc((100vw - 126px) / 7)} html:is(.lh,#_#__) .wbv.wbo-big .wbar .inkq{width:32px}
+  html:is(.lh,#_#__) .wbv.wbo-big :is(.wbl,.wbr) .wbb{width:44px;height:40px} html:is(.lh,#_#__) :is(.wbv,.ppib).wbo-big :is(.wbl,.wbr) .wbb svg{width:26px;height:26px} html:is(.lh,#_#__) :is(.wbv,.ppib).wbo-big .wbar .inkt .inkb:not(.inkq),html:is(.lh,#_#__) :is(.wbv,.ppib).wbo-big .wbar .inkt .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]{width:calc((100vw - 126px) / 7)} html:is(.lh,#_#__) :is(.wbv,.ppib).wbo-big .wbar .inkq{width:32px}
   .wbside{width:100%;border:0} .wbtop{flex-wrap:wrap} .wbtop .grow{display:none} .wbtop h1{flex:1 0 100%} .wbtop .btn{flex:1} .wbns{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:24px 16px} }
 @media (prefers-reduced-motion:reduce){ .wbv,.wbside{animation:none} .wbc{transition:none} }
 
@@ -9140,7 +9157,10 @@ const ink = (() => { const v = ls.get('md-ink', null), o = { ...INK_DEF, er: ls.
   o.h = { c: /^#[0-9a-f]{6}$/i.test(o.h?.c) ? o.h.c : '#ffe14d', w: Math.min(48, Math.max(8, +o.h?.w || 24)), s: !!o.h?.s }; o.st = [0, 1, 2].includes(o.st) ? o.st : 0;
   o.cc = (Array.isArray(o.cc) ? o.cc : []).filter(c => typeof c === 'string' && inkIsC(c)).slice(0, 4);
   if (!(Array.isArray(o.q) && o.q.length === 3 && o.q.every(p => p && inkIsC(p.c)))) o.q = [0, 3, 2].map(c => ({ k: o.k, w: o.w, c }));
-  if (![0, 1, 2].includes(o.qi)) o.qi = Math.max(0, o.q.findIndex(p => p.c === o.c)); Object.assign(o.q[o.qi], { k: o.k === 'b' ? 'b' : 'f', w: o.w, c: o.c }); return o; })();
+  if (![0, 1, 2].includes(o.qi)) o.qi = Math.max(0, o.q.findIndex(p => p.c === o.c)); Object.assign(o.q[o.qi], { k: o.k === 'b' ? 'b' : 'f', w: o.w, c: o.c });
+  const okq = z => z && Array.isArray(z.q) && z.q.length === 3 && z.q.every(p => p && inkIsC(p.c) && p.w > 0) && [0, 1, 2].includes(z.qi); o.sets = { ...(o.sets || {}) }; if (o.set === 'p' && okq(o.sets.n)){ o.sets.p = { q: o.q, qi: o.qi }; o.q = o.sets.n.q; o.qi = o.sets.n.qi; Object.assign(o, o.q[o.qi]); }   // closed while writing on a paper
+  o.set = 'n'; if (!okq(o.sets.p)) o.sets.p = { q: [0, 3, 2].map(c => ({ k: 'b', w: 2, c })), qi: 0 }; return o; })();
+function inkSet(m){ if (ink.set === m) return; ink.sets[ink.set] = { q: ink.q, qi: ink.qi }; const z = ink.sets[m]; ink.set = m; ink.q = z.q; ink.qi = z.qi; Object.assign(ink, ink.q[ink.qi]); inkSave(); }
 const inkSave = () => ls.set('md-ink', { ...ink });
 const inkKeep = () => { ink.q[ink.qi] = { k: ink.k, w: ink.w, c: ink.c }; inkQSync(); inkSave(); };   // the pen in hand was changed
 const inkTake = i => { ink.qi = i; Object.assign(ink, ink.q[i]); inkSave(); };
@@ -9333,7 +9353,7 @@ function inkSurface(cv, strokes, onChange, opt = {}){
     vel = {}; showRing(e); const rub = Sf.erasing || e.button === 5 || (e.buttons & 32), was = Sf.strokes.slice();
     if (!rub && opt.tool && !['pen', 'hl'].includes(Sf.mode)) return void opt.tool(e, Sf); inkLive = Sf;
     if (rub && ink.er === 'stroke'){ cur = { erase: true, pid: e.pointerId, was }; eraseAt(at(e)); return; }
-    const hi = !rub && Sf.mode === 'hl'; cur = { ...(rub ? { e: es() } : hi ? { k: 'h', w: ink.h.w, c: ink.h.c } : { k: ink.k, w: ink.w * nom, c: ink.c }), pts: [at(e)], pid: e.pointerId, was }; if (!rub && opt.w && ink.st) cur.sm = cur.pts[0].slice(); if (hi && ink.h.s) cur.nt = { k: 'line', a: cur.pts[0] }; still = null; Sf.strokes = [...Sf.strokes, cur]; live(cur); wait(e); });
+    const hi = !rub && Sf.mode === 'hl'; cur = { ...(rub ? { e: es() } : hi ? { k: 'h', w: ink.h.w * (opt.w || 900) / 900, c: ink.h.c } : { k: ink.k, w: ink.w * nom, c: ink.c }), pts: [at(e)], pid: e.pointerId, was }; if (!rub && opt.w && ink.st) cur.sm = cur.pts[0].slice(); if (hi && ink.h.s) cur.nt = { k: 'line', a: cur.pts[0] }; still = null; Sf.strokes = [...Sf.strokes, cur]; live(cur); wait(e); });
   cv.addEventListener('pointermove', e => { if (!cur || e.pointerId !== cur.pid) return; e.preventDefault();
     if (e.pointerType === 'pen' && !(e.buttons & 1) && !(e.buttons & 32) && !(e.pressure > 0)){ end(e); return; }
     let evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!evs.length) evs = [e];
@@ -26313,7 +26333,7 @@ function inkBoard(o){
   B.tidy = () => { for (const f of B.sfs) if (!f.cv.isConnected) B.sfs.delete(f); };
   B.draw = (key, not) => { for (const f of B.sfs) if (f.key === key && f !== not){ f.strokes = B.doc.get(key).slice(); f.redraw(); } };
   B.put = (key, st, by) => { B.doc.put(key, st); B.draw(key, by); o.changed?.(key, st); B.show(); };
-  B.surf = (cv, key, w, nom) => { const f = inkSurface(cv, B.doc.get(key).slice(), ch => { const [f, was, now] = ch[0]; B.H.push({ key, was, now }); if (B.H.length > 300) B.H.shift(); B.R.length = 0; B.put(key, now, f); }, { w, nom, cols: o.cols, ...o.surf }); f.key = key; f.cv = cv; f.erasing = B.tool === 'eraser'; f.mode = B.tool; f.onRubbed = () => B.set('pen'); B.sfs.add(f); return f; };
+  B.surf = (cv, key, w, nom, h) => { const f = inkSurface(cv, B.doc.get(key).slice(), ch => { const [f, was, now] = ch[0]; B.H.push({ key, was, now }); if (B.H.length > 300) B.H.shift(); B.R.length = 0; B.put(key, now, f); }, { w, nom, cols: o.cols, ...o.surf }); Object.assign(f, { key, cv, W: w, H: h, z1: w / 900, C: o.ctx }); f.erasing = B.tool === 'eraser'; f.mode = B.tool; f.onRubbed = () => B.set('pen'); B.sfs.add(f); return f; };
   const step = (from, to, k) => { const h = from.pop(); if (!h) return; to.push(h); o.stepped?.(); B.put(h.key, h[k].slice()); o.reveal?.(h.key); };
   B.undo = () => step(B.H, B.R, 'was'); B.redo = () => step(B.R, B.H, 'now');
   B.edit = (key, now) => { B.H.push({ key, was: B.doc.get(key).slice(), now }); if (B.H.length > 300) B.H.shift(); B.R.length = 0; B.put(key, now.slice()); };
@@ -26421,7 +26441,7 @@ document.addEventListener('click', e => {
   if (a === 'menu') return wbMenu(id, { x: r.left - 60, y: r.bottom + 4 });
   if (a === 'newf') return wbNewFolder(); if (a === 'newn') return wbNewBook(); if (a === 'subs') return wbSubjects();
   if (a === 'ren') return wbRename(id); if (a === 'mv') return wbMoveMenu(id, at); if (a === 'mvto') return wbMove(id, b.dataset.f || null); if (a === 'del') return wbDelete(id);
-  if (wbk) wbkAct(a, b);
+  if (wbk) wbkAct(a, b); else ppiAct(a, b);
 }, true);
 document.addEventListener('contextmenu', e => { const b = e.target.closest?.('#root [data-wb="open"]'); if (!b) return; e.preventDefault(); e.stopPropagation(); wbMenu(b.dataset.id, { x: e.clientX, y: e.clientY }); }, true);
 let wbDrag = null; const wbDropAt = e => { const t = wbDrag && e.target.closest?.('.wbf[data-id],[data-drop]'); if (!t) return null; const f = t.dataset.drop ?? t.dataset.id; return wbCanPut(wbDrag, f || null) ? { t, f } : null; };
@@ -26435,7 +26455,7 @@ const WB_IC = { back: '<path d="M4.5 11.2 12 4.5l7.5 6.7V19.5h-5v-5.5h-5v5.5h-5z
   hand: '<path d="M8.5 12.5V5.7a1.5 1.5 0 0 1 3 0V11m0-.5V9.7a1.5 1.5 0 0 1 3 0V11.5m0-.8a1.5 1.5 0 0 1 3 0V12m0-.3a1.4 1.4 0 0 1 2.8 0v3.3a5.5 5.5 0 0 1-5.5 5.5h-1.3a5.5 5.5 0 0 1-4.3-2.100l-3.7-4.7a1.5 1.5 0 0 1 2.3-1.900l.7.7"/>', lasso: '<rect x="4" y="4.5" width="14.5" height="12.5" rx="3.5" stroke-dasharray="3.2 2.5"/><path d="M12 10.5l8 3.3-3.3 1.3-1.4 3.4z" fill="var(--tile, transparent)"/>', hl: '<path d="M9.5 13.7 14.8 4.600l4.3 2.5-5.3 9.100-4.3.3z"/><path d="M9.5 13.7 7 17.2l3.5-.6"/><path d="M4.5 20.7h15" stroke="var(--c)" stroke-width="2.8"/>', tape: '<path d="M4 9.5 15.5 5l4.5 8.5L8.5 19z"/><path d="M8 13l7.5-3M10 15.7l7.5-3"/>', text: '<rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 9.8V8.7h6v1.100M12 8.7v6.8M10.7 15.5h2.600"/><g fill="var(--wbt)"><circle cx="5" cy="5" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="19" cy="19" r="1.5"/></g>', pic: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="8.7" cy="9.7" r="1.5"/><path d="M4 16.5l4.7-3.7 3 2.2 4-4 4.8 4.5"/>', x: '<path d="M7 7l10 10M17 7 7 17"/>', down: '<path d="M7.5 10l4.5 4.5L16.5 10"/>' };
 const wbNewId = () => 'p' + Date.now().toString(36) + inkR();
 async function wbkOpen(id){
-  wbkClose(); const K = wbk = { id, B: null, doc: null, root: document.createElement('div'), io: null, side: false, open: new Set() };
+  wbkClose(); const K = wbk = { id, B: null, doc: null, root: document.createElement('div'), io: null, side: false, open: new Set(), rootEl: () => K.root, body: () => K.root.querySelector('.wbbody'), view: () => K.body().getBoundingClientRect(), el: k => wbkEl(k), page: () => wbkPage() };
   K.root.className = 'wbv'; K.root.setAttribute('role', 'dialog'); K.root.setAttribute('aria-label', 'Notebook'); K.cols = () => wbCols(wbGet(id));
   const z = (a, t, menu) => `<button type="button" class="wbb" data-wb="${a}" aria-label="${t}" title="${t}"${menu ? ' aria-haspopup="menu"' : ''}>${wbIc(WB_IC[a.slice(1)])}</button>`;
   const tb = (a, l, set) => `<button type="button" class="inkb" data-pad="${a}" aria-pressed="false"${set ? ' aria-haspopup="dialog"' : ''} aria-label="${l}" title="${l}${set ? '. Press again for its settings' : ''}">${WB_IC[a] ? wbIc(WB_IC[a]) : INK_IC[a === 'pen' && ink.k === 'b' ? 'ball' : a]}</button>`;
@@ -26448,7 +26468,7 @@ async function wbkOpen(id){
   const bar = K.root.querySelector('.inkbar'), fl = K.root.querySelector('.wbundo'); bar._cols = K.cols; wbTabAdd(id); wbkHead(); wbkHl(); inkQSync();
   let D = null; try { D = await inkDocOpen(id); } catch (e){ console.error('ink', e); toast('Couldn’t open this notebook on this device.', 4000); if (wbk === K) go('work'); return; }
   if (wbk !== K) return inkDocClose(id); K.doc = D;
-  K.B = inkBoard({ doc: D, bar: () => bar, root: () => K.root, page: wbkPage, cols: K.cols, surf: { objs: wbObjs, tool: wbTool, max: 14e6, neat: k => wbSay('Tidied into a ' + k) }, tool: wbkTool, stepped: wbSelClear, changed: (key, st) => { if (wbS && !wbS.keep) wbSelClear(); wbkMini(key); if (key === K.blank && st.length) wbkKeep(); },
+  K.B = inkBoard({ doc: D, bar: () => bar, root: () => K.root, page: wbkPage, cols: K.cols, ctx: K, surf: { objs: wbObjs, tool: wbTool, max: 14e6, neat: k => wbSay('Tidied into a ' + k) }, tool: wbkTool, stepped: wbSelClear, changed: (key, st) => { if (wbS && !wbS.keep) wbSelClear(); wbkMini(key); if (key === K.blank && st.length) wbkKeep(); },
     reveal: k => { const el = wbkEl(k), r = el?.getBoundingClientRect(); if (r && (r.bottom < 160 || r.top > innerHeight - 80)) wbkGo(k); } });
   bar.addEventListener('click', e => { K.B.press(e); }); fl.addEventListener('click', e => { K.B.press(e); });
   K.pull = got => { wbSelClear(); wbkLay(); got.forEach(k => { K.B.draw(k); wbkMini(k); }); }; D.on.add(K.pull);
@@ -26477,7 +26497,7 @@ function wbkLay(){
     const cv = el.querySelector('.wbink'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Page ' + (i + 1) + (K.doc.get(id).length ? '' : ', empty')); if (K.host.children[i] !== el) K.host.insertBefore(el, K.host.children[i] || null); });
   old.forEach(el => { K.io.unobserve(el); el.remove(); }); K.B.tidy(); wbkSideDraw(); wbkPos();
 }
-function wbkDraw(el){ const K = wbk; if (!K?.B) return; if (!el._ik) el._ik = K.B.surf(el.querySelector('canvas'), el.dataset.pg, WB_W, 1); el._ik.fit(); }
+function wbkDraw(el){ const K = wbk; if (!K?.B) return; if (!el._ik) el._ik = K.B.surf(el.querySelector('canvas'), el.dataset.pg, WB_W, 1, WB_H); el._ik.fit(); }
 const wbkOrder = p => inkMetaSet({ ['ink:' + wbk.id]: { ...(inkMeta(wbk.id) || {}), p, pt: Date.now() } });
 async function wbkKeep(){ const K = wbk, id = K.blank, p = inkMeta(K.id)?.p || []; if (p.includes(id)) return; await wbkOrder([...p, id]); if (wbk === K) wbkLay(); }
 function wbkPage(){ const K = wbk; let best = null, bd = 1e9; const r0 = K.sc.getBoundingClientRect(), mid = r0.top + r0.height * .4; for (const el of K.host.children){ const r = el.getBoundingClientRect(), d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0; if (d < bd){ bd = d; best = el; } } return best?.dataset.pg || K.blank; }
@@ -26550,7 +26570,10 @@ document.addEventListener('gesturestart', e => { if (!wbk || !e.target.closest?.
    { t: 'img', f: file, pts }; { t: 'txt', x: words, z: size, w: width to wrap at, c, pts }.
    Photos, text and tape are elements over or under the ink (so a screen reader can read them), not ink. */
 const wbo = { tap: true, left: false, big: false, strong: false, ...(ls.get('md-wb-o', null) || {}) }, wboSave = () => ls.set('md-wb-o', { ...wbo });
-const wbSay = t => { const e = wbk?.root.querySelector('.wbsay'); if (e) e.textContent = t; };
+/* the page being written on is a notebook's (wbk) or a paper's (ppi). Both have B, doc, open, cols(), rootEl(), body(), view(), el(key) and page();
+   a surface f knows its own page's size in units (f.W, f.H), who it belongs to (f.C) and f.z1, how its units compare with a notebook's 900 */
+const wbC = () => wbk || (ppi.on && ppi.B ? ppi : null);
+const wbSay = t => { const e = wbC()?.rootEl().querySelector('.wbsay'); if (e) e.textContent = t; };
 const wbBox = pts => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const p of pts){ a = Math.min(a, p[0]); b = Math.min(b, p[1]); c = Math.max(c, p[0]); d = Math.max(d, p[1]); } return [a, b, c, d]; };
 
 /* ---------- photos: kept once on this device beside the pages, and in the images bucket with sync on ---------- */
@@ -26570,19 +26593,19 @@ function wbPic(f){
   return wbPics.get(f);
 }
 async function wbAddPics(files){
-  const K = wbk; if (!K?.B) return; let n = 0;
+  const K = wbC(); if (!K?.B) return; let n = 0;
   for (const file of files){
     try {
       const { im, u } = await loadImg(file), W = im.naturalWidth || im.width, H = im.naturalHeight || im.height, k = Math.min(1, 1800 / Math.max(W, H)), c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); const g = c.getContext('2d');
       const png = /png/.test(file.type); if (!png){ g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); } g.drawImage(im, 0, 0, c.width, c.height); if (u) URL.revokeObjectURL(u);
       let blob = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', .88)); if (png && blob.size > 9e5){ g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .88)); }
-      const f = await wbPicPut(blob); if (wbk !== K) return; const pg = wbkPage(), at = wbkMid(pg), w = Math.min(620, W * k, WB_W - 60), h = w * H / W, s = Math.min(1, 1100 / h), x = Math.max(20, (WB_W - w * s) / 2), y = Math.max(20, Math.min(WB_H - h * s - 20, at - h * s / 2 + n * 30));
+      const f = await wbPicPut(blob); if (wbC() !== K) return; const pg = K.page(), sf = K.el(pg)?._ik; if (!sf) continue; const at = wbMid(sf), w = Math.min(620 * sf.z1, W * k * sf.z1, sf.W - 60 * sf.z1), h = w * H / W, s = Math.min(1, sf.H * .87 / h), x = Math.max(20 * sf.z1, (sf.W - w * s) / 2), y = Math.max(20 * sf.z1, Math.min(sf.H - h * s - 20 * sf.z1, at - h * s / 2 + n * 30 * sf.z1));
       const it = { i: inkR(), t: 'img', f, pts: [[x, y, .5], [x + w * s, y + h * s, .5]] }; K.B.edit(pg, [...K.doc.get(pg), it]); n++; K.B.set('lasso'); wbSelIds(pg, [it.i]);
     } catch (e){ console.warn('photo', e); toast('Couldn’t read that photo.', 3000); }
   }
 }
 /* the middle of what's showing of a page, in its own units */
-function wbkMid(pg){ const r = wbkEl(pg).getBoundingClientRect(), s = wbk.sc.getBoundingClientRect(); return (Math.max(r.top, s.top) + Math.min(r.bottom, s.bottom) - 2 * r.top) / 2 * WB_W / r.width; }
+function wbMid(f){ const r = f.cv.getBoundingClientRect(), s = f.C.view(); return (Math.max(r.top, s.top) + Math.min(r.bottom, s.bottom) - 2 * r.top) / 2 * f.W / r.width; }
 function wbPickPics(){ const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true; i.style.display = 'none'; document.body.appendChild(i); i.onchange = () => { wbAddPics([...i.files]); i.remove(); }; i.click(); }
 
 /* ---------- typed text ---------- */
@@ -26594,23 +26617,23 @@ function wbLines(s){
 }
 const wbTxtW = s => { wbLines(s); const g = wbLines.g; g.font = wbFont(s.z); return Math.max(20, ...s._l.map(l => g.measureText(l).width)); };
 function wbType(f, at, old){
-  const K = wbk, el = f.cv.closest('.wbpage'), key = f.key, sc = el.offsetWidth / WB_W, z = old?.z || Math.max(26, Math.round(17 / sc)), x = old ? old.pts[0][0] : Math.min(at[0], WB_W - 160), y = old ? old.pts[0][1] : Math.max(4, at[1] - z * .7), w = old?.w || Math.max(140, WB_W - x - 24), c = old ? old.c : ink.c; let over = false;
-  const ta = document.createElement('textarea'); ta.className = 'wbta'; ta.value = old?.x || ''; ta.setAttribute('aria-label', 'Text on the page'); ta.spellcheck = false; ta.rows = 1; ta.style.cssText = `left:${x / WB_W * 100}%;top:${y / WB_H * 100}%;width:${w / WB_W * 100}%;font-size:calc(var(--wbw) * ${z / WB_W});color:${inkCol(c, K.cols())}`;
+  const K = f.C, el = f.cv.parentElement, key = f.key, sc = el.offsetWidth / f.W, z = old?.z || Math.max(26 * f.z1, 17 / sc), x = old ? old.pts[0][0] : Math.min(at[0], f.W - 160 * f.z1), y = old ? old.pts[0][1] : Math.max(4, at[1] - z * .7), w = old?.w || Math.max(140 * f.z1, f.W - x - 24 * f.z1), c = old ? old.c : ink.c; let over = false;
+  const ta = document.createElement('textarea'); ta.className = 'wbta'; ta.value = old?.x || ''; ta.setAttribute('aria-label', 'Text on the page'); ta.spellcheck = false; ta.rows = 1; ta.style.cssText = `left:${x / f.W * 100}%;top:${y / f.H * 100}%;width:${w / f.W * 100}%;font-size:${z / f.W * 100}cqw;color:${inkCol(c, K.cols())}`;
   if (old){ f.strokes = f.strokes.filter(s => s.i !== old.i); f.redraw(); }
-  el.appendChild(ta); const grow = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }; grow(); ta.addEventListener('input', grow);
-  const done = () => { if (over) return; over = true; const v = ta.value.replace(/\s+$/, ''); ta.remove(); if (!K.B) return; const st = K.doc.get(key);
+  const wrap = document.createElement('div'); wrap.className = 'wbtaw'; wrap.appendChild(ta); el.appendChild(wrap); const grow = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }; grow(); ta.addEventListener('input', grow);
+  const done = () => { if (over) return; over = true; const v = ta.value.replace(/\s+$/, ''); wrap.remove(); if (!K.B) return; const st = K.doc.get(key);
     if (old && v === old.x){ K.B.draw(key); } else if (!v && !old){} else { const it = { i: old?.i || inkR(), t: 'txt', x: v, z, w, c, pts: [[x, y, .5], [x, y, .5]] }; it.pts[1] = [x + wbTxtW(it), y + wbLines(it).length * z * WB_LH, .5]; K.B.edit(key, old ? (v ? st.map(s => s.i === old.i ? it : s) : st.filter(s => s.i !== old.i)) : [...st, it]); }
-    if (wbk === K && K.B.tool === 'text') K.B.set('pen'); };
+    if (wbC() === K && K.B.tool === 'text') K.B.set('pen'); };
   ta.addEventListener('blur', done); ta.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape' || (e.key === 'Enter' && (e.metaKey || e.ctrlKey))){ e.preventDefault(); ta.blur(); } }); ta.addEventListener('pointerdown', e => e.stopPropagation());
   ta.focus({ preventScroll: true });
 }
 
 /* ---------- photos, text and tape as elements: called whenever a page is drawn again ---------- */
 function wbObjs(f){
-  const K = wbk, el = f.cv.closest('.wbpage'); if (!K || !el) return; let un = el.querySelector('.wbun'), ov = el.querySelector('.wbov'); const list = f.strokes.filter(s => s.t);
-  if (!list.length && !un) return; if (!un){ un = document.createElement('div'); un.className = 'wbun'; el.insertBefore(un, el.firstChild); ov = document.createElement('div'); ov.className = 'wbov'; el.appendChild(ov); }
+  const el = f.cv.parentElement; if (!el) return; let un = el.querySelector('.wbun'), ov = el.querySelector('.wbov'); const list = f.strokes.filter(s => s.t);
+  if (!list.length && !un) return; if (!un){ un = document.createElement('div'); un.className = 'wbun'; f.cv.before(un); ov = document.createElement('div'); ov.className = 'wbov'; el.appendChild(ov); }
   const have = new Map([...un.children, ...ov.children].map(e => [e.dataset.i, e]));
-  for (const s of list){ let e = have.get(s.i); have.delete(s.i); if (!e){ e = wbObjEl(s); (s.t === 'tape' ? ov : un).appendChild(e); } wbObjFit(e, s, K); }
+  for (const s of list){ let e = have.get(s.i); have.delete(s.i); if (!e){ e = wbObjEl(s); (s.t === 'tape' ? ov : un).appendChild(e); } e._f = f; wbObjFit(e, s, f); }
   have.forEach(e => e.remove());
 }
 function wbObjEl(s){
@@ -26619,14 +26642,13 @@ function wbObjEl(s){
   if (s.t === 'img'){ e.setAttribute('role', 'img'); e.setAttribute('aria-label', 'Photo'); e.textContent = 'Photo not on this device yet'; wbPic(s.f).then(im => { if (im){ const n = im.cloneNode(); n.alt = ''; n.draggable = false; e.replaceChildren(n); } }); }
   return e;
 }
-function wbObjFit(e, s, K){
-  const b = wbBox(s.pts); e.style.left = b[0] / WB_W * 100 + '%'; e.style.top = b[1] / WB_H * 100 + '%'; e.style.width = (b[2] - b[0]) / WB_W * 100 + '%'; e.style.height = (b[3] - b[1]) / WB_H * 100 + '%';
-  if (s.t === 'txt'){ e.style.fontSize = `calc(var(--wbw) * ${s.z / WB_W})`; e.style.color = inkCol(s.c, K.cols()); const t = wbLines(s).join('\n'); if (e.textContent !== t) e.textContent = t; }
-  if (s.t === 'tape'){ const open = K.open.has(s.i); e.classList.toggle('open', open); e.classList.toggle('edge', b[2] > WB_W - 40); e.setAttribute('aria-pressed', String(open)); e.setAttribute('aria-label', open ? 'Tape lifted. Press to cover it again' : 'Tape. Press to see what’s under it'); }
+function wbObjFit(e, s, f){
+  const b = wbBox(s.pts); e.style.left = b[0] / f.W * 100 + '%'; e.style.top = b[1] / f.H * 100 + '%'; e.style.width = (b[2] - b[0]) / f.W * 100 + '%'; e.style.height = (b[3] - b[1]) / f.H * 100 + '%';
+  if (s.t === 'txt'){ e.style.fontSize = s.z / f.W * 100 + 'cqw'; e.style.color = inkCol(s.c, f.C.cols()); const t = wbLines(s).join('\n'); if (e.textContent !== t) e.textContent = t; }
+  if (s.t === 'tape'){ const open = f.C.open.has(s.i); e.classList.toggle('open', open); e.classList.toggle('edge', b[2] > f.W - 40 * f.z1); e.setAttribute('aria-pressed', String(open)); e.setAttribute('aria-label', open ? 'Tape lifted. Press to cover it again' : 'Tape. Press to see what’s under it'); }
 }
-function wbTapeFlip(i, on){ const K = wbk; (on ?? !K.open.has(i)) ? K.open.add(i) : K.open.delete(i); K.root.querySelectorAll('.wbo-tape').forEach(e => { const s = K.doc.get(e.closest('.wbpage').dataset.pg).find(x => x.i === e.dataset.i); if (s) wbObjFit(e, s, K); }); }
-function wbTapeAll(open){ const K = wbk; K.open.clear(); if (open) for (const p of [...(inkMeta(K.id)?.p || []), K.blank]) for (const s of K.doc.get(p)) if (s.t === 'tape') K.open.add(s.i); wbTapeFlip('', false); wbSay(open ? 'All tape lifted' : 'All tape covered'); }
-const wbHasTape = () => [...wbk.doc.pg.values()].some(st => st.some(s => s.t === 'tape'));
+function wbTapeFlip(i, on, K = wbC()){ (on ?? !K.open.has(i)) ? K.open.add(i) : K.open.delete(i); K.rootEl().querySelectorAll('.wbo-tape').forEach(e => { const s = e._f?.strokes.find(x => x.i === e.dataset.i); if (s) wbObjFit(e, s, e._f); }); }
+function wbTapeAll(open){ const K = wbC(); K.open.clear(); if (open) for (const st of K.doc.pg.values()) for (const s of st) if (s.t === 'tape') K.open.add(s.i); wbTapeFlip('', false); wbSay(open ? 'All tape lifted' : 'All tape covered'); }
 
 /* a page's list drawn on any canvas: covers, small pages, the ghost while moving, and the PDF. g is already clear; u turns units into its pixels */
 async function wbDrawAll(g, st, u, cols, { min = 0, tape = 'var', dx = 0, dy = 0 } = {}){
@@ -26649,88 +26671,88 @@ function wbCut(s, rubs){
   if (!hit) return [wbPlain(s)]; const { i, ...base } = wbPlain(s); return runs.filter(r => r.length > 1).map(pts => ({ ...base, i: inkR(), pts }));
 }
 function wbSel(f, idx){
-  wbSelClear(); const all = wbk.doc.get(f.key), items = []; all.forEach((s, i) => { if (idx.has(i)) items.push(...(s.t ? [wbPlain(s)] : wbCut(s, all.slice(i + 1).filter(x => x.e)))); }); if (!items.length) return;
+  wbSelClear(); const all = f.C.doc.get(f.key), items = []; all.forEach((s, i) => { if (idx.has(i)) items.push(...(s.t ? [wbPlain(s)] : wbCut(s, all.slice(i + 1).filter(x => x.e)))); }); if (!items.length) return;
   wbSelShow(f, items, all.filter((s, i) => !idx.has(i)));
 }
-const wbSelIds = (pg, ids) => { const f = wbkEl(pg)?._ik; if (f) wbSel(f, new Set(wbk.doc.get(pg).map((s, i) => ids.includes(s.i) ? i : -1).filter(i => i >= 0))); };
+const wbSelIds = (pg, ids) => { const f = wbC()?.el(pg)?._ik; if (f) wbSel(f, new Set(f.C.doc.get(pg).map((s, i) => ids.includes(s.i) ? i : -1).filter(i => i >= 0))); };
 const wbSelBox = items => { const b = [1e9, 1e9, -1e9, -1e9]; for (const s of items){ const m = s.t ? 0 : (s.w || 2) / 2 + 3, r = wbBox(s.pts); b[0] = Math.min(b[0], r[0] - m); b[1] = Math.min(b[1], r[1] - m); b[2] = Math.max(b[2], r[2] + m); b[3] = Math.max(b[3], r[3] + m); } return b; };
 function wbSelShow(f, items, rest){
   const el = document.createElement('div'); el.className = 'wbsel'; el.tabIndex = 0; el.setAttribute('role', 'group'); const n = items.length;
-  el.setAttribute('aria-label', `${n} thing${n === 1 ? '' : 's'} selected. Arrow keys move it, plus and minus resize it, Delete removes it`); el.innerHTML = ['nw', 'ne', 'sw', 'se'].map(h => `<i data-h="${h}"></i>`).join(''); f.cv.closest('.wbpage').appendChild(el);
-  const one = n === 1 && items[0], cols = wbk.cols(), sb = document.createElement('div'); sb.className = 'wbsb'; sb.setAttribute('role', 'toolbar'); sb.setAttribute('aria-label', 'What to do with the selection');
+  el.setAttribute('aria-label', `${n} thing${n === 1 ? '' : 's'} selected. Arrow keys move it, plus and minus resize it, Delete removes it`); el.innerHTML = ['nw', 'ne', 'sw', 'se'].map(h => `<i data-h="${h}"></i>`).join(''); f.cv.parentElement.appendChild(el);
+  const one = n === 1 && items[0], cols = f.C.cols(), sb = document.createElement('div'); sb.className = 'wbsb'; sb.setAttribute('role', 'toolbar'); sb.setAttribute('aria-label', 'What to do with the selection');
   sb.innerHTML = (items.some(s => !s.t || s.t === 'txt') ? `<span class="wbsc">${[0, 1, 2, 3, 4].map(c => `<button type="button" data-wb="skcol" data-c="${c}" style="--c:${inkCol(c, cols)}" aria-label="Make it ${inkName(c, cols).toLowerCase()}" title="${inkName(c, cols)}"></button>`).join('')}</span>` : '') + (one?.t === 'txt' ? '<button type="button" data-wb="skedit">Edit</button>' : '') + '<button type="button" data-wb="skcopy">Copy</button><button type="button" data-wb="skcut">Cut</button><button type="button" data-wb="skdup">Duplicate</button><button type="button" data-wb="skdel">Delete</button>';
-  wbk.root.querySelector('.wbbody').appendChild(sb); wbS = { f, items, rest, el, sb }; wbSelFit(); el.addEventListener('pointerdown', wbSelDrag); wbSay(`${n} selected`);
+  f.C.body().appendChild(sb); wbS = { f, items, rest, el, sb }; wbSelFit(); el.addEventListener('pointerdown', wbSelDrag); wbSay(`${n} selected`);
 }
 function wbSelFit(){
-  const S2 = wbS; if (!S2) return; const b = S2.box = wbSelBox(S2.items), e = S2.el; e.style.left = b[0] / WB_W * 100 + '%'; e.style.top = b[1] / WB_H * 100 + '%'; e.style.width = (b[2] - b[0]) / WB_W * 100 + '%'; e.style.height = (b[3] - b[1]) / WB_H * 100 + '%'; wbSelBar();
+  const S2 = wbS; if (!S2) return; const f = S2.f, b = S2.box = wbSelBox(S2.items), e = S2.el; e.style.left = b[0] / f.W * 100 + '%'; e.style.top = b[1] / f.H * 100 + '%'; e.style.width = (b[2] - b[0]) / f.W * 100 + '%'; e.style.height = (b[3] - b[1]) / f.H * 100 + '%'; wbSelBar();
 }
 /* its buttons sit above it, or below when there's no room, and always on the screen */
-function wbSelBar(){ const S2 = wbS; if (!S2) return; const o = wbk.root.querySelector('.wbbody').getBoundingClientRect(), r = S2.el.getBoundingClientRect(), h = S2.sb.offsetHeight, w = S2.sb.offsetWidth; let y = r.top - o.top - h - 14; if (y < 8) y = r.bottom - o.top + 14; if (y > o.height - h - 8) y = Math.max(8, Math.min(o.height - h - 8, r.top - o.top + 14)); S2.sb.style.left = Math.max(8, Math.min(o.width - w - 8, r.left - o.left + r.width / 2 - w / 2)) + 'px'; S2.sb.style.top = y + 'px'; S2.sb.style.visibility = r.bottom < o.top || r.top > o.bottom ? 'hidden' : ''; }
+function wbSelBar(){ const S2 = wbS; if (!S2) return; const o = S2.f.C.view(), c = S2.f.C.body().getBoundingClientRect(), r = S2.el.getBoundingClientRect(), h = S2.sb.offsetHeight, w = S2.sb.offsetWidth; let y = r.top - h - 14; if (y < o.top + 8) y = r.bottom + 14; if (y > o.bottom - h - 8) y = Math.max(o.top + 8, Math.min(o.bottom - h - 8, r.top + 14)); S2.sb.style.left = Math.max(o.left + 8, Math.min(o.right - w - 8, r.left + r.width / 2 - w / 2)) - c.left + 'px'; S2.sb.style.top = y - c.top + 'px'; S2.sb.style.visibility = r.bottom < o.top || r.top > o.bottom ? 'hidden' : ''; }
 function wbSelClear(){ const S2 = wbS; if (!S2) return; wbS = null; S2.el.remove(); S2.sb.remove(); }
 /* moved by dx, dy and scaled by k about ox, oy */
 const wbMap = (s, k, ox, oy, dx, dy) => ({ ...wbPlain(s), pts: s.pts.map(p => [ox + (p[0] - ox) * k + dx, oy + (p[1] - oy) * k + dy, p[2]]), ...(s.w ? { w: s.w * k } : {}), ...(s.z ? { z: s.z * k } : {}) });
-function wbSelPut(items){ const S2 = wbS, f = S2.f; S2.keep = true; wbk.B.edit(f.key, [...S2.rest, ...items]); S2.keep = false; S2.items = items; wbSelFit(); }
+function wbSelPut(items){ const S2 = wbS, f = S2.f; S2.keep = true; f.C.B.edit(f.key, [...S2.rest, ...items]); S2.keep = false; S2.items = items; wbSelFit(); }
 function wbSelDrag(e){
-  if (e.pointerType === 'mouse' && e.button) return; const S2 = wbS; if (!S2) return; e.preventDefault(); e.stopPropagation(); const el = S2.el, h = e.target.dataset.h, b = S2.box, page = el.parentElement, u = page.offsetWidth / WB_W, x0 = e.clientX, y0 = e.clientY, id = e.pointerId;
+  if (e.pointerType === 'mouse' && e.button) return; const S2 = wbS; if (!S2) return; e.preventDefault(); e.stopPropagation(); const f = S2.f, el = S2.el, h = e.target.dataset.h, b = S2.box, page = el.parentElement, u = page.offsetWidth / f.W, x0 = e.clientX, y0 = e.clientY, id = e.pointerId;
   const ox = h ? (h[1] === 'w' ? b[2] : b[0]) : b[0], oy = h ? (h[0] === 'n' ? b[3] : b[1]) : b[1]; let k = 1, dx = 0, dy = 0, on = false; try { el.setPointerCapture(id); } catch {}
-  const start = () => { on = true; const d = Math.min(2, devicePixelRatio || 1), g = document.createElement('canvas'); g.width = Math.max(1, (b[2] - b[0]) * u * d); g.height = Math.max(1, (b[3] - b[1]) * u * d); el.prepend(g); wbDrawAll(g.getContext('2d'), S2.items, u * d, wbk.cols(), { dx: b[0], dy: b[1] }); S2.f.strokes = S2.rest; S2.f.redraw(); S2.sb.style.visibility = 'hidden'; };
+  const start = () => { on = true; const d = Math.min(2, devicePixelRatio || 1), g = document.createElement('canvas'); g.width = Math.max(1, (b[2] - b[0]) * u * d); g.height = Math.max(1, (b[3] - b[1]) * u * d); el.prepend(g); wbDrawAll(g.getContext('2d'), S2.items, u * d, f.C.cols(), { dx: b[0], dy: b[1] }); S2.f.strokes = S2.rest; S2.f.redraw(); S2.sb.style.visibility = 'hidden'; };
   const mv = ev => { if (ev.pointerId !== id) return; const mx = (ev.clientX - x0) / u, my = (ev.clientY - y0) / u; if (!on && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return; if (!on) start();
     if (h){ const w = b[2] - b[0], t = b[3] - b[1], sx = h[1] === 'w' ? -1 : 1, sy = h[0] === 'n' ? -1 : 1; k = Math.max(Math.min(1, 24 / Math.max(w, t)), Math.min(8, ((w + sx * mx) * w + (t + sy * my) * t) / (w * w + t * t))); }
-    else { dx = Math.max(20 - b[2], Math.min(WB_W - 20 - b[0], mx)); dy = Math.max(20 - b[3], Math.min(WB_H - 20 - b[1], my)); }
+    else { dx = Math.max(20 * f.z1 - b[2], Math.min(f.W - 20 * f.z1 - b[0], mx)); dy = Math.max(20 * f.z1 - b[3], Math.min(f.H - 20 * f.z1 - b[1], my)); }
     el.style.transformOrigin = `${ox === b[0] ? 0 : 100}% ${oy === b[1] ? 0 : 100}%`; el.style.transform = `translate(${dx * u}px,${dy * u}px) scale(${k})`; };
   const up = ev => { if (ev.pointerId !== id) return; el.removeEventListener('pointermove', mv); ['pointerup', 'pointercancel'].forEach(t => el.removeEventListener(t, up)); if (!on) return; el.querySelector('canvas')?.remove(); el.style.transform = ''; if (wbS !== S2) return;
-    if (ev.type === 'pointercancel'){ wbk.B.draw(S2.f.key); return wbSelBar(); } wbSelPut(S2.items.map(s => wbMap(s, k, ox, oy, dx, dy))); };
+    if (ev.type === 'pointercancel'){ f.C.B.draw(S2.f.key); return wbSelBar(); } wbSelPut(S2.items.map(s => wbMap(s, k, ox, oy, dx, dy))); };
   el.addEventListener('pointermove', mv); ['pointerup', 'pointercancel'].forEach(t => el.addEventListener(t, up));
 }
 /* a drag with one tool on one page */
 function wbDrag1(e, f, { move, up, cancel }){
-  const cv = f.cv, id = e.pointerId, at = ev => { const r = cv.getBoundingClientRect(), k = WB_W / r.width; return [(ev.clientX - r.left) * k, (ev.clientY - r.top) * k]; }; try { cv.setPointerCapture(id); } catch {}
+  const cv = f.cv, id = e.pointerId, at = ev => { const r = cv.getBoundingClientRect(), k = f.W / r.width; return [(ev.clientX - r.left) * k, (ev.clientY - r.top) * k]; }; try { cv.setPointerCapture(id); } catch {}
   const off = () => { cv.removeEventListener('pointermove', mv); ['pointerup', 'pointercancel'].forEach(t => cv.removeEventListener(t, end)); if (inkLive === me) inkLive = null; }, me = inkLive = { abort(){ off(); cancel?.(); } };
   function mv(ev){ if (ev.pointerId === id){ ev.preventDefault(); move(at(ev), ev); } } function end(ev){ if (ev.pointerId !== id) return; off(); ev.type === 'pointerup' ? up(at(ev), ev) : cancel?.(); }
   cv.addEventListener('pointermove', mv); ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, end)); return at(e);
 }
 function wbTool(e, f){ if (f.mode === 'lasso') wbLasso(e, f); else if (f.mode === 'tape') wbTape(e, f); else if (f.mode === 'text'){ const p = wbDrag1(e, f, { move(){}, up(p2){ const hit = wbThingAt(f, p2, ['txt']); wbType(f, p2, hit); }, cancel(){} }); return p; } }
-const wbThingAt = (f, p, ts = ['txt', 'img']) => [...wbk.doc.get(f.key)].reverse().find(s => { if (!ts.includes(s.t)) return false; const b = wbBox(s.pts); return p[0] > b[0] - 6 && p[0] < b[2] + 6 && p[1] > b[1] - 6 && p[1] < b[3] + 6; });
+const wbThingAt = (f, p, ts = ['txt', 'img']) => [...f.C.doc.get(f.key)].reverse().find(s => { if (!ts.includes(s.t)) return false; const b = wbBox(s.pts); return p[0] > b[0] - 6 && p[0] < b[2] + 6 && p[1] > b[1] - 6 && p[1] < b[3] + 6; });
 function wbLasso(e, f){
-  const had = !!wbS; wbSelClear(); const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', `0 0 ${WB_W} ${WB_H}`); svg.setAttribute('class', 'wbloop'); svg.innerHTML = '<path/>'; f.cv.after(svg); const poly = [], path = svg.firstChild, x = e.clientX, y = e.clientY;
+  const had = !!wbS; wbSelClear(); const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', `0 0 ${f.W} ${f.H}`); svg.setAttribute('class', 'wbloop'); svg.innerHTML = '<path/>'; f.cv.after(svg); const poly = [], path = svg.firstChild, x = e.clientX, y = e.clientY;
   poly.push(wbDrag1(e, f, { move(p){ poly.push(p); path.setAttribute('d', 'M' + poly.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L')); }, cancel(){ svg.remove(); }, up(p, ev){
-    svg.remove(); const all = wbk.doc.get(f.key), bb = wbBox(poly);
-    if (Math.max(bb[2] - bb[0], bb[3] - bb[1]) < 12){ const t = wbThingAt(f, p) || wbThingAt(f, p, ['tape']); if (t) return wbSelIds(f.key, [t.i]); const m = (wbClip ? '<button data-wb="skpaste">Paste</button>' : '') + (all.some(s => !s.e) ? '<button data-wb="skall">Select everything</button>' : ''); wbk.pasteAt = { pg: f.key, p }; if (!had && m) setTimeout(() => menuAt(m, { x: x - 40, y: y + 8 }), 30); return; }   // after the press's own click, which would close it
+    svg.remove(); const all = f.C.doc.get(f.key), bb = wbBox(poly);
+    if (Math.max(bb[2] - bb[0], bb[3] - bb[1]) < 12 * f.z1){ const t = wbThingAt(f, p) || wbThingAt(f, p, ['tape']); if (t) return wbSelIds(f.key, [t.i]); const m = (wbClip ? '<button data-wb="skpaste">Paste</button>' : '') + (all.some(s => !s.e) ? '<button data-wb="skall">Select everything</button>' : ''); f.C.pasteAt = { pg: f.key, p }; if (!had && m) setTimeout(() => menuAt(m, { x: x - 40, y: y + 8 }), 30); return; }   // after the press's own click, which would close it
     const idx = new Set(); all.forEach((s, i) => { if (s.e) return; let pts = s.pts; if (s.t){ const b = wbBox(s.pts), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; pts = [[cx, cy], [cx, cy], [b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]]; } if (pts.filter(q => wbIn2(q, poly)).length >= pts.length * .5) idx.add(i); }); wbSel(f, idx); if (!idx.size) wbSay('Nothing selected'); } }));
 }
-function wbSelAll(pg){ const f = wbkEl(pg)?._ik; if (f){ wbk.B.set('lasso'); wbSel(f, new Set(wbk.doc.get(pg).map((s, i) => s.e ? -1 : i).filter(i => i >= 0))); } }
+function wbSelAll(pg){ const f = wbC()?.el(pg)?._ik; if (f){ f.C.B.set('lasso'); wbSel(f, new Set(f.C.doc.get(pg).map((s, i) => s.e ? -1 : i).filter(i => i >= 0))); } }
 const wbFresh = (items, dx, dy) => items.map(s => ({ ...wbMap(s, 1, 0, 0, dx, dy), i: inkR() }));
-function wbCopy(){ if (!wbS) return; wbClip = inkUnpack(inkPack(wbS.items)); navigator.clipboard?.writeText('Recall page selection').catch(() => {}); toast('Copied. Press the page with the lasso to paste it, here or in another notebook', 3200); }
-function wbPaste(at){ if (!wbClip || !wbk?.B) return; const pg = at?.pg && wbkEl(at.pg) ? at.pg : wbkPage(), b = wbSelBox(wbClip), c = at?.p || [Math.min(WB_W - 40, Math.max(40, (b[0] + b[2]) / 2)), wbkMid(pg)], w = b[2] - b[0], h = b[3] - b[1], x = Math.max(4, Math.min(WB_W - w - 4, c[0] - w / 2)), y = Math.max(4, Math.min(WB_H - h - 4, c[1] - h / 2)), items = wbFresh(wbClip, x - b[0], y - b[1]); wbk.B.set('lasso'); wbk.B.edit(pg, [...wbk.doc.get(pg), ...items]); wbSelIds(pg, items.map(s => s.i)); }
+function wbCopy(){ if (!wbS) return; wbClip = { W: wbS.f.W, items: inkUnpack(inkPack(wbS.items)) }; navigator.clipboard?.writeText('Recall page selection').catch(() => {}); toast('Copied. Press the page with the lasso to paste it, on any notebook or paper', 3200); }
+function wbPaste(at){ const C = wbC(); if (!wbClip || !C) return; const pg = at?.pg && C.el(at.pg) ? at.pg : C.page(), f = C.el(pg)?._ik; if (!f) return; const src = wbClip.items.map(s => wbMap(s, f.W / wbClip.W, 0, 0, 0, 0)), b = wbSelBox(src), m = 40 * f.z1, c = at?.p || [Math.min(f.W - m, Math.max(m, (b[0] + b[2]) / 2)), wbMid(f)], w = b[2] - b[0], h = b[3] - b[1], x = Math.max(4, Math.min(f.W - w - 4, c[0] - w / 2)), y = Math.max(4, Math.min(f.H - h - 4, c[1] - h / 2)), items = wbFresh(src, x - b[0], y - b[1]); C.B.set('lasso'); C.B.edit(pg, [...C.doc.get(pg), ...items]); wbSelIds(pg, items.map(s => s.i)); }
 function wbSelAct(a, b){
-  if (a === 'skpaste') return wbPaste(wbk.pasteAt); if (a === 'skall') return wbSelAll(wbk.pasteAt.pg); const S2 = wbS; if (!S2) return; const pg = S2.f.key;
-  if (a === 'skcopy') return wbCopy(); if (a === 'skcut') wbCopy(); if (a === 'skcut' || a === 'skdel'){ wbk.B.edit(pg, S2.rest); wbSelClear(); return wbSay('Deleted'); }
-  if (a === 'skdup'){ const it = wbFresh(S2.items, 28, 28); wbk.B.edit(pg, [...wbk.doc.get(pg), ...it]); return wbSelIds(pg, it.map(s => s.i)); }
+  const C = wbC(); if (!C) return; if (a === 'skpaste') return wbPaste(C.pasteAt); if (a === 'skall') return wbSelAll(C.pasteAt.pg); const S2 = wbS; if (!S2) return; const pg = S2.f.key;
+  if (a === 'skcopy') return wbCopy(); if (a === 'skcut') wbCopy(); if (a === 'skcut' || a === 'skdel'){ C.B.edit(pg, S2.rest); wbSelClear(); return wbSay('Deleted'); }
+  if (a === 'skdup'){ const it = wbFresh(S2.items, 28 * S2.f.z1, 28 * S2.f.z1); C.B.edit(pg, [...C.doc.get(pg), ...it]); return wbSelIds(pg, it.map(s => s.i)); }
   if (a === 'skcol') return wbSelPut(S2.items.map(s => (s.t && s.t !== 'txt') || s.k === 'h' ? s : { ...wbPlain(s), c: +b.dataset.c }));
-  if (a === 'skedit'){ const f = S2.f, it = wbk.doc.get(pg).find(s => s.i === S2.items[0].i); wbSelClear(); if (it) wbType(f, null, it); }
+  if (a === 'skedit'){ const f = S2.f, it = C.doc.get(pg).find(s => s.i === S2.items[0].i); wbSelClear(); if (it) wbType(f, null, it); }
 }
 
 /* ---------- tape: drag over something to hide it, tap it to look ---------- */
 function wbTape(e, f){
-  const box = document.createElement('div'); box.className = 'wbo-tape live'; const a = wbDrag1(e, f, { move(p){ const b = fit(p); box.style.left = b[0] / WB_W * 100 + '%'; box.style.top = b[1] / WB_H * 100 + '%'; box.style.width = (b[2] - b[0]) / WB_W * 100 + '%'; box.style.height = (b[3] - b[1]) / WB_H * 100 + '%'; if (!box.isConnected) f.cv.after(box); }, cancel(){ box.remove(); }, up(p){ box.remove(); const b = fit(p); if (b[2] - b[0] < 14) return; wbk.B.edit(f.key, [...wbk.doc.get(f.key), { i: inkR(), t: 'tape', pts: [[b[0], b[1], .5], [b[2], b[3], .5]] }]); wbSay('Covered'); } });
+  const box = document.createElement('div'); box.className = 'wbo-tape live'; const a = wbDrag1(e, f, { move(p){ const b = fit(p); box.style.left = b[0] / f.W * 100 + '%'; box.style.top = b[1] / f.H * 100 + '%'; box.style.width = (b[2] - b[0]) / f.W * 100 + '%'; box.style.height = (b[3] - b[1]) / f.H * 100 + '%'; if (!box.isConnected) f.cv.after(box); }, cancel(){ box.remove(); }, up(p){ box.remove(); const b = fit(p); if (b[2] - b[0] < 14 * f.z1) return; f.C.B.edit(f.key, [...f.C.doc.get(f.key), { i: inkR(), t: 'tape', pts: [[b[0], b[1], .5], [b[2], b[3], .5]] }]); wbSay('Covered'); } });
   /* a mostly sideways drag covers one line of writing; a taller one covers a box */
-  function fit(p){ const y0 = Math.min(a[1], p[1]), y1 = Math.max(a[1], p[1]), flat = y1 - y0 < 26, m = (y0 + y1) / 2; return [Math.max(0, Math.min(a[0], p[0])), Math.max(0, flat ? m - 19 : y0), Math.min(WB_W, Math.max(a[0], p[0])), Math.min(WB_H, flat ? m + 19 : y1)]; }
+  function fit(p){ const y0 = Math.min(a[1], p[1]), y1 = Math.max(a[1], p[1]), flat = y1 - y0 < 26 * f.z1, m = (y0 + y1) / 2; return [Math.max(0, Math.min(a[0], p[0])), Math.max(0, flat ? m - 19 * f.z1 : y0), Math.min(f.W, Math.max(a[0], p[0])), Math.min(f.H, flat ? m + 19 * f.z1 : y1)]; }
 }
 
 /* ---------- two fingers tapped undo, three redo: once, not Goodnotes' twice ---------- */
 let wbTap = null;
-document.addEventListener('touchstart', e => { if (!wbk || !wbo.tap || !e.target.closest?.('.wbscroll')) return; const now = Date.now(); if (e.touches.length === 1) wbTap = { t: now, n: 1, p: [], bad: false }; if (!wbTap) return; wbTap.n = Math.max(wbTap.n, e.touches.length); for (const t of e.changedTouches){ wbTap.p.push([t.identifier, t.clientX, t.clientY]); if ((t.radiusX || 0) > INK_PALM || t.touchType === 'stylus') wbTap.bad = true; } }, { passive: true, capture: true });
+document.addEventListener('touchstart', e => { if (!wbC() || !wbo.tap || !e.target.closest?.('.wbscroll,#ppstage')) return; const now = Date.now(); if (e.touches.length === 1) wbTap = { t: now, n: 1, p: [], bad: false }; if (!wbTap) return; wbTap.n = Math.max(wbTap.n, e.touches.length); for (const t of e.changedTouches){ wbTap.p.push([t.identifier, t.clientX, t.clientY]); if ((t.radiusX || 0) > INK_PALM || t.touchType === 'stylus') wbTap.bad = true; } }, { passive: true, capture: true });
 document.addEventListener('touchmove', e => { if (wbTap && !wbTap.bad) for (const t of e.changedTouches){ const p = wbTap.p.find(q => q[0] === t.identifier); if (p && Math.hypot(t.clientX - p[1], t.clientY - p[2]) > 14) wbTap.bad = true; } }, { passive: true, capture: true });
-document.addEventListener('touchend', e => { const w = wbTap; if (!w || e.touches.length) return; wbTap = null; if (w.bad || w.n < 2 || w.n > 3 || Date.now() - w.t > 320 || !wbk?.B) return; const B = wbk.B, un = w.n === 2; if (!(un ? B.H : B.R).length) return; un ? B.undo() : B.redo(); wbSay(un ? 'Undone' : 'Redone'); toast(un ? 'Undone' : 'Redone', 900); }, { passive: true, capture: true });
+document.addEventListener('touchend', e => { const w = wbTap; if (!w || e.touches.length) return; wbTap = null; if (w.bad || w.n < 2 || w.n > 3 || Date.now() - w.t > 320 || !wbC()?.B) return; const B = wbC().B, un = w.n === 2; if (!(un ? B.H : B.R).length) return; un ? B.undo() : B.redo(); wbSay(un ? 'Undone' : 'Redone'); toast(un ? 'Undone' : 'Redone', 900); }, { passive: true, capture: true });
 
 /* ---------- pasting a screenshot, or dropping one in ---------- */
 document.addEventListener('paste', e => {
-  if (!wbk?.B || dialogOpen() || isTyping(document.activeElement)) return; const cd = e.clipboardData, pics = [...(cd?.items || [])].filter(i => i.kind === 'file' && i.type.startsWith('image/')).map(i => i.getAsFile()).filter(Boolean), t = cd?.getData('text/plain') || ''; e.preventDefault(); e.stopImmediatePropagation();
-  if (pics.length) return wbAddPics(pics); if (wbClip && (!t || t === 'Recall page selection')) return wbPaste(); if (!t.trim()) return; const pg = wbkPage(), z = 26, it = { i: inkR(), t: 'txt', x: t.trim().slice(0, 4000), z, w: WB_W - 120, c: ink.c, pts: [[60, Math.max(20, wbkMid(pg) - 60), .5], [0, 0, .5]] }; it.pts[1] = [60 + wbTxtW(it), it.pts[0][1] + wbLines(it).length * z * WB_LH, .5]; wbk.B.edit(pg, [...wbk.doc.get(pg), it]); wbk.B.set('lasso'); wbSelIds(pg, [it.i]);
+  const C = wbC(); if (!C?.B || dialogOpen() || isTyping(document.activeElement)) return; const cd = e.clipboardData, pics = [...(cd?.items || [])].filter(i => i.kind === 'file' && i.type.startsWith('image/')).map(i => i.getAsFile()).filter(Boolean), t = cd?.getData('text/plain') || ''; e.preventDefault(); e.stopImmediatePropagation();
+  if (pics.length) return wbAddPics(pics); if (wbClip && (!t || t === 'Recall page selection')) return wbPaste(); if (!t.trim()) return; const pg = C.page(), f = C.el(pg)?._ik; if (!f) return; const z = 26 * f.z1, it = { i: inkR(), t: 'txt', x: t.trim().slice(0, 4000), z, w: f.W - 120 * f.z1, c: ink.c, pts: [[60 * f.z1, Math.max(20, wbMid(f) - 60 * f.z1), .5], [0, 0, .5]] }; it.pts[1] = [60 * f.z1 + wbTxtW(it), it.pts[0][1] + wbLines(it).length * z * WB_LH, .5]; C.B.edit(pg, [...C.doc.get(pg), it]); C.B.set('lasso'); wbSelIds(pg, [it.i]);
 }, true);
-document.addEventListener('dragover', e => { if (wbk && [...(e.dataTransfer?.types || [])].includes('Files')){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
-document.addEventListener('dragenter', e => { if (wbk) e.stopImmediatePropagation(); }, true);
-document.addEventListener('drop', e => { if (!wbk?.B) return; const fs = [...(e.dataTransfer?.files || [])].filter(f => f.type.startsWith('image/')); if (!fs.length) return; e.preventDefault(); e.stopImmediatePropagation(); wbAddPics(fs); }, true);
+document.addEventListener('dragover', e => { if (wbC() && [...(e.dataTransfer?.types || [])].includes('Files')){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+document.addEventListener('dragenter', e => { if (wbC()) e.stopImmediatePropagation(); }, true);
+document.addEventListener('drop', e => { if (!wbC()?.B) return; const fs = [...(e.dataTransfer?.files || [])].filter(f => f.type.startsWith('image/')); if (!fs.length) return; e.preventDefault(); e.stopImmediatePropagation(); wbAddPics(fs); }, true);
 
 /* ---------- a PDF of the notebook, on white with dark ink so it prints ---------- */
 async function wbPdf(){
@@ -26754,12 +26776,12 @@ function wbSettings(){
   openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wbsh" style="max-width:520px"><header><h2 id="wbsh">Writing settings</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header><div class="body wbsets">
     <div class="field"><span class="lbl">Steady my pen</span><div class="inkseg" role="radiogroup" aria-label="Steady my pen">${['Off', 'A little', 'A lot'].map((l, i) => `<button type="button" role="radio" data-wbst="${i}" aria-checked="${(ink.st || 0) === i}">${l}</button>`).join('')}</div></div>
     ${ck('sc', ink.sc, 'Scribble to rub out', 'Scribble over some writing with the pen and it goes')}${ck('sh', ink.sh !== false, 'Neat shapes', 'Hold still at the end of a line, circle, curve or box to tidy it')}${ck('tap', wbo.tap, 'Tap to undo', 'Two fingers undo, three redo')}${ck('fg', ink.fg, 'Draw with a finger too', 'Even after you’ve used a Pencil')}
-    ${ck('left', wbo.left, 'Left-handed', 'Undo and the pages move to the right')}${ck('big', wbo.big, 'Bigger buttons', 'For the notebook’s tools')}${ck('strong', wbo.strong, 'Darker lines', 'Makes the ruling on the page easier to see')}
+    ${ck('left', wbo.left, 'Left-handed', 'Undo and the pages move to the right')}${ck('big', wbo.big, 'Bigger buttons', 'For the writing tools')}${ck('strong', wbo.strong, 'Darker lines', 'Makes a notebook’s ruling easier to see')}
     <details class="wbkeys"><summary>Keyboard shortcuts</summary><dl>${WB_KEYS.map(([k, l]) => `<dt>${k}</dt><dd>${l}</dd>`).join('')}</dl></details></div><footer><span class="grow"></span><button class="btn primary" data-act="close">Done</button></footer></div>`, d => {
     d.addEventListener('change', e => { const k = e.target.dataset?.wbo, on = e.target.checked; if (!k) return; e.stopPropagation(); if (['sh', 'sc', 'fg'].includes(k)){ ink[k] = on; inkSave(); inkTouchCss(); } else { wbo[k] = on; wboSave(); } wbkOpts(); });
     d.addEventListener('click', e => { const b = e.target.closest('[data-wbst]'); if (!b) return; ink.st = +b.dataset.wbst; inkSave(); [...b.parentElement.children].forEach(x => x.setAttribute('aria-checked', String(x === b))); }); });
 }
-function wbkOpts(){ const r = wbk?.root; if (!r) return; for (const k of ['left', 'big', 'strong']) r.classList.toggle('wbo-' + k, !!wbo[k]); }
+function wbkOpts(){ for (const r of [wbk?.root, $('#ppib')]) if (r) for (const k of ['left', 'big', 'strong']) r.classList.toggle('wbo-' + k, !!wbo[k]); }
 
 /* ---------- the highlighter's and the tape's settings, under their buttons ---------- */
 const HL_COLS = ['#ffe14d', '#7ee787', '#ff9ecb', '#8ecbff', '#ffb86b'];
@@ -26767,21 +26789,23 @@ const hlHtml = () => `<div class="inkcs" role="radiogroup" aria-label="Highlight
 { const o = inkPopHtml; inkPopHtml = function(t, ...a){ return t === 'hl' ? hlHtml() : t === 'tape' ? '<p>Drag over an answer to cover it. Tap the tape to look, and tap again to cover it. The rubber takes it off.</p><button type="button" class="btn" data-wb="ktcov">Cover everything</button><button type="button" class="btn" data-wb="ktlift">Lift everything</button>' : t === 'lasso' ? '<p>Draw round some working, or press a photo or text. Then drag it, pull a corner, or use the buttons.</p><button type="button" class="btn" data-wb="ktall">Select the whole page</button>' + (wbClip ? '<button type="button" class="btn" data-wb="ktpaste">Paste</button>' : '') : o.call(this, t, ...a); }; }
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-hl]'); if (!b) return; ink.h.c = b.dataset.hl.slice(2); inkSave(); wbkHl(); [...b.parentElement.children].forEach(x => x.setAttribute('aria-checked', String(x === b))); });
 document.addEventListener('input', e => { if (e.target.id === 'hlw'){ ink.h.w = +e.target.value; $('#hlwo').textContent = ink.h.w; inkSave(); } else if (e.target.id === 'hls'){ ink.h.s = e.target.checked; inkSave(); } });
-const wbkHl = () => wbk?.root.querySelector('[data-pad="hl"]')?.style.setProperty('--c', ink.h.c);
+const wbkHl = () => document.querySelectorAll('.wbar [data-pad="hl"]').forEach(b => b.style.setProperty('--c', ink.h.c));
 
 /* ---------- keys while a notebook is open; true when one was used ---------- */
 function wbKeys(e, k, c){
-  const B = wbk.B; if (!B) return false;
+  const C = wbC(), B = C?.B; if (!B) return false;
   if (wbS && !c){ const S2 = wbS, d = e.shiftKey ? 30 : 6, m = { arrowleft: [-d, 0], arrowright: [d, 0], arrowup: [0, -d], arrowdown: [0, d] }[k]; if (m) return wbSelPut(S2.items.map(s => wbMap(s, 1, 0, 0, ...m))), true; if (k === 'delete' || k === 'backspace') return wbSelAct('skdel'), true; if (k === '+' || k === '=' || k === '-') return wbSelPut(S2.items.map(s => wbMap(s, k === '-' ? 1 / 1.1 : 1.1, S2.box[0], S2.box[1], 0, 0))), true; if (k === 'escape') return wbSelClear(), true; }
-  if (c){ if (k === 'a') return wbSelAll(wbkPage()), true; if (wbS && k === 'c') return wbCopy(), true; if (wbS && k === 'x') return wbSelAct('skcut'), true; if (wbS && k === 'd') return wbSelAct('skdup'), true; return false; }
+  if (c){ if (k === 'a') return wbSelAll(C.page()), true; if (wbS && k === 'c') return wbCopy(), true; if (wbS && k === 'x') return wbSelAct('skcut'), true; if (wbS && k === 'd') return wbSelAct('skdup'), true; return false; }
   if (k === 'escape' && B.tool !== 'pen' && B.tool !== 'eraser') return B.set('pen'), true; const pen = { 1: 0, 2: 1, 3: 2 }[k]; if (pen != null) return inkTake(pen), B.set('pen'), true;
-  const t = { p: 'pen', h: 'hl', e: 'eraser', l: 'lasso', t: 'tape', x: 'text' }[k]; if (t){ B.set(t); return true; }
-  if (k === 'i') return wbPickPics(), true; if (k === 'r' || k === 'v') return B.set(B.tool === 'hand' ? 'pen' : 'hand'), true; if (k === 'n') return wbkAct('kadd', wbk.root), true;
+  const t = { p: 'pen', h: 'hl', e: 'eraser', l: 'lasso', t: 'tape', x: 'text' }[k]; if (t && (wbk || k !== 'p')){ B.set(t); return true; }
+  if (k === 'i') return wbPickPics(), true; if (!wbk) return false; if (k === 'r' || k === 'v') return B.set(B.tool === 'hand' ? 'pen' : 'hand'), true; if (k === 'n') return wbkAct('kadd', wbk.root), true;
   if (k === '[' || k === ']'){ const xs = [...wbk.host.children], i = xs.findIndex(x => x.dataset.pg === wbkPage()) + (k === ']' ? 1 : -1); if (xs[i]) wbkGo(xs[i].dataset.pg); return true; } return false;
 }
 
 /* ---------- writing on a past paper: a clear layer over each page. Shown whenever there's writing; Write (P) turns the pen on ---------- */
-const ppi = { pid: null, doc: null, B: null, on: false, dark: !!ls.get('md-pp-dark', false) };
+const ppi = { pid: null, doc: null, B: null, on: false, dark: !!ls.get('md-pp-dark', false), open: new Set(), cols: () => inkCols(ppi.dark), rootEl: () => $('#ppstage'), body: () => $('#ppstage'), page: () => ppiPage(), el: k => ppiEls().find(x => ppiKey(+x.dataset.p) === k),
+  /* the part of the paper that can be seen: under the tools, inside the window */
+  view: () => { const r = $('#ppstage').getBoundingClientRect(), t = Math.max(r.top, 0, $('#ppib')?.getBoundingClientRect().bottom || 0), b = Math.min(r.bottom, innerHeight); return { top: t, bottom: b, left: r.left, right: r.right, width: r.width, height: b - t }; } };
 const ppiKey = n => ppm?.solFrom && n >= ppm.solFrom ? 's' + (n - ppm.solFrom + 1) : String(n);   // solutions keep their own numbers, so adding them later moves nothing
 const ppiEls = () => [...document.querySelectorAll('#ppstage .pppage')];
 /* the page in the middle of the view: what Clear clears */
@@ -26790,45 +26814,62 @@ async function ppiOpen(){
   const pid = ppm?.pid; if (!pid || ppi.pid === pid) return; ppiClose(); ppi.pid = pid;
   let D = null; try { D = await inkDocOpen(pid); } catch (e){ console.error('ink', e); if (ppi.pid === pid) ppi.pid = null; return; }
   if (ppi.pid !== pid){ inkDocClose(pid); return; }
-  ppi.doc = D; ppi.B = inkBoard({ doc: D, bar: () => $('#ppib'), root: () => $('#ppstage'), page: ppiPage, cols: () => inkCols(ppi.dark),
+  ppi.doc = D; ppi.B = inkBoard({ doc: D, bar: () => $('#ppib .inkbar'), root: () => $('#ppstage'), page: ppiPage, cols: ppi.cols, ctx: ppi, surf: { objs: ppiObjs, tool: wbTool, neat: k => wbSay('Tidied into a ' + k) }, tool: ppiTool, stepped: wbSelClear, changed: k => { if (wbS && !wbS.keep) wbSelClear(); const f = ppi.el(k)?._ik; if (f) ppiBlend(f); },
     reveal: k => { const el = ppiEls().find(x => ppiKey(+x.dataset.p) === k), r = el?.getBoundingClientRect(); if (r && (r.bottom < 80 || r.top > innerHeight - 80)) el.scrollIntoView({ block: 'center' }); } });
-  ppi.pull = got => got.forEach(k => { ppi.B?.draw(k); ppiEls().forEach(el => { if (ppiKey(+el.dataset.p) === k) ppiDraw(el); }); }); D.on.add(ppi.pull);
+  ppi.open.clear(); ppi.pull = got => { wbSelClear(); got.forEach(k => { ppi.B?.draw(k); ppiEls().forEach(el => { if (ppiKey(+el.dataset.p) === k) ppiDraw(el); }); }); }; D.on.add(ppi.pull);
   ppiAll();
 }
-function ppiClose(){ if (!ppi.pid) return; const id = ppi.pid; ppi.doc?.on.delete(ppi.pull); ppi.B?.off(); ppi.pid = ppi.doc = ppi.B = null; ppiSet(false); inkDocClose(id); }
+function ppiClose(){ if (!ppi.pid) return; const id = ppi.pid; ppi.doc?.on.delete(ppi.pull); ppiSet(false); ppi.B?.off(); ppi.pid = ppi.doc = ppi.B = null; inkDocClose(id); }
 function ppiDraw(el){
   const B = ppi.B, pg = ppm?.R?.pages[+el.dataset.p - 1]; if (!B || !pg) return; const key = ppiKey(+el.dataset.p);
   if (!el._ik && !ppi.on && !ppi.doc.get(key).length) return;
-  if (!el._ik?.cv.isConnected){ const cv = document.createElement('canvas'); cv.className = 'ppink'; cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv); el._ik = B.surf(cv, key, pg.w, pg.w / 820); }
+  if (!el._ik?.cv.isConnected){ const cv = document.createElement('canvas'); cv.className = 'ppink'; cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv); el._ik = B.surf(cv, key, pg.w, pg.w / 820, pg.h); }
   el._ik.fit();
 }
 /* near pages are drawn, far ones let go of their memory, like the paper's own pictures */
-function ppiAll(){ ppi.B?.tidy(); for (const el of ppiEls()){ if (el._near) ppiDraw(el); else if (el._ik && !el._sc) el._ik.drop(); } ppi.B?.show(); }
+function ppiAll(){ ppi.B?.tidy(); for (const el of ppiEls()){ if (el._near) ppiDraw(el); else if (el._ik && !el._sc) el._ik.drop(); } ppi.B?.show(); if (ppi.on) wbSelBar(); }
+/* highlighter mixes with the print the way a real one does; only pages that have some pay for it */
+const ppiBlend = f => f.cv.parentElement?.classList.toggle('pphl', f.strokes.some(s => s.k === 'h')), ppiObjs = f => { wbObjs(f); ppiBlend(f); };
+const PPI_DARK = '<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.100 10.100z"/>', PPI_LIGHT = '<circle cx="12" cy="12" r="4"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/>';
 function ppiBar(){
-  return `<div class="inkbar ppib" id="ppib" role="toolbar" aria-label="Write on the paper">${inkTools(ppi.B?.tool || 'pen', true)}<div class="inka"><span class="inkn inksv" role="status">${inkSaid()}</span><button type="button" class="inkl" data-pad="dark" aria-pressed="${ppi.dark}" title="A dark page, so you can write in white">${ppi.dark ? 'White page' : 'Dark page'}</button><button type="button" class="btn sm primary" data-pad="done" title="Stop writing (P)">Done</button></div></div>`;
+  const tb = (a, l, set) => `<button type="button" class="inkb" data-pad="${a}" aria-pressed="false"${set ? ' aria-haspopup="dialog"' : ''} aria-label="${l}" title="${l}${set ? '. Press again for its settings' : ''}">${WB_IC[a] ? wbIc(WB_IC[a]) : INK_IC[a === 'pen' && ink.k === 'b' ? 'ball' : a]}</button>`;
+  return `<div class="ppib" id="ppib"><div class="wbar"><div class="wbl inkt">${[['undo', 'Undo'], ['redo', 'Redo']].map(([a, l]) => `<button type="button" class="inkb" data-pad="${a}" aria-label="${l}" title="${l}" disabled>${INK_IC[a]}</button>`).join('')}<button type="button" class="wbb" data-pad="dark"></button></div>
+    <div class="inkbar" role="toolbar" aria-label="Write on the paper"><div class="inkt quick">${tb('lasso', 'Lasso', 1)}${tb('pen', 'Pen', 1)}${tb('hl', 'Highlighter', 1)}${tb('eraser', 'Eraser', 1)}${tb('tape', 'Tape', 1)}${tb('text', 'Text')}<button type="button" class="inkb" data-wb="kpic" aria-label="Add a photo" title="Add a photo">${wbIc(WB_IC.pic)}</button><span class="wbdiv"></span>${[0, 1, 2].map(q => `<button type="button" class="inkb inkq" data-pad="pen" data-q="${q}" aria-pressed="false" aria-haspopup="dialog"></button>`).join('')}</div></div>
+    <div class="wbr"><span class="inksv" role="status">${inkSaid()}</span><button type="button" class="wbb" data-wb="ppmore" aria-haspopup="menu" aria-label="More" title="More">${wbIc(WB_IC.more)}</button><button type="button" class="wbb ppdone" data-pad="done" title="Stop writing (P)">Done</button></div></div><span class="wbsay" role="status"></span></div>`;
 }
-function ppiLook(){ $('#ppstage')?.classList.toggle('pdark', ppi.dark); const b = $('#ppib'); if (b){ b._cols = () => inkCols(ppi.dark); b.style.setProperty('--padpg', ppi.dark ? '#000' : '#fff'); inkQSync(); } }
+function ppiLook(){ const st = $('#ppstage'), b = $('#ppib'), t = ppi.dark ? 'White page' : 'Dark page, so you can write in white'; if (!st) return; st.classList.toggle('pdark', ppi.dark); if (!b) return; b.querySelector('.inkbar')._cols = ppi.cols; const d = b.querySelector('[data-pad="dark"]'); d.innerHTML = wbIc(ppi.dark ? PPI_LIGHT : PPI_DARK); d.title = t; d.setAttribute('aria-label', t); wbkHl(); wbkOpts(); inkQSync(); }
+function ppiTool(t){ const st = $('#ppstage'); if (!st) return; if (t !== 'lasso') wbSelClear(); if (ppi.on){ if (st.dataset.tool && st.dataset.tool !== t) wbSay(WB_TOOLS[t] || ''); st.dataset.tool = t; } const pb = $('#ppib [data-pad="pen"]:not([data-q])'); if (pb) pb.innerHTML = INK_IC[ink.k === 'b' ? 'ball' : 'pen']; }
+/* what a button with data-wb does on a paper. Tape can be lifted without the tools out */
+function ppiAct(a, b){
+  if (!ppi.B) return; if (a === 'ktape') return wbTapeFlip(b.dataset.i, undefined, ppi); if (!ppi.on) return; inkPopClose(); if (a.startsWith('sk')) return wbSelAct(a, b);
+  if (a === 'ktcov' || a === 'ktlift') return wbTapeAll(a === 'ktlift'); if (a === 'ktall') return wbSelAll(ppiPage()); if (a === 'ktpaste') return wbPaste(); if (a === 'kpic') return wbPickPics(); if (a === 'kset') return wbSettings(); if (a === 'ppclr') return ppi.B.clear(ppiPage());
+  if (a === 'ppmore'){ const r = b.getBoundingClientRect(); return menuAt((wbClip ? '<button data-wb="ktpaste">Paste</button>' : '') + '<button data-wb="kset">Writing settings…</button>' + (ppi.doc.get(ppiPage()).length ? '<hr><button data-wb="ppclr">Clear my writing on this page</button>' : ''), { x: r.left - 140, y: r.bottom + 6 }); }
+}
 function ppiTop(){ const b = $('#ppib'), st = $('#ppstage'); if (!b || !st) return; st.style.setProperty('--ppib', b.offsetHeight + 'px'); if (!ppmOwnScroll()) b.style.setProperty('--padtop', inkTopY() + 'px'); }
 /* where the bars fixed at the top of the screen end */
 function inkTopY(){ const bars = [$('#appbar'), document.body.classList.contains('desktop') ? null : $('.toolbar')].filter(b => b && getComputedStyle(b).display !== 'none' && /fixed|sticky/.test(getComputedStyle(b).position)).map(b => b.getBoundingClientRect()).filter(r => r.top < innerHeight / 2); return Math.round(Math.max(parseFloat(getComputedStyle(document.body, '::before').height) || 0, ...bars.map(r => r.bottom))); }
 function ppiSet(on){
-  on = !!on && !!ppi.B && view.name === 'ppmark'; if (on && ppm?.draw){ ppm.draw = null; ppmSide(); } ppi.on = on; inkPopClose();
+  on = !!on && !!ppi.B && view.name === 'ppmark'; if (on && ppm?.draw){ ppm.draw = null; ppmSide(); } if (!on){ $('#ppstage .wbta')?.blur(); wbSelClear(); } ppi.on = on; inkSet(on ? 'p' : 'n'); inkPopClose();
   const st = $('#ppstage'); $('#ppib')?.remove(); const w = $('#ppzwr'); if (w){ w.classList.toggle('on', on); w.setAttribute('aria-pressed', String(on)); }
-  if (!st) return; const keep = fn => { try { ppmKeepPlace(fn); } catch { fn(); } };
+  if (!st) return; if (!on) delete st.dataset.tool; const keep = fn => { try { ppmKeepPlace(fn); } catch { fn(); } };
   keep(() => { st.classList.toggle('writing', on); $('#ppm')?.classList.toggle('writing', on); ppmApplyZoom(); if (on) st.insertAdjacentHTML('afterbegin', ppiBar()); ppiLook(); ppiTop(); });
-  if (on){ $('#ppib').addEventListener('click', e => { const a = e.target.closest('[data-pad]')?.dataset.pad; if (!a || ppi.B.press(e)) return; if (a === 'done') ppiSet(false); else if (a === 'dark'){ ppi.dark = !ppi.dark; ls.set('md-pp-dark', ppi.dark); const b = e.target.closest('[data-pad]'); b.textContent = ppi.dark ? 'White page' : 'Dark page'; b.setAttribute('aria-pressed', String(ppi.dark)); ppiLook(); ppi.B.sfs.forEach(f => f.redraw()); } }); ppi.B.set(ppi.B.tool); }
+  if (on){ $('#ppib').addEventListener('click', e => { const a = e.target.closest('[data-pad]')?.dataset.pad; if (!a || ppi.B.press(e)) return; if (a === 'done') ppiSet(false); else if (a === 'dark'){ ppi.dark = !ppi.dark; ls.set('md-pp-dark', ppi.dark); wbSelClear(); ppiLook(); ppi.B.sfs.forEach(f => f.redraw()); } }); ppi.B.set(ppi.B.tool); }
   ppiAll();
 }
 const ppiGo = () => { if (!ppm?.R || !ppi.B) return toast('The paper is still opening', 1400); ppiSet(!ppi.on); };
-{ const o = ppmPages; ppmPages = function(...a){ const r = o.apply(this, a); if (ppm?.R){ $('#ppstage')?.classList.toggle('pdark', ppi.dark); if (ppi.pid === ppm.pid && ppi.B){ ppiAll(); ppiTop(); } else ppiOpen(); } return r; }; }
+{ const o = ppmPages; ppmPages = function(...a){ $('#ppstage .wbta')?.blur(); wbSelClear(); const r = o.apply(this, a); if (ppm?.R){ $('#ppstage')?.classList.toggle('pdark', ppi.dark); if (ppi.pid === ppm.pid && ppi.B){ ppiAll(); ppiTop(); } else ppiOpen(); } return r; }; }
 { const o = ppmDrawPage; ppmDrawPage = function(n, el){ el = el || document.querySelector(`.pppage[data-p="${n}"]`); if (el && ppi.B && ppi.pid === ppm?.pid) ppiDraw(el); clearTimeout(ppi.t); ppi.t = setTimeout(ppiAll, 250); return o.call(this, n, el); }; }
 { const o = render; render = function(...a){ if (view.name !== 'ppmark' || view.node !== ppi.pid) ppiClose(); return o.apply(this, a); }; }
-{ const o = ppKey; ppKey = function(e){ if (view.name === 'ppmark' && (e.key === 'p' || e.key === 'P') && ppm?.R){ e.preventDefault(); ppiGo(); return true; } if (ppi.on && view.name === 'ppmark'){ if (e.key === 'Escape' && !ppm?.draw){ e.preventDefault(); ppiSet(false); return true; } if (e.key === 'e' || e.key === 'E'){ e.preventDefault(); ppi.B.set(ppi.B.tool === 'eraser' ? 'pen' : 'eraser'); return true; } } if ((e.key === 'b' || e.key === 'B') && ppi.on) ppiSet(false); return o.apply(this, arguments); }; }
+{ const o = ppKey; ppKey = function(e){ if (view.name === 'ppmark' && (e.key === 'p' || e.key === 'P') && ppm?.R){ e.preventDefault(); ppiGo(); return true; } if (ppi.on && view.name === 'ppmark'){ if (e.key === 'Escape' && !ppm?.draw){ e.preventDefault(); ppiSet(false); return true; } } if ((e.key === 'b' || e.key === 'B') && ppi.on) ppiSet(false); return o.apply(this, arguments); }; }
 { const o = appUndo; appUndo = async function(...a){ if (wbk) return wbk.B?.undo(); if (ppi.on && view.name === 'ppmark' && ppi.B?.H.length) return ppi.B.undo(); return o.apply(this, a); }; }
 { const o = appRedo; appRedo = async function(...a){ if (wbk) return wbk.B?.redo(); if (ppi.on && view.name === 'ppmark' && ppi.B?.R.length) return ppi.B.redo(); return o.apply(this, a); }; }
 document.addEventListener('click', e => { if (!e.target.closest?.('[data-act="pp-write"]')) return; e.preventDefault(); e.stopPropagation(); ppiGo(); }, true);
-/* Esc leaves the pen before it leaves the paper */
-addEventListener('keydown', e => { if (e.key === 'Escape' && ppi.on && view.name === 'ppmark' && !dialogOpen() && !$('#menu') && !$('#tpop') && !ppm?.draw && !isTyping(document.activeElement)){ e.preventDefault(); e.stopImmediatePropagation(); ppiSet(false); } }, true);
+/* the tools' keys while writing; Esc leaves the tool, then the pen, before it leaves the paper */
+addEventListener('keydown', e => {
+  if (!ppi.on || view.name !== 'ppmark' || dialogOpen() || $('#menu') || $('#tpop') || $('.inkpop') || ppm?.draw || isTyping(document.activeElement)) return; const k = e.key.toLowerCase(), c = e.metaKey || e.ctrlKey; if (e.altKey) return;
+  if (wbKeys(e, k, c)){ e.preventDefault(); e.stopImmediatePropagation(); } else if (k === 'escape'){ e.preventDefault(); e.stopImmediatePropagation(); ppiSet(false); }
+}, true);
+document.addEventListener('scroll', () => { if (!ppi.on || !wbS) return; cancelAnimationFrame(ppi.raf); ppi.raf = requestAnimationFrame(wbSelBar); }, { passive: true, capture: true });
 document.addEventListener('touchmove', e => { if (e.touches.length !== 2 || !inkMid || !ppPinch) return; const m = ppTouchMid(e.touches), sc = $(ppPinch.side === 's' ? '#ppsolscroll' : '#ppscroll'); if (sc){ sc.scrollLeft -= m.x - inkMid.x; if (ppmOwnScroll()) sc.scrollTop -= m.y - inkMid.y; else window.scrollBy(0, inkMid.y - m.y); } inkMid = m; }, { passive: true, capture: true });
 addEventListener('scroll', () => { if (ppi.on && !ppmOwnScroll()) ppiTop(); }, { passive: true }); addEventListener('resize', () => { if (ppi.on) requestAnimationFrame(ppiTop); });
 
