@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261228020259";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261228030000";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 /* side tabs on any screen with room: an iPad held upright too (from 28 Dec 2026), so turning it doesn't change the app. A phone on its side is wide but not tall, and keeps the phone's layout */
 if (innerWidth >= 900 || (innerWidth >= 700 && Math.min(screen.width, screen.height) >= 700)) document.documentElement.classList.add('desktop', 'hosted');
@@ -7498,10 +7498,10 @@ html:is(.lh,#_#__) :is(.wbi:hover .wbmore,.wbmore:focus-visible){opacity:1}
 html:is(.lh,#_#__) .wbf + .wbmore:not(:hover){background:none}
 html:is(.lh,#_#__) .wbi .wbmore{border-radius:9px}
 html:is(.lh,#_#__) .wbn + .wbmore:not(:hover){background:none}
-html:is(.lh,#_#__) .wbn + .wbmore{top:auto;bottom:6px;right:-4px}
-.wbn b,.wbn > span:last-child{padding:0 26px}
+html:is(.lh,#_#__) :is(.wbn,.wbf) + .wbmore{top:auto;bottom:6px;right:-4px}
+.wbn b,.wbn > span:last-child,.wbf b,.wbf > span:last-child{padding:0 26px}
 html:is(.lh,#_#__) .wbover{outline:2px solid var(--fg);outline-offset:-2px}
-.wbns{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:28px 24px}
+.wbns{align-items:end;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:28px 24px}
 html:is(.lh,#_#__) :is(.wbn,.wbf){display:grid;gap:3px;align-content:start;min-width:0;padding:0;border:0;border-radius:9px;background:none;color:var(--fg);font:400 15px var(--ui);text-align:center;cursor:pointer}
 .wbc{position:relative;display:block;aspect-ratio:900/1260;margin-bottom:8px;border:1px solid var(--border-2);border-radius:9px;background-color:var(--padpg);overflow:hidden;transition:border-color .12s,transform .16s cubic-bezier(.2,.7,.2,1)}
 .wbn:hover .wbc{border-color:var(--fg-3);transform:translateY(-2px)}
@@ -7631,6 +7631,8 @@ body.wbopen #root,body:has(> .wbfly) #root{animation:none !important}
 .wbtaw{z-index:6;pointer-events:none}
 .wbtaw .wbta{pointer-events:auto}
 .wbhl{opacity:.42;pointer-events:none}
+.padnib{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.padnib canvas{display:block}
 .wbov,.wbloop,.wbun{pointer-events:none}
 .wbo-img{position:absolute;display:grid;place-items:center;overflow:hidden;color:var(--fg-3);font-size:13px;box-shadow:0 0 0 1px var(--padrule)}
 .wbo-img img{display:block;width:100%;height:100%}
@@ -7686,7 +7688,7 @@ html:is(.lh,#_#__) .wbar .wbundo .inkb:disabled{opacity:.35}
 html:is(.lh,#_#__).gx-std .wbside{animation:wbside .22s cubic-bezier(.32,.72,0,1) !important}
 .wbside[hidden]{display:none}
 @keyframes wbside{ from{transform:translateX(-24px);opacity:0} }
-.wbths{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:20px 18px}
+.wbths{align-items:end;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:20px 18px}
 .wbth{position:relative;min-width:0}
 html:is(.lh,#_#__) .wbtb{display:grid;width:100%;padding:0;border:0;background:none;color:var(--fg-3);font:400 13px var(--wbf);text-align:center;cursor:pointer}
 .wbtb .wbc{margin-bottom:6px}
@@ -7729,6 +7731,31 @@ body.desktop.win:not(.hosted) .wbstrip{padding-right:150px}
 /* an iPad held upright has the side tabs too: its topic rows need a little less */
 @media (max-width:900px){ html:is(.lh,#_#__) body.desktop .h7tr{grid-template-columns:minmax(0,1fr) 110px 112px 60px;gap:0 20px} }
 @media (min-width:701px) and (max-width:900px){ html:is(.lh,#_#__) body.desktop .brw{grid-template-columns:320px minmax(0,1fr)} html:is(.lh,#_#__) body.desktop .brprev{display:flex} html:is(.lh,#_#__) body.desktop .page.v-browse{overflow:hidden} html:is(.lh,#_#__) body.desktop .brlist{border-right:1px solid var(--border)} }
+/* colours for covers and folders */
+.wbsw{display:grid;grid-template-columns:repeat(8,34px);gap:10px}
+html:is(.lh,#_#__) .wbsw :is(button,.any){position:relative;display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--border-2);cursor:pointer}
+html:is(.lh,#_#__) .wbsw :is(button[aria-checked="true"],.any[data-on="true"]){outline:2px solid var(--fg);outline-offset:3px}
+html:is(.lh,#_#__) .wbsw .any:not([data-on="true"]){background:conic-gradient(#d05c5c,#c9a23a,#58a866,#3fa7a3,#4f8fd9,#8c72cc,#cb6d9b,#d05c5c);color:#fff;font-size:18px}
+html:is(.lh,#_#__) .wbsw .any[data-on="true"]{background:var(--c)}
+.wbsw .any input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+html:is(.lh,#_#__) .wbsw .nocov{background:linear-gradient(135deg, transparent 47%, #d05c5c 47%, #d05c5c 53%, transparent 53%)}
+html:is(.lh,#_#__) .wbsw .auto{background:conic-gradient(var(--fg-3) 50%, transparent 0)}
+html:is(.lh,#_#__) .dialog .wbcolb{display:grid;gap:28px;justify-items:center;padding-top:20px}
+.wbpv svg{display:block;width:150px}
+.wbpv.n{width:112px;aspect-ratio:900/1260}
+.wbpv .wbcov{display:block;width:100%;height:100%;border-radius:9px;box-shadow:0 0 0 1px var(--border-2)}
+.wbpv.off .wbcov{background:none;border:1px dashed var(--fg-3);box-shadow:none}
+@media (max-width:420px){ .wbsw{grid-template-columns:repeat(6,34px)} }
+.wbpdf{background-color:#fff}
+.wbgo{position:fixed;z-index:3;overflow:hidden;pointer-events:none}
+body:has(> .wbgo) #root{animation:none !important}
+/* the pen's thickness, a little at a time */
+.inkst{display:inline-flex;align-items:center;gap:4px}
+.inkst output{min-width:42px;text-align:center}
+html:is(.lh,#_#__) .inkst button{display:grid;place-items:center;width:36px;height:32px;padding:0;border:1px solid var(--border-2);background:none;color:var(--fg);font:400 18px var(--ui);cursor:pointer;touch-action:manipulation}
+html:is(.lh,#_#__) .inkst button:hover{background:var(--hover)}
+html:is(.lh,#_#__) .wbar .inkst button{border-radius:9px}
+@media (pointer:coarse){ html:is(.lh,#_#__) .inkst button{width:44px;height:40px} }
 
 /* iPad / browser tweaks */
 html.hosted body.desktop .toolbar{padding-top:max(22px, var(--sat))}
@@ -9198,7 +9225,7 @@ function occFront(c){
 const INK_DEF = { k: 'f', w: 2.5, c: 0, er: 'stroke', es: 20, eb: false, sc: true, fg: false, sh: true, st: 0 };
 const inkIsC = c => [0, 1, 2, 3, 4].includes(c) || (typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c)), inkCol = (c, cols) => typeof c === 'string' ? c : cols[c] || cols[0];
 const ink = (() => { const v = ls.get('md-ink', null), o = { ...INK_DEF, er: ls.get('md-pad-eraser', 'stroke') === 'precise' ? 'precise' : 'stroke', ...(v && typeof v === 'object' ? v : {}) };
-  o.w = Math.min(8, Math.max(1, +o.w || 2.5)); o.es = Math.min(80, Math.max(8, +o.es || 20)); if (!inkIsC(o.c)) o.c = 0;
+  o.w = Math.min(8, Math.max(.5, +o.w || 2.5)); o.es = Math.min(80, Math.max(8, +o.es || 20)); if (!inkIsC(o.c)) o.c = 0;
   o.h = { c: /^#[0-9a-f]{6}$/i.test(o.h?.c) ? o.h.c : '#ffe14d', w: Math.min(48, Math.max(8, +o.h?.w || 24)), s: !!o.h?.s }; o.st = [0, 1, 2].includes(o.st) ? o.st : 0;
   o.cc = (Array.isArray(o.cc) ? o.cc : []).filter(c => typeof c === 'string' && inkIsC(c)).slice(0, 4);
   if (!(Array.isArray(o.q) && o.q.length === 3 && o.q.every(p => p && inkIsC(p.c)))) o.q = [0, 3, 2].map(c => ({ k: o.k, w: o.w, c }));
@@ -9216,39 +9243,41 @@ function inkP(e, v){
   const dt = t - v.t, d = Math.hypot(e.clientX - v.x, e.clientY - v.y); if (dt > 0){ v.p += (Math.max(.22, Math.min(.8, .78 - d / dt * .24)) - v.p) * .3; v.x = e.clientX; v.y = e.clientY; v.t = t; }
   return +v.p.toFixed(3);
 }
-/* how wide the line is at a point, next to its thickness. The nib is held at 45 degrees, so strokes down to the right are broad and up
-   to the right are fine; both ends come to a point once the stroke is finished. Smoothed, and kept on the stroke as it grows. */
+/* how wide the line is at a point, next to its thickness. A fountain pen follows how hard you press, and is a little broader down to the
+   right than up to the right; both ends come to a point once the stroke is finished. Smoothed, and kept on the stroke as it grows. */
 function inkWid(s, i, done){
-  const P = s.pts; if (s.e) return 1; if (!s.k) return .45 + P[i][2] * 1.1; if (s.k === 'b') return .82 + P[i][2] * .36;
-  const M = s.m || (s.m = []);
-  for (let j = M.length; j <= i; j++){ const a = P[Math.max(0, j - 4)], b = P[j], n = a === b || (a[0] === b[0] && a[1] === b[1]) ? null : Math.abs(Math.sin(Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 4));
-    const to = (.3 + b[2] * 1.3) * (n == null ? .9 : .62 + .62 * n); M[j] = j ? M[j - 1] + (to - M[j - 1]) * .3 : to; }
-  let w = M[i]; if (P.length > 6){ w *= Math.min(1, .35 + i * .16); if (done) w *= Math.min(1, .3 + (P.length - 1 - i) * .16); } return w;
+  const P = s.pts; if (s.e) return 1; if (!s.k) return .45 + P[i][2] * 1.1; const M = s.m || (s.m = []);
+  for (let j = M.length; j <= i; j++){ const b = P[j]; if (s.k === 'b'){ const to = .84 + b[2] * .32; M[j] = j ? M[j - 1] + (to - M[j - 1]) * .3 : to; continue; }
+    const a = P[Math.max(0, j - 4)], n = a === b || (a[0] === b[0] && a[1] === b[1]) ? null : Math.abs(Math.sin(Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 4)), to = (.38 + b[2] * 1.14) * (n == null ? .97 : .84 + .3 * n); M[j] = j ? M[j - 1] + (to - M[j - 1]) * .3 : to; }
+  let w = M[i]; if (s.k !== 'b' && P.length > 6){ w *= Math.min(1, .35 + i * .16); if (done) w *= Math.min(1, .3 + (P.length - 1 - i) * .16); } return w;
 }
-/* a finished stroke is one filled shape. Drawn a piece at a time, a line finer than a pixel comes out beaded where the pieces overlap. */
-function inkShape(g, s, u, lw){ g.beginPath(); inkPath(g, s, u, lw, 4); g.fill(); }
-/* the outline alone, onto a canvas or a Path2D; st: how long a piece of the curve may be */
-function inkPath(g, s, u, lw, st){
-  const P = s.pts, n = P.length, X = [[P[0][0] * u, P[0][1] * u, lw * inkWid(s, 0, true) / 2]], mid = (a, b) => [(a[0] + b[0]) / 2 * u, (a[1] + b[1]) / 2 * u];
-  for (let i = 1; i < n; i++){ const to = i === n - 1 ? [P[i][0] * u, P[i][1] * u] : mid(P[i], P[i + 1]), f = X[X.length - 1], cx = P[i][0] * u, cy = P[i][1] * u, w = lw * inkWid(s, i, true) / 2, k = Math.max(1, Math.min(8, Math.ceil(Math.hypot(to[0] - f[0], to[1] - f[1]) / st)));
-    for (let j = 1; j <= k; j++){ const t = j / k, v = 1 - t; X.push([v * v * f[0] + 2 * v * t * cx + t * t * to[0], v * v * f[1] + 2 * v * t * cy + t * t * to[1], f[2] + (w - f[2]) * t]); } }
-  const dot = p => { g.moveTo(p[0] + p[2], p[1]); g.arc(p[0], p[1], p[2], 0, Math.PI * 2, true); };
-  dot(X[0]); let pa = null;
-  for (let i = 1; i < X.length; i++){ const a = X[i - 1], b = X[i], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < 1e-3) continue;
-    const nx = -dy / L, ny = dx / L, an = Math.atan2(dy, dx); if (pa != null && Math.abs(Math.sin((an - pa) / 2)) > .03) dot(a); pa = an;
-    g.moveTo(a[0] + nx * a[2], a[1] + ny * a[2]); g.lineTo(b[0] + nx * b[2], b[1] + ny * b[2]); g.lineTo(b[0] - nx * b[2], b[1] - ny * b[2]); g.lineTo(a[0] - nx * a[2], a[1] - ny * a[2]); g.closePath(); }
-  dot(X[X.length - 1]);
+/* The stroke is a smooth curve through the middles of its points, its thickness as smooth as its path. It's cut as finely as it has to be so
+   that no edge is more than tol pixels from the true curve, at whatever size it's drawn (28 Dec 2026: before, zooming in showed the corners). */
+function inkPieces(g, s, u, lw, from, to, tol, done){
+  const P = s.pts, n = P.length, W = i => lw * inkWid(s, Math.max(0, Math.min(n - 1, i)), done) / 2, m = (a, b) => [(a[0] + b[0]) / 2 * u, (a[1] + b[1]) / 2 * u];
+  const dot = p => { g.moveTo(p[0] + p[2], p[1]); g.arc(p[0], p[1], p[2], 0, Math.PI * 2, true); }; let a = null, first = null;
+  for (let i = from; i <= to; i++){
+    const f = i === 1 ? [P[0][0] * u, P[0][1] * u] : m(P[i - 1], P[i]), c = [P[i][0] * u, P[i][1] * u], t = i === n - 1 ? c : m(P[i], P[i + 1]), wc = W(i), wf = i === 1 ? W(0) : (W(i - 1) + wc) / 2, wt = i === n - 1 ? wc : (wc + W(i + 1)) / 2;
+    const d0 = [c[0] - f[0], c[1] - f[1]], d1 = [t[0] - c[0], t[1] - c[1]], l0 = Math.hypot(...d0), l1 = Math.hypot(...d1); if (l0 + l1 < 1e-4){ if (!first) first = [...f, wf]; continue; }
+    const turn = l0 > 1e-4 && l1 > 1e-4 ? Math.abs(Math.atan2(d0[0] * d1[1] - d0[1] * d1[0], d0[0] * d1[0] + d0[1] * d1[1])) : 0, bend = Math.hypot(f[0] - 2 * c[0] + t[0], f[1] - 2 * c[1] + t[1]);
+    const k = Math.max(1, Math.min(40, Math.ceil(Math.max(Math.sqrt(bend / (4 * tol)), turn / (2 * Math.sqrt(2 * tol / Math.max(wc, tol))), Math.sqrt(Math.abs(wf - 2 * wc + wt) / (4 * tol))))));
+    for (let j = a && i > from ? 1 : 0; j <= k; j++){
+      const q = j / k, v = 1 - q, x = v * v * f[0] + 2 * v * q * c[0] + q * q * t[0], y = v * v * f[1] + 2 * v * q * c[1] + q * q * t[1], r = v * v * wf + 2 * v * q * wc + q * q * wt; let dx = v * d0[0] + q * d1[0], dy = v * d0[1] + q * d1[1], L = Math.hypot(dx, dy); if (L < 1e-6){ dx = t[0] - f[0]; dy = t[1] - f[1]; L = Math.hypot(dx, dy) || 1; }
+      const b = [x, y, r, -dy / L, dx / L]; if (a){ const sx = b[0] - a[0], sy = b[1] - a[1], S = Math.hypot(sx, sy); if (S > 1e-4){
+        /* round a tight turn the two sides would cross: square ends and a round joint there */
+        const tight = (Math.hypot(b[3] - a[3], b[4] - a[4])) * Math.max(a[2], b[2]) > S * .7; let na = a, nb = b; if (tight){ const N = [0, 0, 0, -sy / S, sx / S]; na = nb = N; dot(b); dot(a); }
+        g.moveTo(a[0] + na[3] * a[2], a[1] + na[4] * a[2]); g.lineTo(b[0] + nb[3] * b[2], b[1] + nb[4] * b[2]); g.lineTo(b[0] - nb[3] * b[2], b[1] - nb[4] * b[2]); g.lineTo(a[0] - na[3] * a[2], a[1] - na[4] * a[2]); g.closePath(); } }
+      if (!first) first = b; a = b; }
+  }
+  if (first) dot(first); if (a) dot(a);
 }
-/* draw a stroke from point `from`; u turns its units into canvas pixels, lw is its thickness there */
+/* the whole outline of a finished stroke, onto a canvas or a Path2D */
+function inkPath(g, s, u, lw, tol = .15){ if (s.pts.length === 1){ const p = s.pts[0], r = lw * inkWid(s, 0) / 2; g.moveTo(p[0] * u + r, p[1] * u); g.arc(p[0] * u, p[1] * u, r, 0, Math.PI * 2, true); } else inkPieces(g, s, u, lw, 1, s.pts.length - 1, tol, true); }
+/* draw a stroke from point `from`; u turns its units into canvas pixels, lw is its thickness there. While it's being drawn, up to the middle
+   of its last two points: the rest can still change (inkNib shows it) */
 function inkDraw(g, s, from, u, lw, cols, done){
-  const P = s.pts, n = P.length; if (!n) return; g.globalCompositeOperation = s.e ? 'destination-out' : 'source-over'; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = inkCol(s.c, cols);
-  if (n === 1){ g.beginPath(); g.arc(P[0][0] * u, P[0][1] * u, lw * inkWid(s, 0) / 2, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over'; return; }
-  if (done){ inkShape(g, s, u, lw); g.globalCompositeOperation = 'source-over'; return; }
-  for (let i = Math.max(1, from); i < n; i++){ const a = P[i - 1], b = P[i], c = P[i - 2]; g.lineWidth = lw * inkWid(s, i, done); g.beginPath();
-    if (c){ g.moveTo((c[0] + a[0]) / 2 * u, (c[1] + a[1]) / 2 * u); g.quadraticCurveTo(a[0] * u, a[1] * u, (a[0] + b[0]) / 2 * u, (a[1] + b[1]) / 2 * u); }
-    else { g.moveTo(a[0] * u, a[1] * u); g.lineTo((a[0] + b[0]) / 2 * u, (a[1] + b[1]) / 2 * u); }
-    g.stroke(); }
-  g.globalCompositeOperation = 'source-over';
+  const n = s.pts.length; if (!n) return; g.globalCompositeOperation = s.e ? 'destination-out' : 'source-over'; g.fillStyle = inkCol(s.c, cols); g.beginPath();
+  if (done || n === 1) inkPath(g, s, u, lw); else if (n > 2) inkPieces(g, s, u, lw, Math.max(1, from), n - 2, .15, false); g.fill(); g.globalCompositeOperation = 'source-over';
 }
 /* the ring that shows what the rubber will touch */
 const inkRing = (el, x, y) => { if (el) el.style.cssText = `display:block;width:${ink.es}px;height:${ink.es}px;left:${x}px;top:${y}px`; };
@@ -9271,7 +9300,7 @@ const inkInks = cols => `<div class="inkcs" role="radiogroup" aria-label="Ink">$
 function inkPopHtml(tool, card, cols){
   const seg = (k, label, xs) => `<div class="inkseg" role="radiogroup" aria-label="${label}">${xs.map(([v, l]) => `<button type="button" role="radio" data-ink="${k}:${v}" aria-checked="${ink[k] === v}">${l}</button>`).join('')}</div>`, ck = (k, l) => `<label class="inkck"><input type="checkbox" data-inkc="${k}"${ink[k] ? ' checked' : ''}><span>${l}</span></label>`;
   if (tool === 'pen') return seg('k', 'Kind of pen', [['f', 'Fountain pen'], ['b', 'Ballpoint']]) +
-    `<div class="inkrow"><label for="inkw">Thickness</label><output id="inkwo">${ink.w}</output><input type="range" id="inkw" min="1" max="8" step="0.5" value="${ink.w}"><canvas id="inkeg" aria-hidden="true"></canvas></div>` +
+    `<div class="inkrow"><label for="inkw">Thickness</label><span class="inkst"><button type="button" data-inkst="-1" aria-label="Thinner">−</button><output id="inkwo">${ink.w.toFixed(2)}</output><button type="button" data-inkst="1" aria-label="Thicker">+</button></span><input type="range" id="inkw" min="0.5" max="8" step="0.05" value="${ink.w}"><canvas id="inkeg" aria-hidden="true"></canvas></div>` +
     inkInks(cols) + (inkPen && !card ? ck('fg', 'Draw with a finger too') : '');
   return seg('er', 'What it rubs out', [['stroke', 'Whole lines'], ['precise', 'Precise']]) +
     `<div class="inkrow"><label for="inks">Size</label><output id="inkso">${ink.es}</output><input type="range" id="inks" min="8" max="80" step="2" value="${ink.es}"><div class="inkeg" aria-hidden="true"><i style="width:${Math.min(68, ink.es)}px;height:${Math.min(68, ink.es)}px"></i></div></div>` +
@@ -9286,7 +9315,7 @@ function inkPop(bar, tool){
 }
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-ink]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const [k, v] = b.dataset.ink.split(':'); ink[k] = k === 'c' && v[0] !== '#' ? +v : v; if (k === 'c' || k === 'k') inkKeep(); else inkSave();
   b.parentElement.querySelectorAll('[data-ink]').forEach(x => x.setAttribute('aria-checked', String(x === b))); inkEg(); if (k === 'k') document.querySelectorAll('.inkt [data-pad="pen"]:not([data-q])').forEach(x => { x.innerHTML = INK_IC[v === 'b' ? 'ball' : 'pen']; }); }, true);
-document.addEventListener('input', e => { const t = e.target; if (t.id === 'inkw'){ ink.w = +t.value; $('#inkwo').textContent = ink.w; inkEg(); inkKeep(); } else if (t.id === 'inkany'){ ink.c = t.value.toLowerCase(); inkEg(); inkKeep(); t.closest('.inkcs').querySelectorAll('[data-ink]').forEach(x => x.setAttribute('aria-checked', 'false')); } else if (t.id === 'inks'){ ink.es = +t.value; $('#inkso').textContent = ink.es; const i = $('.inkpop .inkeg i'); if (i) i.style.width = i.style.height = Math.min(68, ink.es) + 'px'; } else if (t.dataset?.inkc){ ink[t.dataset.inkc] = t.checked; if (t.dataset.inkc === 'fg') inkTouchCss(); } else return; e.stopPropagation(); inkSave(); }, true);
+document.addEventListener('input', e => { const t = e.target; if (t.id === 'inkw'){ ink.w = +t.value; $('#inkwo').textContent = ink.w.toFixed(2); inkEg(); inkKeep(); } else if (t.id === 'inkany'){ ink.c = t.value.toLowerCase(); inkEg(); inkKeep(); t.closest('.inkcs').querySelectorAll('[data-ink]').forEach(x => x.setAttribute('aria-checked', 'false')); } else if (t.id === 'inks'){ ink.es = +t.value; $('#inkso').textContent = ink.es; const i = $('.inkpop .inkeg i'); if (i) i.style.width = i.style.height = Math.min(68, ink.es) + 'px'; } else if (t.dataset?.inkc){ ink[t.dataset.inkc] = t.checked; if (t.dataset.inkc === 'fg') inkTouchCss(); } else return; e.stopPropagation(); inkSave(); }, true);
 /* a colour picked for good joins the inks, the newest first */
 document.addEventListener('change', e => { if (e.target.id !== 'inkany') return; const c = e.target.value.toLowerCase(), bar = e.target.closest('.inkbar'); ink.c = c; ink.cc = [c, ...ink.cc.filter(x => x !== c)].slice(0, 4); inkKeep(); const t = document.createElement('div'); t.innerHTML = inkInks(inkBarCols(bar)); e.target.closest('.inkcs').replaceWith(t.firstChild); }, true);
 document.addEventListener('pointerdown', e => { if ($('.inkpop') && !e.target.closest?.('.inkpop,.inkt :is([data-pad="pen"],[data-pad="eraser"],[data-pad="hl"],[data-pad="lasso"],[data-pad="tape"])')) inkPopClose(); }, true);
@@ -9314,7 +9343,8 @@ function inkScribble(P, list, k){
     const step = Math.max(1, Math.floor(Q.length / 30)); let tot = 0, close = 0; for (let j = 0; j < Q.length; j += step){ tot++; for (let q = 1; q < P.length; q++) if (padSegD2(Q[j], P[q - 1], P[q]) < n2){ close++; break; } } if (close / tot >= .2) hits.push(i); });
   return hits;
 }
-const INK_PALM = 30; let inkPen = !!ls.get('md-pen', false), inkLive = null;
+/* a touch this wide is a palm: half its width, in CSS pixels. An iPad's fingers measure about 20 to 45 (28 Dec 2026: at 30 most were taken for palms, and nothing scrolled) */
+const INK_PALM = 62; let inkPen = !!ls.get('md-pen', false), inkLive = null;
 const inkFinger = () => !inkPen || !!ink.fg, inkTouchCss = () => { const c = document.documentElement.classList; c.toggle('inkpen', !inkFinger()); };
 inkTouchCss();
 /* straight runs between corners, as points close enough together to keep the corners sharp */
@@ -9348,8 +9378,9 @@ function inkNeat(P){
 }
 /* a highlighter stroke goes under what's there already, so it never dulls the writing */
 const HL_A = .42;
+function inkHlPath(s){ const P = s.pts, p = new Path2D(); p.moveTo(P[0][0], P[0][1]); if (P.length < 3) p.lineTo(P[P.length - 1][0] + .01, P[P.length - 1][1]); else { for (let i = 1; i < P.length - 1; i++) p.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2); p.lineTo(P[P.length - 1][0], P[P.length - 1][1]); } return p; }
 function inkHl(g, s, u, cols){
-  const P = s.pts, p = s.q || new Path2D(); if (!s.q){ p.moveTo(P[0][0], P[0][1]); if (P.length < 3) p.lineTo(P[P.length - 1][0] + .01, P[P.length - 1][1]); else { for (let i = 1; i < P.length - 1; i++) p.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2); p.lineTo(P[P.length - 1][0], P[P.length - 1][1]); } }
+  const P = s.pts, p = s.q || inkHlPath(s);
   g.save(); g.globalCompositeOperation = 'destination-over'; g.globalAlpha = HL_A; g.scale(u, u); g.lineWidth = s.w; g.lineJoin = 'round'; g.lineCap = P.length < 3 ? 'round' : 'butt'; g.strokeStyle = inkCol(s.c, cols); g.stroke(p); g.restore(); return p;
 }
 function inkSurface(cv, strokes, onChange, opt = {}){
@@ -9361,16 +9392,35 @@ function inkSurface(cv, strokes, onChange, opt = {}){
   /* a finished stroke keeps its outline and its bounds, so a full page redraws quickly */
   function done(s){
     if (s.t) return;
-    if (!s.q || !s.b){ if (s.k === 'h') s.q = inkHl(cx, { ...s, w: 0.001 }, u, cols()); else { s.q = new Path2D(); inkPath(s.q, s, 1, wOf(s), 1.5 * nom); } let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of s.pts){ x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); } const m = wOf(s) * 1.2 + 1; s.b = [x0 - m, y0 - m, x1 + m, y1 + m]; }
+    if (!s.q || !s.b || u > s.qu * 1.5){ if (s.k === 'h') s.q = inkHl(cx, { ...s, w: 0.001 }, u, cols()); else { s.q = new Path2D(); s.qu = u; inkPath(s.q, s, 1, wOf(s), .15 / u); } let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of s.pts){ x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); } const m = wOf(s) * 1.2 + 1; s.b = [x0 - m, y0 - m, x1 + m, y1 + m]; }
     if (s.k === 'h') return void inkHl(cx, s, u, cols());
     cx.setTransform(u, 0, 0, u, -ox * u, -oy * u); cx.globalCompositeOperation = s.e ? 'destination-out' : 'source-over'; cx.fillStyle = inkCol(s.c, cols()); cx.fill(s.q); base(); cx.globalCompositeOperation = 'source-over';
   }
   /* while it's being drawn a highlighter stroke has a layer of its own under the ink: solid, the layer see-through, so it doesn't darken where it overlaps */
   function liveHl(s){
-    if (!hv){ hv = document.createElement('canvas'); hv.className = 'wbhl'; const k = Math.min(1, 1600 / cv.width); hv.width = cv.width * k; hv.height = cv.height * k; if (cv._hit) hv.style.cssText = cv.style.cssText; cv.before(hv); s.drawn = 0; }
-    const g = hv.getContext('2d'), k = u * hv.width / cv.width, P = s.pts; if (!s.drawn){ g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, hv.width, hv.height); g.translate(-ox * k, -oy * k); } g.lineWidth = s.w * k; g.lineJoin = g.lineCap = 'round'; g.strokeStyle = inkCol(s.c, cols()); g.beginPath(); const i0 = Math.max(0, (s.drawn || 0) - 1); g.moveTo(P[i0][0] * k, P[i0][1] * k); for (let i = i0; i < P.length; i++) g.lineTo(P[i][0] * k + .01, P[i][1] * k); g.stroke(); s.drawn = P.length - 1;
+    if (!hv){ hv = document.createElement('canvas'); hv.className = 'wbhl'; const k = Math.min(1, 1600 / cv.width); hv.width = cv.width * k; hv.height = cv.height * k; if (cv._hit) hv.style.cssText = cv.style.cssText + ';transform-origin:0 0'; cv.before(hv); s.drawn = 0; }
+    const g = hv.getContext('2d'), k = u * hv.width / cv.width, P = s.pts; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, hv.width, hv.height); g.translate(-ox * k, -oy * k);
+    const o = { ...s, q: null }; g.scale(k, k); g.lineWidth = s.w; g.lineJoin = 'round'; g.lineCap = P.length < 3 ? 'round' : 'butt'; g.strokeStyle = inkCol(s.c, cols()); g.stroke(inkHlPath(o)); s.drawn = P.length - 1;
   }
   const live = s => { if (s.k === 'h') return liveHl(s); inkDraw(cx, s, s.drawn || 0, u, wOf(s) * u, cols(), false); s.drawn = s.pts.length - 1; };
+  /* the last bit of the line, right up to the nib (and a hair past it, where the pen is about to be), on a small canvas that follows the pen. It's
+     drawn again at every move, so the ink keeps up with the hand while what's behind it settles into its smooth curve */
+  let nib = null, nibT = 0; const NIB = 280;
+  function inkNib(e, guess = true){
+    if (!cur || cur.erase || cur.e || cur.k === 'h' || cur.nt || !cur.pts.length) return nibOff(); if (!nib){ nib = document.createElement('div'); nib.className = 'padnib'; nib.innerHTML = '<canvas></canvas>'; ring.after(nib); }
+    const c = nib.firstChild, d = Math.min(3, devicePixelRatio || 1), r = cv.getBoundingClientRect(), b = rb.getBoundingClientRect(), k = wide(r), P = cur.pts, n = P.length, xy = p => [(p[0] - ox) / k + r.left - b.left, (p[1] - oy) / k + r.top - b.top], now = [e.clientX - b.left, e.clientY - b.top];
+    const L = Math.round((now[0] - NIB / 2) * d) / d, T2 = Math.round((now[1] - NIB / 2) * d) / d; if (c.width !== NIB * d){ c.width = c.height = NIB * d; c.style.cssText = `width:${NIB}px;height:${NIB}px`; } nib.style.transform = `translate(${L}px,${T2}px)`; const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(d, 0, 0, d, -L * d, -T2 * d);
+    const a = xy(P[n - 1]), s = n > 1 ? xy([(P[n - 2][0] + P[n - 1][0]) / 2, (P[n - 2][1] + P[n - 1][1]) / 2]) : a; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = inkCol(cur.c, cols()); g.lineWidth = Math.max(.4, wOf(cur) * inkWid(cur, n - 1) / k); g.beginPath(); g.moveTo(...s); g.quadraticCurveTo(...a, (a[0] + now[0]) / 2, (a[1] + now[1]) / 2); g.lineTo(...now);
+    if (guess && e.pointerType !== 'mouse'){ const pr = e.getPredictedEvents?.() || [], q = pr[Math.min(1, pr.length - 1)]; let vx = q ? q.clientX - e.clientX : (nv.x || 0) * 11, vy = q ? q.clientY - e.clientY : (nv.y || 0) * 11; const m = Math.hypot(vx, vy); if (m > .8){ const f = Math.min(1, 12 / m); g.lineTo(now[0] + vx * f, now[1] + vy * f); clearTimeout(nibT); nibT = setTimeout(() => inkNib(e, false), 40); } }
+    g.stroke();
+  }
+  const nibOff = () => { clearTimeout(nibT); if (nib){ nib.remove(); nib = null; } };
+  /* takes the shake out of a hand without falling behind it (a One Euro filter, in screen pixels, so it's the same at every zoom): steadies slow writing, lets go of fast */
+  const nv = {}; let fl = null;
+  function smooth(ev, p, k){
+    const t = ev.timeStamp || performance.now(), x = p[0] / k, y = p[1] / k; if (!fl){ fl = { t, x, y, rx: x, ry: y, vx: 0, vy: 0, p: p[2] }; return p; } const dt = Math.max(.2, t - fl.t), al = hz => 1 / (1 + 1000 / (2 * Math.PI * hz * dt)), av = al(5);
+    fl.vx += ((x - fl.rx) / dt - fl.vx) * av; fl.vy += ((y - fl.ry) / dt - fl.vy) * av; nv.x = fl.vx; nv.y = fl.vy; const a = al(7 + Math.hypot(fl.vx, fl.vy) * 45); fl.rx = x; fl.ry = y; fl.t = t; fl.x += (x - fl.x) * a; fl.y += (y - fl.y) * a; fl.p += (p[2] - fl.p) * Math.max(.35, 1 - Math.exp(-dt / 18)); return [r1(fl.x * k), r1(fl.y * k), +fl.p.toFixed(3)];
+  }
   const meets = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   /* the whole page, or just the part inside box b */
   Sf.redraw = b => {
@@ -9382,13 +9432,13 @@ function inkSurface(cv, strokes, onChange, opt = {}){
   Sf.fit = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; const d = Math.min(2, devicePixelRatio || 1, Math.sqrt((opt.max || 9e6) / (w * h))), W = Math.round(w * d), H = Math.round(h * d); if (cv.width === W && cv.height === H && Sf.fitted) return; cv.width = W; cv.height = H; u = opt.w ? W / opt.w : d; Sf.fitted = true; Sf.redraw(); };
   Sf.window = o => { u = o.u; ox = o.ox; oy = o.oy; cv.width = o.W; cv.height = o.H; Sf.win = [ox, oy, ox + o.W / u, oy + o.H / u]; base(); Sf.redraw(); };
   Sf.drop = () => { if (cur) return; cv.width = cv.height = 0; Sf.fitted = false; };
-  const letGo = () => { clearTimeout(hold); hv?.remove(); hv = null; };
+  const letGo = () => { clearTimeout(hold); hv?.remove(); hv = null; nibOff(); };
   /* held still: tidy it into the shape it looks like */
   const wait = e => { if (!opt.w || ink.sh === false || !cur || cur.erase || cur.e || cur.nt) return; if (still && Math.hypot(e.clientX - still[0], e.clientY - still[1]) < 5) return; still = [e.clientX, e.clientY]; clearTimeout(hold); hold = setTimeout(() => { if (!cur || cur.nt) return; const r = inkNeat(cur.pts); if (!r) return; cur.nt = r; cur.pts = r.pts; cur.drawn = 0; Sf.redraw(); opt.neat?.(r.k); }, 480); };
   Sf.abort = () => { if (!cur) return; letGo(); const c = cur; cur = null; inkLive = null; Sf.strokes = c.was; Sf.hideRing(); Sf.redraw(); };
-  const r1 = v => opt.w ? Math.round(v * 20) / 20 : +v.toFixed(1), at = e => { const r = cv.getBoundingClientRect(), k = wide(r); return [r1(ox + (e.clientX - r.left) * k), r1(oy + (e.clientY - r.top) * k), inkP(e, vel)]; };
+  const r1 = v => opt.w ? Math.round(v * 320) / 320 : +v.toFixed(2), at = e => { const r = cv.getBoundingClientRect(), k = wide(r); return [r1(ox + (e.clientX - r.left) * k), r1(oy + (e.clientY - r.top) * k), inkP(e, vel)]; };
   const es = () => ink.es * wide(cv.getBoundingClientRect());
-  const draws = e => Sf.mode !== 'hand' && (e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0) || (e.pointerType === 'touch' && e.isPrimary !== false && inkFinger() && Date.now() - upAt > 300 && !((+e.width || 0) > INK_PALM || (+e.height || 0) > INK_PALM)));
+  const draws = e => Sf.mode !== 'hand' && (e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0) || (e.pointerType === 'touch' && e.isPrimary !== false && inkFinger() && Date.now() - upAt > 300 && !((+e.width || 0) > INK_PALM * 2 || (+e.height || 0) > INK_PALM * 2)));
   function eraseAt(pt){ const r = es() / 2, r2 = r * r, hit = Sf.strokes.filter(s => s.t ? s.t === 'tape' && pt[0] > s.pts[0][0] - r && pt[0] < s.pts[1][0] + r && pt[1] > s.pts[0][1] - r && pt[1] < s.pts[1][1] + r : !s.e && (!s.b || (pt[0] > s.b[0] - r && pt[0] < s.b[2] + r && pt[1] > s.b[1] - r && pt[1] < s.b[3] + r)) && s.pts.some((q, j) => padSegD2(pt, s.pts[Math.max(0, j - 1)], q) < (s.k === 'h' ? (r + s.w * .4) ** 2 : r2))); if (hit.length){ Sf.strokes = Sf.strokes.filter(s => !hit.includes(s)); if (hit.every(s => s.b)) hit.forEach(s => Sf.redraw(s.b)); else Sf.redraw(); } }
   const showRing = e => { if (!Sf.erasing || (e.pointerType === 'touch' && !inkFinger())) return Sf.hideRing(); const r = rb.getBoundingClientRect(); inkRing(ring, e.clientX - r.left, e.clientY - r.top); };
   hit.addEventListener('pointermove', showRing); hit.addEventListener('pointerleave', () => { if (!cur) Sf.hideRing(); });
@@ -9398,24 +9448,27 @@ function inkSurface(cv, strokes, onChange, opt = {}){
   hit.addEventListener('pointerdown', e => {
     if (e.pointerType === 'pen' && !inkPen){ inkPen = true; ls.set('md-pen', true); inkTouchCss(); }
     if (cur || !draws(e)) return; opt.ready?.(Sf, e); e.preventDefault(); try { hit.setPointerCapture(e.pointerId); } catch {}
-    vel = {}; showRing(e); const rub = Sf.erasing || e.button === 5 || (e.buttons & 32), was = Sf.strokes.slice();
+    vel = {}; fl = null; nv.x = nv.y = 0; showRing(e); const rub = Sf.erasing || e.button === 5 || (e.buttons & 32), was = Sf.strokes.slice();
     if (!rub && opt.tool && !['pen', 'hl'].includes(Sf.mode)) return void opt.tool(e, Sf); inkLive = Sf;
     if (rub && ink.er === 'stroke'){ cur = { erase: true, pid: e.pointerId, was }; eraseAt(at(e)); return; }
-    const hi = !rub && Sf.mode === 'hl'; cur = { ...(rub ? { e: es() } : hi ? { k: 'h', w: ink.h.w * (opt.w || 900) / 900, c: ink.h.c } : { k: ink.k, w: ink.w * nom, c: ink.c }), pts: [at(e)], pid: e.pointerId, was }; if (!rub && opt.w && ink.st) cur.sm = cur.pts[0].slice(); if (hi && ink.h.s) cur.nt = { k: 'line', a: cur.pts[0] }; still = null; Sf.strokes = [...Sf.strokes, cur]; live(cur); wait(e); });
+    const hi = !rub && Sf.mode === 'hl'; cur = { ...(rub ? { e: es() } : hi ? { k: 'h', w: ink.h.w * (opt.w || 900) / 900, c: ink.h.c } : { k: ink.k, w: ink.w * nom, c: ink.c }), pts: [at(e)], pid: e.pointerId, was }; if (!rub && opt.w && ink.st) cur.sm = cur.pts[0].slice(); else if (!rub) smooth(e, cur.pts[0], wide(cv.getBoundingClientRect())); if (hi && ink.h.s) cur.nt = { k: 'line', a: cur.pts[0] }; still = null; Sf.strokes = [...Sf.strokes, cur]; live(cur); wait(e); });
   hit.addEventListener('pointermove', e => { if (!cur || e.pointerId !== cur.pid) return; e.preventDefault();
     if (e.pointerType === 'pen' && !(e.buttons & 1) && !(e.buttons & 32) && !(e.pressure > 0)){ end(e); return; }
     let evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!evs.length) evs = [e];
     if (cur.erase){ for (const ev of evs) eraseAt(at(ev)); return; }
     if (cur.nt){ if (cur.nt.k === 'line'){ cur.pts = inkLineTo(cur.nt.a, at(e)); cur.drawn = 0; Sf.redraw(); } return; }
-    const ease = [0, .42, .2][ink.st | 0];
-    for (const ev of evs){ const p = at(ev), l = cur.pts[cur.pts.length - 1]; if (cur.sm){ cur.last = p.slice(); for (const j of [0, 1]) p[j] = cur.sm[j] = r1(cur.sm[j] + (p[j] - cur.sm[j]) * ease); } if (opt.w && Math.hypot(p[0] - l[0], p[1] - l[1]) < .4 * nom) continue; cur.pts.push(p); }
-    live(cur); wait(e); Sf.onDraw?.(cur.pts[cur.pts.length - 1][1]); });
-  function end(e){ if (!cur) return; letGo(); if (cur.sm && cur.last && !cur.nt){ cur.pts.push(cur.last); live(cur); letGo(); } const c = cur, was = c.was, nt = c.nt; cur = null; inkLive = null; delete c.sm; delete c.last; delete c.nt; if (e?.pointerType === 'pen') upAt = Date.now(); delete c.pid; delete c.was; delete c.drawn; delete c.m; if (e?.pointerType === 'touch') Sf.hideRing();
+    const ease = [0, .42, .2][ink.st | 0], k = wide(cv.getBoundingClientRect());
+    for (const ev of evs){ let p = at(ev); const l = cur.pts[cur.pts.length - 1]; if (cur.sm){ cur.last = p.slice(); for (const j of [0, 1]) p[j] = cur.sm[j] = r1(cur.sm[j] + (p[j] - cur.sm[j]) * ease); } else if (!cur.e){ cur.last = p; p = smooth(ev, p, k); } if (Math.hypot(p[0] - l[0], p[1] - l[1]) < (opt.w ? .3 * k : .3)) continue; cur.pts.push(p); }
+    live(cur); inkNib(e); wait(e); Sf.onDraw?.(cur.pts[cur.pts.length - 1][1]); });
+  function end(e){ if (!cur) return; letGo(); if (cur.last && !cur.nt){ const l = cur.pts[cur.pts.length - 1]; if (Math.hypot(cur.last[0] - l[0], cur.last[1] - l[1]) > (cur.sm ? 0 : .3 * wide(cv.getBoundingClientRect()))) cur.pts.push([cur.last[0], cur.last[1], l[2]]); } const c = cur, was = c.was, nt = c.nt; cur = null; inkLive = null; delete c.sm; delete c.last; delete c.nt; if (e?.pointerType === 'pen') upAt = Date.now(); delete c.pid; delete c.was; delete c.drawn; delete c.m; if (e?.pointerType === 'touch') Sf.hideRing();
     if (ink.sc && !c.erase && !c.e && !nt && c.k !== 'h'){ const hits = inkScribble(c.pts, was.map(s => s.e || s.t || s.k === 'h' ? null : s), 800 * wide(cv.getBoundingClientRect())); if (hits.length){ Sf.strokes = was.filter((s, i) => !hits.includes(i)); Sf.redraw(); return onChange([[Sf, was, Sf.strokes.slice()]]); } }
     if (!c.erase){ done(c); Sf.redraw(c.b); } if (!c.erase || was.length !== Sf.strokes.length) onChange([[Sf, was, Sf.strokes.slice()]]); if ((c.erase || c.e) && ink.eb) Sf.onRubbed?.(); }
   hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', e => { if (cur && e.pointerId === cur.pid) cur.erase ? end(e) : Sf.abort(); });
   return Sf;
 }
+/* thinner and thicker, 0.05 at a time; held down it keeps going */
+{ let t = 0; const step = b => { const i = $('#inkw'); if (!i) return; i.value = Math.round((+i.value + .05 * +b.dataset.inkst) * 20) / 20; i.dispatchEvent(new Event('input', { bubbles: true })); }, off = () => { clearTimeout(t); t = 0; };
+  document.addEventListener('pointerdown', e => { const b = e.target.closest?.('[data-inkst]'); if (!b) return; off(); const go = () => { step(b); t = setTimeout(go, 70); }; t = setTimeout(go, 380); }); ['pointerup', 'pointercancel'].forEach(k => document.addEventListener(k, off)); document.addEventListener('click', e => { const b = e.target.closest?.('[data-inkst]'); if (b) step(b); }); }
 
 /* ---------- scratchpad (Apple Pencil, finger, mouse or trackpad) ----------
    Strokes are stored in "width units" (x / width, y / width), so the pad can grow taller without distorting anything.
@@ -26280,9 +26333,10 @@ $('.toolbar')?.addEventListener('pointerleave', () => document.body.classList.re
    goes to the images bucket as ink-<doc>-<page>-<time>.json, and S.settings['ink:<doc>'] = { p: page order (notebooks), pt, v: { page: [time, file] } }
    tells the other devices what's newest. A page changed on two devices at once keeps the strokes of both. ===== */
 const inkR = () => Math.random().toString(36).slice(2, 8);
-/* strokes as whole numbers, each point the step from the one before: about a third of the size. Positions to 1/20 of a page unit. */
-function inkPack(st){ return st.filter(s => s?.pts?.length).map(s => { let x = 0, y = 0, p = 0; const d = []; for (const q of s.pts){ const a = Math.round(q[0] * 20), b = Math.round(q[1] * 20), c = Math.round((q[2] ?? .5) * 100); d.push(a - x, b - y, c - p); x = a; y = b; p = c; } return { i: s.i || (s.i = inkR()), ...(s.e ? { e: +(+s.e).toFixed(2) } : s.t ? { t: s.t, ...(s.t === 'img' ? { f: s.f } : s.t === 'txt' ? { x: s.x, z: +(+s.z).toFixed(2), w: +(+s.w).toFixed(2), c: s.c } : {}) } : { k: s.k, w: +(+s.w).toFixed(2), c: s.c }), d }; }); }
-function inkUnpack(a){ return (Array.isArray(a) ? a : []).filter(s => Array.isArray(s?.d) && s.d.length > 2).map(s => { let x = 0, y = 0, p = 0; const pts = []; for (let i = 0; i + 2 < s.d.length; i += 3) pts.push([(x += s.d[i]) / 20, (y += s.d[i + 1]) / 20, (p += s.d[i + 2]) / 100]); const c = typeof s.c === 'string' && /^#[0-9a-f]{6}$/i.test(s.c) ? s.c : s.c | 0, thing = s.t === 'tape' ? { t: 'tape' } : s.t === 'img' && /^ink-img-\w+\.(png|jpg)$/.test(s.f) ? { t: 'img', f: s.f } : s.t === 'txt' ? { t: 'txt', x: String(s.x || ''), z: s.z > 0 ? s.z : 26, w: s.w > 0 ? s.w : 400, c } : null; return { i: s.i || inkR(), ...(s.e > 0 ? { e: s.e } : thing || { k: s.k === 'b' || s.k === 'h' ? s.k : 'f', w: s.w > 0 ? s.w : 2.5, c }), pts }; }).filter(s => !s.t || s.pts.length > 1); }
+/* strokes as whole numbers, each point the step from the one before: about a third of the size. Positions to 1/20 of a page unit, and r holds the
+   sixteenths left over of each (two letters a point), which writing done zoomed in needs. A copy of the app from before r reads the rest as before. */
+function inkPack(st){ return st.filter(s => s?.pts?.length).map(s => { let x = 0, y = 0, p = 0, r = '', any = false; const d = [], left = (v, a) => { const q = Math.max(-8, Math.min(7, Math.round((v - a / 20) * 320))); if (q) any = true; return (q + 8).toString(16); }; for (const q of s.pts){ const a = Math.round(q[0] * 20), b = Math.round(q[1] * 20), c = Math.round((q[2] ?? .5) * 100); d.push(a - x, b - y, c - p); r += left(q[0], a) + left(q[1], b); x = a; y = b; p = c; } return { i: s.i || (s.i = inkR()), ...(s.e ? { e: +(+s.e).toFixed(2) } : s.t ? { t: s.t, ...(s.t === 'img' ? { f: s.f } : s.t === 'txt' ? { x: s.x, z: +(+s.z).toFixed(2), w: +(+s.w).toFixed(2), c: s.c } : {}) } : { k: s.k, w: +(+s.w).toFixed(2), c: s.c }), d, ...(any && !s.t ? { r } : {}) }; }); }
+function inkUnpack(a){ return (Array.isArray(a) ? a : []).filter(s => Array.isArray(s?.d) && s.d.length > 2).map(s => { let x = 0, y = 0, p = 0; const pts = [], r = typeof s.r === 'string' && s.r.length === s.d.length / 3 * 2 ? s.r : null, m = j => r ? ((parseInt(r[j], 16) || 0) - 8) / 320 : 0; for (let i = 0, j = 0; i + 2 < s.d.length; i += 3, j += 2) pts.push([(x += s.d[i]) / 20 + m(j), (y += s.d[i + 1]) / 20 + m(j + 1), (p += s.d[i + 2]) / 100]); const c = typeof s.c === 'string' && /^#[0-9a-f]{6}$/i.test(s.c) ? s.c : s.c | 0, thing = s.t === 'tape' ? { t: 'tape' } : s.t === 'img' && /^ink-img-\w+\.(png|jpg)$/.test(s.f) ? { t: 'img', f: s.f } : s.t === 'txt' ? { t: 'txt', x: String(s.x || ''), z: s.z > 0 ? s.z : 26, w: s.w > 0 ? s.w : 400, c } : null; return { i: s.i || inkR(), ...(s.e > 0 ? { e: s.e } : thing || { k: s.k === 'b' || s.k === 'h' ? s.k : 'f', w: s.w > 0 ? s.w : 2.5, c }), pts }; }).filter(s => !s.t || s.pts.length > 1); }
 function inkDB(){ return inkDB.p || (inkDB.p = new Promise((res, rej) => { try { const r = indexedDB.open('recall-ink', 1); r.onupgradeneeded = () => r.result.createObjectStore('pg', { keyPath: 'k' }); r.onsuccess = () => res(r.result); r.onerror = () => { inkDB.p = null; rej(r.error); }; } catch (e){ inkDB.p = null; rej(e); } })); }
 async function inkRec(k){ const db = await inkDB(); return new Promise((res, rej) => { const r = db.transaction('pg').objectStore('pg').get(k); r.onsuccess = () => res(r.result || null); r.onerror = () => rej(r.error); }); }
 async function inkRecs(d){ const db = await inkDB(); return new Promise((res, rej) => { const r = db.transaction('pg').objectStore('pg').getAll(IDBKeyRange.bound(d + '|', d + '|\uffff')); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); }); }
@@ -26361,7 +26415,7 @@ async function inkPull(d){
 function inkMetaJoin(a, b){
   const v = { ...(b.v || {}) }; for (const p in a.v || {}) if (!v[p] || a.v[p][0] > v[p][0]) v[p] = a.v[p]; const [n, o] = (a.pt || 0) >= (b.pt || 0) ? [a, b] : [b, a], out = { ...o, ...n, v };
   if (n.p || o.p){ const gone = p => v[p] && !v[p][1] && v[p][0]; out.p = [...new Set([...(n.p || []), ...(o.p || [])])].filter(p => !gone(p)); }
-  return out;
+  if (n.bg || o.bg) out.bg = { ...o.bg, ...n.bg }; return out;
 }
 { const o = settingsMerge; settingsMerge = function(R, L){ const r = o(R, L);
   for (const k of Object.keys(r.M)) if (k.startsWith('ink:') && R?.[k] && L?.[k] && stable(R[k]) !== stable(L[k])){ const j = inkMetaJoin(R[k], L[k]); if (stable(j) !== stable(r.M[k])){ r.M[k] = j; if (stable(j) !== stable(L[k])) r.fromRemote = true; if (stable(j) !== stable(R[k])){ r.localNewer = true; r.M._t = { ...r.M._t, [k]: Math.max(r.M._t?.[k] || 0, R._t?.[k] || 0) + 1 }; } } }
@@ -26406,17 +26460,18 @@ document.addEventListener('contextmenu', e => { if (e.target.closest?.('.ppink,.
    of the way left after each tenth). The zoom stays exactly where it's left, up to 10 times.
    Each near page has a rough picture of the whole page (wbbase), and over it a sharp one of only the part in view: wbpap (paper, photos, text) and
    wbink (the ink, an inkSurface). The sharp ones are drawn again when the camera rests or runs off their edge, so zooming in never needs a huge canvas. */
-const WBC = { spring: .0145, coast: 500, max: 10, home: .926, ratio: 1.4, gap: .0115, pull: 105 };
+const WBC = { spring: .0145, coast: 500, max: 10, home: .926, gap: .0115, pull: 105 };
 const wbStill = () => reducedMotion();
 function wbCam(K){
-  const sc = K.sc, host = K.host, C = { tx: 0, ty: 0, z: WBC.home, W: 0, H: 0, B: 0, vx: 0, vy: 0, G: null, A: null, pull: 0, keys: [], over: new Map() };
-  const ph = () => C.B * WBC.ratio, step = () => Math.round(C.B * (WBC.ratio + WBC.gap)), tall = () => C.keys.length * step() - step() + ph(), dpr = () => Math.min(3, devicePixelRatio || 1);
+  const sc = K.sc, host = K.host, C = { tx: 0, ty: 0, z: WBC.home, W: 0, H: 0, B: 0, vx: 0, vy: 0, G: null, A: null, pull: 0, keys: [], rat: [], tops: [0], over: new Map() };
+  /* pages can be of different shapes (a PDF's): rat is each one's height over its width, tops where each starts, in whole pixels */
+  const ph = i => C.B * (C.rat[i] || 1.4), tall = () => { const n = C.keys.length; return n ? C.tops[n - 1] + ph(n - 1) : 0; }, ix = y => { let a = 0, b = C.keys.length - 1; while (a < b){ const m = (a + b + 1) >> 1; if (C.tops[m] <= y) a = m; else b = m - 1; } return a; }, dpr = () => Math.min(3, devicePixelRatio || 1);
   const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  C.mouse = mouse; C.min = () => { const h = C.home(), a = (C.H - 24) / ph(); return a > h * .8 ? h : Math.max(.12, a); };   // a whole page, or the full width where that's nearly the same
+  C.mouse = mouse; C.min = () => { const h = C.home(), a = (C.H - 24) / ph(C.at(.4)); return a > h * .8 ? h : Math.max(.12, a); };   // a whole page, or the full width where that's nearly the same
   C.home = () => C.W < 700 ? .96 : WBC.home;
   /* how far the camera may go at a zoom: a page narrower than the screen sits in the middle */
   C.edge = z => { const w = C.B * z, h = tall() * z, pad = w > C.W ? 10 : Math.max(10, Math.min(34, (C.W - w) / 2)), foot = pad + (mouse ? 116 : 0), x = w <= C.W ? [(C.W - w) / 2, (C.W - w) / 2] : [C.W - w, 0], y = h + pad + foot <= C.H ? [pad, pad] : [C.H - h - foot, pad]; return { x, y }; };
-  C.step = step; const clamp = (v, [a, b]) => Math.max(a, Math.min(b, v)), rub = (v, [a, b], dim) => { const f = d => dim * (1 - 1 / (d * .55 / dim + 1)); return v < a ? a - f(a - v) : v > b ? b + f(v - b) : v; };
+  const clamp = (v, [a, b]) => Math.max(a, Math.min(b, v)), rub = (v, [a, b], dim) => { const f = d => dim * (1 - 1 / (d * .55 / dim + 1)); return v < a ? a - f(a - v) : v > b ? b + f(v - b) : v; };
   const unrub = (v, [a, b], dim) => { const g = f => dim / .55 * (1 / (1 - Math.min(.94, f / dim)) - 1); return v < a ? a - g(a - v) : v > b ? b + g(v - b) : v; };
   /* on whole pixels when it's still, so lines are sharp */
   const settlePx = () => { const d = dpr(); C.tx = Math.round(C.tx * d) / d; C.ty = Math.round(C.ty * d) / d; };
@@ -26451,10 +26506,12 @@ function wbCam(K){
   C.settle = () => { if (C.G) return; const e = C.edge(C.z); if (Math.abs(C.tx - clamp(C.tx, e.x)) + Math.abs(C.ty - clamp(C.ty, e.y)) > .5) C.release(0, 0, C.W / 2, C.H / 2); else C.kick(); };
   C.zoomAt = (z, ax = C.W / 2, ay = C.H / 2, slow) => { z = Math.max(C.min(), Math.min(WBC.max, z)); const from = C.to || C, k = z / from.z, e = C.edge(z), T = { z, tx: clamp(ax - (ax - from.tx) * k, e.x), ty: clamp(ay - (ay - from.ty) * k, e.y) }; if (slow) return C.glide(T, .018); C.stop(); C.to = null; Object.assign(C, T); C.zooming = true; clearTimeout(C.zt); C.zt = setTimeout(() => { C.zooming = false; C.kick(); }, 130); C.kick(); };
   /* ---- where things are ---- */
-  C.at = f => Math.max(0, Math.min(C.keys.length - 1, Math.floor((C.H * f - C.ty) / C.z / step())));
-  C.page = () => C.keys[C.at(.4)];
-  C.go = (key, how = 'glide') => { const i = C.keys.indexOf(key); if (i < 0 || !C.B) return; const e = C.edge(C.z), ty = clamp(-i * step() * C.z + Math.max(10, Math.min(34, (C.W - C.B * C.z) / 2)), e.y), tx = clamp(C.tx, e.x); C.stop(); C.to = null; if (how === 'jump' || wbStill()){ C.tx = tx; C.ty = ty; return C.kick(); } const far = ty - C.ty, lim = C.H * 1.6; if (Math.abs(far) > lim) C.ty = ty - Math.sign(far) * lim; C.glide({ tx, ty }, .012); };
-  C.rect = i => ({ x: C.tx, y: C.ty + i * step() * C.z, w: C.B * C.z, h: ph() * C.z });
+  C.at = f => ix((C.H * f - C.ty) / C.z);
+  /* the page you're on: at the very end it's the last one, however short */
+  C.on = () => { const e = C.edge(C.z).y, n = C.keys.length - 1; return e[0] < e[1] - 1 && C.ty <= e[0] + 2 ? n : C.at(.4); };
+  C.page = () => C.keys[C.on()];
+  C.go = (key, how = 'glide') => { const i = C.keys.indexOf(key); if (i < 0 || !C.B) return; const e = C.edge(C.z), ty = clamp(-C.tops[i] * C.z + Math.max(10, Math.min(34, (C.W - C.B * C.z) / 2)), e.y), tx = clamp(C.tx, e.x); C.stop(); C.to = null; if (how === 'jump' || wbStill()){ C.tx = tx; C.ty = ty; return C.kick(); } const far = ty - C.ty, lim = C.H * 1.6; if (Math.abs(far) > lim) C.ty = ty - Math.sign(far) * lim; C.glide({ tx, ty }, .012); };
+  C.rect = i => ({ x: C.tx, y: C.ty + C.tops[i] * C.z, w: C.B * C.z, h: ph(i) * C.z });
   /* a layer in screen pixels over one page, for what mustn't grow with the zoom: the lasso, the typing box */
   C.host = key => { let el = C.over.get(key); if (!el){ el = document.createElement('div'); el.className = 'wbpo'; C.over.set(key, el); sc.appendChild(el); C.lay1(key, el); } return el; };
   C.lay1 = (key, el) => { const i = C.keys.indexOf(key); if (i < 0) return void (el.remove(), C.over.delete(key)); const r = C.rect(i); el.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; };
@@ -26463,23 +26520,23 @@ function wbCam(K){
     /* past the last page: pull to add one */
     const e = C.edge(C.z), low = Math.max(0, e.y[0] - C.ty), pl = K.pullEl; C.pull = C.G ? low : Math.min(C.pull, low); if (pl){ const r = C.rect(C.keys.length - 1), y = r.y + r.h, on = C.pull >= WBC.pull; if (mouse){ pl.style.transform = `translate(-50%,${y + 18}px)`; pl.style.visibility = y < C.H ? '' : 'hidden'; } else if (low < 6) pl.style.opacity = 0; else { pl.style.opacity = Math.min(1, low / 40); pl.style.transform = `translate(-50%,${Math.max(y + 26, C.H - 150)}px)`; pl.style.setProperty('--p', Math.min(1, C.pull / WBC.pull)); if (pl.classList.contains('on') !== on){ pl.classList.toggle('on', on); pl.querySelector('b').textContent = on ? 'Release to add a page' : 'Pull to add a page'; } } }
     const gh = K.ghost; if (gh){ const on = low > 6; gh.style.opacity = on ? Math.min(.45, low / 160) : 0; if (on){ const r = C.rect(C.keys.length); gh.style.cssText += `;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; } }
-    const n = C.at(.4), t = `${n + 1} of ${C.keys.length}`; if (t !== C.said){ C.said = t; wbkPos(C.quiet); }
+    const n = C.on(), t = `${n + 1} of ${C.keys.length}`; if (t !== C.said){ C.said = t; wbkPos(C.quiet); }
   };
   C.rest = () => { for (const [k, el] of C.over) if (!el.firstChild){ el.remove(); C.over.delete(k); } C.quiet = false; };
   /* ---- pictures ---- */
   const els = () => host.children;
   C.dirty = key => { const el = wbkEl(key, K); if (el) el._bd = true; else return; clearTimeout(C.bt); C.bt = setTimeout(() => C.kick(), 500); };
   C.repaint = () => { for (const el of els()){ el._bd = true; el._w = null; } C.kick(); };
-  function rough(el){
-    const k = Math.min(1.25, 1100 / C.B), w = Math.round(C.B * k), h = Math.round(ph() * k), cv = el._base, u = w / WB_W; if (!w) return; if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; } const g = cv.getContext('2d'), st = K.doc.get(el.dataset.pg); el._bd = false;
+  function rough(el, i){
+    const k = Math.min(1.25, 1100 / C.B), w = Math.round(C.B * k), h = Math.round(ph(i) * k), cv = el._base, u = w / WB_W; if (!w) return; if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; } const g = cv.getContext('2d'), st = K.doc.get(el.dataset.pg); el._bd = false;
     wbkPaper(g, { u, ox: 0, oy: 0, W: w, H: h }, K, el.dataset.pg, st, () => { el._bd = true; C.kick(); }); const s = C.scratch || (C.scratch = document.createElement('canvas')); s.width = w; s.height = h; const sg = s.getContext('2d'), cols = K.colsOf(el.dataset.pg); for (const x of st) if (!x.t){ if (x.k === 'h') inkHl(sg, x, u, cols); else if (x.q){ sg.setTransform(u, 0, 0, u, 0, 0); sg.globalCompositeOperation = x.e ? 'destination-out' : 'source-over'; sg.fillStyle = inkCol(x.c, cols); sg.fill(x.q); sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-over'; } else inkDraw(sg, x, 1, u, (x.e || x.w) * u, cols, true); } g.drawImage(s, 0, 0); s.width = 0;
   }
   /* what of page i is in view, in its own table units */
-  const seen = i => { const y0 = i * step(), a = [Math.max(0, -C.tx / C.z), Math.max(0, -C.ty / C.z - y0), Math.min(C.B, (C.W - C.tx) / C.z), Math.min(ph(), (C.H - C.ty) / C.z - y0)]; return a[2] > a[0] && a[3] > a[1] ? a : null; };
+  const seen = i => { const y0 = C.tops[i], a = [Math.max(0, -C.tx / C.z), Math.max(0, -C.ty / C.z - y0), Math.min(C.B, (C.W - C.tx) / C.z), Math.min(ph(i), (C.H - C.ty) / C.z - y0)]; return a[2] > a[0] && a[3] > a[1] ? a : null; };
   const covers = (w, v) => w && w[0] <= v[0] + .5 && w[1] <= v[1] + .5 && w[2] >= v[2] - .5 && w[3] >= v[3] - .5;
   function sharp(el, v, i){
     /* the part in view and some round it: less round it before it's ever drawn less finely, so no canvas is bigger than an iPad likes */
-    const MAX = 9e6, sy = i * step(); let zr = C.z * dpr(), w; for (const q of [1, .6, .3, 0]){ const m = .3 * q * C.H / C.z, mx = C.B * C.z <= C.W * 1.35 ? 1e9 : .25 * q * C.W / C.z; w = [Math.max(0, v[0] - mx), Math.max(0, v[1] - m), Math.min(C.B, v[2] + mx), Math.min(ph(), v[3] + m)]; if ((w[2] - w[0]) * (w[3] - w[1]) * zr * zr <= MAX) break; }
+    const MAX = 9e6, sy = C.tops[i]; let zr = C.z * dpr(), w; for (const q of [1, .6, .3, 0]){ const m = .3 * q * C.H / C.z, mx = C.B * C.z <= C.W * 1.35 ? 1e9 : .25 * q * C.W / C.z; w = [Math.max(0, v[0] - mx), Math.max(0, v[1] - m), Math.min(C.B, v[2] + mx), Math.min(ph(i), v[3] + m)]; if ((w[2] - w[0]) * (w[3] - w[1]) * zr * zr <= MAX) break; }
     const area = (w[2] - w[0]) * (w[3] - w[1]) * zr * zr; if (area > MAX) zr *= Math.sqrt(MAX / area);
     /* start on a whole pixel of the screen, so nothing is smudged between two */
     w[0] = Math.floor(w[0] * zr) / zr; w[1] = Math.floor((sy + w[1]) * zr) / zr - sy; const W = Math.ceil((w[2] - w[0]) * zr), H = Math.ceil((w[3] - w[1]) * zr), u = zr * C.B / WB_W, o = { u, ox: w[0] * WB_W / C.B, oy: w[1] * WB_W / C.B, W, H }, css = `width:${W}px;height:${H}px;transform:translate(${w[0]}px,${w[1]}px) scale(${1 / zr})`;
@@ -26492,17 +26549,17 @@ function wbCam(K){
   C.ready = el => { const i = C.keys.indexOf(el.dataset.pg); C.G = null; if (C.A || C.zooming){ C.stop(); C.to = null; C.done = null; clearTimeout(C.zt); C.zooming = false; } settlePx(); C.show(); if (!el._ik) wbkMount(el); const v = seen(i); if (v && !(el._z === C.z && covers(el._w, v))) sharp(el, v, i); };
   /* draws what's most needed, a little each frame; true while there's more to do */
   C.draw = now => {
-    if (!K.B) return false; const xs = els(), i0 = Math.max(0, Math.floor(-C.ty / C.z / step())), i1 = Math.min(xs.length - 1, Math.floor((C.H - C.ty) / C.z / step())), busy = !!(C.G?.on || C.A), pinch = C.G?.n > 1 || C.zooming, fast = Math.hypot(C.vx, C.vy) > 2.6; let more = false, t = performance.now();
-    for (let i = 0; i < xs.length; i++){ const el = xs[i], near = i >= i0 - 1 && i <= i1 + 1; if (near && !el._ik) wbkMount(el); else if (!near && el._base?.width && (i < i0 - 2 || i > i1 + 2)){ el._base.width = el._pap.width = 0; el._ik.drop(); el._w = null; el._bd = true; } }
-    for (let i = i0; i <= i1; i++) if (!xs[i]._base.width) rough(xs[i]);
+    if (!K.B) return false; const xs = els(), i0 = ix(-C.ty / C.z), i1 = ix((C.H - C.ty) / C.z), busy = !!(C.G?.on || C.A), pinch = C.G?.n > 1 || C.zooming, fast = Math.hypot(C.vx, C.vy) > 2.6; let more = false, t = performance.now();
+    for (let i = 0; i < xs.length; i++){ const el = xs[i], near = i >= i0 - 1 && i <= i1 + 1; if (near && !el._ik) wbkMount(el); else if (!near && el._base?.width && (i < i0 - 2 || i > i1 + 2)){ el._base.width = el._pap.width = 0; el._ik.drop(); el._w = null; el._bd = true; wbPdfDrop(K, el.dataset.pg); } }
+    for (let i = i0; i <= i1; i++) if (!xs[i]._base.width) rough(xs[i], i);
     for (let i = i0; i <= i1; i++){ const el = xs[i], v = seen(i); if (!v || (inkLive && inkLive === el._ik)) continue; const same = el._z === C.z, ok = same && covers(el._w, v); if (ok) continue;
       if (pinch ? !(C.z / (el._z || C.z) > 2.2 && now - (C.sh || 0) > 220) : busy && fast){ more = more || busy; continue; }
       if (busy && performance.now() - t > 5){ more = true; continue; } sharp(el, v, i); C.sh = now; }
-    if (!busy && !inkLive) for (let i = Math.max(0, i0 - 1); i <= Math.min(xs.length - 1, i1 + 1); i++) if (xs[i]._bd || !xs[i]._base?.width){ if (performance.now() - t > 9){ more = true; break; } rough(xs[i]); }
+    if (!busy && !inkLive) for (let i = Math.max(0, i0 - 1); i <= Math.min(xs.length - 1, i1 + 1); i++) if (xs[i]._bd || !xs[i]._base?.width){ if (performance.now() - t > 9){ more = true; break; } rough(xs[i], i); }
     return more;
   };
   /* ---- size: turning the iPad keeps the place, and the fit if it was fitted ---- */
-  C.places = () => { const n = step(); [...els()].forEach((el, i) => { el.style.top = i * n + 'px'; }); };
+  C.places = () => { C.tops = [0]; C.keys.forEach((k, i) => { C.tops.push(C.tops[i] + Math.round(ph(i) + C.B * WBC.gap)); }); [...els()].forEach((el, i) => { el.style.top = C.tops[i] + 'px'; el.style.height = ph(i) + 'px'; }); };
   C.size = () => {
     const W = sc.clientWidth, H = sc.clientHeight; if (!W || !H) return; const was = C.B, fitted = !was || Math.abs(C.z - C.homeWas) < .004, cy = was ? (C.H / 2 - C.ty) / C.z / was : 0, cx = was ? (C.W / 2 - C.tx) / C.z / was : .5; if (W === C.W && H === C.H) return;
     C.W = W; C.H = H; C.B = W; C.places(); K.root.style.setProperty('--wbw', W + 'px'); C.quiet = !was; C.homeWas = C.home(); if (fitted) C.z = C.homeWas; C.z = Math.max(C.min(), Math.min(WBC.max, C.z)); const e = C.edge(C.z); C.stop(); C.to = null; if (was){ C.tx = clamp(W / 2 - cx * W * C.z, e.x); C.ty = clamp(H / 2 - cy * W * C.z, e.y); } else { C.tx = clamp(0, e.x); C.ty = clamp(0, e.y); } C.repaint();
@@ -26510,21 +26567,23 @@ function wbCam(K){
   /* ---- fingers, wheel, trackpad ---- */
   const rc = () => sc.getBoundingClientRect(), fingers = e => [...e.touches].filter(t => t.touchType !== 'stylus' && sc.contains(t.target));
   const mid = F => { const r = rc(), n = F.length, x = F.reduce((a, t) => a + t.clientX, 0) / n - r.left, y = F.reduce((a, t) => a + t.clientY, 0) / n - r.top; return { x, y, d: n > 1 ? Math.hypot(F[0].clientX - F[1].clientX, F[0].clientY - F[1].clientY) : 1 }; };
-  function begin(F, on){ const m = mid(F), free = C.G?.free || F.length > 1; C.stop(); C.to = null; clearTimeout(C.zt); C.zooming = false; const e = C.edge(C.z); C.G = { n: Math.min(2, F.length), m0: m, m, tx: free ? C.tx : unrub(C.tx, e.x, C.W), ty: free ? C.ty : unrub(C.ty, e.y, C.H), z: C.z, on: !!on, free, h: C.G?.h || [] }; }
+  function begin(F, on){ const m = mid(F), free = C.G?.free || F.length > 1, slop = C.G?.slop || (F.length === 1 && Date.now() - penUp < 1500 ? 18 : 4); C.stop(); C.to = null; clearTimeout(C.zt); C.zooming = false; const e = C.edge(C.z); C.G = { n: Math.min(2, F.length), m0: m, m, tx: free ? C.tx : unrub(C.tx, e.x, C.W), ty: free ? C.ty : unrub(C.ty, e.y, C.H), z: C.z, on: !!on, free, slop, h: C.G?.h || [] }; }
   function drag(m){
-    const G = C.G; if (!G.on){ if (Math.hypot(m.x - G.m0.x, m.y - G.m0.y) < 5 && Math.abs(m.d - G.m0.d) < 8) return; G.on = true; G.m0 = m; inkPopClose(); if (K.side) wbkSide(false); } G.m = m;
+    const G = C.G; if (!G.on){ if (Math.hypot(m.x - G.m0.x, m.y - G.m0.y) < G.slop && Math.abs(m.d - G.m0.d) < 6) return; G.on = true; G.m0 = m; inkPopClose(); if (K.side) wbkSide(false); } G.m = m;
     if (G.n > 1){ let z = G.z * m.d / G.m0.d; const lo = C.min(); if (z < lo) z = lo * Math.pow(z / lo, .6); if (z > WBC.max) z = WBC.max * Math.pow(z / WBC.max, .3); C.z = z; const k = z / G.z; C.tx = m.x - (G.m0.x - G.tx) * k; C.ty = m.y - (G.m0.y - G.ty) * k; }
     else { const e = C.edge(C.z), x = G.tx + m.x - G.m0.x, y = G.ty + m.y - G.m0.y; if (G.free){ C.tx = x; C.ty = y; } else { C.tx = rub(x, e.x, C.W); C.ty = rub(y, e.y, C.H); } }
     const t = performance.now(); G.h.push([t, C.tx, C.ty]); while (G.h.length > 2 && t - G.h[0][0] > 90) G.h.shift(); C.kick();
   }
   function letGo(){ const G = C.G; C.G = null; if (!G?.on) return C.kick(); if (C.pull >= WBC.pull){ C.pull = 0; return wbkAddEnd(); } C.pull = 0; const h = G.h, t = performance.now(), a = h[0], b = h[h.length - 1]; let vx = 0, vy = 0; if (a && b[0] - a[0] > 8 && t - b[0] < 60){ vx = (b[1] - a[1]) / (b[0] - a[0]); vy = (b[2] - a[2]) / (b[0] - a[0]); } const lim = v => Math.max(-9, Math.min(9, v)); C.release(lim(vx), lim(vy), G.m.x, G.m.y); }
   /* a Pencil that lands takes over from a palm or a finger that was moving the page, and nothing moves while it's down */
-  let penOn = false, penUp = 0; const penDown = () => penOn || Date.now() - penUp < 220, lift = e => { if (e.pointerType !== 'pen' || !penOn) return; penOn = false; penUp = Date.now(); setTimeout(() => { if (!C.dead) C.settle(); }, 240); };
+  var penOn = false, penUp = 0; const palm = t => (t.radiusX || 0) > INK_PALM, lift = e => { if (e.pointerType !== 'pen' || !penOn) return; penOn = false; penUp = Date.now(); setTimeout(() => { if (!C.dead) C.settle(); }, 240); };
   sc.addEventListener('pointerdown', e => { if (e.pointerType === 'pen'){ penOn = true; C.G = null; } }, true); addEventListener('pointerup', lift, true); addEventListener('pointercancel', lift, true);
+  /* Safari says which touch is the Pencil; elsewhere go by the last pen that came down */
+  const penNow = e => e.touches[0]?.touchType ? [...e.touches].some(t => t.touchType === 'stylus') : penOn;
   sc.addEventListener('touchstart', e => {
-    const F = fingers(e); if (!F.length || penDown() || F.some(t => (t.radiusX || 0) > INK_PALM)) return; const t = e.target, own = t.closest?.('.wbsel,.wbta'); if (F.length === 1 && (own || (inkFinger() && K.B?.tool !== 'hand' && t.closest?.('.wbhit')))) return;
+    const F = fingers(e); if (!F.length || penNow(e) || (F.length === 1 && Date.now() - penUp < 220) || F.some(palm)) return; const t = e.target, own = t.closest?.('.wbsel,.wbta'); if (F.length === 1 && (own || (inkFinger() && K.B?.tool !== 'hand' && t.closest?.('.wbhit')))) return;
     if (F.length > 1) inkLive?.abort(); if (!t.closest?.('button')) e.preventDefault(); begin(F, C.G?.on || !!C.A); }, { passive: false });
-  sc.addEventListener('touchmove', e => { if (!C.G) return; e.preventDefault(); const F = fingers(e); if (F.length) drag(mid(F.slice(0, 2))); }, { passive: false });
+  sc.addEventListener('touchmove', e => { const F = fingers(e); if (!C.G){ if (F.length < 2 || penNow(e) || F.some(palm)) return; inkLive?.abort(); begin(F); } e.preventDefault(); if (F.length) drag(mid(F.slice(0, 2))); }, { passive: false });
   const up = e => { if (!C.G) return; const F = fingers(e); if (F.length) begin(F, C.G.on); else letGo(); }; sc.addEventListener('touchend', up); sc.addEventListener('touchcancel', up);
   /* a mouse drags the page with Read only in hand */
   sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || (e.button !== 1 && (e.button || K.B?.tool !== 'hand')) || e.target.closest('button,.wbsel,.wbta')) return; e.preventDefault(); const f = x => [{ clientX: x.clientX, clientY: x.clientY }], mv = x => C.G && drag(mid(f(x))), end = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); letGo(); }; begin(f(e)); addEventListener('pointermove', mv); addEventListener('pointerup', end); });
@@ -26532,7 +26591,10 @@ function wbCam(K){
     e.preventDefault(); if (C.G) return; const r = rc(), un = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? C.H : 1; if (e.ctrlKey || e.metaKey) return C.zoomAt((C.to || C).z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY * un)) * .01), e.clientX - r.left, e.clientY - r.top);
     let dx = e.deltaX * un, dy = e.deltaY * un; if (e.shiftKey && !dx){ dx = dy; dy = 0; } const ed = C.edge(C.z), notch = un > 1 || (Math.abs(dy) >= 90 && !dx && Number.isInteger(dy));
     if (notch){ const o = C.to || C; return C.glide({ tx: clamp(o.tx - dx, ed.x), ty: clamp(o.ty - dy, ed.y), z: C.z }, .02); } C.stop(); C.to = null; C.tx = clamp(C.tx - dx, ed.x); C.ty = clamp(C.ty - dy, ed.y); C.kick(); }, { passive: false });
-  let gz = 0; sc.addEventListener('gesturestart', e => { e.preventDefault(); gz = C.G ? 0 : C.z; }); sc.addEventListener('gesturechange', e => { e.preventDefault(); if (!gz || C.G) return; const r = rc(); C.zoomAt(gz * e.scale, e.clientX - r.left, e.clientY - r.top); }); sc.addEventListener('gestureend', e => { e.preventDefault(); gz = 0; });
+  /* Safari's own pinch: a Mac's trackpad, and an iPad if its touches didn't get here. It carries the page with it too */
+  let gs = null; sc.addEventListener('gesturestart', e => { e.preventDefault(); const r = rc(); gs = C.G ? null : { z: C.z, tx: C.tx, ty: C.ty, x: e.clientX - r.left, y: e.clientY - r.top }; if (gs){ C.stop(); C.to = null; } });
+  sc.addEventListener('gesturechange', e => { e.preventDefault(); if (!gs || C.G) return; const r = rc(), z = Math.max(C.min() * .8, Math.min(WBC.max, gs.z * e.scale)), k = z / gs.z; C.z = z; C.tx = e.clientX - r.left - (gs.x - gs.tx) * k; C.ty = e.clientY - r.top - (gs.y - gs.ty) * k; C.zooming = true; C.kick(); });
+  sc.addEventListener('gestureend', e => { e.preventDefault(); if (!gs || C.G){ gs = null; return; } gs = null; C.zooming = false; const r = rc(); C.release(0, 0, e.clientX - r.left, e.clientY - r.top); });
   /* the browser itself scrolling to something (a tape reached with Tab, a line being typed) becomes a move of the camera */
   sc.addEventListener('scroll', () => { const x = sc.scrollLeft, y = sc.scrollTop; if (!x && !y) return; sc.scrollTop = sc.scrollLeft = 0; C.stop(); C.to = null; C.tx -= x; C.ty -= y; C.kick(); });
   sc.addEventListener('focusin', e => { if (e.target.closest('.wbsel,.wbta,.wbpull')) return; const r = e.target.getBoundingClientRect(), b = rc(); if (e.target === sc || (r.bottom > b.top + 20 && r.top < b.bottom - 20 && r.right > b.left + 20 && r.left < b.right - 20)) return; const E2 = C.edge(C.z); C.glide({ tx: clamp(C.tx + b.left + C.W / 2 - r.left - r.width / 2, E2.x), ty: clamp(C.ty + b.top + C.H / 2 - r.top - r.height / 2, E2.y) }); });
@@ -26542,13 +26604,14 @@ function wbCam(K){
 
 /* ---------- the paper itself: its colour, lines, photos and typed text, or the cover. Lines get thicker as you zoom in, as if drawn ---------- */
 const WB_COVERS = [['', 'Charcoal', '#393335'], ['navy', 'Navy', '#28344f'], ['green', 'Green', '#2f4438'], ['wine', 'Wine', '#552d33'], ['plum', 'Plum', '#43344f'], ['sand', 'Sand', '#b9a27c'], ['-', 'No cover', '']];
-const wbHasCover = x => x?.v !== '-', wbCoverCol = x => (WB_COVERS.find(c => c[0] === (x?.v || '')) || WB_COVERS[0])[2];
-const wbCoverInk = x => inkCols((x?.v || '') !== 'sand');
+const wbHasCover = x => x?.v !== '-', wbHex = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c), wbCoverCol = x => wbHex(x?.v) ? x.v : (WB_COVERS.find(c => c[0] === (x?.v || '')) || WB_COVERS[0])[2] || WB_COVERS[0][2];
+const wbCoverInk = x => inkCols(!inkLight(wbCoverCol(x)));
 const wbLook = x => { const b = x?.b || (padDark() ? 'k' : 'w'), s = wbo.strong; return b === 'k' ? { bg: '#2d2d2d', ln: s ? '#808085' : '#4b4b4b' } : b === 'c' ? { bg: '#f7f7eb', ln: s ? '#9c9c92' : '#d2d2ca' } : { bg: '#ffffff', ln: s ? '#98989e' : '#d6d6da' }; };
 const wbPicNow = new Map();
 function wbkPaper(g, o, K, key, st, again){
   const x = wbGet(K.id) || {}, { u, ox, oy, W, H } = o, L = wbLook(x); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   if (key === 'cover'){ g.fillStyle = wbCoverCol(x); g.fillRect(0, 0, W, H); g.fillStyle = '#000'; const a = Math.round((WB_W * .85 - ox) * u), b = Math.round((WB_W * .9 - ox) * u); g.fillRect(a, 0, b - a, H); }
+  else if (K.bg(key)) wbPdfPaint(g, o, K, key, K.bg(key), again, x.b === 'k');
   else {
     g.fillStyle = L.bg; g.fillRect(0, 0, W, H); g.fillStyle = L.ln; const r = x.r || 'lines', t = Math.max(1, Math.round(1.1 * u)), y0 = Math.max(1, Math.ceil(oy / 30)), y1 = Math.min(41, Math.floor((oy + H / u) / 30)), x0 = Math.max(1, Math.ceil(ox / 30)), x1 = Math.min(29, Math.floor((ox + W / u) / 30)), X = i => Math.round((i * 30 - ox) * u - t / 2), Y = i => Math.round((i * 30 - oy) * u - t / 2);
     if (r === 'dots'){ const q = Math.max(1, 1.5 * u); for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++){ g.beginPath(); g.arc((i * 30 - ox) * u, (j * 30 - oy) * u, q, 0, 7); g.fill(); } }
@@ -26558,9 +26621,68 @@ function wbkPaper(g, o, K, key, st, again){
   const cols = K.colsOf(key); for (const s of st) if (s.t === 'txt'){ const b = wbBox(s.pts); g.save(); g.setTransform(u, 0, 0, u, -ox * u, -oy * u); g.fillStyle = inkCol(s.c, cols); g.textBaseline = 'middle'; g.font = wbFont(s.z); wbLines(s).forEach((l, i) => g.fillText(l, b[0], b[1] + (i + .5) * s.z * WB_LH)); g.restore(); }
 }
 
+/* ===== PDFs to write on, in the Workbook (28 Dec 2026) =====
+   The file is kept once in recall-ink ('~pdf|<file>') and goes to the images bucket with the rest. A notebook's ink document says which of its pages are
+   PDF pages: S.settings['ink:<id>'].bg = { page id: [file, page number, height over width] }. Such a page keeps the PDF page's own shape, is always white
+   (the inks follow), or dark if the notebook's page colour is Dark, and is drawn again sharp for the part in view, like everything else. */
+const wbBg = (id, key) => { const b = inkMeta(id)?.bg?.[key]; return Array.isArray(b) && /^ink-pdf-\w+\.pdf$/.test(b[0]) && b[2] > .1 && b[2] < 12 ? b : null; };
+const wbDocs = new Map(), WB_PDFMAX = 48e6;   // the cloud takes files up to 50 MB
+/* the open PDF, from this device or the cloud; null when it isn't here yet */
+function wbPdfDoc(f){
+  if (!wbDocs.has(f)) wbDocs.set(f, (async () => {
+    const k = '~pdf|' + f; let r = await inkRec(k); if (!r?.img && cloudOn()){ const { data } = await cloud.sb.storage.from('images').download(cloudPath(f)); if (data){ r = { k, img: await data.arrayBuffer(), type: 'application/pdf' }; await inkRecPut(r); } }
+    if (!r?.img){ wbDocs.delete(f); return null; } const L = await pdfLib(); return await L.getDocument({ data: new Uint8Array(r.img.slice(0)) }).promise;
+  })().catch(e => { console.warn('pdf', e); wbDocs.delete(f); return null; }));
+  return wbDocs.get(f);
+}
+/* a piece of a PDF page on a canvas of its own: u canvas pixels to a page unit (900 across), starting at ox, oy */
+function wbPdfPiece(bg, u, ox, oy, W, H){
+  const cv = document.createElement('canvas'), job = { cv, stop(){ job.off = true; job.task?.cancel(); } };
+  job.done = (async () => { const D = await wbPdfDoc(bg[0]); if (!D || job.off) return null; const pg = await D.getPage(bg[1]); if (job.off) return null; const v1 = pg.getViewport({ scale: 1 }); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); job.task = pg.render({ canvasContext: g, viewport: pg.getViewport({ scale: u * WB_W / v1.width, offsetX: -ox * u, offsetY: -oy * u }) }); await job.task.promise; return job.off ? null : cv; })().catch(e => { if (e?.name !== 'RenderingCancelledException') console.warn('pdf page', e); return null; });
+  return job;
+}
+/* white paper to the dark page, black print to white, and colours keep their colour */
+function wbPdfDark(g, W, H){ const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(g.canvas, 0, 0); g.globalCompositeOperation = 'difference'; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'color'; g.drawImage(c, 0, 0); c.width = 0; g.globalCompositeOperation = 'lighter'; g.fillStyle = '#2d2d2d'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
+/* the PDF under a page: what's ready now, and again() once the sharp piece is */
+function wbPdfPaint(g, o, K, key, bg, again, dark){
+  const { u, ox, oy, W, H } = o, M = K.bgs || (K.bgs = new Map()); let B = M.get(key); if (!B) M.set(key, B = {}); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); const id = [u, ox, oy, W, H].map(v => v.toFixed(3)).join();
+  if (B.tile && B.tid === id) g.drawImage(B.tile, 0, 0); else {
+    if (B.base){ const k = B.base.width / WB_W; g.drawImage(B.base, ox * k, oy * k, W / u * k, H / u * k, 0, 0, W, H); }
+    if (!B.base){ (B.wait || (B.wait = [])).push(again); if (!B.bj){ const w = 1100; B.bj = wbPdfPiece(bg, w / WB_W, 0, 0, w, Math.round(w * bg[2])); B.bj.done.then(cv => { B.bj = null; if (M.get(key) !== B) return; const q = B.wait; B.wait = null; if (!cv){ B.bad = true; return; } B.base = cv; q.forEach(f => f?.()); }); } }
+    else if (u > B.base.width / WB_W * 1.08 && B.want !== id){ B.tj?.stop(); B.want = id; const j = B.tj = wbPdfPiece(bg, u, ox, oy, W, H); j.done.then(cv => { if (B.tj !== j) return; B.tj = null; B.want = null; if (!cv || M.get(key) !== B) return; B.tile = cv; B.tid = id; again?.(); cv.width = 0; B.tile = null; }); }
+  }
+  if (dark) wbPdfDark(g, W, H);
+}
+function wbPdfDrop(K, key){ const B = K.bgs?.get(key); if (!B) return; B.tj?.stop(); B.bj?.stop(); if (B.base) B.base.width = 0; K.bgs.delete(key); }
+/* small, for the shelf and the pages panel: kept on this device once made */
+async function wbPdfThumb(bg){
+  const k = `~thb|${bg[0]}|${bg[1]}`, r = await inkRec(k).catch(() => null); let cv = null; if (r?.img){ try { const im = new Image(); im.src = URL.createObjectURL(new Blob([r.img], { type: 'image/jpeg' })); await im.decode(); URL.revokeObjectURL(im.src); return im; } catch {} }
+  cv = await wbPdfPiece(bg, 420 / WB_W, 0, 0, 420, Math.round(420 * bg[2])).done; if (!cv) return null; cv.toBlob(async b => { if (b) inkRecPut({ k, img: await b.arrayBuffer() }).catch(() => {}); }, 'image/jpeg', .8); return cv;
+}
+
+/* ---- bringing one in: a notebook of its own from the shelf, or after the page you're on in an open one ---- */
+function wbPdfPick(){ const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/pdf,.pdf'; i.multiple = true; i.style.display = 'none'; document.body.appendChild(i); i.onchange = () => { wbPdfIn([...i.files]); i.remove(); }; i.click(); }
+async function wbPdfIn(files){
+  const K = wbk; let last = null; files = files.filter(isPdf); if (!files.length) return toast('That isn’t a PDF.', 2600);
+  for (const file of files){
+    toast('Adding ' + file.name.replace(/\.pdf$/i, '') + '…', 60000); let D = null;
+    try {
+      const L = await pdfLib(), buf = await file.arrayBuffer(); D = await L.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise; const f = `ink-pdf-${Date.now().toString(36)}${inkR()}.pdf`, k = '~pdf|' + f, ids = [], bg = {};
+      for (let n = 1; n <= D.numPages; n++){ const v = (await D.getPage(n)).getViewport({ scale: 1 }), id = wbNewId() + n.toString(36); ids.push(id); bg[id] = [f, n, +(v.height / v.width).toFixed(4)]; }
+      await inkRecPut({ k, img: buf, type: 'application/pdf' }); if (buf.byteLength < WB_PDFMAX){ inkWait.add(k); inkWaitSave(); inkUpSoon(); } else if (cloudOn()) setTimeout(() => toast(`${file.name} is over 48 MB, so its pages stay on this device. Your writing still syncs.`, 6000), 1200);
+      if (K){ const m = inkMeta(K.id) || {}, p = m.p || [], i = p.indexOf(K.at), at = K.at === 'cover' ? 0 : i < 0 ? p.length : i + 1; await inkMetaSet({ ['ink:' + K.id]: { ...m, p: [...p.slice(0, at), ...ids, ...p.slice(at)], bg: { ...m.bg, ...bg }, pt: Date.now() } }); if (wbk === K){ wbkLay(); wbkGo(ids[0]); K.at = ids[ids.length - 1]; } last = K.id; }
+      else { last = uid('wn'); await inkMetaSet({ ['ink:' + last]: { p: ids, bg, pt: Date.now() } }); await wbSet(last, { k: 'n', n: file.name.replace(/\.pdf$/i, '').trim().slice(0, 60) || 'PDF', up: wb.f || null, at: Date.now(), r: 'blank', v: '-' }, 'import'); }
+      toast(`${D.numPages} page${D.numPages === 1 ? '' : 's'} added`, 1800);
+    } catch (e){ console.warn('pdf in', e); toast(e?.name === 'PasswordException' ? `${file.name} has a password, so it can’t be opened here.` : /quota|full/i.test(String(e)) ? 'This device is out of space.' : e?.message?.startsWith('Couldn') ? e.message : `Couldn’t read ${file.name}.`, 5000); } finally { D?.destroy?.(); }
+  }
+  if (!K && last && view.name === 'work'){ if (files.length === 1) go('work', last); else render(); }
+}
+document.addEventListener('dragover', e => { if (view.name === 'work' && !wbk && [...(e.dataTransfer?.types || [])].includes('Files')){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+document.addEventListener('drop', e => { if (view.name !== 'work') return; const fs = [...(e.dataTransfer?.files || [])].filter(isPdf); if (!fs.length) return; e.preventDefault(); e.stopImmediatePropagation(); wbPdfIn(fs); }, true);
+
 /* ---------- Workbook: folders of notebooks to write in ----------
    S.settings['wb:<id>'] = { k: 'f' folder | 'n' notebook, n name, up folder it's in, at made, r paper (lines, grid, dots, blank), b page colour (none: the app's, w, c, k), s subject (a folder's
-   colour), v its cover (WB_COVERS) }. One key each, so two devices can change different ones. A notebook's pages are its ink document (inkMeta(id).p is their order).
+   colour), v its cover (a name in WB_COVERS or '#rrggbb'), c a folder's own colour ('#rrggbb') }. One key each, so two devices can change different ones. A notebook's pages are its ink document (inkMeta(id).p is their order).
    The first thing in it is its cover (page 'cover', which can be written on). A new notebook shows one page that's kept once it's written on; more are
    added by pulling past the end. ---------- */
 const WB_W = 900, WB_H = 1260;
@@ -26576,7 +26698,7 @@ const wbPath = f => { const out = []; let x = wbGet(f), n = 0; while (x && n++ <
 const wbByName = (a, b) => a.n.localeCompare(b.n, undefined, { numeric: true });
 const wbPages = id => (inkMeta(id)?.p || []).length;
 const wbWhen = x => Math.max(x.at || 0, inkMeta(x.id)?.pt || 0, ...Object.values(inkMeta(x.id)?.v || {}).map(v => v[0] || 0), +(ls.get('md-wb-t', {})[x.id] || 0));
-const wbCol = x => { const p = wbPath(x.id).reverse().find(y => y.s && S.nodes[y.s]); return p ? scol(p.s) : 'var(--fg-3)'; };
+const wbCol = x => { if (wbHex(x.c)) return x.c; const p = wbPath(x.id).reverse().find(y => wbHex(y.c) || (y.s && S.nodes[y.s])); return !p ? 'var(--fg-3)' : wbHex(p.c) ? p.c : scol(p.s); };   // its own colour, or its folder's, or its subject's
 async function wbSet(id, patch, label){ undoTx = null; undoLabel = label || 'workbook'; const cur = S.settings['wb:' + id] || {}; S.settings = { ...S.settings, ['wb:' + id]: { ...cur, ...patch } }; await saveSettings(); }
 
 /* rename, move, delete: right-click, or the dots (always there on a touch screen) */
@@ -26586,11 +26708,11 @@ function wbTile(x){
   return `<div class="wbi"><button type="button" class="wbf" data-wb="open" data-id="${esc(x.id)}" draggable="true" style="--c:${wbCol(x)}"><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M4 18a10 10 0 0 1 10-10h26c4 0 6 1.500 8.500 4.500l4 5H106a10 10 0 0 1 10 10V80a10 10 0 0 1-10 10H14A10 10 0 0 1 4 80z" fill="var(--c)" fill-opacity=".6"/><path d="M4 34a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8v46a10 10 0 0 1-10 10H14A10 10 0 0 1 4 80z" fill="var(--c)"/></svg><b>${esc(x.n)}</b><span>${t || 'Empty'}</span></button>${wbDots(x)}</div>`;
 }
 function wbCover(x){
-  const n = wbPages(x.id), t = wbWhen(x), cov = wbHasCover(x);
-  return `<div class="wbi"><button type="button" class="wbn" data-wb="open" data-id="${esc(x.id)}" draggable="true"><span class="wbc ${cov ? 'wbcov' : esc(wbSkin(x))}"${cov ? ` style="--cv:${wbCoverCol(x)}"` : ''}><canvas data-th="${esc(x.id)}" aria-hidden="true"></canvas></span><b>${esc(x.n)}</b><span>${n ? `${n} page${n === 1 ? '' : 's'}, ` : ''}${relTime(t)}</span></button>${wbDots(x)}</div>`;
+  const n = wbPages(x.id), t = wbWhen(x), cov = wbHasCover(x), bg = !cov && wbBg(x.id, inkMeta(x.id)?.p?.[0]);
+  return `<div class="wbi"><button type="button" class="wbn" data-wb="open" data-id="${esc(x.id)}" draggable="true"><span class="wbc ${cov ? 'wbcov' : bg ? 'wbpdf' : esc(wbSkin(x))}"${cov ? ` style="--cv:${wbCoverCol(x)}"` : bg ? ` style="aspect-ratio:${1 / bg[2]}"` : ''}><canvas data-th="${esc(x.id)}" aria-hidden="true"></canvas></span><b>${esc(x.n)}</b><span>${n ? `${n} page${n === 1 ? '' : 's'}, ` : ''}${relTime(t)}</span></button>${wbDots(x)}</div>`;
 }
 const wbCrumbs = cls => { const path = wbPath(wb.f), b = (id, n) => `<button type="button" class="${cls}" data-wb="up" data-id="${esc(id)}" data-drop="${esc(id)}">${esc(n)}</button>`; return path.length ? b('', 'Workbook') + path.map((p, i) => '<i>›</i>' + (i < path.length - 1 ? b(p.id, p.n) : `<b>${esc(p.n)}</b>`)).join('') : '<b>Workbook</b>'; };
-const wbNewBtns = () => `<button type="button" class="btn" data-wb="newf">New folder</button><button type="button" class="btn primary" data-wb="newn">New notebook</button>`;
+const wbNewBtns = () => `<button type="button" class="btn" data-wb="pdfin">Import PDF</button><button type="button" class="btn" data-wb="newf">New folder</button><button type="button" class="btn primary" data-wb="newn">New notebook</button>`;
 const wbAppbar = () => { if (wb.f && !wbGet(wb.f)) wb.f = null; return { title: wbCrumbs('abcr'), act: wbNewBtns() }; };
 function renderWork(){
   if (view.node){ if (!wbGet(view.node)){ wbkClose(); view = { name: 'work', node: null }; } else { if (wbk?.id !== view.node) wbkOpen(view.node); else wbkHead(); } }
@@ -26602,27 +26724,49 @@ function renderWork(){
     ${xs.length ? `<div class="wbns">${fs.map(wbTile).join('')}${ns.map(wbCover).join('')}</div>` : ''}</div>`;
   wbThumbs(); if (wb.fly) wbFlyHome();
 }
+/* ---- into a folder and out of it, as on an iPad: what's inside grows out of the folder, and shrinks back into it. Quick, because the wait is what people
+   dislike about Goodnotes' own ---- */
+const wbYs = {};
+function wbFolder(id, icon){
+  const was = wb.f, old = $('#root .wbh'), into = !!icon, r0 = old?.getBoundingClientRect(), f0 = icon?.getBoundingClientRect(); wbYs[was || ''] = scrollY; wb.f = id || null; ls.set('md-wb-f', wb.f); render(); scrollTo(0, into ? 0 : wbYs[id || ''] || 0);
+  const now = $('#root .wbh'); if (!old || !now || wbStill()) return; const n = now.getBoundingClientRect(), t = into ? f0 : document.querySelector(`#root .wbf[data-id="${CSS.escape(wbPath(was)[wbPath(id).length]?.id || '')}"] svg`)?.getBoundingClientRect(), box = document.createElement('div'), root = $('#root').getBoundingClientRect(); document.querySelectorAll('.wbgo').forEach(e => e.remove());
+  box.className = 'wbgo'; box.style.cssText = `left:${root.left}px;top:${Math.max(0, inkTopY())}px;right:0;bottom:0`; old.style.cssText = `position:absolute;left:${r0.left - root.left}px;top:${r0.top - Math.max(0, inkTopY())}px;width:${r0.width}px;margin:0`; box.appendChild(old); document.body.appendChild(box); const o = { duration: into ? 340 : 300, easing: WB_EASE, fill: 'both' }, end = () => { box.remove(); };
+  const mid = t || { left: n.left + n.width * .3, top: n.top + 60, width: n.width * .4, height: 200 }, small = (a, s) => `translate(${mid.left - a.left}px,${mid.top - a.top}px) scale(${s})`; now.style.transformOrigin = old.style.transformOrigin = '0 0';
+  if (into){ now.animate([{ transform: small(n, mid.width / n.width), opacity: 0 }, { opacity: 1, offset: .45 }, { transform: 'none', opacity: 1 }], { ...o, fill: 'none' }); old.style.transformOrigin = `${mid.left + mid.width / 2 - r0.left}px ${mid.top + mid.height / 2 - r0.top}px`; old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.14)' }], { ...o, duration: 220 }).finished.then(end, end); }
+  else { old.animate([{ opacity: 1, transform: 'none' }, { opacity: 1, offset: .4 }, { opacity: 0, transform: small(r0, mid.width / r0.width) }], o).finished.then(end, end); now.style.transformOrigin = `${mid.left + mid.width / 2 - n.left}px ${mid.top + mid.height / 2 - n.top}px`; now.animate([{ opacity: 0, transform: 'scale(1.1)' }, { opacity: 1, transform: 'none' }], { ...o, fill: 'none' }); }
+}
 /* a page drawn small: covers, and the pages panel */
-function wbPaint(cv, st, x, cols = wbCols(x)){ const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w) return; cv.width = w * d; cv.height = h * d; wbDrawAll(cv.getContext('2d'), st, cv.width / WB_W, cols, { min: .7 * d }); }
+function wbPaint(cv, st, x, cols = wbCols(x), bg = null){ const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w) return; cv.width = w * d; cv.height = h * d; wbDrawAll(cv.getContext('2d'), st, cv.width / WB_W, cols, { min: .7 * d }).then(async () => { const im = bg && await wbPdfThumb(bg); if (!im || !cv.isConnected) return; const g = cv.getContext('2d'); if (x.b === 'k'){ const t = document.createElement('canvas'); t.width = cv.width; t.height = cv.height; const h2 = t.getContext('2d'); h2.drawImage(im, 0, 0, t.width, t.height); wbPdfDark(h2, t.width, t.height); g.globalCompositeOperation = 'destination-over'; g.drawImage(t, 0, 0); } else { g.globalCompositeOperation = 'destination-over'; g.drawImage(im, 0, 0, cv.width, cv.height); } g.globalCompositeOperation = 'source-over'; }); }
 /* what's written on a notebook's cover, or its first page if it has none */
 async function wbThumbs(){
   for (const cv of document.querySelectorAll('#root canvas[data-th]')){
-    const id = cv.dataset.th, x = wbGet(id), cov = wbHasCover(x), p = cov ? 'cover' : inkMeta(id)?.p?.[0]; if (!p || (cov && !inkMeta(id)?.v?.cover && !await inkRec(id + '|cover').catch(() => null))) continue;
-    try { let rec = await inkRec(id + '|' + p); if ((!rec || (inkMeta(id)?.v?.[p]?.[0] || 0) > rec.t) && await inkPullPage(id, p)) rec = await inkRec(id + '|' + p); if (cv.isConnected && rec) wbPaint(cv, inkUnpack(rec.s), x, cov ? wbCoverInk(x) : undefined); } catch (e){ console.warn('cover', e); }
+    const id = cv.dataset.th, x = wbGet(id), cov = wbHasCover(x), p = cov ? 'cover' : inkMeta(id)?.p?.[0]; if (!p || (cov && !inkMeta(id)?.v?.cover && !await inkRec(id + '|cover').catch(() => null))) continue; const bg = cov ? null : wbBg(id, p);
+    try { let rec = await inkRec(id + '|' + p); if ((!rec || (inkMeta(id)?.v?.[p]?.[0] || 0) > rec.t) && await inkPullPage(id, p)) rec = await inkRec(id + '|' + p); if (cv.isConnected && (rec || bg)) wbPaint(cv, inkUnpack(rec?.s), x, cov ? wbCoverInk(x) : bg && x.b !== 'k' ? inkCols(false) : undefined, bg); } catch (e){ console.warn('cover', e); }
   }
 }
 
 /* ---- making, naming, moving, deleting ---- */
-function wbNameDialog({ title, name = '', goL, paper, bg = '', done }){
-  openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wbdh" style="max-width:420px"><header><h2 id="wbdh">${title}</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
-    <div class="body"><div class="field"><label for="wbname">Name</label><input class="in" id="wbname" maxlength="60" autocomplete="off" value="${esc(name)}" data-enter="#wbgo"></div>${paper ? `<div class="field"><span class="lbl">Paper</span><div class="inkseg" id="wbpaper" role="radiogroup" aria-label="Paper">${WB_PAPER.map(([k, l]) => `<button type="button" role="radio" data-wbr="${k}" aria-checked="${k === paper}">${l}</button>`).join('')}</div></div><div class="field"><span class="lbl">Page colour</span><div class="inkseg" id="wbbg" role="radiogroup" aria-label="Page colour">${WB_BG.map(([k, l]) => `<button type="button" role="radio" data-wbbg="${k}" aria-checked="${k === bg}">${k ? l : 'Auto'}</button>`).join('')}</div></div>` : ''}</div>
-    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" id="wbgo">${goL}</button></footer></div>`, d => {
-    const i = d.querySelector('#wbname'); setTimeout(() => { i.focus(); i.select(); }, 30); let r = paper, c = bg;
-    d.addEventListener('click', e => { const b = e.target.closest('[data-wbr],[data-wbbg]'); if (!b) return; if (b.dataset.wbr) r = b.dataset.wbr; else c = b.dataset.wbbg; [...b.parentElement.children].forEach(x => x.setAttribute('aria-checked', String(x === b))); });
-    d.querySelector('#wbgo').addEventListener('click', e => { e.stopPropagation(); const n = i.value.trim().replace(/\s+/g, ' '); closeDialog(); done(n, r, c); }); });
+/* ---- a cover's or a folder's colour: a row to pick from, and any other ---- */
+const WB_SW = { n: ['#393335', '#28344f', '#2f4438', '#552d33', '#43344f', '#24566e', '#1f6f68', '#8a3a3a', '#a85a2a', '#c79a3a', '#b9a27c', '#c48a9f', '#8b8f96', '#e8e2d4'], f: ['#4f8fd9', '#3fa7a3', '#58a866', '#c9a23a', '#dc7f3c', '#d05c5c', '#cb6d9b', '#8c72cc', '#6f7fa8', '#8b8f96', '#a08468', '#4b4b52'] };
+const wbSwHtml = (k, cur) => `<div class="wbsw" role="radiogroup" aria-label="${k === 'f' ? 'Folder colour' : 'Cover colour'}">${k === 'f' ? `<button type="button" role="radio" data-sw="" class="auto" aria-checked="${!cur}" title="Match the subject" aria-label="Match the subject"></button>` : `<button type="button" role="radio" data-sw="-" class="nocov" aria-checked="${cur === '-'}" title="No cover" aria-label="No cover"></button>`}${WB_SW[k].map(c => `<button type="button" role="radio" data-sw="${c}" style="--c:${c}" aria-checked="${cur === c}" aria-label="${c}"></button>`).join('')}<label class="any" title="Any colour" style="--c:${wbHex(cur) ? cur : '#888888'}" data-on="${wbHex(cur) && !WB_SW[k].includes(cur)}"><span aria-hidden="true">+</span><input type="color" aria-label="Any colour" value="${wbHex(cur) ? cur : '#4f8fd9'}"></label></div>`;
+/* tells fn when one is picked */
+function wbSwOn(d, fn){ const box = d.querySelector('.wbsw'), any = box.querySelector('.any'), set = (v, el) => { box.querySelectorAll('[data-sw]').forEach(x => x.setAttribute('aria-checked', String(x === el))); any.dataset.on = String(!el); fn(v); }; box.addEventListener('click', e => { const b = e.target.closest('[data-sw]'); if (b) set(b.dataset.sw, b); }); any.querySelector('input').addEventListener('input', e => { any.style.setProperty('--c', e.target.value); set(e.target.value.toLowerCase(), null); }); }
+const wbFolderSvg = '<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M4 18a10 10 0 0 1 10-10h26c4 0 6 1.500 8.500 4.500l4 5H106a10 10 0 0 1 10 10V80a10 10 0 0 1-10 10H14A10 10 0 0 1 4 80z" fill="var(--c)" fill-opacity=".6"/><path d="M4 34a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8v46a10 10 0 0 1-10 10H14A10 10 0 0 1 4 80z" fill="var(--c)"/></svg>';
+function wbColour(id){
+  const x = wbGet(id); if (!x) return; const f = x.k === 'f'; let v = f ? (wbHex(x.c) ? x.c : '') : x.v === '-' ? '-' : wbCoverCol(x); const show = d => { const p = d.querySelector('.wbpv'); if (f) p.style.setProperty('--c', v || wbCol({ ...x, c: null })); else { p.classList.toggle('off', v === '-'); p.style.setProperty('--cv', v === '-' ? 'transparent' : v); } };
+  openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wbch" style="max-width:440px"><header><h2 id="wbch">${f ? 'Folder colour' : 'Cover'}</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header><div class="body wbcolb">${f ? `<div class="wbpv f">${wbFolderSvg}</div>` : '<div class="wbpv n"><span class="wbcov"></span></div>'}${wbSwHtml(f ? 'f' : 'n', v)}</div><footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" id="wbcgo">Done</button></footer></div>`, d => { show(d); wbSwOn(d, c => { v = c; show(d); });
+    d.querySelector('#wbcgo').addEventListener('click', async e => { e.stopPropagation(); closeDialog(); await wbSet(id, f ? { c: v || null } : { v }, f ? 'folder colour' : 'cover'); if (!f) ls.set('md-wb-v', v); if (wbk){ wbkHead(); if (wbk.id === id) wbk.cam?.settle(); } else render(); }); });
 }
-const wbNewFolder = () => wbNameDialog({ title: 'New folder', goL: 'Make folder', done: async n => { await wbSet(uid('wf'), { k: 'f', n: n || 'New folder', up: wb.f || null, at: Date.now() }, 'new folder'); render(); } });
-const wbNewBook = () => wbNameDialog({ title: 'New notebook', goL: 'Start writing', paper: ls.get('md-wb-r', 'lines'), bg: ls.get('md-wb-b', ''), done: async (n, r, b) => { const id = uid('wn'); ls.set('md-wb-r', r); ls.set('md-wb-b', b); await wbSet(id, { k: 'n', n: n || new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long' }), up: wb.f || null, at: Date.now(), r, ...(b ? { b } : {}), ...(ls.get('md-wb-v', '') ? { v: ls.get('md-wb-v', '') } : {}) }, 'new notebook'); go('work', id); } });
+function wbNameDialog({ title, name = '', goL, paper, bg = '', sw = null, sw0 = '', done }){
+  openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wbdh" style="max-width:420px"><header><h2 id="wbdh">${title}</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
+    <div class="body"><div class="field"><label for="wbname">Name</label><input class="in" id="wbname" maxlength="60" autocomplete="off" value="${esc(name)}" data-enter="#wbgo"></div>${paper ? `<div class="field"><span class="lbl">Paper</span><div class="inkseg" id="wbpaper" role="radiogroup" aria-label="Paper">${WB_PAPER.map(([k, l]) => `<button type="button" role="radio" data-wbr="${k}" aria-checked="${k === paper}">${l}</button>`).join('')}</div></div><div class="field"><span class="lbl">Page colour</span><div class="inkseg" id="wbbg" role="radiogroup" aria-label="Page colour">${WB_BG.map(([k, l]) => `<button type="button" role="radio" data-wbbg="${k}" aria-checked="${k === bg}">${k ? l : 'Auto'}</button>`).join('')}</div></div>` : ''}${sw ? `<div class="field"><span class="lbl">${sw === 'f' ? 'Colour' : 'Cover'}</span>${wbSwHtml(sw, sw0)}</div>` : ''}</div>
+    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" id="wbgo">${goL}</button></footer></div>`, d => {
+    const i = d.querySelector('#wbname'); setTimeout(() => { i.focus(); i.select(); }, 30); let r = paper, c = bg, col = sw0; if (sw) wbSwOn(d, v => { col = v; });
+    d.addEventListener('click', e => { const b = e.target.closest('[data-wbr],[data-wbbg]'); if (!b) return; if (b.dataset.wbr) r = b.dataset.wbr; else c = b.dataset.wbbg; [...b.parentElement.children].forEach(x => x.setAttribute('aria-checked', String(x === b))); });
+    d.querySelector('#wbgo').addEventListener('click', e => { e.stopPropagation(); const n = i.value.trim().replace(/\s+/g, ' '); closeDialog(); done(n, r, c, col); }); });
+}
+const wbNewFolder = () => wbNameDialog({ title: 'New folder', goL: 'Make folder', sw: 'f', done: async (n, r, b, c) => { await wbSet(uid('wf'), { k: 'f', n: n || 'New folder', up: wb.f || null, at: Date.now(), ...(c ? { c } : {}) }, 'new folder'); render(); } });
+const wbNewBook = () => wbNameDialog({ title: 'New notebook', goL: 'Start writing', paper: ls.get('md-wb-r', 'lines'), bg: ls.get('md-wb-b', ''), sw: 'n', sw0: ls.get('md-wb-v', '') === '-' ? '-' : wbCoverCol({ v: ls.get('md-wb-v', '') }), done: async (n, r, b, v) => { const id = uid('wn'); ls.set('md-wb-r', r); ls.set('md-wb-b', b); ls.set('md-wb-v', v); await wbSet(id, { k: 'n', n: n || new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long' }), up: wb.f || null, at: Date.now(), r, ...(b ? { b } : {}), ...(v ? { v } : {}) }, 'new notebook'); go('work', id); } });
 async function wbSubjects(){ const have = new Set(wbIn(null).map(x => x.n.toLowerCase())), add = {}; for (const s of kids(null)) if (!have.has(s.name.toLowerCase())) add['wb:' + uid('wf')] = { k: 'f', n: s.name, up: null, at: Date.now(), s: s.id }; undoTx = null; undoLabel = 'subject folders'; S.settings = { ...S.settings, ...add }; await saveSettings(); render(); }
 function wbRename(id){ const x = wbGet(id); if (x) wbNameDialog({ title: x.k === 'f' ? 'Rename folder' : 'Rename notebook', name: x.n, goL: 'Rename', done: async n => { if (n && n !== x.n) await wbSet(id, { n }, 'rename'); render(); } }); }
 /* a folder can't go inside itself */
@@ -26636,7 +26780,7 @@ async function wbDelete(id){
 }
 function wbMenu(id, at, inside){
   const x = wbGet(id); if (!x) return; const b = (a, l) => `<button data-wb="${a}" data-id="${esc(id)}">${l}</button>`;
-  menuAt(`${inside ? '' : b('open', 'Open')}${b('ren', 'Rename…')}${wbAll().some(f => f.k === 'f' && wbCanPut(id, f.id)) || x.up ? b('mv', 'Move to…') : ''}<hr>${b('del', x.k === 'f' ? 'Delete folder' : 'Delete notebook')}`, at);
+  menuAt(`${inside ? '' : b('open', 'Open')}${b('ren', 'Rename…')}${b('col', x.k === 'f' ? 'Folder colour…' : 'Cover…')}${wbAll().some(f => f.k === 'f' && wbCanPut(id, f.id)) || x.up ? b('mv', 'Move to…') : ''}<hr>${b('del', x.k === 'f' ? 'Delete folder' : 'Delete notebook')}`, at);
 }
 function wbMoveMenu(id, at){
   const row = (f, d) => `<button data-wb="mvto" data-id="${esc(id)}" data-f="${esc(f?.id || '')}"${wbCanPut(id, f?.id || null) ? '' : ' disabled'} style="padding-left:${12 + d * 16}px">${f ? esc(f.n) : 'Workbook'}</button>`;
@@ -26644,10 +26788,10 @@ function wbMoveMenu(id, at){
 }
 document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-wb]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const a = b.dataset.wb, id = b.dataset.id || null, r = b.getBoundingClientRect(), at = { x: r.left, y: r.top }; if (b.closest('#menu')) closeMenu();
-  if (a === 'open'){ const x = wbGet(id); if (!x) return; if (x.k === 'n'){ if (id === wbk?.id) return; const t = !wbk && b.querySelector('.wbc'); wb.from = null; if (t){ wb.y = scrollY; wb.from = { id, r: t.getBoundingClientRect(), y: scrollY }; } return go('work', id); } wb.f = id; ls.set('md-wb-f', id); render(); return scrollTo(0, 0); }
-  if (a === 'up'){ wb.f = id; ls.set('md-wb-f', id); return render(); }
+  if (a === 'open'){ const x = wbGet(id); if (!x) return; if (x.k === 'n'){ if (id === wbk?.id) return; const t = !wbk && b.querySelector('.wbc'); wb.from = null; if (t){ wb.y = scrollY; wb.from = { id, r: t.getBoundingClientRect(), y: scrollY }; } return go('work', id); } return wbFolder(id, b.querySelector('svg')); }
+  if (a === 'up') return wbFolder(id);
   if (a === 'menu') return wbMenu(id, { x: r.left - 60, y: r.bottom + 4 });
-  if (a === 'newf') return wbNewFolder(); if (a === 'newn') return wbNewBook(); if (a === 'subs') return wbSubjects();
+  if (a === 'pdfin') return wbPdfPick(); if (a === 'col') return wbColour(id); if (a === 'newf') return wbNewFolder(); if (a === 'newn') return wbNewBook(); if (a === 'subs') return wbSubjects();
   if (a === 'ren') return wbRename(id); if (a === 'mv') return wbMoveMenu(id, at); if (a === 'mvto') return wbMove(id, b.dataset.f || null); if (a === 'del') return wbDelete(id);
   if (wbk) wbkAct(a, b); else ppiAct(a, b);
 }, true);
@@ -26663,7 +26807,7 @@ const WB_IC = { back: '<path d="M4.5 11.2 12 4.5l7.5 6.7V19.5h-5v-5.5h-5v5.5h-5z
   hand: '<path d="M8.5 12.5V5.7a1.5 1.5 0 0 1 3 0V11m0-.5V9.7a1.5 1.5 0 0 1 3 0V11.5m0-.8a1.5 1.5 0 0 1 3 0V12m0-.3a1.4 1.4 0 0 1 2.8 0v3.3a5.5 5.5 0 0 1-5.5 5.5h-1.3a5.5 5.5 0 0 1-4.3-2.100l-3.7-4.7a1.5 1.5 0 0 1 2.3-1.900l.7.7"/>', lasso: '<rect x="4" y="4.5" width="14.5" height="12.5" rx="3.5" stroke-dasharray="3.2 2.5"/><path d="M12 10.5l8 3.3-3.3 1.3-1.4 3.4z" fill="var(--tile, transparent)"/>', hl: '<path d="M9.5 13.7 14.8 4.600l4.3 2.5-5.3 9.100-4.3.3z"/><path d="M9.5 13.7 7 17.2l3.5-.6"/><path d="M4.5 20.7h15" stroke="var(--c)" stroke-width="2.8"/>', tape: '<path d="M4 9.5 15.5 5l4.5 8.5L8.5 19z"/><path d="M8 13l7.5-3M10 15.7l7.5-3"/>', text: '<rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 9.8V8.7h6v1.100M12 8.7v6.8M10.7 15.5h2.600"/><g fill="var(--wbt)"><circle cx="5" cy="5" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="19" cy="19" r="1.5"/></g>', pic: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="8.7" cy="9.7" r="1.5"/><path d="M4 16.5l4.7-3.7 3 2.2 4-4 4.8 4.5"/>', x: '<path d="M7 7l10 10M17 7 7 17"/>', down: '<path d="M7.5 10l4.5 4.5L16.5 10"/>' };
 const wbNewId = () => 'p' + Date.now().toString(36) + inkR();
 async function wbkOpen(id){
-  const from = wb.from?.id === id ? wb.from : null, was = !!wbk; wb.from = null; wbkClose(); const K = wbk = { id, B: null, doc: null, root: document.createElement('div'), io: null, side: false, open: new Set(), colsOf: k => k === 'cover' ? wbCoverInk(wbGet(id)) : K.cols(), rootEl: () => K.root, body: () => K.root.querySelector('.wbbody'), view: () => K.body().getBoundingClientRect(), el: k => wbkEl(k), page: () => wbkPage() };
+  const from = wb.from?.id === id ? wb.from : null, was = !!wbk; wb.from = null; wbkClose(); const K = wbk = { id, B: null, doc: null, root: document.createElement('div'), io: null, side: false, open: new Set(), bg: k => wbBg(id, k), colsOf: k => k === 'cover' ? wbCoverInk(wbGet(id)) : K.bg(k) && wbGet(id)?.b !== 'k' ? inkCols(false) : K.cols(), rootEl: () => K.root, body: () => K.root.querySelector('.wbbody'), view: () => K.body().getBoundingClientRect(), el: k => wbkEl(k), page: () => wbkPage() };
   K.root.className = 'wbv'; K.root.setAttribute('role', 'dialog'); K.root.setAttribute('aria-label', 'Notebook'); K.cols = () => wbCols(wbGet(id)); K.root.dataset.st = 'wait';
   const z = (a, t, menu) => `<button type="button" class="wbb" data-wb="${a}" aria-label="${t}" title="${t}"${menu ? ' aria-haspopup="menu"' : ''}>${wbIc(WB_IC[a.slice(1)])}</button>`;
   const ur = [['undo', 'Undo'], ['redo', 'Redo']].map(([a, l]) => `<button type="button" class="inkb" data-pad="${a}" aria-label="${l}" title="${l}" disabled>${INK_IC[a]}</button>`).join('');
@@ -26674,7 +26818,7 @@ async function wbkOpen(id){
       <div class="wbr">${z('kpaper', 'Paper', 1)}${z('kadd', 'Add a page')}${z('kpdf', 'Save as PDF')}${z('kmore', 'More', 1)}</div></div>
     <div class="wbbody"><div class="wbscroll" tabindex="-1"><div class="wbghost" aria-hidden="true"></div><div class="wbpages"></div><button type="button" class="wbpull" data-wb="kaddend"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21" pathLength="1"/><g class="up"><path d="M24 33V16M17 22.500 24 15.500l7 7"/></g><g class="pg"><path d="M17.500 14h9l4.500 4.500V34H17.500z"/><path d="M24.200 21.500v8M20.200 25.500h8"/></g></svg><b>Add a page</b></button></div><span class="wbpos" role="status"></span><aside class="wbside" aria-label="Pages" hidden><div class="wbths"></div></aside></div><span class="wbsay" role="status"></span>`;
   document.body.appendChild(K.root); document.body.classList.add('wbopen'); K.sc = K.root.querySelector('.wbscroll'); K.host = K.root.querySelector('.wbpages'); K.pullEl = K.root.querySelector('.wbpull'); K.ghost = K.root.querySelector('.wbghost'); const cam = K.cam = wbCam(K); K.pullEl.classList.toggle('bt', cam.mouse); if (!cam.mouse) K.pullEl.querySelector('b').textContent = 'Pull to add a page';
-  const bar = K.root.querySelector('.inkbar'), fl = K.root.querySelector('.wbundo'); bar._cols = K.cols; wbTabAdd(id); wbkHead(); wbkHl(); inkQSync();
+  const bar = K.root.querySelector('.inkbar'), fl = K.root.querySelector('.wbundo'); bar._cols = () => K.colsOf(K.at); wbTabAdd(id); wbkHead(); wbkHl(); inkQSync();
   let D = null; try { D = await inkDocOpen(id); } catch (e){ console.error('ink', e); toast('Couldn’t open this notebook on this device.', 4000); if (wbk === K) go('work'); return; }
   if (wbk !== K) return inkDocClose(id); K.doc = D;
   K.B = inkBoard({ doc: D, bar: () => bar, root: () => K.root, page: wbkPage, cols: K.cols, colsOf: K.colsOf, ctx: K, surf: { objs: f => { wbObjs(f); cam.papers(f.cv.parentElement); }, tool: wbTool, ready: f => cam.ready(f.cv.parentElement), neat: k => wbSay('Tidied into a ' + k) }, tool: wbkTool, stepped: wbSelClear, changed: (key, st) => { if (wbS && !wbS.keep) wbSelClear(); wbkMini(key); cam.dirty(key); if (key === K.blank && st.length) wbkKeep(); },
@@ -26725,25 +26869,25 @@ function wbkLay(){
   const K = wbk, p = inkMeta(K.id)?.p || []; if (!K.blank || p.includes(K.blank)) K.blank = wbNewId(); const want = [...(wbHasCover(wbGet(K.id)) ? ['cover'] : []), ...(p.length ? p : [K.blank])], old = new Map([...K.host.children].map(e => [e.dataset.pg, e])); let n = 0;
   want.forEach((id, i) => { let el = old.get(id); old.delete(id); if (!el){ el = document.createElement('div'); el.className = 'wbpage'; el.dataset.pg = id; el.innerHTML = '<canvas class="wbbase"></canvas><canvas class="wbpap"></canvas><canvas class="wbink"></canvas><div class="wbhit"></div>'; }
     const cv = el.querySelector('.wbink'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', (id === 'cover' ? 'Cover' : 'Page ' + ++n) + (K.doc.get(id).length ? '' : ', empty')); if (K.host.children[i] !== el) K.host.insertBefore(el, K.host.children[i] || null); });
-  old.forEach(el => { el._ik?.ring.remove(); el.remove(); }); K.cam.keys = want; K.cam.places(); K.B.tidy(); wbkSideDraw(); K.cam.said = ''; K.cam.kick();
+  old.forEach(el => { el._ik?.ring.remove(); el.remove(); }); K.cam.keys = want; K.cam.rat = want.map(k => K.bg(k)?.[2] || 1.4); K.cam.places(); K.B.tidy(); wbkSideDraw(); K.cam.said = ''; K.cam.kick();
 }
 /* a page's canvases are made when it comes near */
-function wbkMount(el){ const K = wbk, cv = el.querySelector('.wbink'); el._base = el.querySelector('.wbbase'); el._pap = el.querySelector('.wbpap'); for (const c of [el._base, el._pap, cv]) c.width = c.height = 0; cv._hit = el.querySelector('.wbhit'); cv._ring = K.sc; el._ik = K.B.surf(cv, el.dataset.pg, WB_W, 1, WB_H); wbObjs(el._ik); }
+function wbkMount(el){ const K = wbk, cv = el.querySelector('.wbink'); el._base = el.querySelector('.wbbase'); el._pap = el.querySelector('.wbpap'); for (const c of [el._base, el._pap, cv]) c.width = c.height = 0; cv._hit = el.querySelector('.wbhit'); cv._ring = K.sc; el._ik = K.B.surf(cv, el.dataset.pg, WB_W, 1, (K.bg(el.dataset.pg)?.[2] || 1.4) * WB_W); wbObjs(el._ik); }
 const wbkOrder = p => inkMetaSet({ ['ink:' + wbk.id]: { ...(inkMeta(wbk.id) || {}), p, pt: Date.now() } });
 async function wbkKeep(){ const K = wbk, id = K.blank, p = inkMeta(K.id)?.p || []; if (p.length) return; await wbkOrder([id]); if (wbk === K) wbkLay(); }
 /* a page at the end, and go to it */
 async function wbkAddEnd(){ const K = wbk, p = inkMeta(K.id)?.p || [], n = wbNewId(); await wbkOrder([...(p.length ? p : [K.blank]), n]); if (wbk !== K) return; wbkLay(); wbkGo(n); wbSay('Page added'); }
 const wbkPage = () => wbk.cam.page() || wbk.cam.keys[0];
 /* 2 of 3, in the corner while the pages are moving */
-function wbkPos(quiet){ const K = wbk; if (!K?.B) return; const p = wbkPage(), i = K.cam.keys.indexOf(p), e = K.root.querySelector('.wbpos'); if (K.at !== p && !quiet){ e.classList.add('on'); clearTimeout(K.pt); K.pt = setTimeout(() => e.classList.remove('on'), 1600); } K.at = p; e.textContent = `${i + 1} of ${K.cam.keys.length}`; if (K.side) K.root.querySelectorAll('.wbth').forEach(e => e.classList.toggle('on', e.dataset.pg === p)); K.B.show(); }
+function wbkPos(quiet){ const K = wbk; if (!K?.B) return; const p = wbkPage(), i = K.cam.keys.indexOf(p), e = K.root.querySelector('.wbpos'); if (K.at !== p && !quiet){ e.classList.add('on'); clearTimeout(K.pt); K.pt = setTimeout(() => e.classList.remove('on'), 1600); } const lit = inkLight(K.colsOf(p)[0]); K.at = p; if (K.lit !== lit){ K.lit = lit; inkQSync(); } e.textContent = `${i + 1} of ${K.cam.keys.length}`; if (K.side) K.root.querySelectorAll('.wbth').forEach(e => e.classList.toggle('on', e.dataset.pg === p)); K.B.show(); }
 /* ---- all the pages, small, over the left of the page: press one to go to it ---- */
 function wbkSide(on){ const K = wbk; K.side = on; K.root.querySelector('.wbside').hidden = !on; K.root.querySelector('[data-wb="kside"]').setAttribute('aria-pressed', String(on)); if (on){ inkPopClose(); wbSelClear(); wbkSideDraw(); wbkPos(); K.root.querySelector('.wbth.on')?.scrollIntoView({ block: 'nearest' }); } }
 function wbkSideDraw(){
   const K = wbk; if (!K.side || !K.doc) return; const p = inkMeta(K.id)?.p || [], h = K.root.querySelector('.wbths'), skin = wbSkin(wbGet(K.id)); K.sio?.disconnect();
-  h.innerHTML = K.cam.keys.map((id, i) => { const cov = id === 'cover', n = p.indexOf(id) + 1 || 1; return `<div class="wbth${id === K.at ? ' on' : ''}" data-pg="${esc(id)}"><button type="button" class="wbtb" data-wb="ktopg" aria-label="${cov ? 'Cover' : 'Page ' + n}"><span class="wbc ${cov ? 'wbcov' : skin}"${cov ? ` style="--cv:${wbCoverCol(wbGet(K.id))}"` : ''}><canvas aria-hidden="true"></canvas></span><span>${cov ? 'Cover' : n}</span></button>${cov || p.length ? `<button type="button" class="wbmore" data-wb="${cov ? 'kcov' : 'kpg'}" aria-haspopup="menu" aria-label="More for ${cov ? 'the cover' : 'page ' + n}">${wbIc(WB_IC.more)}</button>` : ''}</div>`; }).join('') + `<div class="wbth new"><button type="button" class="wbtb" data-wb="kaddend" aria-label="Add a page"><span class="wbc">${wbIc('<path d="M12 6v12M6 12h12"/>')}</span><span>Add a page</span></button></div>`;
-  K.sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && wbk === K){ K.sio.unobserve(e.target); const k = e.target.closest('[data-pg]').dataset.pg; wbPaint(e.target, K.doc.get(k), wbGet(K.id), K.colsOf(k)); } }), { root: K.root.querySelector('.wbside'), rootMargin: '200px' }); h.querySelectorAll('canvas').forEach(c => K.sio.observe(c));
+  h.innerHTML = K.cam.keys.map((id, i) => { const cov = id === 'cover', bg = K.bg(id), n = p.indexOf(id) + 1 || 1; return `<div class="wbth${id === K.at ? ' on' : ''}" data-pg="${esc(id)}"><button type="button" class="wbtb" data-wb="ktopg" aria-label="${cov ? 'Cover' : 'Page ' + n}"><span class="wbc ${cov ? 'wbcov' : bg ? 'wbpdf' : skin}"${cov ? ` style="--cv:${wbCoverCol(wbGet(K.id))}"` : bg ? ` style="aspect-ratio:${1 / bg[2]}"` : ''}><canvas aria-hidden="true"></canvas></span><span>${cov ? 'Cover' : n}</span></button>${cov || p.length ? `<button type="button" class="wbmore" data-wb="${cov ? 'kcov' : 'kpg'}" aria-haspopup="menu" aria-label="More for ${cov ? 'the cover' : 'page ' + n}">${wbIc(WB_IC.more)}</button>` : ''}</div>`; }).join('') + `<div class="wbth new"><button type="button" class="wbtb" data-wb="kaddend" aria-label="Add a page"><span class="wbc">${wbIc('<path d="M12 6v12M6 12h12"/>')}</span><span>Add a page</span></button></div><div class="wbth new"><button type="button" class="wbtb" data-wb="pdfin"><span class="wbc">${wbIc('<path d="M12 4.500v10M8 11l4 4 4-4M5 19.500h14"/>')}</span><span>Import a PDF</span></button></div>`;
+  K.sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && wbk === K){ K.sio.unobserve(e.target); const k = e.target.closest('[data-pg]').dataset.pg; wbPaint(e.target, K.doc.get(k), wbGet(K.id), K.colsOf(k), K.bg(k)); } }), { root: K.root.querySelector('.wbside'), rootMargin: '200px' }); h.querySelectorAll('canvas').forEach(c => K.sio.observe(c));
 }
-function wbkMini(k){ const K = wbk; if (!K?.side) return; const c = K.root.querySelector(`.wbth[data-pg="${CSS.escape(k)}"] canvas`); if (c) wbPaint(c, K.doc.get(k), wbGet(K.id), K.colsOf(k)); }
+function wbkMini(k){ const K = wbk; if (!K?.side) return; const c = K.root.querySelector(`.wbth[data-pg="${CSS.escape(k)}"] canvas`); if (c) wbPaint(c, K.doc.get(k), wbGet(K.id), K.colsOf(k), K.bg(k)); }
 const wbkPgMenu = pg => { const x = `data-pgid="${esc(pg)}"`, p = inkMeta(wbk.id)?.p || [], i = p.indexOf(pg), m = (a, l) => `<button data-wb="${a}" ${x}>${l}</button>`; return i < 0 ? '' : m('pgin', 'Add a page after it') + m('pgdup', 'Duplicate') + (i ? m('pgup', 'Move up') : '') + (i < p.length - 1 ? m('pgdn', 'Move down') : '') + '<hr>' + (wbk.doc.get(pg).length ? m('pgcl', 'Clear page') : '') + m('pgdel', 'Delete page'); };
 async function wbkAct(a, b){
   const K = wbk, r = b.getBoundingClientRect(), at = { x: r.left, y: r.bottom + 4 }, m = (a2, l, x = '') => `<button data-wb="${a2}" ${x}>${l}</button>`, meta = inkMeta(K.id), p = meta?.p || [], id = b.dataset.pgid, x = wbGet(K.id);
@@ -26753,17 +26897,16 @@ async function wbkAct(a, b){
   if (a === 'kback') return go('work'); if (a === 'kren') return wbRename(K.id); if (a === 'kside') return wbkSide(!K.side);
   if (a === 'ktopg'){ wbkGo(b.closest('[data-pg]').dataset.pg); if (innerWidth < 700) wbkSide(false); return; }
   if (a === 'zin' || a === 'zout') return K.cam.zoomAt((K.cam.to || K.cam).z * (a === 'zin' ? 1.4 : 1 / 1.4), undefined, undefined, true); if (a === 'z100') return K.cam.zoomAt(K.cam.home(), undefined, undefined, true); if (a === 'kaddend') return wbkAddEnd();
-  if (a === 'kcov') return menuAt('<div class="wbmh">Cover</div>' + WB_COVERS.map(([k, l, c]) => m('cov', `<s style="background:${c || 'none'}"></s>${l}${k === (x.v || '') ? '<i>✓</i>' : ''}`, `data-v="${k}"`)).join(''), { x: at.x - 60, y: at.y });
-  if (a === 'cov'){ await wbSet(K.id, { v: b.dataset.v }, 'cover'); ls.set('md-wb-v', b.dataset.v); wbkHead(); return K.cam.settle(); }
+  if (a === 'kcov') return wbColour(K.id);
   if (a === 'kpaper') return menuAt('<div class="wbmh">Paper</div>' + WB_PAPER.map(([k, l]) => m('rule', l + (k === (x.r || 'lines') ? '<i>✓</i>' : ''), `data-r="${k}"`)).join('') + '<div class="wbmh">Page colour</div>' + WB_BG.map(([k, l]) => m('bg', l + (k === (x.b || '') ? '<i>✓</i>' : ''), `data-b="${k}"`)).join('') + '<hr>' + m('kcov', 'Cover…'), { x: at.x - 60, y: at.y });
   if (a === 'rule'){ await wbSet(K.id, { r: b.dataset.r }, 'paper'); ls.set('md-wb-r', b.dataset.r); return wbkHead(); }
   if (a === 'bg'){ await wbSet(K.id, { b: b.dataset.b }, 'page colour'); ls.set('md-wb-b', b.dataset.b); return wbkHead(); }
-  if (a === 'kmore'){ const pm = wbkPgMenu(wbkPage()); return menuAt((innerWidth < 901 ? m('kpaper', 'Paper and cover…') + m('kpdf', 'Save as PDF') : '') + m('kset', 'Writing settings…') + m('kren', 'Rename notebook…') + '<hr>' + m('zin', 'Zoom in') + m('zout', 'Zoom out') + m('z100', 'Fit the width') + (pm ? '<div class="wbmh">This page</div>' + pm : ''), { x: at.x - 140, y: at.y }); }
+  if (a === 'kmore'){ const pm = wbkPgMenu(wbkPage()); return menuAt((innerWidth < 901 ? m('kpaper', 'Paper…') + m('kpdf', 'Save as PDF') : '') + m('pdfin', 'Import a PDF…') + m('kcov', 'Cover…') + m('kren', 'Rename notebook…') + m('kset', 'Writing settings…') + '<hr>' + m('zin', 'Zoom in') + m('zout', 'Zoom out') + m('z100', 'Fit the width') + (pm ? '<div class="wbmh">This page</div>' + pm : ''), { x: at.x - 140, y: at.y }); }
   if (a === 'kpg') return menuAt(wbkPgMenu(b.closest('[data-pg]').dataset.pg), at);
-  const put = async (n, i) => { await wbkOrder([...p.slice(0, i), n, ...p.slice(i)]); wbkLay(); wbkGo(n); };
+  const put = async (n, i, bg) => { await inkMetaSet({ ['ink:' + K.id]: { ...(inkMeta(K.id) || {}), p: [...p.slice(0, i), n, ...p.slice(i)], pt: Date.now(), ...(bg ? { bg: { ...meta?.bg, [n]: bg } } : {}) } }); wbkLay(); wbkGo(n); };
   if (a === 'kadd'){ const i = p.indexOf(wbkPage()); return p.length ? put(wbNewId(), i + 1) : wbkAddEnd(); }
   if (a === 'pgin') return put(wbNewId(), p.indexOf(id) + 1);
-  if (a === 'pgdup'){ const n = wbNewId(); K.doc.put(n, inkUnpack(inkPack(K.doc.get(id)).map(({ i, ...s }) => ({ ...s, i: inkR() })))); return put(n, p.indexOf(id) + 1); }
+  if (a === 'pgdup'){ const n = wbNewId(); K.doc.put(n, inkUnpack(inkPack(K.doc.get(id)).map(({ i, ...s }) => ({ ...s, i: inkR() })))); return put(n, p.indexOf(id) + 1, meta?.bg?.[id]); }
   if (a === 'pgup' || a === 'pgdn'){ const i = p.indexOf(id), j = i + (a === 'pgup' ? -1 : 1), q = [...p]; [q[i], q[j]] = [q[j], q[i]]; await wbkOrder(q); wbkLay(); if (!K.side) wbkGo(id); return; }
   if (a === 'pgcl') return K.B.clear(id);
   if (a === 'pgdel'){ const i = p.indexOf(id), v = meta?.v?.[id]; await inkMetaSet({ ['ink:' + K.id]: { ...meta, p: p.filter(x => x !== id), pt: Date.now(), v: { ...(meta.v || {}), [id]: [Date.now(), null] } } }); wbkLay(); K.cam.settle();
@@ -26875,7 +27018,7 @@ function wbTapeAll(open){ const K = wbC(); K.open.clear(); if (open) for (const 
 
 /* a page's list drawn on any canvas: covers, small pages, the ghost while moving, and the PDF. g is already clear; u turns units into its pixels */
 async function wbDrawAll(g, st, u, cols, { min = 0, tape = 'var', dx = 0, dy = 0 } = {}){
-  const at = s => dx || dy ? { ...s, q: null, b: null, pts: s.pts.map(p => [p[0] - dx, p[1] - dy, p[2]]) } : s, box = s => { const b = wbBox(at(s).pts); return [b[0] * u, b[1] * u, (b[2] - b[0]) * u, (b[3] - b[1]) * u]; };
+  const at = s => dx || dy ? { ...s, q: null, b: null, m: null, pts: s.pts.map(p => [p[0] - dx, p[1] - dy, p[2]]) } : s, box = s => { const b = wbBox(at(s).pts); return [b[0] * u, b[1] * u, (b[2] - b[0]) * u, (b[3] - b[1]) * u]; };
   for (const s0 of st){ if (s0.t) continue; const s = at(s0); if (s.k === 'h') inkHl(g, s, u, cols); else inkDraw(g, s, 1, u, Math.max(s.e ? 0 : min, (s.e || s.w) * u), cols, true); }
   for (const s of st) if (s.t === 'txt'){ const b = wbBox(at(s).pts); g.fillStyle = inkCol(s.c, cols); g.textBaseline = 'middle'; g.save(); g.scale(u, u); g.font = wbFont(s.z); wbLines(s).forEach((l, i) => g.fillText(l, b[0], b[1] + (i + .5) * s.z * WB_LH)); g.restore(); }
   if (tape !== 'none') for (const s of st) if (s.t === 'tape'){ const b = box(s); g.fillStyle = '#e9d9a6'; g.fillRect(...b); }
@@ -26886,7 +27029,7 @@ async function wbDrawAll(g, st, u, cols, { min = 0, tape = 'var', dx = 0, dy = 0
 let wbS = null, wbClip = null;
 const wbIn2 = (p, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++){ const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
 const wbDense = (pts, d) => { const o = [pts[0]]; for (let i = 1; i < pts.length; i++){ const a = pts[i - 1], b = pts[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / d); for (let j = 1; j <= n; j++) o.push([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n, (a[2] ?? .5) + ((b[2] ?? .5) - (a[2] ?? .5)) * j / n]); } return o; };
-const wbPlain = s => { const { q, b, drawn, m, ...r } = s; return r; };
+const wbPlain = s => { const { q, qu, b, drawn, m, ...r } = s; return r; };
 /* what a precise rub took out of a stroke would come back once the stroke moved away from the rub: cut it into the pieces that are left */
 function wbCut(s, rubs){
   const b = wbBox(s.pts), near = rubs.filter(e => { const r = wbBox(e.pts), m = e.e / 2 + 2; return r[0] - m < b[2] && r[2] + m > b[0] && r[1] - m < b[3] && r[3] + m > b[1]; }); if (!near.length) return [wbPlain(s)];
@@ -26981,12 +27124,12 @@ document.addEventListener('drop', e => { if (!wbC()?.B) return; const fs = [...(
 async function wbPdf(){
   const K = wbk, x = wbGet(K.id), pages = inkMeta(K.id)?.p || []; if (!pages.length) return toast('Nothing written yet.', 1800); toast('Making the PDF…', 20000); await K.doc.flush();
   const enc = new TextEncoder(), out = [], off = []; let len = 0; const add = b => { const a = typeof b === 'string' ? enc.encode(b) : b; out.push(a); len += a.length; }, obj = (n, head, body) => { off[n] = len; add(`${n} 0 obj\n${head}`); if (body){ add('\nstream\n'); add(body); add('\nendstream'); } add('\nendobj\n'); };
-  const W = 1500, H = 2100, u = W / WB_W, cols = inkCols(false), dark = c => typeof c === 'string' && inkLight(c) && !/^#(..)(?!\1)/.test(c) ? 0 : c; add('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n'); const kids2 = pages.map((_, i) => `${3 + i * 3} 0 R`).join(' '); obj(1, '<</Type/Catalog/Pages 2 0 R>>'); obj(2, `<</Type/Pages/Count ${pages.length}/Kids[${kids2}]>>`);
+  const W = 1500, u = W / WB_W, cols = inkCols(false), dark = c => typeof c === 'string' && inkLight(c) && !/^#(..)(?!\1)/.test(c) ? 0 : c; add('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n'); const kids2 = pages.map((_, i) => `${3 + i * 3} 0 R`).join(' '); obj(1, '<</Type/Catalog/Pages 2 0 R>>'); obj(2, `<</Type/Pages/Count ${pages.length}/Kids[${kids2}]>>`);
   for (let i = 0; i < pages.length; i++){
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); await wbDrawAll(g, K.doc.get(pages[i]).map(s => s.k === 'h' ? s : { ...s, c: dark(s.c) }), u, cols, { tape: 'none' });
-    g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#d9dce1'; const r = x.r || 'lines', ln = 30 * u; if (r !== 'blank') for (let y = 1; y < 42; y++){ if (r === 'dots') for (let c = 1; c < 30; c++) g.fillRect(c * ln - 1.5, y * ln - 1.5, 3, 3); else g.fillRect(0, y * ln, W, 1); } if (r === 'grid') for (let c = 1; c < 30; c++) g.fillRect(c * ln, 0, 1, H); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-    const jpg = new Uint8Array(await (await new Promise(r2 => cv.toBlob(r2, 'image/jpeg', .9))).arrayBuffer()), n = 3 + i * 3; cv.width = 0; const c = 'q 595 0 0 833 0 0 cm /I Do Q';
-    obj(n, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 833]/Resources<</XObject<</I ${n + 1} 0 R>>>>/Contents ${n + 2} 0 R>>`); obj(n + 1, `<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>`, jpg); obj(n + 2, `<</Length ${c.length}>>`, c);
+    const bg = K.bg(pages[i]), hw = bg?.[2] || 1.4, H = Math.round(W * hw), ph = Math.round(595 * hw); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); await wbDrawAll(g, K.doc.get(pages[i]).map(s => s.k === 'h' ? s : { ...s, c: dark(s.c) }), u, cols, { tape: 'none' });
+    g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#d9dce1'; const r = bg ? 'blank' : x.r || 'lines', ln = 30 * u, under = bg && await wbPdfPiece(bg, u, 0, 0, W, H).done; if (under) g.drawImage(under, 0, 0); if (r !== 'blank') for (let y = 1; y < 42; y++){ if (r === 'dots') for (let c = 1; c < 30; c++) g.fillRect(c * ln - 1.5, y * ln - 1.5, 3, 3); else g.fillRect(0, y * ln, W, 1); } if (r === 'grid') for (let c = 1; c < 30; c++) g.fillRect(c * ln, 0, 1, H); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    const jpg = new Uint8Array(await (await new Promise(r2 => cv.toBlob(r2, 'image/jpeg', .9))).arrayBuffer()), n = 3 + i * 3; cv.width = 0; const c = `q 595 0 0 ${ph} 0 0 cm /I Do Q`;
+    obj(n, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 ${ph}]/Resources<</XObject<</I ${n + 1} 0 R>>>>/Contents ${n + 2} 0 R>>`); obj(n + 1, `<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>`, jpg); obj(n + 2, `<</Length ${c.length}>>`, c);
   }
   const at = len, total = 3 + pages.length * 3; add(`xref\n0 ${total}\n0000000000 65535 f \n` + off.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<</Size ${total}/Root 1 0 R>>\nstartxref\n${at}\n%%EOF`);
   const all = new Uint8Array(len); let p = 0; for (const a of out){ all.set(a, p); p += a.length; } const done = await saveBytes((x.n.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'Notebook') + '.pdf', all, 'application/pdf'); toast(done === 'saved' ? 'PDF saved' : 'Not saved', 2200); return all;
