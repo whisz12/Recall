@@ -952,48 +952,22 @@ body.desktop .sidesres .sidelabel{padding-top:2px}
 .tclean.on{border-color:var(--accent);color:var(--accent)}
 /* scratchpad */
 .padwrap{margin:24px auto 0;max-width:780px;border:1px solid var(--border-2);border-radius:0;background:var(--surface);overflow:hidden;overflow:clip}
-/* the tools stay at the top of the screen while you scroll down the page (overflow:clip, unlike hidden, lets sticky work) */
-.padwrap:not(.full) .padbar{position:sticky;top:var(--padtop,0px);z-index:4;background:var(--surface);border-radius:0}
 /* the bottom bar (Back, Edit, Exit) on narrow screens would sit over the page while you write: it goes while the scratchpad is open */
 body.h-pad #answerbar.lhbar{display:none}
 /* home-screen app: start the top bars below the band iOS blurs under the status bar */
 html.iosapp{--sat:calc(env(safe-area-inset-top,0px) + 32px)}
 .reviewer .padwrap{max-width:1040px}
-.padbar{display:flex;align-items:center;gap:4px;padding:8px 12px;border-bottom:1px solid var(--border);flex-wrap:wrap}
-.padb{border:0;background:none;color:var(--fg-2);border-radius:0;padding:4px 8px;font-size:13px;font-family:var(--chrome);line-height:1.2}
-.padb:hover{background:var(--hover);color:var(--fg)} .padb.on{background:color-mix(in srgb, var(--accent) 22%, transparent);color:var(--fg)}
-.padc{width:20px;height:20px;border-radius:50%;border:2px solid transparent;background:var(--c);padding:0;margin:0 1px;box-shadow:0 0 0 1px color-mix(in srgb, var(--fg) 30%, transparent)}
-.padc.on{border-color:var(--fg)}
-.pads{width:26px;height:26px;border:0;background:none;border-radius:0;display:grid;place-items:center;padding:0}
-.pads i{display:block;border-radius:50%;background:var(--fg-2)} .pads.on{background:var(--hover)} .pads.on i{background:var(--fg)}
-.padsep{width:1px;height:18px;background:var(--border-2);margin:0 5px}
-#pad{display:block;width:100%;height:380px;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background-color:var(--surface);background-image:radial-gradient(circle, rgba(var(--ovr),.16) 1px, transparent 1.4px);background-size:22px 22px}
+#pad{display:block;width:100%;height:380px;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
 #pad.erasing{cursor:none}
 #pad.fscroll{touch-action:pan-x pan-y}
 .padcv{position:relative;background:var(--surface)}
 .padwrap:not(.full) .padcv{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
-.padb.padzv{min-width:48px;font-variant-numeric:tabular-nums;text-align:center}
-.padb.padzb{min-width:28px;text-align:center}
-.padb:disabled{opacity:.4;cursor:default}
 .padcur{display:none;position:absolute;pointer-events:none;z-index:2;border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(0,0,0,.6);box-shadow:0 0 0 1px rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.8);background:rgba(0,0,0,.05)}
 .padwrap.full{position:fixed;inset:0;z-index:45;margin:0;max-width:none;border:0;border-radius:0;display:flex;flex-direction:column;background:var(--bg)}
 .padwrap.full,.padwrap.full *{-webkit-app-region:no-drag}
-.padwrap.full .padbar{background:var(--surface);padding-top:calc(8px + var(--sat));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
-body.desktop:not(.win):not(.hosted) .padwrap.full .padbar{padding-left:84px;min-height:46px}
-body.desktop.win:not(.hosted) .padwrap.full .padbar{padding-right:150px;min-height:40px}
-@media (max-width:700px){ .padwrap .padbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} .padwrap .padbar::-webkit-scrollbar{display:none} .padwrap .padbar > *{flex:none} .padwrap .padbar .dlabel,.padwrap .padbar .grow,.padwrap.full .hintm{display:none} }
-.padb{white-space:nowrap}
-.padbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,var(--pqa)) 12px minmax(0,var(--pqb))}
-.padq{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--surface);padding:16px 20px 40px}
 .padq .padqa{max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;font-size:16px}
 .padq hr{border:0;border-top:1px solid var(--border-2);margin:16px 0}
-.padqh{background:var(--border);cursor:col-resize;touch-action:none;position:relative}
-.padqh::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:46px;border-radius:0;background:var(--fg-2);opacity:.5;transform:translate(-50%,-50%)}
-.padqh:hover::after{opacity:.9}
 .padscroll{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff;min-width:0}
-.padbody.qhide{grid-template-columns:minmax(0,1fr)} .padbody.qhide .padq,.padbody.qhide .padqh{display:none}
-@media (orientation:portrait){ .padbody{grid-template-columns:none;grid-template-rows:minmax(0,var(--pqa)) 12px minmax(0,var(--pqb))} .padqh{cursor:row-resize} .padqh::after{width:46px;height:4px} .padbody.qhide{grid-template-rows:minmax(0,1fr)} }
-.padwrap.full .padmore{background:var(--surface)}
 .padfoot{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);background:var(--surface)}
 .padfoot small{opacity:.7;font-size:11px;margin-left:4px}
 #pad.tall{height:min(72vh,760px)}
@@ -1003,8 +977,6 @@ body.desktop.win:not(.hosted) .padwrap.full .padbar{padding-right:150px;min-heig
 
 #pad{height:380px}
 #pad.tall{height:auto}
-.padmore{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--border)}
-.padmore .hintm{margin-left:auto}
 body.padding{-webkit-user-select:none;user-select:none}
 /* keep the close button reachable while scrolling a long dialog */
 .dialog > header{position:sticky;top:calc(-1 * max(24px, var(--sat)));z-index:3;background:var(--surface);border-radius:0}
@@ -1256,7 +1228,6 @@ html.lh .qa.leaving,html.lh #lhdock.leaving{animation:leave .13s ease-in both}
 html.lh .done{border-radius:0;border-color:var(--border)}
 html.lh .done h1{font:600 22px var(--ui);letter-spacing:-.015em}
 html.lh .padwrap{border-radius:0}
-html.lh .padb{font-family:var(--ui)}
 
 /* ---------- stats ---------- */
 .ptitle{margin:0 0 16px;font:600 22px/1.2 var(--ui);letter-spacing:-.015em}
@@ -3376,48 +3347,13 @@ html.imgduo :is(.qa,.bcard,.bthumb,.thumbs,.h7th,.nlpv,.brthumb) img.keepc,html.
 .duow>img.duoreg{position:absolute;left:0;top:0;width:100%;height:100%;margin:0 !important;pointer-events:none;border-radius:0}
 /* scratchpad: one floating bar of tools; the page has no edges */
 .padwrap:not(.full){margin:16px 0 0;border:1px solid var(--border);border-radius:0;overflow:hidden;background:var(--surface)}
-.padhead{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--border)}
-.padtt{flex:1;color:var(--fg-3);font:400 13px var(--ui)}
-.padacts{display:flex;flex-wrap:wrap;gap:2px}
-.padl{height:28px;padding:0 8px;border:0;border-radius:0;background:none;color:var(--fg-2);font:400 13px var(--ui);cursor:pointer}
-.padl:hover{background:var(--hover);color:var(--fg)}
-.padstage{position:relative}
 .padwrap:not(.full) .padcv{height:min(62vh,640px);overflow:auto;overscroll-behavior:contain}
-.padcv,#pad,.padscroll{background-color:var(--surface) !important}
-html.lh #pad{background-image:linear-gradient(rgba(var(--ovr),.07) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ovr),.07) 1px,transparent 1px);border:0;border-radius:0}
-.padwrap .padbar,.padwrap:not(.full) .padbar,.padwrap.full .padbar{position:absolute;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:2px;flex-wrap:nowrap;width:max-content;max-width:calc(100% - 24px);overflow-x:auto;padding:5px 8px !important;min-height:0 !important;border:1px solid var(--border-2);border-radius:0;background:var(--surface-2);box-shadow:0 10px 30px rgba(0,0,0,.35);scrollbar-width:none}
-.padwrap:not(.full) .padbar{top:12px}
-.padwrap.full .padbar{bottom:20px}
-.padbar::-webkit-scrollbar{display:none}
-.padt{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border:0;border-radius:0;background:none;color:var(--fg);font:400 15px var(--ui);cursor:pointer}
-.padt svg{width:18px;height:18px}
-.padt:hover{background:var(--hover)}
-.padt.on{background:var(--border-2)}
-.padt[disabled]{opacity:.35;cursor:default}
-.padzv{font-size:12px !important;min-width:46px;font-variant-numeric:tabular-nums}
-.padbar .padsep{width:1px;height:22px;margin:0 4px;background:var(--border-2);flex:none}
-.padbar .padc{width:28px;height:28px;border:0;border-radius:0;background:none;position:relative;cursor:pointer;flex:none}
-.padbar .padc::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--c)}
-.padbar .padc.on::before{content:"";position:absolute;inset:3px;border-radius:50%;box-shadow:0 0 0 1.5px var(--c)}
-.padbar .pads{width:30px;height:30px;border:0;border-radius:0;background:none;display:grid;place-items:center;cursor:pointer;flex:none}
-.padbar .pads i{display:block;border-radius:50%;background:var(--fg)}
-.padbar .pads.on{background:var(--border-2)}
-.padmore{display:none !important}
 .padwrap.full{background:var(--bg)}
-.padtop{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px 0 20px;border-bottom:1px solid var(--border);background:var(--bg)}
-body.desktop:not(.win):not(.hosted) .padwrap.full .padtop{padding-left:84px;-webkit-app-region:drag}
-body.desktop.win:not(.hosted) .padwrap.full .padtop{padding-right:150px;-webkit-app-region:drag}
-.padtop button{-webkit-app-region:no-drag}
-.padright{position:relative;min-width:0;min-height:0;display:flex}
-.padright .padscroll{flex:1;min-width:0}
-.padq{background:var(--bg) !important;padding:24px 24px 40px !important;position:relative}
 .padq .padqa{font-size:var(--pqfs,22px) !important}
 .padq .padqa .qtext{font-size:inherit;line-height:1.55}
 .padqsz{display:flex;justify-content:flex-end;gap:4px;margin:-8px 0 8px}
 .padqsz button{width:28px;height:26px;border:1px solid var(--border-2);border-radius:0;background:var(--surface);color:var(--fg);font:400 12px var(--ui);cursor:pointer}
 .padqsz button + button{font-size:16px}
-.padqh{background:var(--border) !important}
-@media (max-width:700px){ .padhead .padtt{display:none} .padwrap .padbar{left:8px;right:8px;transform:none;width:auto;max-width:none} }
 
 /* H7 fixes after the first screenshot pass */
 html.lh body.desktop .toolbar .sidesub{height:auto;min-height:0}
@@ -3485,7 +3421,6 @@ html.lh .h7ovs .tdo .tdtabs{overflow:visible;flex-wrap:wrap;row-gap:8px}
 }
 
 html.lh .h7thmini .trow{min-height:0 !important;height:2px;gap:0}
-.padwrap:not(.full) .padbar{top:auto;bottom:12px}
 /* Progress, H7 */
 .h7st{max-width:1240px;margin:0 auto;padding:0 40px 48px}
 .h7sttabs{margin-top:4px}
@@ -3614,11 +3549,7 @@ body.h7grabbing,body.h7grabbing *{cursor:grabbing !important}
 .sashuf{display:inline-flex;align-items:center;gap:8px;margin-left:16px;color:var(--fg-2);font-size:13px;cursor:pointer}
 /* full-screen scratchpad on iPad and iPhone: keep its buttons clear of the status bar and window controls at the top,
    and of the home bar at the bottom */
-.padwrap.full .padtop{padding-top:var(--sat);min-height:calc(46px + var(--sat));padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(12px, env(safe-area-inset-right,0px))}
-html.iosapp .padwrap.full .padtop{padding-left:max(20px, env(safe-area-inset-left,0px))}
-.padwrap.full .padbar{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .padwrap.full .padfoot{padding-bottom:max(12px, env(safe-area-inset-bottom,0px))}
-@media (max-width:760px){ .padwrap.full .padtop{flex-wrap:wrap;row-gap:0} .padwrap.full .padtop .padtt{flex:1 0 100%;padding-top:4px} }
 
 /* Exam timer */
 .h7exm{max-width:1000px;margin:0 auto;padding:0 40px 48px}
@@ -5721,27 +5652,17 @@ html.dk .hq-b .mq-img img{filter:invert(1) hue-rotate(180deg) brightness(.92);mi
 @keyframes hq-in{from{opacity:0;transform:translateY(8px)}}
 .hq-q.hq-in{animation:hq-in .26s cubic-bezier(.2,.7,.2,1) both}
 .hq-q.hq-out{opacity:0;transform:translateY(-6px) scale(.985);transition:opacity .2s ease-out,transform .2s ease-out}
-/* Try: the pad (always a white page, so the ink reads in every theme) */
+/* Try: the pad, on the same page as the scratchpad */
 body.hq-padding{overflow:hidden}
-.hq-pad{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#f4f4f2;color:#1b1c1f;animation:hq-padin .2s cubic-bezier(.2,.7,.2,1);-webkit-app-region:no-drag}
+.hq-pad{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);animation:hq-padin .2s cubic-bezier(.2,.7,.2,1);-webkit-app-region:no-drag}
 .hq-pad *{-webkit-app-region:no-drag}
 .hq-pad.out{opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s}
 @keyframes hq-padin{from{opacity:0;transform:translateY(12px)}}
-.hq-padbar{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;border-bottom:1px solid #dcdcd8;background:#fbfbfa;flex:none;--fg:#1b1c1f;--fg-2:#43454b;--fg-3:#6b6e75;--surface:#fff;--surface-2:#eeeeec;--hover:#e8e8e5;--border-2:#cfcfca;--bg:#fbfbfa}
-body.desktop .hq-padbar{padding-left:96px}
-html.fs body.desktop .hq-padbar,html.hosted body.desktop .hq-padbar{padding-left:16px}
-.hq-padbar .btn{background:#eeeeec;border-color:transparent;color:#1b1c1f}
-.hq-padbar .btn:hover{background:#e4e4e1}
-.hq-padbar .btn.primary{background:var(--accent-btn);color:var(--btn-fg)}
-.hq-padt{font:italic 13px var(--ui);color:#6b6e75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.hq-padtool{min-width:150px}
-.hq-padq{position:relative;flex:none;max-height:42vh;overflow-y:auto;background:#fff;border-bottom:1px solid #dcdcd8;padding:20px max(24px, calc(50% - 400px))}
-.hq-padq .hq-b{color:#1b1c1f}
-.hq-padq .hq-b .mq-img img{filter:none!important;mix-blend-mode:multiply!important}
+.hq-padq{position:relative;max-width:900px;margin:0 auto;padding:28px 0 8px}
 .hq-padcv{position:absolute;left:0;top:0;width:100%;touch-action:none}
 .hq-pad.pen .hq-padcv{touch-action:pan-y}
 .hq-padpage{flex:1;overflow-y:auto;overscroll-behavior:contain}
-.hq-padsheet{position:relative;max-width:900px;margin:24px auto;background:#fff;border-radius:0;box-shadow:0 0 0 1px #e0e0dc,0 2px 8px rgba(0,0,0,.05);background-image:repeating-linear-gradient(to bottom,transparent 0 35px,#eef0f3 35px 36px)}
+.hq-padsheet{position:relative;max-width:900px;margin:20px auto;border:1px solid var(--border-2)}
 .hq-padsheet .hq-padcv{height:100%}
 @media (prefers-reduced-motion:reduce){ .hq-pop,.hq-pad,.hq-q.hq-in{animation:none} .hq-q.hq-out,.hq-pad.out,.hq-bar span{transition:none} }
 /* iPad portrait and phones */
@@ -5767,9 +5688,6 @@ body:not(.desktop) .hq-gen{top:max(0px, var(--tbh, 0px))}
   .hq-q.hq-cur::before{display:none}
   .hq-try{padding:0 10px}
   .hq-ic,.hq-try{height:36px}.hq-ic{width:36px}
-  .hq-padbar{padding:0 8px;gap:4px}.hq-padt{display:none}.hq-padtool{min-width:120px}
-  .hq-padq{padding:16px}
-  .hq-padsheet{margin:12px}
 }
 @keyframes hq-sheet{from{transform:translateY(24px);opacity:0}}
 
@@ -5801,12 +5719,8 @@ body:not(.desktop) .hq-gen{top:max(0px, var(--tbh, 0px))}
 .hq-pq .hq-try:hover{background:none;color:var(--fg)}
 .hq-pq .hq-sol,.hq-work{margin-left:calc(2em + 16px)}
 .hq-work{margin-top:10px}
-.hq-wbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:0 0 8px;font-size:12px}
-.hq-wtool{display:flex;gap:2px;padding:2px;border-radius:0;background:color-mix(in srgb, var(--fg) 6%, transparent)}
-.hq-wtool button{border:0;background:none;padding:4px 10px;border-radius:0;font:400 12px var(--ui);color:var(--fg-3);cursor:pointer}
-.hq-wtool button[aria-pressed="true"]{background:var(--surface);color:var(--fg);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.14)}
-.hq-wnote{color:var(--fg-3)}
-.hq-wsheet{position:relative;border:1px solid var(--border);border-radius:0;background-color:#fdfdfd;background-image:radial-gradient(#d5dadf 1px, transparent 1px);background-size:22px 22px;overflow:hidden}
+.hq-wnote{color:var(--fg-3);font-size:13px}
+.hq-wsheet{position:relative;border:1px solid var(--border-2);overflow:hidden}
 .hq-wsheet .hq-padcv{height:100%}
 aside.hq-sheet{min-width:0;position:sticky;top:76px;flex:0 0 260px;display:flex;flex-direction:column;gap:10px;padding-top:20px}
 .hq-shh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
@@ -6390,7 +6304,6 @@ html:root body .toolbar nav button.navspoke{display:none}
 /* a line read as a picture (maths it couldn't type out) sits in the text like a line, not a centred diagram */
 .hq-b img.hqu-line{display:block;max-width:100%;height:auto;margin:0 0 .2em;mix-blend-mode:multiply}
 html.dk .hq-b img.hqu-line{filter:invert(1) hue-rotate(180deg) brightness(.92);mix-blend-mode:screen}
-.hq-padq .hq-b img.hqu-line{filter:none!important;mix-blend-mode:multiply!important}
 .hqu-comp .bform .field,.hqu-comp .bform .row2 > *{min-width:0}
 .hqu-comp .bform .in{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
 .hqu-comp .bform select.in{text-overflow:ellipsis}
@@ -7433,6 +7346,72 @@ html:is(.lh,#_#__) .mka.nlg.nlg .mkadt{font:400 24px/1.35 var(--ui)}html:is(.lh,
 @media (max-width:700px){html:is(.lh,#_#__) .mka.nlg.nlg .mkxnew{gap:0 14px;margin-bottom:28px}.nlm,.nlm > div{gap:16px}.nlc{padding:18px 18px 14px}.nlpv{margin:-18px -18px 16px;padding:12px}.nlrh{flex-wrap:wrap}.nlrh p{flex:1 0 100%}html:is(.lh,#_#__) .mka.nlg.nlg .mkaback{height:44px;margin-bottom:16px}html:is(.lh,#_#__) .nl-s{height:44px}}
 html:is(.lh,#_#__) .mka.nlg.nlg .mkxnew{position:relative}html:is(.lh,#_#__) .mka.nlg.nlg .mkxdd{top:calc(100% + 1px);bottom:auto}
 /* end part 7 */
+/* ===== the scratchpad, on cards and in the question bank (27 Dec 2026): a bar of square buttons joined to the top of a ruled page.
+   The page is the theme's black, or white on a light theme, and the main ink is the theme's text colour. ===== */
+html{--padpg:#fff;--padrule:#dcdee3}
+html.dk{--padpg:var(--bg);--padrule:color-mix(in srgb, var(--fg) 13%, transparent)}
+#pad,.padcv,.padscroll,.hq-wsheet,.hq-padsheet{background-color:var(--padpg)}
+#pad,.hq-wsheet,.hq-padsheet{background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) calc(100% - 1px));background-size:100% 36px}
+.padwrap:not(.full){margin:16px 0 0;border:1px solid var(--border-2);background:var(--padpg);overflow:hidden;overflow:clip}
+.inkbar{position:relative;z-index:6;display:flex;align-items:center;gap:8px 16px;padding:8px;background:var(--bg);border-bottom:1px solid var(--border-2);flex:none}
+.padwrap:not(.full) .inkbar{position:sticky;top:var(--padtop,0px)}
+.hq-work .inkbar{border:1px solid var(--border-2);border-bottom:0}
+.inkt{display:flex;gap:6px;flex:none}
+.inkm{display:flex;align-items:center;gap:6px;min-width:0}
+.inka{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-left:auto;min-width:0}
+.inkm:empty{display:none}
+html:is(.lh,#_#__) .inkb{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;padding:0;border:1px solid var(--border-2);border-bottom-width:2px;border-radius:0;background:var(--surface);color:var(--fg);font:400 13px var(--ui);cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .12s,color .12s,border-color .12s}
+html:is(.lh,#_#__) .inkb svg{width:18px;height:18px}
+html:is(.lh,#_#__) .inkb:hover{background:var(--hover)}
+html:is(.lh,#_#__) .inkb[aria-pressed="true"]{background:var(--accent-btn);border-color:var(--accent-btn);color:var(--btn-fg)}
+/* the corner says there's more behind it: press the tool you're on for its settings */
+html:is(.lh,#_#__) .inkb[aria-haspopup]::after{content:"";position:absolute;right:3px;bottom:3px;border:3px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor;opacity:.55}
+html:is(.lh,#_#__) .inkb:disabled{opacity:.38;cursor:default;background:var(--surface)}
+html:is(.lh,#_#__) .inkb.wide{width:auto;min-width:52px;padding:0 8px}
+html:is(.lh,#_#__) .inkl{border:0;background:none;padding:6px 0;color:var(--fg-2);font:400 13px var(--ui);cursor:pointer;white-space:nowrap}
+html:is(.lh,#_#__) .inkl:hover{color:var(--fg)}
+.inkn{color:var(--fg-3);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inkpop{position:absolute;left:8px;top:calc(100% + 6px);z-index:9;width:300px;max-width:calc(100% - 16px);display:grid;gap:16px;padding:16px;border:1px solid var(--border-2);border-bottom-width:2px;background:var(--surface);color:var(--fg);font:400 13px var(--ui);box-shadow:0 12px 32px rgba(0,0,0,.35);animation:inkpop .14s cubic-bezier(.2,.7,.2,1)}
+@keyframes inkpop{from{opacity:0;transform:translateY(-4px)}}
+.inkseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--border-2)}
+html:is(.lh,#_#__) .inkseg button{height:34px;padding:0 8px;border:0;border-radius:0;background:none;color:var(--fg-2);font:400 13px var(--ui);cursor:pointer}
+html:is(.lh,#_#__) .inkseg button + button{border-left:1px solid var(--border-2)}
+html:is(.lh,#_#__) .inkseg button[aria-checked="true"]{background:color-mix(in srgb, var(--fg) 14%, transparent);color:var(--fg)}
+.inkrow{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;color:var(--fg-2)}
+.inkrow output{color:var(--fg);font-variant-numeric:tabular-nums}
+.inkrow input[type=range],.inkrow canvas,.inkeg{grid-column:1/-1;width:100%;margin:0}
+.inkrow canvas{height:48px;background:var(--padpg);border:1px solid var(--border)}
+.inkeg{height:72px;display:grid;place-items:center;background:var(--padpg);border:1px solid var(--border)}
+.inkeg i{border-radius:50%;border:1.5px solid var(--fg)}
+.inkcs{display:flex;gap:8px}
+html:is(.lh,#_#__) .inkcs button{width:32px;height:32px;padding:0;border:1px solid var(--border-2);border-radius:0;background:var(--c);cursor:pointer}
+html:is(.lh,#_#__) .inkcs button[aria-checked="true"]{outline:2px solid var(--fg);outline-offset:2px}
+.inkck{display:flex;align-items:center;gap:10px;color:var(--fg-2);cursor:pointer}
+.inkck input{margin:0;accent-color:var(--accent-btn)}
+.inktop{display:flex;align-items:center;gap:16px;flex:none;min-height:44px;padding:calc(6px + var(--sat)) max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px));border-bottom:1px solid var(--border);background:var(--bg);-webkit-app-region:drag}
+.inktop .grow{flex:1}
+.inktop button{-webkit-app-region:no-drag}
+body.desktop:not(.win):not(.hosted) .padwrap.full .inktop,html:not(.fs) body.desktop:not(.win):not(.hosted) .hq-pad .inktop{padding-left:92px}
+body.desktop.win:not(.hosted) :is(.padwrap.full,.hq-pad) .inktop{padding-right:150px}
+:is(.padwrap.full,.hq-pad) .inkbar{position:sticky;top:0;margin:0 auto;border:1px solid var(--border-2)}
+.padwrap.full .inkbar{max-width:1000px}
+.hq-pad .inkbar{max-width:900px;margin-top:20px}
+@media (pointer:coarse){ html:is(.lh,#_#__) .inkb{width:44px;height:44px} html:is(.lh,#_#__) .inkl{min-height:44px} html:is(.lh,#_#__) .inkseg button{height:44px} html:is(.lh,#_#__) .inkcs button{width:40px;height:40px} .inkck{min-height:32px} }
+@media (max-width:700px){ .inkbar{flex-wrap:wrap} html:is(.lh,#_#__) .padwrap .inkm{display:none} .inka{flex:1 1 auto} }
+@media (prefers-reduced-motion:reduce){ .inkpop{animation:none} }
+.rub .hq-padcv,#pad.erasing{cursor:none}
+.hq-padcv{cursor:crosshair}
+.hq-wsheet .padcur,.hq-padsheet .padcur,.hq-padq .padcur{z-index:3}
+.padwrap.full .padscroll{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;background:var(--bg);padding:0 max(16px, env(safe-area-inset-right,0px)) 24px max(16px, env(safe-area-inset-left,0px))}
+.padwrap.full :is(.padq,.padcv){max-width:1000px;margin:0 auto}
+.padq{position:relative;padding:28px 0 20px}
+.padq[hidden]{display:none}
+.padwrap.full .padq[hidden] + .inkbar{margin-top:20px}
+.padwrap.full .padqsz{position:absolute;right:0;top:12px;margin:0;z-index:2}
+.padwrap.full .padqa{padding-right:72px}
+.padwrap.full .padcv{border:1px solid var(--border-2);border-top:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+.hq-padpage{padding:0 16px}
+.hq-pad .inkbar + .hq-padsheet{margin-top:0;border-top:0}
 </style>
 
 <div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-w"><span class="gxi-t">Recall</span><i class="gxi-c"></i></div></div>
@@ -8881,27 +8860,101 @@ function occFront(c){
   return `<div class="occwrap"><img src="${esc(imgSrc(c.qImg))}" alt="Question" draggable="false">${boxes.map((b, i) => `<button class="occ" data-occi="${i}" style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%" title="Tap to reveal" aria-label="Hidden part ${i + 1}, tap to reveal"><span>?</span></button>`).join('')}</div>`;
 }
 
+/* ---------- ink: the pen and rubber both pads share (27 Dec 2026) ----------
+   Kept on the device (ls md-ink): k 'f' fountain or 'b' ballpoint, w thickness, c ink colour, er 'stroke' (whole lines) or 'precise',
+   es rubber size in screen pixels, eb back to the pen after a rub, sc scribbling over something rubs it out (cards only).
+   A stroke is { pts: [[x, y, pressure]], k, w, c } or, for the precise rubber, { e: width, pts }. */
+const INK_DEF = { k: 'f', w: 2.5, c: 0, er: 'stroke', es: 20, eb: false, sc: true };
+const ink = (() => { const v = ls.get('md-ink', null), o = { ...INK_DEF, er: ls.get('md-pad-eraser', 'stroke') === 'precise' ? 'precise' : 'stroke', ...(v && typeof v === 'object' ? v : {}) };
+  o.w = Math.min(8, Math.max(1, +o.w || 2.5)); o.es = Math.min(80, Math.max(8, +o.es || 20)); o.c = [0, 1, 2, 3, 4].includes(o.c) ? o.c : 0; return o; })();
+const inkSave = () => ls.set('md-ink', { ...ink });
+/* pressure: a Pencil's own; for a finger or mouse, slow is heavy and fast is light */
+function inkP(e, v){
+  if (e.pointerType === 'pen') return +(e.pressure > 0 ? e.pressure : .5).toFixed(3);
+  const t = e.timeStamp || performance.now(); if (v.t == null){ v.x = e.clientX; v.y = e.clientY; v.t = t; return v.p = .5; }
+  const dt = t - v.t, d = Math.hypot(e.clientX - v.x, e.clientY - v.y); if (dt > 0){ v.p += (Math.max(.22, Math.min(.8, .78 - d / dt * .24)) - v.p) * .3; v.x = e.clientX; v.y = e.clientY; v.t = t; }
+  return +v.p.toFixed(3);
+}
+/* how wide the line is at a point, next to its thickness. The nib is held at 45 degrees, so strokes down to the right are broad and up
+   to the right are fine; both ends come to a point once the stroke is finished. Smoothed, and kept on the stroke as it grows. */
+function inkWid(s, i, done){
+  const P = s.pts; if (s.e) return 1; if (!s.k) return .45 + P[i][2] * 1.1; if (s.k === 'b') return .82 + P[i][2] * .36;
+  const M = s.m || (s.m = []);
+  for (let j = M.length; j <= i; j++){ const a = P[Math.max(0, j - 4)], b = P[j], n = a === b || (a[0] === b[0] && a[1] === b[1]) ? null : Math.abs(Math.sin(Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 4));
+    const to = (.3 + b[2] * 1.3) * (n == null ? .9 : .62 + .62 * n); M[j] = j ? M[j - 1] + (to - M[j - 1]) * .3 : to; }
+  let w = M[i]; if (P.length > 6){ w *= Math.min(1, .35 + i * .16); if (done) w *= Math.min(1, .3 + (P.length - 1 - i) * .16); } return w;
+}
+/* a finished stroke is one filled shape. Drawn a piece at a time, a line finer than a pixel comes out beaded where the pieces overlap. */
+function inkShape(g, s, u, lw){
+  const P = s.pts, n = P.length, X = [[P[0][0] * u, P[0][1] * u, lw * inkWid(s, 0, true) / 2]], mid = (a, b) => [(a[0] + b[0]) / 2 * u, (a[1] + b[1]) / 2 * u];
+  for (let i = 1; i < n; i++){ const to = i === n - 1 ? [P[i][0] * u, P[i][1] * u] : mid(P[i], P[i + 1]), f = X[X.length - 1], cx = P[i][0] * u, cy = P[i][1] * u, w = lw * inkWid(s, i, true) / 2, k = Math.max(1, Math.min(8, Math.ceil(Math.hypot(to[0] - f[0], to[1] - f[1]) / 4)));
+    for (let j = 1; j <= k; j++){ const t = j / k, v = 1 - t; X.push([v * v * f[0] + 2 * v * t * cx + t * t * to[0], v * v * f[1] + 2 * v * t * cy + t * t * to[1], f[2] + (w - f[2]) * t]); } }
+  const dot = p => { g.moveTo(p[0] + p[2], p[1]); g.arc(p[0], p[1], p[2], 0, Math.PI * 2, true); };
+  g.beginPath(); dot(X[0]); let pa = null;
+  for (let i = 1; i < X.length; i++){ const a = X[i - 1], b = X[i], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < 1e-3) continue;
+    const nx = -dy / L, ny = dx / L, an = Math.atan2(dy, dx); if (pa != null && Math.abs(Math.sin((an - pa) / 2)) > .03) dot(a); pa = an;
+    g.moveTo(a[0] + nx * a[2], a[1] + ny * a[2]); g.lineTo(b[0] + nx * b[2], b[1] + ny * b[2]); g.lineTo(b[0] - nx * b[2], b[1] - ny * b[2]); g.lineTo(a[0] - nx * a[2], a[1] - ny * a[2]); g.closePath(); }
+  dot(X[X.length - 1]); g.fill();
+}
+/* draw a stroke from point `from`; u turns its units into canvas pixels, lw is its thickness there */
+function inkDraw(g, s, from, u, lw, cols, done){
+  const P = s.pts, n = P.length; if (!n) return; g.globalCompositeOperation = s.e ? 'destination-out' : 'source-over'; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = cols[s.c] || cols[0];
+  if (n === 1){ g.beginPath(); g.arc(P[0][0] * u, P[0][1] * u, lw * inkWid(s, 0) / 2, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over'; return; }
+  if (done){ inkShape(g, s, u, lw); g.globalCompositeOperation = 'source-over'; return; }
+  for (let i = Math.max(1, from); i < n; i++){ const a = P[i - 1], b = P[i], c = P[i - 2]; g.lineWidth = lw * inkWid(s, i, done); g.beginPath();
+    if (c){ g.moveTo((c[0] + a[0]) / 2 * u, (c[1] + a[1]) / 2 * u); g.quadraticCurveTo(a[0] * u, a[1] * u, (a[0] + b[0]) / 2 * u, (a[1] + b[1]) / 2 * u); }
+    else { g.moveTo(a[0] * u, a[1] * u); g.lineTo((a[0] + b[0]) / 2 * u, (a[1] + b[1]) / 2 * u); }
+    g.stroke(); }
+  g.globalCompositeOperation = 'source-over';
+}
+/* the ring that shows what the rubber will touch */
+const inkRing = (el, x, y) => { if (el) el.style.cssText = `display:block;width:${ink.es}px;height:${ink.es}px;left:${x}px;top:${y}px`; };
+const INK_IC = (d => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${v}</svg>`])))({
+  pen: '<path d="M4 20 6.4 9.6 13.6 6.8 17.2 10.4 14.4 17.6Z"/><path d="M4 20l5.8-5.8"/><circle cx="11.1" cy="12.9" r="1.7"/><path d="M13.6 6.8 16.2 4.2 19.8 7.8 17.2 10.4"/>',
+  ball: '<path d="M4 20l4.2-1L19.5 7.7a2.1 2.1 0 0 0-3-3L5.2 16z"/><path d="M14.4 6.8l3 3"/>',
+  eraser: '<path d="M8.4 19.5 3.9 15a1.6 1.6 0 0 1 0-2.3l8.8-8.8a1.6 1.6 0 0 1 2.3 0l5.1 5.1a1.6 1.6 0 0 1 0 2.3l-8.2 8.2z"/><path d="M8.2 8.4l7.4 7.4"/><path d="M8.4 19.5H20"/>',
+  undo: '<path d="M8.5 13.5 4 9l4.5-4.5"/><path d="M4 9h10.5a5.25 5.25 0 0 1 0 10.5H11"/>', redo: '<path d="M15.5 13.5 20 9l-4.5-4.5"/><path d="M20 9H9.5a5.25 5.25 0 0 0 0 10.5H13"/>',
+  bin: '<path d="M4 6.5h16"/><path d="M9 6.5V4h6v2.5"/><path d="M6 6.5 7 20h10l1-13.5"/><path d="M10 10.5v6M14 10.5v6"/>' });
+const inkTools = tool => `<div class="inkt"><button type="button" class="inkb" data-pad="pen" aria-pressed="${tool !== 'eraser'}" aria-haspopup="dialog" title="Pen. Press again for its settings" aria-label="Pen">${INK_IC[ink.k === 'b' ? 'ball' : 'pen']}</button><button type="button" class="inkb" data-pad="eraser" aria-pressed="${tool === 'eraser'}" aria-haspopup="dialog" title="Eraser. Press again for its settings" aria-label="Eraser">${INK_IC.eraser}</button><button type="button" class="inkb" data-pad="undo" title="Undo (⌘Z)" aria-label="Undo" disabled>${INK_IC.undo}</button><button type="button" class="inkb" data-pad="redo" title="Redo (⇧⌘Z)" aria-label="Redo" disabled>${INK_IC.redo}</button><button type="button" class="inkb" data-pad="clear" title="Clear the page" aria-label="Clear the page">${INK_IC.bin}</button></div>`;
+const inkPress = (root, tool) => root?.querySelectorAll('.inkt [data-pad="pen"],.inkt [data-pad="eraser"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pad === tool)));
+/* the settings under a tool */
+const inkPopClose = () => { const p = $('.inkpop'); if (p){ p.remove(); return true; } return false; };
+function inkPopHtml(tool, card){
+  const seg = (k, label, xs) => `<div class="inkseg" role="radiogroup" aria-label="${label}">${xs.map(([v, l]) => `<button type="button" role="radio" data-ink="${k}:${v}" aria-checked="${ink[k] === v}">${l}</button>`).join('')}</div>`, ck = (k, l) => `<label class="inkck"><input type="checkbox" data-inkc="${k}"${ink[k] ? ' checked' : ''}><span>${l}</span></label>`;
+  if (tool === 'pen') return seg('k', 'Kind of pen', [['f', 'Fountain pen'], ['b', 'Ballpoint']]) +
+    `<div class="inkrow"><label for="inkw">Thickness</label><output id="inkwo">${ink.w}</output><input type="range" id="inkw" min="1" max="8" step="0.5" value="${ink.w}"><canvas id="inkeg" aria-hidden="true"></canvas></div>` +
+    `<div class="inkcs" role="radiogroup" aria-label="Ink">${PAD_COLORS().map((c, i) => `<button type="button" role="radio" data-ink="c:${i}" style="--c:${c}" aria-checked="${ink.c === i}" title="${i ? PAD_INKS[i][1] : padDark() ? 'White' : 'Black'}" aria-label="${i ? PAD_INKS[i][1] : padDark() ? 'White' : 'Black'} ink"></button>`).join('')}</div>`;
+  return seg('er', 'What it rubs out', [['stroke', 'Whole lines'], ['precise', 'Precise']]) +
+    `<div class="inkrow"><label for="inks">Size</label><output id="inkso">${ink.es}</output><input type="range" id="inks" min="8" max="80" step="2" value="${ink.es}"><div class="inkeg" aria-hidden="true"><i style="width:${Math.min(68, ink.es)}px;height:${Math.min(68, ink.es)}px"></i></div></div>` +
+    ck('eb', 'Go back to the pen after each rub') + (card ? ck('sc', 'Scribble over something to rub it out') : '');
+}
+function inkEg(){ const cv = $('#inkeg'); if (!cv) return; const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; cv.width = w * d; cv.height = h * d;
+  const pts = Array.from({ length: 70 }, (_, i) => { const t = i / 69; return [24 + t * (w - 48), h / 2 - Math.sin(t * 13) * 11, .5 + .12 * Math.sin(t * 9)]; }); inkDraw(cv.getContext('2d'), { pts, k: ink.k, c: ink.c }, 1, d, ink.w * d, PAD_COLORS(), true); }
+function inkPop(bar, tool){
+  const was = bar.querySelector('.inkpop')?.dataset.t; inkPopClose(); if (was === tool) return;
+  const p = document.createElement('div'); p.className = 'inkpop'; p.dataset.t = tool; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', tool === 'pen' ? 'Pen settings' : 'Eraser settings'); p.innerHTML = inkPopHtml(tool, !!bar.closest('#padwrap')); bar.appendChild(p);
+  const b = bar.querySelector(`[data-pad="${tool}"]`).getBoundingClientRect(), r = bar.getBoundingClientRect(); p.style.left = Math.max(8, Math.min(b.left - r.left, r.width - p.offsetWidth - 8)) + 'px'; inkEg();
+}
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-ink]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const [k, v] = b.dataset.ink.split(':'); ink[k] = k === 'c' ? +v : v; inkSave();
+  b.parentElement.querySelectorAll('[data-ink]').forEach(x => x.setAttribute('aria-checked', String(x === b))); inkEg(); if (k === 'k') document.querySelectorAll('.inkt [data-pad="pen"]').forEach(x => { x.innerHTML = INK_IC[v === 'b' ? 'ball' : 'pen']; }); }, true);
+document.addEventListener('input', e => { const t = e.target; if (t.id === 'inkw'){ ink.w = +t.value; $('#inkwo').textContent = ink.w; inkEg(); } else if (t.id === 'inks'){ ink.es = +t.value; $('#inkso').textContent = ink.es; const i = $('.inkpop .inkeg i'); if (i) i.style.width = i.style.height = Math.min(68, ink.es) + 'px'; } else if (t.dataset?.inkc) ink[t.dataset.inkc] = t.checked; else return; e.stopPropagation(); inkSave(); }, true);
+document.addEventListener('pointerdown', e => { if ($('.inkpop') && !e.target.closest?.('.inkpop,.inkt [data-pad="pen"],.inkt [data-pad="eraser"]')) inkPopClose(); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('.inkpop')){ e.preventDefault(); e.stopImmediatePropagation(); const t = $('.inkpop').dataset.t, b = $('.inkpop').closest('.inkbar').querySelector(`[data-pad="${t}"]`); inkPopClose(); b?.focus(); } }, true);
+
 /* ---------- scratchpad (Apple Pencil, finger, mouse or trackpad) ----------
    Strokes are stored in "width units" (x / width, y / width), so the pad can grow taller without distorting anything.
    Every change is an op on a history stack, so undo/redo (⌘Z / ⇧⌘Z) covers drawing and erasing alike. */
 let padOpen = ls.get('md-pad', false);
 const PAD_STEP = 420, PAD_W = 2, PAD_H0 = 2400, PAD_ZMIN = 0.5;
-const pad = { tool: 'pen', eraser: ls.get('md-pad-eraser', 'stroke'), color: 0, size: 1, penSeen: false, strokes: [], hist: [], redo: [], cur: null, h: 380, zoom: 1, full: false, qHide: false, qSize: ls.get('md-padq2', 0.44), qFs: ls.get('md-padqfs', 22) };
+const pad = { tool: 'pen', v: {}, penSeen: false, strokes: [], hist: [], redo: [], cur: null, h: 380, zoom: 1, full: false, qHide: false, qFs: ls.get('md-padqfs', 22) };
 /* the page takes the theme's card colour, so the inks follow it: the first is the theme's text colour (black on light, near white on dark),
    the others are lighter on dark themes so they still read */
 const PAD_INKS = [['#111111', 'Black'], ['#1d5fd6', 'Blue'], ['#d63a3a', 'Red'], ['#1f8a4c', 'Green'], ['#e07a00', 'Orange']];
 const PAD_INKS_DARK = ['#f2f2f2', '#6ea8ff', '#ff7a7a', '#4cc38a', '#ffad5c'];
 const padDark = () => getComputedStyle(document.documentElement).getPropertyValue('--ovr').trim().startsWith('255');
 const PAD_COLORS = () => { const fg = getComputedStyle(document.documentElement).getPropertyValue('--fg').trim(), d = padDark(); return PAD_INKS.map((x, i) => i === 0 ? (fg || (d ? PAD_INKS_DARK[0] : x[0])) : d ? PAD_INKS_DARK[i] : x[0]); };
-/* line width in CSS pixels for a pen size on a page this wide (the precise eraser is 6× the pen) */
-const padLw = (size, wCss, tool) => [1.6, 3, 5.5][size] * Math.max(0.8, wCss / PAD_W / 760) * (tool === 'eraser' ? 6 : 1);
-const PAD_ERASE_R = 0.009;   // stroke-eraser reach, in width units
-const PADI = {
-  pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  eraser: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20h11 M4 15l9-9 6 6-8 8H8z M8 11l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  undo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5 M4 9h11a5 5 0 010 10h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  redo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5 M20 9H9a5 5 0 000 10h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-};
+/* line width in CSS pixels on a page this wide */
+const padLw = (w, wCss) => w * Math.max(0.8, wCss / PAD_W / 760);
 function padHtml(){
   if (!padOpen) return '';
   const c = study?.cur ? S.cards[study.cur] : null, full = pad.full && !!c;
@@ -8910,22 +8963,12 @@ function padHtml(){
   const foot = !full ? '' : study.shown
     ? `<div class="padfoot">${[['Again'], ['Hard'], ['Good'], ['Easy']].map(([l], i) => `<button class="btn r${i + 1}" data-act="rate" data-r="${i + 1}" title="Shortcut: ${i + 1}">${l} <small>${fmtIvl(schedule(s, i + 1, now).due - now)}</small></button>`).join('')}</div>`
     : `<div class="padfoot"><button class="btn primary" data-act="show" title="Shortcut: Space">${c.kind === 'learn' ? 'Show explanation' : occOf(c) ? 'Show all' : 'Show answer'}</button></div>`;
-  const a = Math.round(pad.qSize * 100), er = pad.eraser === 'stroke' ? 'Stroke eraser' : 'Precise eraser';
-  const tools = `<div class="padbar" role="toolbar" aria-label="Scratchpad tools">
-      <button class="padt ${pad.tool === 'pen' ? 'on' : ''}" data-pad="pen" title="Pen" aria-label="Pen">${PADI.pen}</button>
-      <button class="padt ${pad.tool === 'eraser' ? 'on' : ''}" data-pad="eraser" title="${er}. Click again to switch. With Apple Pencil, double-tap the page with a finger to swap pen and eraser" aria-label="${er}">${PADI.eraser}</button>
-      <span class="padsep"></span>${PAD_COLORS().map((col, i) => [col, i === 0 ? 'Pen' : PAD_INKS[i][1]]).map(([col, name], i) => `<button class="padc ${pad.color === i && pad.tool === 'pen' ? 'on' : ''}" data-pad="c${i}" style="--c:${col}" title="${name}" aria-label="${name} ink"></button>`).join('')}
-      <span class="padsep"></span>${[0, 1, 2].map(z => `<button class="pads ${pad.size === z ? 'on' : ''}" data-pad="s${z}" title="${['Fine', 'Medium', 'Thick'][z]}" aria-label="${['Fine', 'Medium', 'Thick'][z]} line"><i style="width:${4 + z * 3}px;height:${4 + z * 3}px"></i></button>`).join('')}
-      <span class="padsep"></span><button class="padt" data-pad="undo" title="Undo (⌘Z)" aria-label="Undo">${PADI.undo}</button><button class="padt" data-pad="redo" title="Redo (⇧⌘Z)" aria-label="Redo">${PADI.redo}</button>
-      <span class="padsep"></span><button class="padt padzb" data-pad="zout" title="Zoom out" aria-label="Zoom out" ${pad.zoom <= PAD_ZMIN ? 'disabled' : ''}>−</button><button class="padt padzv" data-pad="z100" id="padzv" title="Back to 100%">${Math.round(pad.zoom * 100)}%</button><button class="padt padzb" data-pad="zin" title="Zoom in. You can also pinch, or hold ⌘ and scroll" aria-label="Zoom in" ${pad.zoom >= PAD_ZMAX ? 'disabled' : ''}>+</button>
-    </div>`;
-  const acts = `<div class="padacts">${full ? `<button class="padl" data-pad="q">${pad.qHide ? 'Show question' : 'Hide question'}</button>` : ''}<button class="padl" data-pad="clear" title="Clear the page">Clear page</button><button class="padl" data-pad="save" title="Add this working to the card's solution images">Save to card</button><button class="padl" data-pad="full" title="${full ? 'Exit full screen (Esc)' : 'Full screen, with the question beside your working'}">${full ? 'Exit full screen' : 'Full screen'}</button>${full ? '' : '<button class="padl" data-pad="close" title="Close scratchpad (P)">Close</button>'}</div>`;
-  if (!full) return `<div class="padwrap" id="padwrap"><div class="padhead"><span class="padtt">Scratchpad</span>${acts}</div><div class="padstage">${sheet}${tools}</div></div>`;
-  return `<div class="padwrap full" id="padwrap"><div class="padtop"><span class="padtt">Scratchpad${c.label ? ' for ' + esc(c.label) : ''}</span>${acts}</div>
-    <div class="padbody ${pad.qHide ? 'qhide' : ''}" id="padbody" style="--pqa:${a}fr;--pqb:${100 - a}fr">
-      <aside class="padq" id="padq" aria-label="Question" style="--pqfs:${pad.qFs}px"><div class="padqsz" role="group" aria-label="Question text size"><button type="button" data-pad="qsmall" aria-label="Smaller question text" title="Smaller text">A</button><button type="button" data-pad="qbig" aria-label="Bigger question text" title="Bigger text">A</button></div><div class="qa padqa">${front(c)}${study.shown ? '<hr>' + back(c) : ''}</div></aside>
-      <div class="padqh" id="padqh" title="Drag to resize" aria-hidden="true"></div>
-      <div class="padright"><div class="padscroll" id="padscroll">${sheet}</div>${tools}</div></div>${foot}</div>`;
+  const l = (k, t, title = '') => `<button type="button" class="inkl" data-pad="${k}"${title ? ` title="${title}"` : ''}>${t}</button>`;
+  const barH = `<div class="inkbar" role="toolbar" aria-label="Scratchpad tools">${inkTools(pad.tool)}<div class="inkm"><button type="button" class="inkb inkz" data-pad="zout" title="Zoom out" aria-label="Zoom out" ${pad.zoom <= PAD_ZMIN ? 'disabled' : ''}>−</button><button type="button" class="inkb wide inkz" data-pad="z100" id="padzv" title="Back to 100%">${Math.round(pad.zoom * 100)}%</button><button type="button" class="inkb inkz" data-pad="zin" title="Zoom in. You can also pinch, or hold ⌘ and scroll" aria-label="Zoom in" ${pad.zoom >= PAD_ZMAX ? 'disabled' : ''}>+</button></div>
+    <div class="inka">${l('save', 'Save to card', 'Add this working to the card’s solution images')}${full ? '' : l('full', 'Full screen', 'Full screen, with the question above your working')}${full ? '' : l('close', 'Close', 'Close the scratchpad (P)')}</div></div>`;
+  if (!full) return `<div class="padwrap" id="padwrap" role="region" aria-label="Scratchpad">${barH}${sheet}</div>`;
+  return `<div class="padwrap full" id="padwrap" role="region" aria-label="Scratchpad"><div class="inktop">${l('q', pad.qHide ? 'Show question' : 'Hide question')}<span class="grow"></span><button type="button" class="btn sm primary" data-pad="full" title="Exit full screen (Esc)">Done</button></div>
+    <div class="padscroll" id="padscroll"><aside class="padq" id="padq" aria-label="Question" style="--pqfs:${pad.qFs}px"${pad.qHide ? ' hidden' : ''}><div class="padqsz" role="group" aria-label="Question text size"><button type="button" data-pad="qsmall" aria-label="Smaller question text" title="Smaller text">A</button><button type="button" data-pad="qbig" aria-label="Bigger question text" title="Bigger text">A</button></div><div class="qa padqa">${front(c)}${study.shown ? '<hr>' + back(c) : ''}</div></aside>${barH}${sheet}</div>${foot}</div>`;
 }
 function padState(){
   study.padBy = study.padBy || {};
@@ -8947,7 +8990,7 @@ addEventListener('resize', padStickSoon); addEventListener('scroll', padStickSoo
 /* zoom: the page is drawn pad.zoom times wider (and so taller, since strokes live in width units) and scrolls sideways inside its frame.
    Buttons step through PAD_ZOOMS; pinch (two fingers, or the trackpad) and ⌘/Ctrl + scroll zoom around where you are pointing. */
 const PAD_ZOOMS = [0.5, 0.75, 1, 1.5, 2], PAD_ZMAX = 2;
-const padHScroller = () => $('#padwrap.full #padscroll') || $('#padwrap .padcv');
+const padHScroller = () => $('#padwrap .padcv');
 function padZoom(z, ax, ay){
   const cv = $('#pad'); if (!cv) return; z = Math.max(PAD_ZMIN, Math.min(PAD_ZMAX, z)); if (Math.abs(z - pad.zoom) < 0.005) return;
   const hs = padHScroller(), vs = padScroller(), r = cv.getBoundingClientRect(), box = hs.getBoundingClientRect();
@@ -8968,11 +9011,11 @@ function padMount(){
     // strokes live in width units, so when the page gets wider (full screen) the page gets proportionally taller too
     if (pad.st.w && Math.abs(pad.st.w - r.width) > 1){ pad.h = Math.max(PAD_H0 * Math.min(1, pad.zoom), Math.round(pad.h * r.width / pad.st.w)); pad.st.h = pad.h; cv.style.height = pad.h + 'px'; }
     pad.st.w = r.width;
-    if (full && scroller){ const want = scroller.clientHeight - ($('#padwrap .padmore')?.offsetHeight || 0); if (pad.h < want){ pad.h = want; pad.st.h = pad.h; cv.style.height = pad.h + 'px'; } }
+    if (full && scroller){ const want = scroller.clientHeight - 40; if (pad.h < want){ pad.h = want; pad.st.h = pad.h; cv.style.height = pad.h + 'px'; } }
     r = cv.getBoundingClientRect();
     // zoomed in, the page can get bigger than a canvas is allowed to be (iPad stops near 16 million pixels), so it is drawn a little less finely instead
     const d = pad.d = Math.min(devicePixelRatio || 1, Math.sqrt(14e6 / (r.width * r.height)));
-    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); lastW = r.width; cv.style.backgroundSize = `${22 * pad.zoom}px ${22 * pad.zoom}px`; padRedraw();
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); lastW = r.width; cv.style.backgroundSize = `100% ${36 * pad.zoom}px`; padRedraw();
   };
   pad.fit = fit;
   fit(); new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (Math.abs(r.width - lastW) > 0.5 || Math.abs(Math.round(r.height * (pad.d || 1)) - cv.height) > 1) fit(); }).observe(cv);
@@ -8980,8 +9023,8 @@ function padMount(){
   // iPad with a Pencil in use: fingers scroll the page natively, so the pinch comes from Safari's own gesture events
   let gz = 1; cv.addEventListener('gesturestart', e => { if (!pad.penSeen) return; e.preventDefault(); gz = pad.zoom; });
   cv.addEventListener('gesturechange', e => { if (!pad.penSeen) return; e.preventDefault(); padZoom(gz * e.scale, e.clientX, e.clientY); });
-  if (full){ typeset($('#padq')); padResizer(); }
-  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.width, e.pointerType === 'pen' ? (e.pressure > 0 ? e.pressure : 0.5) : 0.5]; };
+  if (full){ typeset($('#padq')); }
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.width, inkP(e, pad.v)]; };
   // Safari on iPad: stop the page from treating pencil/finger touches on the pad as scrolls, zooms, text selection or Scribble
   // once a Pencil is in use, a finger scrolls the page (#pad.fscroll lets the browser pan); the Pencil, and fingers while it's writing, never do
   let penUpAt = 0;
@@ -8992,8 +9035,7 @@ function padMount(){
   const showRing = e => {
     if (!ring) return;
     if (pad.tool !== 'eraser' || (e.pointerType === 'touch' && pad.penSeen)){ ring.style.display = 'none'; return; }
-    const r = cv.getBoundingClientRect(), dia = pad.eraser === 'stroke' ? PAD_ERASE_R * 2 * r.width : padLw(pad.size, r.width, 'eraser');
-    ring.style.cssText = `display:block;width:${dia}px;height:${dia}px;left:${e.clientX - r.left}px;top:${e.clientY - r.top}px`;
+    const r = cv.getBoundingClientRect(); inkRing(ring, e.clientX - r.left, e.clientY - r.top);
   };
   cv.addEventListener('pointermove', showRing); cv.addEventListener('pointerleave', () => { if (ring && !pad.cur) ring.style.display = 'none'; });
   // double-tap with a finger (once the Pencil is in use) swaps pen ⇄ eraser. Safari doesn't pass the Pencil's own double-tap to web pages.
@@ -9019,9 +9061,9 @@ function padMount(){
     }
     if (e.button > 0) return;
     e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
-    document.body.classList.add('padding'); showRing(e);
-    if (pad.tool === 'eraser' && pad.eraser === 'stroke'){ pad.cur = { erase: true, id: e.pointerId, removed: [], pen: e.pointerType === 'pen' }; padStrokeErase(pt(e)); return; }
-    pad.cur = { tool: pad.tool, color: pad.color, size: pad.size, pts: [pt(e)], id: e.pointerId, drawn: 0, pen: e.pointerType === 'pen' }; pad.strokes.push(pad.cur); padRedraw(true);
+    document.body.classList.add('padding'); showRing(e); pad.v = {};
+    if (pad.tool === 'eraser' && ink.er === 'stroke'){ pad.cur = { erase: true, id: e.pointerId, removed: [], pen: e.pointerType === 'pen' }; padStrokeErase(pt(e)); return; }
+    pad.cur = { ...(pad.tool === 'eraser' ? { tool: 'eraser', e: ink.es / cv.getBoundingClientRect().width } : { tool: 'pen', k: ink.k, w: ink.w, c: ink.c }), pts: [pt(e)], id: e.pointerId, drawn: 0, pen: e.pointerType === 'pen' }; pad.strokes.push(pad.cur); padRedraw(true);
   });
   cv.addEventListener('pointermove', e => {
     if (!fingers.has(e.pointerId)) return; fingers.set(e.pointerId, [e.clientX, e.clientY]);
@@ -9052,44 +9094,23 @@ function padMount(){
     const c = pad.cur; pad.cur = null; document.body.classList.remove('padding'); if (e.pointerType === 'pen') penUpAt = Date.now();
     delete c.pen;
     if (e.pointerType !== 'mouse' && e.type !== 'pointermove' && ring && !matchMedia('(hover: hover)').matches) ring.style.display = 'none';
-    if (c.erase){ if (c.removed.length){ pad.hist.push({ t: 'erase', items: c.removed }); pad.redo.length = 0; } return; }
+    if (c.erase){ if (c.removed.length){ pad.hist.push({ t: 'erase', items: c.removed }); pad.redo.length = 0; } padBtns(); if (ink.eb && e.type === 'pointerup') padTool('pen'); return; }
     if (c.pts.length === 1) c.pts.push([c.pts[0][0] + 0.0005, c.pts[0][1], c.pts[0][2]]);
     delete c.id; delete c.drawn;
-    if (c.tool === 'pen' && padScribble(c)) return;
-    pad.hist.push({ t: 'add', s: c }); pad.redo.length = 0; padRedraw();
+    if (c.tool === 'pen' && ink.sc && padScribble(c)) return;
+    pad.hist.push({ t: 'add', s: c }); pad.redo.length = 0; padRedraw(); if (c.tool === 'eraser' && ink.eb && e.type === 'pointerup') padTool('pen');
   };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('lostpointercapture', end);
 }
-/* drag the bar between the question and the page to resize them (full screen) */
-function padResizer(){
-  const h = $('#padqh'), body = $('#padbody'); if (!h || !body) return;
-  h.addEventListener('pointerdown', e => {
-    e.preventDefault(); try { h.setPointerCapture(e.pointerId); } catch {}
-    const tall = matchMedia('(orientation: portrait)').matches;
-    const mv = ev => { const r = body.getBoundingClientRect(), f = tall ? (ev.clientY - r.top) / r.height : (ev.clientX - r.left) / r.width;
-      pad.qSize = Math.min(0.75, Math.max(0.2, f)); const a = Math.round(pad.qSize * 100); body.style.setProperty('--pqa', a + 'fr'); body.style.setProperty('--pqb', (100 - a) + 'fr'); };
-    const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); ls.set('md-padq2', pad.qSize); };
-    h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
-  });
-}
 /* pen ⇄ eraser without rebuilding the pad */
-function padSwap(){
-  pad.tool = pad.tool === 'eraser' ? 'pen' : 'eraser'; padSyncBar();
-  toast(pad.tool === 'eraser' ? (pad.eraser === 'stroke' ? 'Stroke eraser' : 'Precise eraser') : 'Pen', 900);
-}
-function padSyncBar(){
-  const w = $('#padwrap'); if (!w) return;
-  w.querySelector('[data-pad="pen"]')?.classList.toggle('on', pad.tool === 'pen');
-  const eb = w.querySelector('[data-pad="eraser"]'); if (eb){ eb.classList.toggle('on', pad.tool === 'eraser'); const t = pad.eraser === 'stroke' ? 'Stroke eraser' : 'Precise eraser'; eb.title = t + '. Click again to switch'; eb.setAttribute('aria-label', t); }
-  w.querySelectorAll('.padc').forEach(b => b.classList.toggle('on', pad.tool === 'pen' && b.dataset.pad === 'c' + pad.color));
-  w.querySelectorAll('.pads').forEach(b => b.classList.toggle('on', b.dataset.pad === 's' + pad.size));
-  $('#pad')?.classList.toggle('erasing', pad.tool === 'eraser');
-  if (pad.tool !== 'eraser'){ const r = $('#padcur'); if (r) r.style.display = 'none'; }
-}
+function padTool(t){ pad.tool = t; padSyncBar(); }
+function padSwap(){ padTool(pad.tool === 'eraser' ? 'pen' : 'eraser'); toast(pad.tool === 'eraser' ? 'Eraser' : 'Pen', 900); }
+function padSyncBar(){ inkPress($('#padwrap'), pad.tool); $('#pad')?.classList.toggle('erasing', pad.tool === 'eraser'); if (pad.tool !== 'eraser'){ const r = $('#padcur'); if (r) r.style.display = 'none'; } padBtns(); }
+function padBtns(){ const w = $('#padwrap'); if (!w) return; for (const [k, off] of [['undo', !pad.hist.length], ['redo', !pad.redo.length], ['clear', !pad.strokes.length]]){ const b = w.querySelector(`.inkt [data-pad="${k}"]`); if (b) b.disabled = off; } }
 /* stroke eraser: anything the eraser touches disappears as a whole stroke */
 const padSegD2 = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy; let t = L ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); const x = a[0] + t * dx - p[0], y = a[1] + t * dy - p[1]; return x * x + y * y; };
 function padStrokeErase(p){
-  const cv = $('#pad'); if (!cv) return; const r2 = PAD_ERASE_R * PAD_ERASE_R;
+  const cv = $('#pad'); if (!cv) return; const er = ink.es / 2 / cv.getBoundingClientRect().width, r2 = er * er;
   let hit = false;
   for (let i = pad.strokes.length - 1; i >= 0; i--){
     const s = pad.strokes[i]; if (s.tool === 'eraser') continue;
@@ -9129,23 +9150,9 @@ function padScribble(c){
 }
 function padRedraw(incremental){
   const cv = $('#pad'); if (!cv) return; const g = cv.getContext('2d'), W = cv.width, H = cv.height, cols = PAD_COLORS(), dpr = pad.d || devicePixelRatio || 1;
-  const unit = W, lw = s => padLw(s.size, W / dpr, s.tool) * dpr;
-  const wid = (s, p) => s.tool === 'eraser' ? lw(s) : lw(s) * (0.45 + p[2] * 1.1);   // the eraser ignores pressure, so it always matches its ring
-  const drawStroke = (s, from) => {
-    g.globalCompositeOperation = s.tool === 'eraser' ? 'destination-out' : 'source-over'; g.strokeStyle = cols[s.color] || cols[0]; g.fillStyle = g.strokeStyle;
-    const P = s.pts;
-    for (let i = Math.max(1, from); i < P.length; i++){
-      const a = P[i - 1], b = P[i], c = P[i - 2];
-      g.lineWidth = wid(s, b); g.beginPath();
-      if (c){ g.moveTo((c[0] + a[0]) / 2 * unit, (c[1] + a[1]) / 2 * unit); g.quadraticCurveTo(a[0] * unit, a[1] * unit, (a[0] + b[0]) / 2 * unit, (a[1] + b[1]) / 2 * unit); }
-      else { g.moveTo(a[0] * unit, a[1] * unit); g.lineTo((a[0] + b[0]) / 2 * unit, (a[1] + b[1]) / 2 * unit); }
-      g.stroke();
-    }
-  };
-  g.lineCap = 'round'; g.lineJoin = 'round';
-  if (incremental && pad.cur && !pad.cur.erase){ const s = pad.cur; drawStroke(s, (s.drawn || 0)); s.drawn = s.pts.length - 1; }
-  else { g.clearRect(0, 0, W, H); for (const s of pad.strokes){ drawStroke(s, 1); const L = s.pts[s.pts.length - 1], A = s.pts[s.pts.length - 2]; if (A && L){ g.lineWidth = wid(s, L); g.beginPath(); g.moveTo((A[0] + L[0]) / 2 * unit, (A[1] + L[1]) / 2 * unit); g.lineTo(L[0] * unit, L[1] * unit); g.stroke(); } if (s === pad.cur) s.drawn = s.pts.length - 1; } }
-  g.globalCompositeOperation = 'source-over';
+  const lw = s => s.e ? s.e * W : padLw(s.w, W / dpr) * dpr;
+  if (incremental && pad.cur && !pad.cur.erase){ const s = pad.cur; inkDraw(g, s, s.drawn || 0, W, lw(s), cols, false); s.drawn = s.pts.length - 1; }
+  else { g.clearRect(0, 0, W, H); for (const s of pad.strokes){ inkDraw(g, s, 1, W, lw(s), cols, s !== pad.cur); if (s === pad.cur) s.drawn = s.pts.length - 1; } padBtns(); }
 }
 function padGrow(d){ pad.h = Math.max(380, pad.h + d); if (pad.st) pad.st.h = pad.h; const cv = $('#pad'); if (cv) cv.style.height = pad.h + 'px'; const m = $('#padwrap .padmore'); if (m && pad.h > 380 && !m.querySelector('[data-pad="less"]')) m.querySelector('[data-pad="more"]').insertAdjacentHTML('afterend', '<button class="padb" data-pad="less">− Less</button>'); }
 const padCanUndo = () => padOpen && !!$('#pad') && pad.hist.length > 0;
@@ -9166,10 +9173,8 @@ function padRedo(){
 }
 function padRefresh(){ const w = $('#padwrap'); if (!w) return; const sc = $('#padscroll')?.scrollTop || 0; const h = document.createElement('div'); h.innerHTML = padHtml(); w.replaceWith(h.firstElementChild); padMount(); const ns = $('#padscroll'); if (ns) ns.scrollTop = sc; }
 async function padAction(k){
-  if (k === 'pen'){ pad.tool = 'pen'; return padSyncBar(); }
-  if (k === 'eraser'){ if (pad.tool === 'eraser'){ pad.eraser = pad.eraser === 'stroke' ? 'precise' : 'stroke'; ls.set('md-pad-eraser', pad.eraser); toast(pad.eraser === 'stroke' ? 'Stroke eraser: rubs out whole lines' : 'Precise eraser: rubs out just what you touch'); } pad.tool = 'eraser'; return padSyncBar(); }
-  if (/^c\d$/.test(k)){ pad.color = +k[1]; pad.tool = 'pen'; return padSyncBar(); }
-  if (/^s\d$/.test(k)){ pad.size = +k[1]; return padSyncBar(); }
+  if (k === 'pen' || k === 'eraser'){ if (pad.tool === k) return inkPop($('#padwrap .inkbar'), k); inkPopClose(); return padTool(k); }
+  inkPopClose();
   if (k === 'zin') return padZoom(PAD_ZOOMS.find(z => z > pad.zoom + 0.01) || PAD_ZMAX);
   if (k === 'zout') return padZoom([...PAD_ZOOMS].reverse().find(z => z < pad.zoom - 0.01) || PAD_ZMIN);
   if (k === 'z100') return padZoom(1);
@@ -13477,7 +13482,7 @@ document.addEventListener('click', async e => {
   const g = e.target.closest('[data-gallery]');
   if (g){ e.stopPropagation(); const c = S.cards[g.dataset.gallery]; if (c) openGallery(g.dataset.gq ? brImgs(c) : cardImages(c), +g.dataset.i || 0); return; }
   const oc = e.target.closest('.occ'); if (oc){ oc.classList.toggle('open'); return; }
-  const pb = e.target.closest('[data-pad]'); if (pb){ return padAction(pb.dataset.pad); }
+  const pb = e.target.closest('#padwrap [data-pad]'); if (pb){ return padAction(pb.dataset.pad); }
   const z = e.target.closest('[data-zoom]');
   if (z){ const sib = [...(z.parentElement?.querySelectorAll('img[data-zoom]') || [z])]; openGallery(sib.map(x => ({ src: x.getAttribute('src'), label: x.alt || '' })), Math.max(0, sib.indexOf(z))); return; }
   if (!e.target.closest('#menu') && !e.target.closest('[data-act="gear"]')) closeMenu();
@@ -24394,67 +24399,72 @@ function hqFocusQ(qs, i){ const q = qs[i]; if (!q) return; qs.forEach(x => x.cla
    below grows as you write. Pressure-sensitive pen, eraser, undo, clear; once a pen is seen a finger scrolls instead
    of drawing. Ink is kept on this device per question (ls md-hq-ink.<id>), never synced. ---------- */
 const hqPad = (() => {
-  const KEY = 'md-hq-ink.', INK = '#202226', GROW = 900, PALM = 30, MAXPX = 15e6;
+  const KEY = 'md-hq-ink.', GROW = 900, PALM = 30, MAXPX = 15e6;
   let penNow = false, ui = null;
   function Surface(cv, strokes, onChange){
-    const cx = cv.getContext('2d'); let dpr = 1, cur = null; const Sf = { strokes, erasing: false };
-    function seg(s){ const pt = s.pts; if (!pt.length) return; cx.lineCap = cx.lineJoin = 'round'; cx.strokeStyle = cx.fillStyle = INK;
-      if (pt.length === 1){ cx.beginPath(); cx.arc(pt[0][0] * dpr, pt[0][1] * dpr, (1 + pt[0][2] * 1.6) * dpr, 0, 7); cx.fill(); return; }
-      for (let i = Math.max(1, s.drawn || 1); i < pt.length; i++){ const a = pt[i - 1], b = pt[i]; cx.lineWidth = (1.1 + ((a[2] + b[2]) / 2) * 2.6) * dpr; cx.beginPath(); cx.moveTo(a[0] * dpr, a[1] * dpr); cx.lineTo(b[0] * dpr, b[1] * dpr); cx.stroke(); }
-      s.drawn = pt.length; }
-    Sf.redraw = () => { cx.clearRect(0, 0, cv.width, cv.height); for (const s of Sf.strokes){ s.drawn = 0; seg(s); } };
+    const cx = cv.getContext('2d'), ring = document.createElement('div'); let dpr = 1, cur = null, vel = {}; const Sf = { strokes, erasing: false }; ring.className = 'padcur'; cv.after(ring);
+    /* strokes kept from before 27 Dec 2026 have no thickness of their own: about the old pen's */
+    const seg = (s, done) => { inkDraw(cx, s, s.drawn || 0, dpr, (s.e || s.w || 2.4) * dpr, Sf.cols || (Sf.cols = PAD_COLORS()), done); s.drawn = s.pts.length - 1; };
+    Sf.redraw = () => { Sf.cols = PAD_COLORS(); cx.clearRect(0, 0, cv.width, cv.height); for (const s of Sf.strokes){ s.drawn = 0; seg(s, s !== cur); } };
+    Sf.hideRing = () => { ring.style.display = 'none'; };
     Sf.fit = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(MAXPX / (w * h))); const W = Math.round(w * dpr), H = Math.round(h * dpr); if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; } Sf.redraw(); };
-    const at = e => { const r = cv.getBoundingClientRect(); return [+(e.clientX - r.left).toFixed(1), +(e.clientY - r.top).toFixed(1), e.pressure > 0 && e.pointerType !== 'mouse' ? +e.pressure.toFixed(2) : .5]; };
+    const at = e => { const r = cv.getBoundingClientRect(); return [+(e.clientX - r.left).toFixed(1), +(e.clientY - r.top).toFixed(1), inkP(e, vel)]; };
     const draws = e => e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0) || (e.pointerType === 'touch' && !penNow && !((+e.width || 0) > PALM || (+e.height || 0) > PALM));
-    function eraseAt(pt){ const hit = Sf.strokes.filter(s => s.pts.some(q => Math.abs(q[0] - pt[0]) < 10 && Math.abs(q[1] - pt[1]) < 10)); if (hit.length){ Sf.strokes = Sf.strokes.filter(s => !hit.includes(s)); Sf.redraw(); onChange({ erase: hit, surface: Sf }); } }
+    function eraseAt(pt){ const r2 = ink.es * ink.es / 4, hit = Sf.strokes.filter(s => !s.e && s.pts.some((q, j) => padSegD2(pt, s.pts[Math.max(0, j - 1)], q) < r2)); if (hit.length){ Sf.strokes = Sf.strokes.filter(s => !hit.includes(s)); Sf.redraw(); } }
+    const showRing = e => { if (!Sf.erasing || (e.pointerType === 'touch' && penNow)) return Sf.hideRing(); const r = cv.getBoundingClientRect(); inkRing(ring, e.clientX - r.left, e.clientY - r.top); };
+    cv.addEventListener('pointermove', showRing); cv.addEventListener('pointerleave', () => { if (!cur) Sf.hideRing(); });
     cv.addEventListener('pointerdown', e => {
       if (e.pointerType === 'pen' && !penNow){ penNow = true; ui?.root.classList.add('pen'); }
       if (!draws(e)) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
-      if (Sf.erasing || e.button === 5 || (e.buttons & 32)){ cur = { erase: true, pid: e.pointerId }; eraseAt(at(e)); return; }
-      cur = { pts: [at(e)], pid: e.pointerId }; Sf.strokes.push(cur); seg(cur); });
+      vel = {}; showRing(e); const rub = Sf.erasing || e.button === 5 || (e.buttons & 32), was = Sf.strokes.slice();
+      if (rub && ink.er === 'stroke'){ cur = { erase: true, pid: e.pointerId, was }; eraseAt(at(e)); return; }
+      cur = { ...(rub ? { e: ink.es } : { k: ink.k, w: ink.w, c: ink.c }), pts: [at(e)], pid: e.pointerId, was }; Sf.strokes.push(cur); seg(cur); });
     cv.addEventListener('pointermove', e => { if (!cur || e.pointerId !== cur.pid) return; e.preventDefault();
       if (e.pointerType === 'pen' && !(e.buttons & 1) && !(e.pressure > 0)){ end(); return; }
       if (cur.erase){ eraseAt(at(e)); return; }
       let evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!evs.length) evs = [e];
       for (const ev of evs) cur.pts.push(at(ev)); seg(cur); Sf.onDraw?.(cur.pts[cur.pts.length - 1][1]); });
-    function end(){ if (!cur) return; const c = cur; cur = null; if (!c.erase){ delete c.pid; onChange({ add: c, surface: Sf }); } }
+    function end(e){ if (!cur) return; const c = cur, was = c.was; cur = null; delete c.pid; delete c.was; if (e?.pointerType === 'touch') Sf.hideRing(); if (!c.erase) Sf.redraw(); if (!c.erase || was.length !== Sf.strokes.length) onChange([[Sf, was, Sf.strokes.slice()]]); if ((c.erase || c.e) && ink.eb) Sf.onRubbed?.(); }
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', () => { if (cur && !cur.erase){ Sf.strokes = Sf.strokes.filter(s => s !== cur); Sf.redraw(); } cur = null; });
     return Sf;
+  }
+  const clean = a => (Array.isArray(a) ? a : []).filter(s => s && Array.isArray(s.pts) && s.pts.length).map(s => ({ pts: s.pts, ...(s.e > 0 ? { e: +s.e } : { ...(s.k === 'f' || s.k === 'b' ? { k: s.k } : {}), ...(s.w > 0 ? { w: +s.w } : {}), c: s.c | 0 }) }));
+  /* every change keeps the page before and after it, so undo and redo put strokes back in the order they were drawn */
+  function history(root, save){
+    const H = [], R = [], b = k => root.querySelector(`.inkt [data-pad="${k}"]`), show = () => { b('undo').disabled = !H.length; b('redo').disabled = !R.length; };
+    const step = (from, to, i) => { const h = from.pop(); if (!h) return; for (const x of h){ x[0].strokes = x[i].slice(); x[0].redraw(); } to.push(h); show(); save(); };
+    return { add: h => { H.push(h); if (H.length > 200) H.shift(); R.length = 0; show(); save(); }, undo: () => step(H, R, 1), redo: () => step(R, H, 2) };
+  }
+  function toolbar(root, Sfs, hist, more){
+    const bar = root.querySelector('.inkbar'); let tool = 'pen'; const set = t => { tool = t; for (const Sf of Sfs){ Sf.erasing = t === 'eraser'; if (t === 'pen') Sf.hideRing(); } root.classList.toggle('rub', t === 'eraser'); inkPress(root, t); };
+    for (const Sf of Sfs) Sf.onRubbed = () => set('pen');
+    return e => { const b = e.target.closest('[data-pad]'); if (!b) return; const a = b.dataset.pad;
+      if (a === 'pen' || a === 'eraser') return tool === a ? inkPop(bar, a) : (inkPopClose(), set(a));
+      inkPopClose(); if (a === 'undo') hist.undo(); else if (a === 'redo') hist.redo();
+      else if (a === 'clear'){ const h = Sfs.filter(Sf => Sf.strokes.length).map(Sf => [Sf, Sf.strokes.slice(), []]); if (!h.length) return; for (const x of h){ x[0].strokes = []; x[0].redraw(); } hist.add(h); }
+      else more(a); };
   }
   function open(q, html){
     if (!q) return; close();
     let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY + (q.dup || q.id)) || '{}') || {}; } catch {}
-    const clean = a => (Array.isArray(a) ? a : []).filter(s => s && Array.isArray(s.pts)).map(s => ({ pts: s.pts }));
     const root = document.createElement('div'); root.className = 'hq-pad' + (penNow ? ' pen' : ''); root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Try it: work out the question by hand');
-    root.innerHTML = `<div class="hq-padbar" role="toolbar" aria-label="Pen tools"><span class="hq-padt">${esc(hqSrcLine(q) || 'Try it')}</span><span class="grow"></span>
-      <div class="h7ppshow hq-padtool"><button type="button" data-pad="pen" aria-pressed="true">Pen</button><button type="button" data-pad="erase" aria-pressed="false">Eraser</button></div>
-      <button type="button" class="btn sm" data-pad="undo" disabled>Undo</button><button type="button" class="btn sm" data-pad="clear">Clear</button><button type="button" class="btn sm primary" data-pad="close">Done</button></div>
-      <div class="hq-padq"><div class="hq-b hq-padqb">${html}</div><canvas class="hq-padcv" aria-hidden="true"></canvas></div>
-      <div class="hq-padpage"><div class="hq-padsheet"><canvas class="hq-padcv" aria-hidden="true"></canvas></div></div>`;
+    root.innerHTML = `<div class="inktop"><span class="inkn">${esc(hqSrcLine(q) || '')}</span><span class="grow"></span><button type="button" class="btn sm primary" data-pad="close">Done</button></div>
+      <div class="hq-padpage"><div class="hq-padq"><div class="hq-b hq-padqb">${html}</div><canvas class="hq-padcv" aria-hidden="true"></canvas></div><div class="inkbar" role="toolbar" aria-label="Pen tools">${inkTools('pen')}<div class="inka"><span class="hq-wnote">Kept on this device</span></div></div><div class="hq-padsheet"><canvas class="hq-padcv" aria-hidden="true"></canvas></div></div>`;
     document.body.appendChild(root); document.body.classList.add('hq-padding');
     const [qcv, wcv] = root.querySelectorAll('canvas'), sheet = root.querySelector('.hq-padsheet'), page = root.querySelector('.hq-padpage');
-    const hist = [], undoB = root.querySelector('[data-pad="undo"]'); let saveT = 0;
-    const data = () => ({ q: qS.strokes.map(s => ({ pts: s.pts })), w: wS.strokes.map(s => ({ pts: s.pts })), h: sheet.offsetHeight });
+    let saveT = 0;
+    const data = () => ({ q: clean(qS.strokes), w: clean(wS.strokes), h: sheet.offsetHeight });
     const write = () => { const d = data(); try { if (d.q.length || d.w.length) localStorage.setItem(KEY + (q.dup || q.id), JSON.stringify(d)); else localStorage.removeItem(KEY + (q.dup || q.id)); } catch { toast('Couldn’t keep your working: this device’s storage is full.'); } };
     const save = () => { clearTimeout(saveT); saveT = setTimeout(write, 300); };
-    const changed = a => { hist.push(a); if (hist.length > 200) hist.shift(); undoB.disabled = false; save(); };
+    const hist = history(root, save), changed = hist.add;
     const qS = Surface(qcv, clean(saved.q), changed), wS = Surface(wcv, clean(saved.w), changed);
     sheet.style.height = Math.max(page.clientHeight + GROW / 2, +saved.h || 0) + 'px';
     wS.onDraw = y => { if (y > sheet.offsetHeight - 300){ sheet.style.height = (sheet.offsetHeight + GROW) + 'px'; wS.fit(); } };
     const fitAll = () => { qcv.style.height = root.querySelector('.hq-padqb').scrollHeight + 'px'; qS.fit(); wS.fit(); };
     const pq = root.querySelector('.hq-padqb'); hqFigures(pq); pq.querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', () => requestAnimationFrame(fitAll), { once: true }));
     requestAnimationFrame(fitAll);
-    const tool = t => { for (const Sf of [qS, wS]) Sf.erasing = t === 'erase'; root.querySelectorAll('[data-pad="pen"],[data-pad="erase"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pad === t))); };
-    root.addEventListener('click', e => { const b = e.target.closest('[data-pad]'); if (!b) return; const a = b.dataset.pad;
-      if (a === 'pen' || a === 'erase') tool(a);
-      else if (a === 'close') close();
-      else if (a === 'clear'){ if (!qS.strokes.length && !wS.strokes.length) return; changed({ clear: [[qS, qS.strokes], [wS, wS.strokes]] }); qS.strokes = []; wS.strokes = []; qS.redraw(); wS.redraw(); }
-      else if (a === 'undo'){ const h = hist.pop(); if (!h) return;
-        if (h.add){ h.surface.strokes = h.surface.strokes.filter(s => s !== h.add); h.surface.redraw(); }
-        else if (h.erase){ h.surface.strokes = h.surface.strokes.concat(h.erase); h.surface.redraw(); }
-        else if (h.clear){ for (const [Sf, st] of h.clear){ Sf.strokes = st; Sf.redraw(); } }
-        undoB.disabled = !hist.length; save(); } });
-    const onKey = e => { if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); close(); } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); e.stopImmediatePropagation(); undoB.click(); } };
+    root.addEventListener('click', toolbar(root, [qS, wS], hist, a => { if (a === 'close') close(); }));
+    const onKey = e => { if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); close(); } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); e.stopImmediatePropagation(); if (e.shiftKey) hist.redo(); else hist.undo(); } };
     const onResize = () => requestAnimationFrame(fitAll);
     addEventListener('keydown', onKey, true); addEventListener('resize', onResize);
     const was = document.activeElement;
@@ -24467,23 +24477,17 @@ const hqPad = (() => {
   function inline(host, q, html, onToggle){
     closeInline(); if (!host || !q) return;
     const id = q.dup || q.id; let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY + id) || '{}') || {}; } catch {}
-    const clean = a => (Array.isArray(a) ? a : []).filter(s => s && Array.isArray(s.pts)).map(s => ({ pts: s.pts }));
     host.hidden = false;
-    host.innerHTML = `<div class="hq-wbar" role="toolbar" aria-label="Pen tools"><div class="hq-wtool" role="group" aria-label="Tool"><button type="button" data-pad="pen" aria-pressed="true">Pen</button><button type="button" data-pad="erase" aria-pressed="false">Eraser</button></div><button type="button" class="hq-lk" data-pad="undo" disabled>Undo</button><button type="button" class="hq-lk" data-pad="clear">Clear</button><span class="grow"></span><span class="hq-wnote">Kept on this device</span><button type="button" class="hq-lk" data-pad="full">Full screen</button></div><div class="hq-wsheet"><canvas class="hq-padcv" aria-label="Working area: draw with a pen, mouse or finger"></canvas></div>`;
-    const cv = host.querySelector('canvas'), sheet = host.querySelector('.hq-wsheet'), undoB = host.querySelector('[data-pad="undo"]'), hist = []; let saveT = 0;
+    host.innerHTML = `<div class="inkbar" role="toolbar" aria-label="Pen tools">${inkTools('pen')}<div class="inka"><span class="hq-wnote">Kept on this device</span><button type="button" class="inkl" data-pad="full">Full screen</button></div></div><div class="hq-wsheet"><canvas class="hq-padcv" aria-label="Working area: draw with a pen, mouse or finger"></canvas></div>`;
+    const cv = host.querySelector('canvas'), sheet = host.querySelector('.hq-wsheet'); let saveT = 0;
     sheet.style.height = Math.max(280, Math.min(+saved.ih || 0, 6000)) + 'px';
-    const write = () => { let d = {}; try { d = JSON.parse(localStorage.getItem(KEY + id) || '{}') || {}; } catch {} d.w = S.strokes.map(s => ({ pts: s.pts })); d.ih = sheet.offsetHeight;
+    const write = () => { let d = {}; try { d = JSON.parse(localStorage.getItem(KEY + id) || '{}') || {}; } catch {} d.w = clean(S.strokes); d.ih = sheet.offsetHeight;
       try { if ((d.q || []).length || d.w.length) localStorage.setItem(KEY + id, JSON.stringify(d)); else localStorage.removeItem(KEY + id); } catch { toast('Couldn’t keep your working: this device’s storage is full.'); } };
     const save = () => { clearTimeout(saveT); saveT = setTimeout(write, 300); };
-    const changed = a => { hist.push(a); if (hist.length > 200) hist.shift(); undoB.disabled = false; save(); };
-    const S = Surface(cv, clean(saved.w), changed);
+    const hist = history(host, save), S = Surface(cv, clean(saved.w), hist.add);
     S.onDraw = y => { if (y > sheet.offsetHeight - 90){ sheet.style.height = (sheet.offsetHeight + 280) + 'px'; S.fit(); } };
     requestAnimationFrame(() => S.fit());
-    const onClick = e => { const b = e.target.closest('[data-pad]'); if (!b) return; const a = b.dataset.pad;
-      if (a === 'pen' || a === 'erase'){ S.erasing = a === 'erase'; host.querySelectorAll('[data-pad="pen"],[data-pad="erase"]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pad === a))); }
-      else if (a === 'clear'){ if (!S.strokes.length) return; changed({ clear: [[S, S.strokes]] }); S.strokes = []; S.redraw(); }
-      else if (a === 'undo'){ const h = hist.pop(); if (!h) return; if (h.add){ S.strokes = S.strokes.filter(s => s !== h.add); S.redraw(); } else if (h.erase){ S.strokes = S.strokes.concat(h.erase); S.redraw(); } else if (h.clear){ S.strokes = h.clear[0][1]; S.redraw(); } undoB.disabled = !hist.length; save(); }
-      else if (a === 'full'){ closeInline(); open(q, html); } };
+    const onClick = toolbar(host, [S], hist, a => { if (a === 'full'){ closeInline(); open(q, html); } });
     host.addEventListener('click', onClick);
     const onResize = () => requestAnimationFrame(() => S.fit()); addEventListener('resize', onResize);
     inl = { id, host, onToggle, flush: () => { clearTimeout(saveT); write(); }, off: () => { host.removeEventListener('click', onClick); removeEventListener('resize', onResize); } };

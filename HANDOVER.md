@@ -1287,3 +1287,16 @@ Tim added 19,705 trial questions (2019 to 2026) to Advanced, Ext 1 and Ext 2 on 
 - No Maths question in the bank has a solution or an answer key, old or new.
 - Not brought in: Tim's re-sorting of about 1,200 Physics, Chemistry and Economics questions (mostly written to multiple choice).
 - Patch: `tools/patch_trials.py`. Test: `trials_t.js` (also `WEB=1 MOBILE=1`). `find_t.js` on a phone fails two checks (start button position, 33 px subject tabs); it did before this. Not tried on a real iPad, phone or Windows machine.
+
+## 27 Dec 2026 (evening): one scratchpad, after leibniz.com.au (page build 20261227193110)
+Jeremy wanted the scratchpad like Leibniz's: a square box, a cleaner bar, a fountain pen, a rubber with more settings, a ruled page, black and white. The card scratchpad and both question bank pads (under a question, and full screen) now share one bar, one page and one ink engine.
+- **Bar** (`inkTools`, `.inkbar`, `.inkb`): pen, eraser, undo, redo, clear on top of the page. The old floating bar, colour dots and their styles are gone. Pressing the tool you're on opens its settings (`inkPop`).
+- **Pen:** fountain (default) or ballpoint, thickness 1 to 8, five inks. **Eraser:** whole lines or precise, size 8 to 80, back to the pen after each rub, scribble to rub out (cards only). Kept in ls `md-ink` (per device).
+- **Ink engine** (`inkP`, `inkWid`, `inkDraw`, `inkShape`): a nib held at 45 degrees plus pressure; a finger or mouse gets its pressure from speed. A finished stroke is one filled shape, since a fine line drawn in pieces came out beaded. Strokes: pts, k, w, c; precise rubs: pts, e. Working kept from before still opens.
+- **Page:** `--padpg` / `--padrule`, lines every 36 px, the theme's black, or white on a light theme. The bank pads used to be white in every theme.
+- Undo and redo in the bank pads keep the drawing order (`history`), and redo is new there. A bank pad button no longer also reaches the card scratchpad.
+- The full-screen title "Scratchpad for <the card's label>" is gone (it read "Scratchpad for sinuo").
+- Leibniz's own rubber shows no settings to a guest, so these are Recall's choices. Its page tabs were not copied: Recall's page grows.
+- **Full screen is one scroll:** the question, then the ruled page under it (`#padscroll`, `.hq-padpage`), as on Leibniz. Jeremy didn't like the split (question in its own pane, with a bar to drag on cards), so the pane, the divider and `md-padq2` are gone. Hide question and the text size buttons stay on cards.
+- **The tools sit on the page in full screen too**, joined to its top edge and sticky as you scroll, not at the top of the screen (Jeremy asked). `.inktop` is only the way out: Done, plus Hide question on cards and the source in the bank.
+- Phones: the zoom buttons are hidden, pinch instead. Patch: `tools/patch_ink.py`. Tests: `ink_t.js` with `ink_steps.js` and `ink_pen_steps.js`. The Pencil was only simulated. `eco_t.js` fails "essays set" on this and on the build before.
