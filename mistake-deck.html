@@ -7451,10 +7451,8 @@ html:is(.lh,#_#__) .wbcr{border:0;background:none;padding:0;color:var(--fg-3);fo
 html:is(.lh,#_#__) .wbcr:hover{color:var(--fg)}
 .wbnone{padding:32px 0;color:var(--fg-2);font-size:15px}
 .wbnone p{margin:0 0 16px}
-.wbfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:36px}
-html:is(.lh,#_#__) .wbf{width:100%;box-sizing:border-box;display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 14px;align-items:center;padding:14px 44px 14px 16px;border:1px solid var(--border-2);border-bottom-width:2px;border-radius:0;background:var(--surface);color:var(--fg);font:400 15px var(--ui);text-align:left;cursor:pointer}
-html:is(.lh,#_#__) .wbf:hover{background:var(--hover)}
-.wbf svg{grid-row:1/3;width:28px;height:28px;color:var(--c)}
+html:is(.lh,#_#__) .wbf svg{display:block;width:100%;aspect-ratio:900/1260;padding:0 6%;box-sizing:border-box;margin-bottom:8px;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+.wbf:hover svg{transform:translateY(-2px)}
 .wbf b,.wbn b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wbf span,.wbn > span:last-child{color:var(--fg-3);font-size:13px}
 .wbi{position:relative;display:grid;min-width:0}
@@ -7464,17 +7462,16 @@ html:is(.lh,#_#__) :is(.wbi:hover .wbmore,.wbmore:focus-visible){opacity:1}
 .wbmore svg{width:16px;height:16px}
 @media (pointer:coarse){ html:is(.lh,#_#__) .wbmore{opacity:1;width:42px;height:42px;right:1px;top:1px} }
 html:is(.lh,#_#__) .wbf + .wbmore:not(:hover){background:none}
+html:is(.lh,#_#__) .wbi .wbmore{border-radius:9px}
 html:is(.lh,#_#__) .wbover{outline:2px solid var(--fg);outline-offset:-2px}
 .wbns{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:28px 24px}
-html:is(.lh,#_#__) .wbn{display:grid;gap:4px;min-width:0;padding:0;border:0;background:none;color:var(--fg);font:400 15px var(--ui);text-align:left;cursor:pointer}
-.wbc{position:relative;display:block;aspect-ratio:900/1260;margin-bottom:8px;border:1px solid var(--border-2);border-bottom-width:3px;background-color:var(--padpg);overflow:hidden;transition:border-color .12s,transform .16s cubic-bezier(.2,.7,.2,1)}
+html:is(.lh,#_#__) :is(.wbn,.wbf){display:grid;gap:3px;align-content:start;min-width:0;padding:0;border:0;border-radius:9px;background:none;color:var(--fg);font:400 15px var(--ui);text-align:center;cursor:pointer}
+.wbc{position:relative;display:block;aspect-ratio:900/1260;margin-bottom:8px;border:1px solid var(--border-2);border-radius:9px;background-color:var(--padpg);overflow:hidden;transition:border-color .12s,transform .16s cubic-bezier(.2,.7,.2,1)}
 .wbn:hover .wbc{border-color:var(--fg-3);transform:translateY(-2px)}
 .wbc canvas{position:absolute;inset:0;width:100%;height:100%}
-.wbn > .wbc.wbb-w,.wbn > .wbc.wbb-c{border-color:var(--border-2)}
 /* page colours of its own, whatever the app's theme */
-.wbb-w{--padpg:#fff;--padrule:#dcdee3}
-.wbb-c{--padpg:#f8f7ec;--padrule:#d4d7d6}
-.wbb-k{--padpg:#000;--padrule:rgba(255,255,255,.15)}
+.wbb-w{--padpg:#fff;--padrule:#dcdce0}
+.wbb-c{--padpg:#f7f7eb;--padrule:#d3d3d0}
 /* the three papers, on a cover (every second line) and on a page (a line is a thirtieth of its width) */
 .wbc.wbp-lines{background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) 0);background-size:100% 4.762%}
 .wbc.wbp-grid{background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) 0),linear-gradient(to right, transparent calc(100% - 1px), var(--padrule) 0);background-size:6.667% 4.762%}
@@ -7482,30 +7479,72 @@ html:is(.lh,#_#__) .wbn{display:grid;gap:4px;min-width:0;padding:0;border:0;back
 /* an open notebook: the whole screen, one bar, then pages edge to edge */
 body.wbopen{overflow:hidden}
 body.wbopen:not(.desktop) .toolbar{visibility:hidden}
-.wbv{position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);animation:hq-padin .2s cubic-bezier(.2,.7,.2,1)}
-.wbar{position:relative;z-index:8;flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 12px;padding:calc(4px + var(--sat)) max(8px, env(safe-area-inset-right,0px)) 4px max(8px, env(safe-area-inset-left,0px));border-bottom:1px solid var(--border-2);background:var(--bg);-webkit-app-region:drag}
-.wbar button,.wbar .inkbar{-webkit-app-region:no-drag}
-.wbl,.wbr{display:flex;align-items:center;gap:4px;min-width:0}
+.wbv{--wbf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--wbs:#2a4c7f;--wbt:#3362a3;--wbi:#fff;--tile:#e7eff8;--gap:#e3e3e6;position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;background:var(--wbt);color:var(--fg);font-family:var(--wbf);animation:hq-padin .2s cubic-bezier(.2,.7,.2,1)}
+/* dark: greys, not black, for the bars, the page and everything that opens over it */
+html.dk .wbv{--wbs:#1c1c1e;--wbt:#2c2c2e;--wbi:#ececee;--tile:#e9e9ec;--gap:#18181a}
+html.dk :is(.wbv,body.wbopen #menu){--bg:#1f1f21;--surface:#2c2c2e;--surface-2:#3a3a3c;--border:rgba(255,255,255,.1);--border-2:rgba(255,255,255,.16);--hover:rgba(255,255,255,.09)}
+html.dk :is(.wbv,.wbc):not(.wbb-w,.wbb-c),.wbb-k{--padpg:#262628;--padrule:#414145}
+.wbv button{-webkit-tap-highlight-color:transparent}
+.wbstrip{flex:none;display:flex;align-items:flex-end;height:calc(40px + var(--sat));padding:var(--sat) max(12px, env(safe-area-inset-right,0px)) 0 max(6px, env(safe-area-inset-left,0px));background:var(--wbs);color:var(--wbi);-webkit-app-region:drag}
+.wbstrip button{-webkit-app-region:no-drag}
+html:is(.lh,#_#__) .wbhome{display:grid;place-items:center;flex:none;width:52px;height:40px;padding:0;border:0;background:none;color:var(--wbi);opacity:.75;cursor:pointer}
+html:is(.lh,#_#__) .wbhome:hover{opacity:1}
+.wbhome svg{width:21px;height:21px}
+.wbtabs{flex:1;display:flex;align-self:stretch;min-width:0;padding-top:4px}
+.wbtab{position:relative;flex:1 1 0;max-width:46%;min-width:0;display:flex;align-items:center;color:var(--wbi)}
+.wbtab:not(.on){opacity:.7}
+.wbtab:not(.on) + .wbtab:not(.on)::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:currentColor;opacity:.3}
+.wbtab.on{flex:1.8 1 0;min-width:148px;border-radius:10px 10px 0 0;background:var(--wbt)}
+.wbtab.on::before,.wbtab.on::after{content:"";position:absolute;bottom:0;width:10px;height:10px;background:radial-gradient(circle at 0 0, transparent 9.5px, var(--wbt) 10px);pointer-events:none}
+.wbtab.on::before{left:-10px}.wbtab.on::after{right:-10px;transform:scaleX(-1)}
+html:is(.lh,#_#__) .wbname{flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:100%;padding:0 4px 0 14px;border:0;background:none;color:inherit;font:500 15px var(--wbf);text-align:left;cursor:pointer}
+.wbname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wbname svg{flex:none;width:16px;height:16px;opacity:.8}
+html:is(.lh,#_#__) .wbx{display:grid;place-items:center;flex:none;width:36px;height:100%;padding:0;border:0;background:none;color:inherit;opacity:.8;cursor:pointer}
+.wbx svg{width:15px;height:15px}
+.wbstrip .inksv{align-self:center;flex:none;margin-left:16px;font-size:12.5px;color:var(--wbi);opacity:.65}
+.wbar{position:relative;z-index:8;flex:none;display:grid;grid-template-columns:minmax(auto,1fr) auto minmax(auto,1fr);align-items:center;gap:0 8px;padding:4px max(8px, env(safe-area-inset-right,0px)) 4px max(8px, env(safe-area-inset-left,0px));background:var(--wbt)}
+.wbl,.wbr{display:flex;align-items:center;gap:2px;min-width:0}
 .wbr{justify-content:flex-end}
-html:is(.lh,#_#__) .wbb{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:0;background:none;color:var(--fg-2);font:400 14px var(--ui);font-variant-numeric:tabular-nums;cursor:pointer}
-html:is(.lh,#_#__) .wbb:hover{background:var(--hover);color:var(--fg)}
-html:is(.lh,#_#__) .wbb[aria-pressed="true"]{background:color-mix(in srgb, var(--fg) 14%, transparent);color:var(--fg)}
-html:is(.lh,#_#__) .wbb[hidden]{display:none}
-.wbb svg{width:23px;height:23px}
-html:is(.lh,#_#__) .wbz{width:auto;padding:0 8px}
-.wbtt{display:grid;min-width:0;margin-left:8px;line-height:1.25}
-html:is(.lh,#_#__) .wbname{justify-self:start;max-width:100%;padding:0;border:0;background:none;color:var(--fg);font:400 16px/1.25 var(--ui);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
-.wbtt > span{color:var(--fg-3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.wbtt .inksv:not(:empty)::before{content:", "}
-.wbtt .inksv{text-transform:lowercase}
+html:is(.lh,#_#__) .wbar :is(.wbb,.inkb){position:relative;display:grid;place-items:center;flex:none;width:42px;height:40px;padding:0;border:0;border-radius:11px;background:none;color:var(--wbi);font:500 14px var(--wbf);font-variant-numeric:tabular-nums;cursor:pointer;transition:background .12s}
+html:is(.lh,#_#__) .wbar :is(.wbb,.inkb):hover{background:rgba(255,255,255,.13)}
+html:is(.lh,#_#__) .wbar .wbb[aria-pressed="true"]{background:rgba(255,255,255,.2)}
+html:is(.lh,#_#__) .wbar .wbb[hidden]{display:none}
+html:is(.lh,#_#__) .wbar :is(.wbb,.inkb) svg{width:25px;height:25px;margin:0}
+html:is(.lh,#_#__) .wbar .wbz{width:auto;padding:0 8px}
 .wbar .inkbar{padding:0;border:0;background:none;justify-content:center}
-html:is(.lh,#_#__) .wbar .inkb{width:44px;height:44px;border-color:transparent;background:none}
-html:is(.lh,#_#__) .wbar .inkb:hover{background:var(--hover)}
-html:is(.lh,#_#__) .wbar .inkb svg{width:22px;height:22px}
-html:is(.lh,#_#__) .wbar .inkb[aria-pressed="true"]{background:color-mix(in srgb, var(--fg) 14%, var(--bg));border-color:var(--fg)}
-.wbar .inkpop{max-width:calc(100vw - 16px)}
+.wbar .inkt{align-items:center;gap:3px}
+.wbdiv{flex:none;width:1px;height:24px;margin:0 7px;background:var(--wbi);opacity:.25}
+/* the tool in hand sits on a light tile, with an arrow when it has settings */
+html:is(.lh,#_#__) .wbar .inkb:not(.inkq)[aria-pressed="true"]{background:var(--tile);color:#1c1c1e;--wbt:var(--tile)}
+html:is(.lh,#_#__) .wbar .inkb::after{display:none}
+html:is(.lh,#_#__) .wbar .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]{display:flex;align-items:center;justify-content:center;gap:3px;width:58px}
+html:is(.lh,#_#__) .wbar .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]::after{content:"";display:block;position:static;width:6px;height:6px;margin:-4px 0 0;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);opacity:.6}
+/* the three pens are dots of their colour */
+html:is(.lh,#_#__) .wbar .inkq{width:36px}
+html:is(.lh,#_#__) .wbar .inkq svg{display:none}
+.wbar .inkq i{position:static;display:block;width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(128,128,128,.45)}
+html:is(.lh,#_#__) .wbv .wbar .inkt .inkq,html:is(.lh,#_#__) .wbv .wbar .inkt .inkq:hover,html:is(.lh,#_#__) .wbv .wbar .inkt .inkq[aria-pressed="true"]{border:0;background:none}
+.wbar .inkq[aria-pressed="true"] i{box-shadow:inset 0 0 0 1px rgba(128,128,128,.45),0 0 0 3px var(--wbt),0 0 0 5px var(--wbi)}
+.wbar .inkpop{max-width:calc(100vw - 16px);border:1px solid var(--border-2);border-radius:16px;font-family:var(--wbf);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.wbar .inkpop :is(.inkseg,.inkrow canvas,.inkeg,.btn){border-radius:9px;overflow:hidden}
+html:is(.lh,#_#__) .wbar .inkpop :is(button,.btn,label,output,p){font-family:var(--wbf)}
+html:is(.lh,#_#__) .wbar .inkpop :is(.inkcs button,.inkany){border-radius:50%}
+/* what opens over a notebook matches it */
+body.wbopen{--wbf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html.dk body.wbopen :is(.dialog,#toast){--lift:#2c2c2e;--surface:#2c2c2e;--bg:#1f1f21;--border:rgba(255,255,255,.1);--border-2:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.16);--hover:rgba(255,255,255,.09)}
+html:is(.lh,#_#__):not(#_) body.wbopen .dialog{border-radius:18px;font-family:var(--wbf)}
+html:is(.lh,#_#__):not(#_) body.wbopen .dialog > header{border-radius:18px 18px 0 0}
+html:is(.lh,#_#__):not(#_) body.wbopen .dialog > footer{border-radius:0 0 18px 18px}
+html:is(.lh,#_#__):not(#_) body.wbopen .dialog :is(h2,button,.btn,b,small,span,.in,dt,dd,summary,label){font-family:var(--wbf)}
+html:is(.lh,#_#__):not(#_) body.wbopen .dialog :is(.btn,.in,.inkseg){border-radius:10px}
+.wbopen .dialog .inkseg{overflow:hidden}
+html:is(.lh,#_#__):not(#_) body.wbopen #toast{border:1px solid var(--border-2);border-radius:13px;background:var(--surface);font-family:var(--wbf)}
+html:is(.lh,#_#__):not(#_) body.wbopen #toast button{font-family:var(--wbf)}
+html:is(.lh,#_#__) body.wbopen #menu{border:1px solid var(--border-2);border-radius:13px;background:var(--surface);overflow:hidden}
+html:is(.lh,#_#__) body.wbopen #menu :is(button,.wbmh){font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 .wbbody{position:relative;flex:1;min-height:0}
-.wbscroll{position:absolute;inset:0;overflow:auto;overflow-y:scroll;overscroll-behavior:contain;outline:0;background:color-mix(in srgb, var(--fg) 14%, var(--bg));-webkit-overflow-scrolling:touch}
+.wbscroll{position:absolute;inset:0;overflow:auto;overflow-y:scroll;overscroll-behavior:contain;outline:0;background:var(--gap);-webkit-overflow-scrolling:touch}
 .wbpages{display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;min-width:100%}
 .wbpage{position:relative;flex:none;width:var(--wbw,900px);height:calc(var(--wbw,900px) * 1.4);background-color:var(--padpg);--ln:calc(var(--wbw,900px) / 30)}
 .wbp-lines .wbpage{background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) calc(100% - 1px));background-size:100% var(--ln)}
@@ -7520,6 +7559,7 @@ html:is(.lh,#_#__) .wbar .inkb[aria-pressed="true"]{background:color-mix(in srgb
 .wbo-img{position:absolute;display:grid;place-items:center;overflow:hidden;color:var(--fg-3);font-size:13px;box-shadow:0 0 0 1px var(--padrule)}
 .wbo-img img{display:block;width:100%;height:100%}
 .wbo-txt{position:absolute;z-index:1;line-height:1.35;white-space:pre;font-family:inherit}
+html:is(.lh,#_#__):not(#_) .wbta{font-family:var(--wbf);line-height:1.35}
 .wbta{position:absolute;z-index:6;box-sizing:content-box;margin:-7px;padding:6px;border:1px dashed var(--fg-3);border-radius:0;background:var(--padpg);font-family:inherit;line-height:1.35;resize:none;overflow:hidden;outline:0;touch-action:auto}
 html:is(.lh,#_#__) .wbo-tape{position:absolute;padding:0;border:0;border-radius:0;background:repeating-linear-gradient(115deg, #e9d9a6 0 14px, #e3d197 14px 28px);box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:pointer;pointer-events:auto}
 .wbo-tape.live{opacity:.8;pointer-events:none}
@@ -7534,25 +7574,18 @@ html:is(.lh,#_#__) .wbo-tape.open{background:none;box-shadow:none;outline:1px da
 .wbloop path{fill:color-mix(in srgb, var(--fg) 8%, transparent);stroke:var(--fg-2);stroke-width:2;stroke-dasharray:8 6;vector-effect:non-scaling-stroke}
 .wbsel{position:absolute;z-index:4;box-sizing:border-box;outline:0;cursor:move;touch-action:none;--sl:#4d8dff;border:1.5px dashed var(--sl)}
 .wbsel canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.wbsel i{position:absolute;width:12px;height:12px;box-sizing:border-box;background:var(--padpg);border:1.5px solid var(--sl);touch-action:none}
+.wbsel i{position:absolute;border-radius:50%;width:12px;height:12px;box-sizing:border-box;background:var(--padpg);border:1.5px solid var(--sl);touch-action:none}
 .wbsel i::after{content:"";position:absolute;inset:-15px}
 .wbsel i[data-h="nw"]{left:-7px;top:-7px;cursor:nwse-resize}.wbsel i[data-h="ne"]{right:-7px;top:-7px;cursor:nesw-resize}.wbsel i[data-h="sw"]{left:-7px;bottom:-7px;cursor:nesw-resize}.wbsel i[data-h="se"]{right:-7px;bottom:-7px;cursor:nwse-resize}
-.wbsb{position:absolute;z-index:7;display:flex;flex-wrap:wrap;align-items:center;max-width:calc(100% - 16px);border:1px solid var(--border-2);border-bottom-width:2px;background:var(--surface)}
-html:is(.lh,#_#__) .wbsb button{height:40px;padding:0 13px;border:0;border-radius:0;background:none;color:var(--fg);font:400 14px var(--ui);cursor:pointer}
+.wbsb{position:absolute;z-index:7;display:flex;flex-wrap:wrap;align-items:center;max-width:calc(100% - 16px);border-radius:13px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-2),0 8px 24px rgba(0,0,0,.28)}
+html:is(.lh,#_#__) .wbsb button{height:40px;padding:0 13px;border:0;border-radius:0;background:none;color:var(--fg);font:400 14px var(--wbf);cursor:pointer}
 html:is(.lh,#_#__) .wbsb button:hover{background:var(--hover)}
 .wbsc{display:flex;padding:0 6px;border-right:1px solid var(--border-2)}
 html:is(.lh,#_#__) .wbsc button{position:relative;width:32px;padding:0}
-.wbsc button::after{content:"";position:absolute;left:7px;top:11px;width:18px;height:18px;background:var(--c);box-shadow:0 0 0 1px var(--border-2)}
+.wbsc button::after{content:"";position:absolute;left:7px;top:11px;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--border-2)}
 .wbsay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .wbv[data-tool="lasso"] .wbink{cursor:crosshair}.wbv[data-tool="text"] .wbink{cursor:text}
 .wbv[data-tool="hand"] .wbink{cursor:default;touch-action:pan-x pan-y}
-.wbrd{display:none;align-items:center;gap:12px;color:var(--fg-2);font-size:14px;min-height:44px}
-.wbv[data-tool="hand"] .wbar .inkt{display:none}.wbv[data-tool="hand"] .wbrd{display:flex}.wbv[data-tool="hand"] .wbundo{display:none}
-.wbar .inkt{gap:2px}
-html:is(.lh,#_#__) .wbar [data-pad="hl"] svg{color:var(--fg)}
-html:is(.lh,#_#__) .wbar [data-pad="hl"]::before{content:"";position:absolute;left:7px;right:7px;bottom:4px;height:5px;background:var(--c)}
-html:is(.lh,#_#__) .wbar [data-pad="hl"] svg{margin-bottom:7px}
-html:is(.lh,#_#__) .wbar :is([data-pad="hl"],[data-wb="kins"])::after{display:none}
 .inkpop p{margin:0;color:var(--fg-2);font-size:14px;line-height:1.5}
 /* settings for writing */
 .wbsets{display:grid;gap:4px;overflow:auto;overscroll-behavior:contain;max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px)}
@@ -7569,18 +7602,21 @@ html:is(.lh,#_#__) .wbar :is([data-pad="hl"],[data-wb="kins"])::after{display:no
 .wbo-left .wbundo{left:auto;right:max(12px, env(safe-area-inset-right,0px))}
 .wbo-left .wbside{inset:0 0 0 auto;border-right:0;border-left:1px solid var(--border-2)}
 .wbv.wbo-strong{--padrule:color-mix(in srgb, #808080 62%, transparent)}
-.wbundo{position:absolute;left:max(12px, env(safe-area-inset-left,0px));top:12px;z-index:5;gap:0;border:1px solid var(--border-2);border-bottom-width:2px;background:var(--surface)}
-html:is(.lh,#_#__) .wbundo .inkb{width:42px;height:38px;border:0;background:none}
+.wbundo{position:absolute;left:max(12px, env(safe-area-inset-left,0px));top:12px;z-index:5;gap:0;border-radius:15px;background:color-mix(in srgb, var(--surface) 94%, transparent);box-shadow:0 0 0 1px var(--border-2),0 6px 18px rgba(0,0,0,.16)}
+html:is(.lh,#_#__) .wbundo .inkb{width:44px;height:40px;border:0;border-radius:15px;background:none;color:var(--fg)}
 html:is(.lh,#_#__) .wbundo .inkb:hover:not(:disabled){background:var(--hover)}
+.wbpos{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:5;transform:translateX(-50%);padding:6px 13px;border-radius:99px;background:rgba(40,40,43,.88);color:#fff;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+.wbpos.on{opacity:1}
 /* all the pages, small */
 .wbside{position:absolute;inset:0 auto 0 0;z-index:6;width:308px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:20px 20px 32px;border-right:1px solid var(--border-2);background:var(--bg);animation:wbside .16s cubic-bezier(.2,.7,.2,1)}
 .wbside[hidden]{display:none}
 @keyframes wbside{ from{transform:translateX(-24px);opacity:0} }
 .wbths{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:20px 18px}
 .wbth{position:relative;min-width:0}
-html:is(.lh,#_#__) .wbtb{display:grid;width:100%;padding:0;border:0;background:none;color:var(--fg-3);font:400 13px var(--ui);text-align:center;cursor:pointer}
-.wbtb .wbc{border-bottom-width:1px;margin-bottom:6px}
-.wbth.on .wbc{outline:2px solid var(--fg);outline-offset:1px}
+html:is(.lh,#_#__) .wbtb{display:grid;width:100%;padding:0;border:0;background:none;color:var(--fg-3);font:400 13px var(--wbf);text-align:center;cursor:pointer}
+.wbtb .wbc{margin-bottom:6px}
+.wbth .wbc{border-radius:7px}
+.wbth.on .wbc{outline:3px solid #4d8dff;outline-offset:1px}
 .wbth.on .wbtb{color:var(--fg)}
 .wbth.new .wbc{display:grid;place-items:center;border-style:dashed;color:var(--fg-3);background:none}
 .wbth.new svg{width:26px;height:26px}
@@ -7593,16 +7629,23 @@ html:is(.lh,#_#__) .wbth .wbmore{top:auto;right:0;bottom:-6px;width:32px;height:
 body.desktop .wbtop{display:none}
 body.desktop .wbh{padding-top:20px}
 .abt .abcr.wbover{outline:2px solid var(--fg)}
-html:is(.lh,#_#__) .wbo-big .wbb{width:52px;height:52px}
-html:is(.lh,#_#__) .wbo-big :is(.wbar,.wbundo) .inkb{width:54px;height:54px}
-html:is(.lh,#_#__) .wbo-big :is(.wbb,.inkb) svg{width:28px;height:28px}
+html:is(.lh,#_#__) .wbv.wbo-big :is(.wbar .wbb,.wbar .inkb,.wbundo .inkb){width:54px;height:54px}
+html:is(.lh,#_#__) .wbv.wbo-big .wbar .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]{width:68px}
+html:is(.lh,#_#__) .wbv.wbo-big :is(.wbar,.wbundo) :is(.wbb,.inkb) svg{width:31px;height:31px}
+.wbo-big .inkq i{width:28px;height:28px}
 html:is(.lh,#_#__) .wbo-big .wbsb button{height:50px;font-size:16px}
-html:not(.fs) body.desktop:not(.win):not(.hosted) .wbar{padding-left:92px}
-body.desktop.win:not(.hosted) .wbar{padding-right:150px}
+html:not(.fs) body.desktop:not(.win):not(.hosted) .wbstrip{padding-left:86px}
+body.desktop.win:not(.hosted) .wbstrip{padding-right:150px}
 @media (min-width:701px) and (max-width:900px){ html:is(.lh,#_#__) body:not(.desktop) .toolbar nav button{font-size:13px;padding:0 4px} }
-@media (pointer:coarse){ html:is(.lh,#_#__) .wbb{width:44px;height:44px} html:is(.lh,#_#__) .wbz{width:auto} html:is(.lh,#_#__) .wbv:not(.wbo-big) .wbundo .inkb{width:46px;height:44px} html:is(.lh,#_#__) .wbsb button{height:44px} html:is(.lh,#_#__) .wbsc button{width:36px} html:is(.lh,#_#__) .wbth .wbmore{width:42px;height:38px;bottom:-10px} }
-@media (max-width:1000px){ .wbo-big .wbar{grid-template-columns:minmax(0,1fr) auto} .wbo-big .wbar .inkbar{grid-row:2;grid-column:1/3} }
-@media (max-width:700px){ html:is(.lh,#_#__) .wbo-big .wbar .inkb{width:calc((100vw - 30px) / 8)} .wbar{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px} .wbar .inkbar{grid-row:2;grid-column:1/3;border-top:1px solid var(--border);margin:0 -8px;padding:4px 8px 0} .wbl,.wbr{gap:0} .wbtt .inksv{display:none} .wbside{width:100%;border:0} .wbtop{flex-wrap:wrap} .wbtop .grow{display:none} .wbtop h1{flex:1 0 100%} .wbtop .btn{flex:1} .wbns{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:20px 16px} .wbfs{grid-template-columns:1fr} }
+@media (pointer:coarse){ html:is(.lh,#_#__) .wbar :is(.wbb,.inkb:not(.inkq)){height:44px} html:is(.lh,#_#__) .wbv:not(.wbo-big) .wbundo .inkb{width:48px;height:44px} html:is(.lh,#_#__) .wbsb button{height:44px} html:is(.lh,#_#__) .wbsc button{width:36px} html:is(.lh,#_#__) .wbth .wbmore{width:42px;height:38px;bottom:-10px} }
+@media (max-width:1180px){ .wbo-big .wbar{grid-template-columns:minmax(0,1fr) auto} .wbo-big .wbar .inkbar{grid-row:2;grid-column:1/3} }
+@media (max-width:860px){ .wbar{grid-template-columns:auto minmax(0,1fr) auto} .wbdiv{margin:0 3px} html:is(.lh,#_#__) .wbar .inkq{width:32px} .wbar .inkt{gap:1px} }
+/* a phone: the pages, add and more sit in the row of tabs, the tools have the next one */
+@media (max-width:700px){ .wbstrip{padding-right:142px} .wbstrip .inksv{display:none} .wbtab{max-width:none} .wbtab:not(.on){display:none} html:is(.lh,#_#__) .wbhome{width:44px}
+  .wbar{display:block} .wbl,.wbr{position:absolute;top:-41px;height:40px} .wbl{right:94px} .wbr{right:2px} html:is(.lh,#_#__) .wbar :is([data-wb="kpaper"],[data-wb="kpdf"],[data-pad="hand"],[data-pad="hand"] + .wbdiv,.wbz){display:none} html:is(.lh,#_#__) .wbl .wbb,html:is(.lh,#_#__) .wbr .wbb{height:40px}
+  html:is(.lh,#_#__) .wbar .inkt .inkb:not(.inkq),html:is(.lh,#_#__) .wbar .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]{width:calc((100vw - 126px) / 7)} html:is(.lh,#_#__) .wbar .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]::after{display:none} .wbdiv{margin:0 2px}
+  html:is(.lh,#_#__) .wbv.wbo-big :is(.wbl,.wbr) .wbb{width:44px;height:40px} html:is(.lh,#_#__) .wbv.wbo-big :is(.wbl,.wbr) .wbb svg{width:26px;height:26px} html:is(.lh,#_#__) .wbv.wbo-big .wbar .inkt .inkb:not(.inkq),html:is(.lh,#_#__) .wbv.wbo-big .wbar .inkt .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]{width:calc((100vw - 126px) / 7)} html:is(.lh,#_#__) .wbv.wbo-big .wbar .inkq{width:32px}
+  .wbside{width:100%;border:0} .wbtop{flex-wrap:wrap} .wbtop .grow{display:none} .wbtop h1{flex:1 0 100%} .wbtop .btn{flex:1} .wbns{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:24px 16px} }
 @media (prefers-reduced-motion:reduce){ .wbv,.wbside{animation:none} .wbc{transition:none} }
 </style>
 
@@ -9122,7 +9165,7 @@ const INK_IC = (d => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, `<
   undo: '<path d="M8.5 13.5 4 9l4.5-4.5"/><path d="M4 9h10.5a5.25 5.25 0 0 1 0 10.5H11"/>', redo: '<path d="M15.5 13.5 20 9l-4.5-4.5"/><path d="M20 9H9.5a5.25 5.25 0 0 0 0 10.5H13"/>',
   bin: '<path d="M4 6.5h16"/><path d="M9 6.5V4h6v2.5"/><path d="M6 6.5 7 20h10l1-13.5"/><path d="M10 10.5v6M14 10.5v6"/>' });
 const inkTools = (tool, quick) => `<div class="inkt${quick ? ' quick' : ''}">${quick ? [0, 1, 2].map(i => `<button type="button" class="inkb inkq" data-pad="pen" data-q="${i}" aria-pressed="${tool !== 'eraser' && ink.qi === i}" aria-haspopup="dialog"></button>`).join('') : `<button type="button" class="inkb" data-pad="pen" aria-pressed="${tool !== 'eraser'}" aria-haspopup="dialog" title="Pen. Press again for its settings" aria-label="Pen">${INK_IC[ink.k === 'b' ? 'ball' : 'pen']}</button>`}<button type="button" class="inkb" data-pad="eraser" aria-pressed="${tool === 'eraser'}" aria-haspopup="dialog" title="Eraser. Press again for its settings" aria-label="Eraser">${INK_IC.eraser}</button><button type="button" class="inkb" data-pad="undo" title="Undo (⌘Z)" aria-label="Undo" disabled>${INK_IC.undo}</button><button type="button" class="inkb" data-pad="redo" title="Redo (⇧⌘Z)" aria-label="Redo" disabled>${INK_IC.redo}</button><button type="button" class="inkb" data-pad="clear" title="Clear the page" aria-label="Clear the page">${INK_IC.bin}</button></div>`;
-const inkPress = (root, tool) => root?.querySelectorAll('.inkt :is([data-pad="pen"],[data-pad="eraser"],[data-pad="hl"],[data-pad="lasso"],[data-pad="tape"])').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pad === tool && (b.dataset.q == null || +b.dataset.q === ink.qi))));
+const inkPress = (root, tool) => root?.querySelectorAll('.inkt :is([data-pad="pen"],[data-pad="eraser"],[data-pad="hl"],[data-pad="lasso"],[data-pad="tape"],[data-pad="text"],[data-pad="hand"])').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pad === tool && (b.dataset.q == null || +b.dataset.q === ink.qi))));
 /* a bar can say which colours its page uses (a white paper in a dark theme) */
 const inkBarCols = bar => (bar?._cols || PAD_COLORS)(), inkLight = c => { const m = /^#(..)(..)(..)$/.exec(c || ''); return !m || parseInt(m[1], 16) * .3 + parseInt(m[2], 16) * .6 + parseInt(m[3], 16) * .1 > 128; };
 const inkName = (c, cols) => typeof c === 'string' ? 'Your colour' : c ? PAD_INKS[c][1] : inkLight(cols[0]) ? 'White' : 'Black';
@@ -26247,6 +26290,7 @@ function inkBoard(o){
   B.edit = (key, now) => { B.H.push({ key, was: B.doc.get(key).slice(), now }); if (B.H.length > 300) B.H.shift(); B.R.length = 0; B.put(key, now.slice()); };
   B.clear = key => { const was = B.doc.get(key); if (!was.length) return; B.H.push({ key, was: was.slice(), now: [] }); B.R.length = 0; B.put(key, []); };
   B.press = e => { const b = e.target.closest('[data-pad]'); if (!b) return false; const a = b.dataset.pad;
+    if (['hand', 'text'].includes(a)){ inkPopClose(); B.set(a); return true; }
     if (['pen', 'eraser', 'hl', 'lasso', 'tape'].includes(a)){ const q = b.dataset.q == null ? null : +b.dataset.q; if (B.tool === a && (q == null || q === ink.qi)) inkPop(bar(), a); else { inkPopClose(); if (q != null) inkTake(q); B.set(a); } return true; }
     inkPopClose(); if (a === 'undo') B.undo(); else if (a === 'redo') B.redo(); else if (a === 'clear') B.clear(cur()); else return false; return true; };
   B.off = () => { B.sfs.clear(); };
@@ -26263,7 +26307,7 @@ document.addEventListener('contextmenu', e => { if (e.target.closest?.('.ppink,.
    colour) }. One key each, so two devices can change different ones. A notebook's pages are its ink document (inkMeta(id).p is their order).
    The last page is always an empty one: writing on it keeps it and adds the next. ---------- */
 const WB_W = 900, WB_H = 1260, WB_ZOOMS = [.5, .75, 1, 1.25, 1.5, 2, 2.5, 3];   // 100% is a page as wide as the screen
-const WB_PAPER = [['lines', 'Lined'], ['grid', 'Grid'], ['dots', 'Dotted'], ['blank', 'Blank']], WB_BG = [['', 'Match the app'], ['w', 'White'], ['c', 'Cream'], ['k', 'Black']];
+const WB_PAPER = [['lines', 'Lined'], ['grid', 'Grid'], ['dots', 'Dotted'], ['blank', 'Blank']], WB_BG = [['', 'Match the app'], ['w', 'White'], ['c', 'Cream'], ['k', 'Dark']];
 const wbCols = x => x?.b ? inkCols(x.b === 'k') : PAD_COLORS(), wbSkin = x => `wbp-${x.r || 'lines'}${x.b ? ' wbb-' + x.b : ''}`;
 const wbIc = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const wb = { f: ls.get('md-wb-f', null), z: Math.min(3, Math.max(.5, +ls.get('md-wb-z', 1) || 1)) };
@@ -26282,7 +26326,7 @@ async function wbSet(id, patch, label){ undoTx = null; undoLabel = label || 'wor
 const wbDots = x => `<button type="button" class="wbmore" data-wb="menu" data-id="${esc(x.id)}" aria-haspopup="menu" aria-label="More for ${esc(x.n)}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12.5" cy="8" r="1.3" fill="currentColor"/></svg></button>`;
 function wbTile(x){
   const xs = wbIn(x.id), nb = xs.filter(y => y.k === 'n').length, fo = xs.length - nb, t = [nb ? `${nb} notebook${nb === 1 ? '' : 's'}` : '', fo ? `${fo} folder${fo === 1 ? '' : 's'}` : ''].filter(Boolean).join(', ');
-  return `<div class="wbi"><button type="button" class="wbf" data-wb="open" data-id="${esc(x.id)}" draggable="true" style="--c:${wbCol(x)}"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 7.5h8l2.5 3H25V23H3z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>${esc(x.n)}</b><span>${t || 'Empty'}</span></button>${wbDots(x)}</div>`;
+  return `<div class="wbi"><button type="button" class="wbf" data-wb="open" data-id="${esc(x.id)}" draggable="true" style="--c:${wbCol(x)}"><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M4 18a10 10 0 0 1 10-10h26c4 0 6 1.500 8.500 4.500l4 5H106a10 10 0 0 1 10 10V80a10 10 0 0 1-10 10H14A10 10 0 0 1 4 80z" fill="var(--c)" fill-opacity=".6"/><path d="M4 34a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8v46a10 10 0 0 1-10 10H14A10 10 0 0 1 4 80z" fill="var(--c)"/></svg><b>${esc(x.n)}</b><span>${t || 'Empty'}</span></button>${wbDots(x)}</div>`;
 }
 function wbCover(x){
   const n = wbPages(x.id), t = wbWhen(x);
@@ -26298,8 +26342,7 @@ function renderWork(){
   const xs = wbIn(wb.f), fs = xs.filter(x => x.k === 'f').sort(wbByName), ns = xs.filter(x => x.k === 'n').sort((a, b) => wbWhen(b) - wbWhen(a)), top = !wb.f, subs = kids(null);
   $('#root').innerHTML = `<div class="wbh"><header class="wbtop"><h1>${wbCrumbs('wbcr')}</h1><span class="grow"></span>${wbNewBtns()}</header>
     ${!xs.length ? `<div class="wbnone"><p>${top ? 'Pages to work things out on, kept in folders. What you write saves by itself.' : 'Nothing in this folder yet.'}</p>${top && subs.length ? `<button type="button" class="btn" data-wb="subs">Make a folder for each subject</button>` : ''}</div>` : ''}
-    ${fs.length ? `<div class="wbfs">${fs.map(wbTile).join('')}</div>` : ''}
-    ${ns.length ? `<div class="wbns">${ns.map(wbCover).join('')}</div>` : ''}</div>`;
+    ${xs.length ? `<div class="wbns">${fs.map(wbTile).join('')}${ns.map(wbCover).join('')}</div>` : ''}</div>`;
   wbThumbs();
 }
 /* a page drawn small: covers, and the pages panel */
@@ -26334,9 +26377,9 @@ async function wbDelete(id){
   undoTx = null; undoLabel = x.k === 'f' ? 'delete folder' : 'delete notebook'; S.settings = s; await saveSettings(); if (wb.f === id) wb.f = x.up || null; if (view.node === id) go('work'); else render();
   toast(`Deleted ${x.n}${n ? ', and moved what was in it out' : ''} · ⌘Z to undo`, 4500);
 }
-function wbMenu(id, at){
+function wbMenu(id, at, inside){
   const x = wbGet(id); if (!x) return; const b = (a, l) => `<button data-wb="${a}" data-id="${esc(id)}">${l}</button>`;
-  menuAt(`${b('open', 'Open')}${b('ren', 'Rename…')}${wbAll().some(f => f.k === 'f' && wbCanPut(id, f.id)) || x.up ? b('mv', 'Move to…') : ''}<hr>${b('del', x.k === 'f' ? 'Delete folder' : 'Delete notebook')}`, at);
+  menuAt(`${inside ? '' : b('open', 'Open')}${b('ren', 'Rename…')}${wbAll().some(f => f.k === 'f' && wbCanPut(id, f.id)) || x.up ? b('mv', 'Move to…') : ''}<hr>${b('del', x.k === 'f' ? 'Delete folder' : 'Delete notebook')}`, at);
 }
 function wbMoveMenu(id, at){
   const row = (f, d) => `<button data-wb="mvto" data-id="${esc(id)}" data-f="${esc(f?.id || '')}"${wbCanPut(id, f?.id || null) ? '' : ' disabled'} style="padding-left:${12 + d * 16}px">${f ? esc(f.n) : 'Workbook'}</button>`;
@@ -26344,7 +26387,7 @@ function wbMoveMenu(id, at){
 }
 document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-wb]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const a = b.dataset.wb, id = b.dataset.id || null, r = b.getBoundingClientRect(), at = { x: r.left, y: r.top }; if (b.closest('#menu')) closeMenu();
-  if (a === 'open'){ const x = wbGet(id); if (!x) return; if (x.k === 'n') return go('work', id); wb.f = id; ls.set('md-wb-f', id); render(); return scrollTo(0, 0); }
+  if (a === 'open'){ const x = wbGet(id); if (!x) return; if (x.k === 'n') return id === wbk?.id ? null : go('work', id); wb.f = id; ls.set('md-wb-f', id); render(); return scrollTo(0, 0); }
   if (a === 'up'){ wb.f = id; ls.set('md-wb-f', id); return render(); }
   if (a === 'menu') return wbMenu(id, { x: r.left - 60, y: r.bottom + 4 });
   if (a === 'newf') return wbNewFolder(); if (a === 'newn') return wbNewBook(); if (a === 'subs') return wbSubjects();
@@ -26359,21 +26402,21 @@ document.addEventListener('drop', e => { const d = wbDropAt(e); if (d){ e.preven
 document.addEventListener('dragend', () => { wbDrag = null; document.querySelectorAll('.wbover').forEach(x => x.classList.remove('wbover')); });
 
 /* ---- an open notebook is the whole screen: one bar (the way out, the pages, the pens, the page itself), then pages as wide as the screen ---- */
-const WB_IC = { back: '<path d="M14.5 5.5 8 12l6.5 6.5"/>', side: '<path d="M4 5h16v14H4zM9.5 5v14M6.2 8.5h1M6.2 11.5h1"/>', add: '<path d="M6 3.5h8.5L18.5 7.5v13H6z"/><path d="M12.2 10v6.4M9 13.2h6.4"/>', paper: '<path d="M5 3.5h14v17H5zM5 8.2h14M5 12.6h14M5 17h14"/>', ins: '<path d="M12 5v14M5 12h14"/>', hl: '<path d="M9.2 13.8 4.8 18.2h5l1.8-1.8M9.2 13.8l-.9-2.6 7.9-7.4 4 4-7.4 7.9z"/>', lasso: '<path d="M7.6 15.6C5 14.6 3.5 12.900 3.500 10.700 3.500 7.300 7.300 4.500 12 4.500s8.500 2.800 8.500 6.200-3.800 6.200-8.500 6.200c-.9 0-1.700-.1-2.500-.3" stroke-dasharray="3 2.600"/><circle cx="8.200" cy="16.700" r="1.700"/><path d="M8.300 18.400c0 1.300-.8 2.100-2.300 2.300"/>', tape: '<path d="M3.500 8.500 15.800 5l4.700 10.500L8.200 19z"/><path d="M7.500 12.200l8-2.300M9 15.400l8-2.300"/>', more: '<g fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></g>' };
+const WB_IC = { back: '<path d="M4.5 11.2 12 4.5l7.5 6.7V19.5h-5v-5.5h-5v5.5h-5z"/>', side: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10.5 5v14M6 8.5h2M6 11.5h2M6 14.5h2"/>', add: '<path d="M7.5 3.5h6.5l4.5 4.5v10a2.5 2.5 0 0 1-2.5 2.5h-8.5a2.5 2.5 0 0 1-2.5-2.5v-12a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M11.7 10.2v6.4M8.5 13.4h6.4"/>', paper: '<rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8 8.5h8M8 12h8M8 15.5h8"/>', pdf: '<path d="M12 15V4M8 7.5 12 3.7l4 3.8M7 11H5.5v9h13v-9H17"/>', more: '<circle cx="12" cy="12" r="8.7"/><g fill="currentColor" stroke="none"><circle cx="8" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="16" cy="12" r="1.3"/></g>',
+  hand: '<path d="M8.5 12.5V5.7a1.5 1.5 0 0 1 3 0V11m0-.5V9.7a1.5 1.5 0 0 1 3 0V11.5m0-.8a1.5 1.5 0 0 1 3 0V12m0-.3a1.4 1.4 0 0 1 2.8 0v3.3a5.5 5.5 0 0 1-5.5 5.5h-1.3a5.5 5.5 0 0 1-4.3-2.100l-3.7-4.7a1.5 1.5 0 0 1 2.3-1.900l.7.7"/>', lasso: '<rect x="4" y="4.5" width="14.5" height="12.5" rx="3.5" stroke-dasharray="3.2 2.5"/><path d="M12 10.5l8 3.3-3.3 1.3-1.4 3.4z" fill="var(--tile, transparent)"/>', hl: '<path d="M9.5 13.7 14.8 4.600l4.3 2.5-5.3 9.100-4.3.3z"/><path d="M9.5 13.7 7 17.2l3.5-.6"/><path d="M4.5 20.7h15" stroke="var(--c)" stroke-width="2.8"/>', tape: '<path d="M4 9.5 15.5 5l4.5 8.5L8.5 19z"/><path d="M8 13l7.5-3M10 15.7l7.5-3"/>', text: '<rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 9.8V8.7h6v1.100M12 8.7v6.8M10.7 15.5h2.600"/><g fill="var(--wbt)"><circle cx="5" cy="5" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="19" cy="19" r="1.5"/></g>', pic: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="8.7" cy="9.7" r="1.5"/><path d="M4 16.5l4.7-3.7 3 2.2 4-4 4.8 4.5"/>', x: '<path d="M7 7l10 10M17 7 7 17"/>', down: '<path d="M7.5 10l4.5 4.5L16.5 10"/>' };
 const wbNewId = () => 'p' + Date.now().toString(36) + inkR();
 async function wbkOpen(id){
   wbkClose(); const K = wbk = { id, B: null, doc: null, root: document.createElement('div'), io: null, side: false, open: new Set() };
   K.root.className = 'wbv'; K.root.setAttribute('role', 'dialog'); K.root.setAttribute('aria-label', 'Notebook'); K.cols = () => wbCols(wbGet(id));
   const z = (a, t, menu) => `<button type="button" class="wbb" data-wb="${a}" aria-label="${t}" title="${t}"${menu ? ' aria-haspopup="menu"' : ''}>${wbIc(WB_IC[a.slice(1)])}</button>`;
-  K.root.innerHTML = `<div class="wbar"><div class="wbl">${z('kback', 'Back to the workbook (Esc)')}${z('kside', 'All pages')}<div class="wbtt"><button type="button" class="wbname" data-wb="kren" title="Rename"></button><span><span class="wbpos" role="status"></span><span class="inksv" role="status">${inkSaid()}</span></span></div></div>
-    <div class="inkbar" role="toolbar" aria-label="Pen tools">${inkTools('pen', true)}<div class="wbrd"><span>Read only</span><button type="button" class="btn sm" data-wb="kwrite">Write</button></div></div>
-    <div class="wbr"><button type="button" class="wbb wbz" data-wb="z100" title="Back to the full width" hidden></button>${z('kpaper', 'Paper', 1)}${z('kadd', 'Add a page')}${z('kmore', 'More', 1)}</div></div>
-    <div class="wbbody"><div class="wbscroll" tabindex="-1"><div class="wbpages"></div></div><div class="wbundo inkt" role="group" aria-label="Undo and redo"></div><aside class="wbside" aria-label="Pages" hidden><div class="wbths"></div></aside></div><span class="wbsay" role="status"></span>`;
+  const tb = (a, l, set) => `<button type="button" class="inkb" data-pad="${a}" aria-pressed="false"${set ? ' aria-haspopup="dialog"' : ''} aria-label="${l}" title="${l}${set ? '. Press again for its settings' : ''}">${WB_IC[a] ? wbIc(WB_IC[a]) : INK_IC[a === 'pen' && ink.k === 'b' ? 'ball' : a]}</button>`;
+  K.root.innerHTML = `<div class="wbstrip"><button type="button" class="wbhome" data-wb="kback" aria-label="Back to the workbook (Esc)" title="Back to the workbook (Esc)">${wbIc(WB_IC.back)}</button><div class="wbtabs" role="tablist" aria-label="Open notebooks"></div><span class="inksv" role="status">${inkSaid()}</span></div>
+    <div class="wbar"><div class="wbl">${z('kside', 'All pages')}</div>
+      <div class="inkbar" role="toolbar" aria-label="Tools"><div class="inkt quick">${tb('hand', 'Read only')}<span class="wbdiv"></span>${tb('lasso', 'Lasso', 1)}${tb('pen', 'Pen', 1)}${tb('hl', 'Highlighter', 1)}${tb('eraser', 'Eraser', 1)}${tb('tape', 'Tape', 1)}${tb('text', 'Text')}<button type="button" class="inkb" data-wb="kpic" aria-label="Add a photo" title="Add a photo">${wbIc(WB_IC.pic)}</button><span class="wbdiv"></span>${[0, 1, 2].map(q => `<button type="button" class="inkb inkq" data-pad="pen" data-q="${q}" aria-pressed="false" aria-haspopup="dialog"></button>`).join('')}</div></div>
+      <div class="wbr"><button type="button" class="wbb wbz" data-wb="z100" title="Back to the full width" hidden></button>${z('kpaper', 'Paper', 1)}${z('kadd', 'Add a page')}${z('kpdf', 'Save as PDF')}${z('kmore', 'More', 1)}</div></div>
+    <div class="wbbody"><div class="wbscroll" tabindex="-1"><div class="wbpages"></div></div><div class="wbundo inkt" role="group" aria-label="Undo and redo">${[['undo', 'Undo'], ['redo', 'Redo']].map(([a, l]) => `<button type="button" class="inkb" data-pad="${a}" aria-label="${l}" title="${l}" disabled>${INK_IC[a]}</button>`).join('')}</div><span class="wbpos" role="status"></span><aside class="wbside" aria-label="Pages" hidden><div class="wbths"></div></aside></div><span class="wbsay" role="status"></span>`;
   document.body.appendChild(K.root); document.body.classList.add('wbopen'); K.sc = K.root.querySelector('.wbscroll'); K.host = K.root.querySelector('.wbpages');
-  /* undo and redo float on the page's corner; clearing a page is in More */
-  const bar = K.root.querySelector('.inkbar'), fl = K.root.querySelector('.wbundo'); bar._cols = K.cols; for (const a of ['undo', 'redo']) fl.appendChild(bar.querySelector(`[data-pad="${a}"]`)); bar.querySelector('[data-pad="clear"]').remove();
-  const tb = (a, l) => `<button type="button" class="inkb" data-pad="${a}" aria-pressed="false" aria-haspopup="dialog" aria-label="${l}" title="${l}. Press again for its settings">${wbIc(WB_IC[a])}</button>`, er = bar.querySelector('[data-pad="eraser"]'); er.insertAdjacentHTML('beforebegin', tb('hl', 'Highlighter')); er.insertAdjacentHTML('afterend', tb('lasso', 'Lasso') + tb('tape', 'Tape') + `<button type="button" class="inkb wbins" data-wb="kins" aria-haspopup="menu" aria-label="Add a photo or text" title="Add a photo or text">${wbIc(WB_IC.ins)}</button>`); wbkHl();
-  wbkHead(); inkQSync();
+  const bar = K.root.querySelector('.inkbar'), fl = K.root.querySelector('.wbundo'); bar._cols = K.cols; wbTabAdd(id); wbkHead(); wbkHl(); inkQSync();
   let D = null; try { D = await inkDocOpen(id); } catch (e){ console.error('ink', e); toast('Couldn’t open this notebook on this device.', 4000); if (wbk === K) go('work'); return; }
   if (wbk !== K) return inkDocClose(id); K.doc = D;
   K.B = inkBoard({ doc: D, bar: () => bar, root: () => K.root, page: wbkPage, cols: K.cols, surf: { objs: wbObjs, tool: wbTool, max: 14e6, neat: k => wbSay('Tidied into a ' + k) }, tool: wbkTool, stepped: wbSelClear, changed: (key, st) => { if (wbS && !wbS.keep) wbSelClear(); wbkMini(key); if (key === K.blank && st.length) wbkKeep(); },
@@ -26387,11 +26430,16 @@ async function wbkOpen(id){
   const last = ls.get('md-wb-pg', {})[id]; if (last) wbkGo(last); wbkPos();
 }
 /* the tool in hand: the page's cursor, what tape does when pressed, and what a screen reader hears */
-const WB_TOOLS = { pen: 'Pen', eraser: 'Rubber', hl: 'Highlighter', lasso: 'Lasso', tape: 'Tape', text: 'Press where the text goes', hand: 'Read only' };
-function wbkTool(t){ const K = wbk; if (!K) return; if (t !== 'lasso') wbSelClear(); if (K.root.dataset.tool && K.root.dataset.tool !== t) wbSay(WB_TOOLS[t] || ''); K.root.dataset.tool = t; }
+const WB_TOOLS = { pen: 'Pen', eraser: 'Rubber', hl: 'Highlighter', lasso: 'Lasso', tape: 'Tape', text: 'Text. Press where it goes', hand: 'Read only' };
+function wbkTool(t){ const K = wbk; if (!K) return; if (t !== 'lasso') wbSelClear(); if (K.root.dataset.tool && K.root.dataset.tool !== t) wbSay(WB_TOOLS[t] || ''); K.root.dataset.tool = t; const pb = K.root.querySelector('[data-pad="pen"]:not([data-q])'); if (pb) pb.innerHTML = INK_IC[ink.k === 'b' ? 'ball' : 'pen']; }
 function wbkClose(){ const K = wbk; if (!K) return; K.root.querySelector('.wbta')?.blur(); wbSelClear(); wbk = null; if (K.B){ const p = ls.get('md-wb-pg', {}); p[K.id] = K.at; ls.set('md-wb-pg', p); } inkPopClose(); K.io?.disconnect(); K.ro?.disconnect(); K.doc?.on.delete(K.pull); K.B?.off(); K.root.remove(); document.body.classList.remove('wbopen'); inkDocClose(K.id).then(() => { if (view.name === 'work' && !view.node) wbThumbs(); }); }
 /* the name, the paper and the page's colour (which the inks follow) */
-function wbkHead(){ const K = wbk, x = wbGet(K.id); if (!x) return; K.root.querySelector('.wbname').textContent = x.n; const look = wbSkin(x) + padDark(); if (K.look === look) return; K.look = look; K.root.className = `wbv ${wbSkin(x)}${K.B?.tool === 'eraser' ? ' rub' : ''}`; wbkOpts(); inkQSync(); if (K.B){ for (const f of K.B.sfs) f.redraw(); wbkSideDraw(); } }
+/* the notebooks that are open, as tabs along the top; kept on this device */
+const wbTabs = () => ls.get('md-wb-tabs', []).filter(i => wbGet(i)?.k === 'n');
+function wbTabAdd(id){ const t = wbTabs(); if (!t.includes(id)){ t.push(id); ls.set('md-wb-tabs', t.slice(-8)); } }
+function wbTabShut(id){ const t = wbTabs(), i = t.indexOf(id), left = t.filter(x => x !== id); ls.set('md-wb-tabs', left); if (id !== wbk?.id) return wbkTabs(); left.length ? go('work', left[Math.min(i, left.length - 1)]) : go('work'); }
+function wbkTabs(){ const K = wbk; K.root.querySelector('.wbtabs').innerHTML = wbTabs().map(i => { const on = i === K.id, n = esc(wbGet(i).n); return `<div class="wbtab${on ? ' on' : ''}"><button type="button" role="tab" aria-selected="${on}" class="wbname" data-wb="${on ? 'kname' : 'open'}" data-id="${esc(i)}"${on ? ' aria-haspopup="menu"' : ''} title="${n}"><span>${n}</span>${on ? wbIc(WB_IC.down) : ''}</button><button type="button" class="wbx" data-wb="kshut" data-id="${esc(i)}" aria-label="Close ${n}">${wbIc(WB_IC.x)}</button></div>`; }).join(''); }
+function wbkHead(){ const K = wbk, x = wbGet(K.id); if (!x) return; wbkTabs(); const look = wbSkin(x) + padDark(); if (K.look === look) return; K.look = look; K.root.className = `wbv ${wbSkin(x)}${K.B?.tool === 'eraser' ? ' rub' : ''}`; wbkOpts(); inkQSync(); if (K.B){ for (const f of K.B.sfs) f.redraw(); wbkSideDraw(); } }
 const wbkEl = p => p && wbk.host.querySelector(`[data-pg="${CSS.escape(p)}"]`), wbkGo = p => { const el = wbkEl(p); if (el) wbk.sc.scrollTop = el.offsetTop; };
 /* the pages, plus the empty one at the end */
 function wbkLay(){
@@ -26404,7 +26452,7 @@ function wbkDraw(el){ const K = wbk; if (!K?.B) return; if (!el._ik) el._ik = K.
 const wbkOrder = p => inkMetaSet({ ['ink:' + wbk.id]: { ...(inkMeta(wbk.id) || {}), p, pt: Date.now() } });
 async function wbkKeep(){ const K = wbk, id = K.blank, p = inkMeta(K.id)?.p || []; if (p.includes(id)) return; await wbkOrder([...p, id]); if (wbk === K) wbkLay(); }
 function wbkPage(){ const K = wbk; let best = null, bd = 1e9; const r0 = K.sc.getBoundingClientRect(), mid = r0.top + r0.height * .4; for (const el of K.host.children){ const r = el.getBoundingClientRect(), d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0; if (d < bd){ bd = d; best = el; } } return best?.dataset.pg || K.blank; }
-function wbkPos(){ const K = wbk; if (!K?.B) return; const p = wbkPage(), xs = [...K.host.children], i = xs.findIndex(e => e.dataset.pg === p), n = xs.length - 1; K.at = p; K.root.querySelector('.wbpos').textContent = i >= n ? (n ? 'New page' : 'Page 1') : `Page ${i + 1} of ${n}`; if (K.side) K.root.querySelectorAll('.wbth').forEach(e => e.classList.toggle('on', e.dataset.pg === p)); wbSelBar(); K.B.show(); }
+function wbkPos(){ const K = wbk; if (!K?.B) return; const p = wbkPage(), xs = [...K.host.children], i = xs.findIndex(e => e.dataset.pg === p), n = xs.length - 1; if (K.at !== p){ const e = K.root.querySelector('.wbpos'); e.classList.add('on'); clearTimeout(K.pt); K.pt = setTimeout(() => e.classList.remove('on'), 1600); } K.at = p; K.root.querySelector('.wbpos').textContent = i >= n ? (n ? 'New page' : 'Page 1') : `Page ${i + 1} of ${n}`; if (K.side) K.root.querySelectorAll('.wbth').forEach(e => e.classList.toggle('on', e.dataset.pg === p)); wbSelBar(); K.B.show(); }
 /* 100% is the full width of the screen; turning the iPad keeps the place */
 const wbkMax = () => Math.max(2, Math.min(3, 3300 / (wbk.base || 900)));
 function wbkFit(){
@@ -26430,14 +26478,14 @@ async function wbkAct(a, b){
   const K = wbk, r = b.getBoundingClientRect(), at = { x: r.left, y: r.bottom + 4 }, m = (a2, l, x = '') => `<button data-wb="${a2}" ${x}>${l}</button>`, meta = inkMeta(K.id), p = meta?.p || [], id = b.dataset.pgid, x = wbGet(K.id);
   inkPopClose(); if (!K.B && a !== 'kback') return;
   if (a.startsWith('sk')) return wbSelAct(a, b); if (a === 'ktape') return wbTapeFlip(b.dataset.i); if (a === 'ktcov' || a === 'ktlift') return wbTapeAll(a === 'ktlift'); if (a === 'ktall') return wbSelAll(wbkPage()); if (a === 'ktpaste') return wbPaste(); wbSelClear();
-  if (a === 'kins') return menuAt(m('kpic', 'Photo or screenshot') + m('ktext', 'Text'), { x: at.x - 20, y: at.y }); if (a === 'kpic') return wbPickPics(); if (a === 'ktext'){ K.B.set('text'); return toast('Press where the text goes', 1800); } if (a === 'kread') return K.B.set('hand'); if (a === 'kwrite') return K.B.set('pen'); if (a === 'kpdf') return wbPdf(); if (a === 'kset') return wbSettings();
+  if (a === 'kpic') return wbPickPics(); if (a === 'kshut') return wbTabShut(b.dataset.id); if (a === 'kname') return wbMenu(K.id, { x: r.left, y: r.bottom + 4 }, true); if (a === 'kpdf') return wbPdf(); if (a === 'kset') return wbSettings();
   if (a === 'kback') return go('work'); if (a === 'kren') return wbRename(K.id); if (a === 'kside') return wbkSide(!K.side);
   if (a === 'ktopg'){ wbkGo(b.closest('[data-pg]').dataset.pg); wbkPos(); if (innerWidth < 700) wbkSide(false); return; }
   if (a === 'zin') return wbkZoom(WB_ZOOMS.find(z => z > wb.z + .001) || 3); if (a === 'zout') return wbkZoom([...WB_ZOOMS].reverse().find(z => z < wb.z - .001) || .5); if (a === 'z100') return wbkZoom(1);
   if (a === 'kpaper') return menuAt('<div class="wbmh">Paper</div>' + WB_PAPER.map(([k, l]) => m('rule', l + (k === (x.r || 'lines') ? '<i>✓</i>' : ''), `data-r="${k}"`)).join('') + '<div class="wbmh">Page colour</div>' + WB_BG.map(([k, l]) => m('bg', l + (k === (x.b || '') ? '<i>✓</i>' : ''), `data-b="${k}"`)).join(''), { x: at.x - 60, y: at.y });
   if (a === 'rule'){ await wbSet(K.id, { r: b.dataset.r }, 'paper'); ls.set('md-wb-r', b.dataset.r); return wbkHead(); }
   if (a === 'bg'){ await wbSet(K.id, { b: b.dataset.b }, 'page colour'); ls.set('md-wb-b', b.dataset.b); return wbkHead(); }
-  if (a === 'kmore'){ const pm = wbkPgMenu(wbkPage()); return menuAt(m('kread', 'Read only') + m('kpdf', 'Save as PDF') + m('kset', 'Writing settings…') + m('kren', 'Rename notebook…') + '<hr>' + m('zin', 'Zoom in') + m('zout', 'Zoom out') + (pm ? '<div class="wbmh">This page</div>' + pm : ''), { x: at.x - 140, y: at.y }); }
+  if (a === 'kmore'){ const pm = wbkPgMenu(wbkPage()); return menuAt((innerWidth < 701 ? m('kpaper', 'Paper…') + m('kpdf', 'Save as PDF') : '') + m('kset', 'Writing settings…') + m('kren', 'Rename notebook…') + '<hr>' + m('zin', 'Zoom in') + m('zout', 'Zoom out') + (pm ? '<div class="wbmh">This page</div>' + pm : ''), { x: at.x - 140, y: at.y }); }
   if (a === 'kpg') return menuAt(wbkPgMenu(b.closest('[data-pg]').dataset.pg), at);
   const put = async (n, i) => { await wbkOrder([...p.slice(0, i), n, ...p.slice(i)]); wbkLay(); wbkGo(n); wbkPos(); };
   if (a === 'kadd'){ const pg = wbkPage(), i = p.indexOf(pg); if (i >= 0) return put(wbNewId(), i + 1); await wbkOrder([...p, K.blank]); wbkLay(); wbkGo(K.blank); return wbkPos(); }   // on the empty last page: keep it, and go to the next
@@ -26509,7 +26557,7 @@ function wbkMid(pg){ const r = wbkEl(pg).getBoundingClientRect(), s = wbk.sc.get
 function wbPickPics(){ const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true; i.style.display = 'none'; document.body.appendChild(i); i.onchange = () => { wbAddPics([...i.files]); i.remove(); }; i.click(); }
 
 /* ---------- typed text ---------- */
-const WB_LH = 1.35, wbFont = z => `${z}px ${getComputedStyle(document.body).fontFamily}`;
+const WB_LH = 1.35, wbFont = z => `${z}px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif`;   // the same as --wbf
 function wbLines(s){
   if (s._l && s._x === s.x + s.z + s.w) return s._l; const g = wbLines.g || (wbLines.g = document.createElement('canvas').getContext('2d')); g.font = wbFont(s.z); const out = [], max = s.w * 1.004;
   for (const para of String(s.x).split('\n')){ let l = ''; for (const word of para.split(/(?<=\s)/)){ if (l && g.measureText((l + word).trimEnd()).width > max){ out.push(l.trimEnd()); l = word; } else l += word; while (g.measureText(l.trimEnd()).width > max && l.length > 1){ let n = l.length - 1; while (n > 1 && g.measureText(l.slice(0, n)).width > max) n--; out.push(l.slice(0, n)); l = l.slice(n); } } out.push(l.trimEnd()); }
@@ -26698,7 +26746,7 @@ function wbKeys(e, k, c){
   if (wbS && !c){ const S2 = wbS, d = e.shiftKey ? 30 : 6, m = { arrowleft: [-d, 0], arrowright: [d, 0], arrowup: [0, -d], arrowdown: [0, d] }[k]; if (m) return wbSelPut(S2.items.map(s => wbMap(s, 1, 0, 0, ...m))), true; if (k === 'delete' || k === 'backspace') return wbSelAct('skdel'), true; if (k === '+' || k === '=' || k === '-') return wbSelPut(S2.items.map(s => wbMap(s, k === '-' ? 1 / 1.1 : 1.1, S2.box[0], S2.box[1], 0, 0))), true; if (k === 'escape') return wbSelClear(), true; }
   if (c){ if (k === 'a') return wbSelAll(wbkPage()), true; if (wbS && k === 'c') return wbCopy(), true; if (wbS && k === 'x') return wbSelAct('skcut'), true; if (wbS && k === 'd') return wbSelAct('skdup'), true; return false; }
   if (k === 'escape' && B.tool !== 'pen' && B.tool !== 'eraser') return B.set('pen'), true; const pen = { 1: 0, 2: 1, 3: 2 }[k]; if (pen != null) return inkTake(pen), B.set('pen'), true;
-  const t = { p: 'pen', h: 'hl', e: 'eraser', l: 'lasso', t: 'tape', x: 'text' }[k]; if (t){ B.set(t); if (t === 'text') toast('Press where the text goes', 1600); return true; }
+  const t = { p: 'pen', h: 'hl', e: 'eraser', l: 'lasso', t: 'tape', x: 'text' }[k]; if (t){ B.set(t); return true; }
   if (k === 'i') return wbPickPics(), true; if (k === 'r' || k === 'v') return B.set(B.tool === 'hand' ? 'pen' : 'hand'), true; if (k === 'n') return wbkAct('kadd', wbk.root), true;
   if (k === '[' || k === ']'){ const xs = [...wbk.host.children], i = xs.findIndex(x => x.dataset.pg === wbkPage()) + (k === ']' ? 1 : -1); if (xs[i]) wbkGo(xs[i].dataset.pg); return true; } return false;
 }
