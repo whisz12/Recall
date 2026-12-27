@@ -7445,6 +7445,7 @@ html:is(.lh,#_#__) .ppzbar .ppzwr.on{background:rgba(var(--ovr),.14);color:var(-
 .wbtop{display:flex;align-items:center;gap:12px;min-height:40px;margin-bottom:28px}
 .wbtop h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin:0;font:400 24px/1.3 var(--ui);min-width:0}
 .wbtop h1 i{font-style:normal;color:var(--fg-3)}
+.wbtop h1 b{font-weight:400}
 .wbtop .grow{flex:1}
 html:is(.lh,#_#__) .wbcr{border:0;background:none;padding:0;color:var(--fg-3);font:inherit;cursor:pointer}
 html:is(.lh,#_#__) .wbcr:hover{color:var(--fg)}
@@ -7469,31 +7470,77 @@ html:is(.lh,#_#__) .wbn{display:grid;gap:4px;min-width:0;padding:0;border:0;back
 .wbc{position:relative;display:block;aspect-ratio:900/1260;margin-bottom:8px;border:1px solid var(--border-2);border-bottom-width:3px;background-color:var(--padpg);overflow:hidden;transition:border-color .12s,transform .16s cubic-bezier(.2,.7,.2,1)}
 .wbn:hover .wbc{border-color:var(--fg-3);transform:translateY(-2px)}
 .wbc canvas{position:absolute;inset:0;width:100%;height:100%}
-/* the three papers, on a cover (4% of its width a line) and on a page */
-.wbc.wbp-lines{background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) 0);background-size:100% 7.14%}
-.wbc.wbp-grid{background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) 0),linear-gradient(to right, transparent calc(100% - 1px), var(--padrule) 0);background-size:10% 7.14%}
-/* an open notebook: the way out on top, then the tools joined to the page */
+.wbn > .wbc.wbb-w,.wbn > .wbc.wbb-c{border-color:var(--border-2)}
+/* page colours of its own, whatever the app's theme */
+.wbb-w{--padpg:#fff;--padrule:#dcdee3}
+.wbb-c{--padpg:#f8f7ec;--padrule:#d4d7d6}
+.wbb-k{--padpg:#000;--padrule:rgba(255,255,255,.15)}
+/* the three papers, on a cover (every second line) and on a page (a line is a thirtieth of its width) */
+.wbc.wbp-lines{background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) 0);background-size:100% 4.762%}
+.wbc.wbp-grid{background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) 0),linear-gradient(to right, transparent calc(100% - 1px), var(--padrule) 0);background-size:6.667% 4.762%}
+/* an open notebook: the whole screen, one bar, then pages edge to edge */
 body.wbopen{overflow:hidden}
 body.wbopen:not(.desktop) .toolbar{visibility:hidden}
-.wbv{position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;background:color-mix(in srgb, var(--bg) 70%, #000);color:var(--fg);animation:hq-padin .2s cubic-bezier(.2,.7,.2,1);-webkit-app-region:no-drag}
-html:not(.dk) .wbv{background:var(--surface-2)}
-.wbbar{position:relative;z-index:7;flex:none;padding:12px 24px 0}
-.wbbar .inkbar{box-sizing:border-box;width:100%;max-width:var(--wbb,900px);margin:0 auto;border:1px solid var(--border-2)}
-.wbscroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;outline:0;padding:0 24px 40px;-webkit-overflow-scrolling:touch}
-.wbpages{display:flex;flex-direction:column;align-items:center;gap:16px;width:max-content;min-width:100%}
-.wbpage{position:relative;flex:none;width:var(--wbw,900px);height:calc(var(--wbw,900px) * 1.4);background-color:var(--padpg);box-shadow:inset 0 0 0 1px var(--border-2);--ln:calc(var(--wbw,900px) * .04)}
-.wbpage:first-child{box-shadow:inset 1px 0 0 var(--border-2),inset -1px 0 0 var(--border-2),inset 0 -1px 0 var(--border-2)}
+.wbv{position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);animation:hq-padin .2s cubic-bezier(.2,.7,.2,1)}
+.wbar{position:relative;z-index:8;flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 12px;padding:calc(4px + var(--sat)) max(8px, env(safe-area-inset-right,0px)) 4px max(8px, env(safe-area-inset-left,0px));border-bottom:1px solid var(--border-2);background:var(--bg);-webkit-app-region:drag}
+.wbar button,.wbar .inkbar{-webkit-app-region:no-drag}
+.wbl,.wbr{display:flex;align-items:center;gap:4px;min-width:0}
+.wbr{justify-content:flex-end}
+html:is(.lh,#_#__) .wbb{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:0;background:none;color:var(--fg-2);font:400 14px var(--ui);font-variant-numeric:tabular-nums;cursor:pointer}
+html:is(.lh,#_#__) .wbb:hover{background:var(--hover);color:var(--fg)}
+html:is(.lh,#_#__) .wbb[aria-pressed="true"]{background:color-mix(in srgb, var(--fg) 14%, transparent);color:var(--fg)}
+html:is(.lh,#_#__) .wbb[hidden]{display:none}
+.wbb svg{width:23px;height:23px}
+html:is(.lh,#_#__) .wbz{width:auto;padding:0 8px}
+.wbtt{display:grid;min-width:0;margin-left:8px;line-height:1.25}
+html:is(.lh,#_#__) .wbname{justify-self:start;max-width:100%;padding:0;border:0;background:none;color:var(--fg);font:400 16px/1.25 var(--ui);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.wbtt > span{color:var(--fg-3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.wbtt .inksv:not(:empty)::before{content:", "}
+.wbtt .inksv{text-transform:lowercase}
+.wbar .inkbar{padding:0;border:0;background:none;justify-content:center}
+html:is(.lh,#_#__) .wbar .inkb{width:44px;height:44px;border-color:transparent;background:none}
+html:is(.lh,#_#__) .wbar .inkb:hover{background:var(--hover)}
+html:is(.lh,#_#__) .wbar .inkb svg{width:22px;height:22px}
+html:is(.lh,#_#__) .wbar .inkb[aria-pressed="true"]{background:color-mix(in srgb, var(--fg) 14%, var(--bg));border-color:var(--fg)}
+.wbar .inkpop{max-width:calc(100vw - 16px)}
+.wbbody{position:relative;flex:1;min-height:0}
+.wbscroll{position:absolute;inset:0;overflow:auto;overflow-y:scroll;overscroll-behavior:contain;outline:0;background:color-mix(in srgb, var(--fg) 14%, var(--bg));-webkit-overflow-scrolling:touch}
+.wbpages{display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;min-width:100%}
+.wbpage{position:relative;flex:none;width:var(--wbw,900px);height:calc(var(--wbw,900px) * 1.4);background-color:var(--padpg);--ln:calc(var(--wbw,900px) / 30)}
 .wbp-lines .wbpage{background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) calc(100% - 1px));background-size:100% var(--ln)}
 .wbp-grid .wbpage{background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) calc(100% - 1px)),linear-gradient(to right, transparent calc(100% - 1px), var(--padrule) calc(100% - 1px));background-size:var(--ln) var(--ln)}
 .wbink{position:absolute;inset:0;width:100%;height:100%}
 .wbpage .padcur{z-index:3}
-html:is(.lh,#_#__) .wbno{position:absolute;right:6px;bottom:6px;z-index:2;min-width:32px;height:32px;padding:0 6px;border:0;background:none;color:var(--fg-3);font:400 13px var(--ui);font-variant-numeric:tabular-nums;cursor:pointer}
-html:is(.lh,#_#__) .wbno:hover{color:var(--fg);background:var(--hover)}
-html:is(.lh,#_#__) .wbname{color:var(--fg);font-size:15px;max-width:40vw;overflow:hidden;text-overflow:ellipsis}
-html:not(.fs) body.desktop:not(.win):not(.hosted) .wbv .inktop{padding-left:92px}
-body.desktop.win:not(.hosted) .wbv .inktop{padding-right:150px}
-@media (max-width:700px){ .wbbar{padding:0} .wbbar .inkbar{border-width:0 0 1px} .wbscroll{padding:0 0 24px} .wbv .inkm{display:none} .wbtop{flex-wrap:wrap} .wbtop .grow{display:none} .wbtop h1{flex:1 0 100%} .wbtop .btn{flex:1} .wbns{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:20px 16px} .wbfs{grid-template-columns:1fr} }
-@media (prefers-reduced-motion:reduce){ .wbv{animation:none} .wbc{transition:none} }
+.wbundo{position:absolute;left:max(12px, env(safe-area-inset-left,0px));top:12px;z-index:5;gap:0;border:1px solid var(--border-2);border-bottom-width:2px;background:var(--surface)}
+html:is(.lh,#_#__) .wbundo .inkb{width:42px;height:38px;border:0;background:none}
+html:is(.lh,#_#__) .wbundo .inkb:hover:not(:disabled){background:var(--hover)}
+/* all the pages, small */
+.wbside{position:absolute;inset:0 auto 0 0;z-index:6;width:308px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:20px 20px 32px;border-right:1px solid var(--border-2);background:var(--bg);animation:wbside .16s cubic-bezier(.2,.7,.2,1)}
+.wbside[hidden]{display:none}
+@keyframes wbside{ from{transform:translateX(-24px);opacity:0} }
+.wbths{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:20px 18px}
+.wbth{position:relative;min-width:0}
+html:is(.lh,#_#__) .wbtb{display:grid;width:100%;padding:0;border:0;background:none;color:var(--fg-3);font:400 13px var(--ui);text-align:center;cursor:pointer}
+.wbtb .wbc{border-bottom-width:1px;margin-bottom:6px}
+.wbth.on .wbc{outline:2px solid var(--fg);outline-offset:1px}
+.wbth.on .wbtb{color:var(--fg)}
+.wbth.new .wbc{display:grid;place-items:center;border-style:dashed;color:var(--fg-3);background:none}
+.wbth.new svg{width:26px;height:26px}
+html:is(.lh,#_#__) .wbth .wbmore{top:auto;right:0;bottom:-6px;width:32px;height:30px;background:none;opacity:1;color:var(--fg-3)}
+.wbmh{padding:8px 12px 4px;color:var(--fg-3);font-size:12.5px}
+.wbmh:not(:first-child){margin-top:4px;border-top:1px solid var(--border-2);padding-top:10px}
+.menu button[data-wb] i{margin-left:auto;padding-left:20px;font-style:normal}
+.menu button[data-wb]:has(i){display:flex}
+/* the shelf's name and buttons sit in the app's bar where there is one */
+body.desktop .wbtop{display:none}
+body.desktop .wbh{padding-top:20px}
+.abt .abcr.wbover{outline:2px solid var(--fg)}
+html:not(.fs) body.desktop:not(.win):not(.hosted) .wbar{padding-left:92px}
+body.desktop.win:not(.hosted) .wbar{padding-right:150px}
+@media (min-width:701px) and (max-width:900px){ html:is(.lh,#_#__) body:not(.desktop) .toolbar nav button{font-size:13px;padding:0 4px} }
+@media (pointer:coarse){ html:is(.lh,#_#__) .wbb{width:44px;height:44px} html:is(.lh,#_#__) .wbz{width:auto} html:is(.lh,#_#__) .wbundo .inkb{width:46px;height:44px} html:is(.lh,#_#__) .wbth .wbmore{width:42px;height:38px;bottom:-10px} }
+@media (max-width:700px){ .wbar{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px} .wbar .inkbar{grid-row:2;grid-column:1/3;border-top:1px solid var(--border);margin:0 -8px;padding:4px 8px 0} .wbl,.wbr{gap:0} .wbtt .inksv{display:none} .wbside{width:100%;border:0} .wbtop{flex-wrap:wrap} .wbtop .grow{display:none} .wbtop h1{flex:1 0 100%} .wbtop .btn{flex:1} .wbns{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:20px 16px} .wbfs{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .wbv,.wbside{animation:none} .wbc{transition:none} }
 </style>
 
 <div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-w"><span class="gxi-t">Recall</span><i class="gxi-c"></i></div></div>
@@ -7555,6 +7602,7 @@ run(el, false);
     <button data-nav="add" class="navadd"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 6.8v6.4M6.8 10h6.4"/></svg><span>Add</span></button>
     <button data-nav="library" class="navhub"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.6" cy="5" r=".9" fill="currentColor"/><circle cx="3.6" cy="10" r=".9" fill="currentColor"/><circle cx="3.6" cy="15" r=".9" fill="currentColor"/></svg><span>Library</span></button>
     <button data-nav="practice" class="navhub"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2.8h6.6L15.5 6.7V17.2H5z"/><path d="M11.4 2.8v4h4M7.8 10.5h4.8M7.8 13.6h4.8"/></svg><span>Practice</span></button>
+    <button data-nav="work"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 2.8h10.3v14.4H5.2z"/><path d="M8.2 2.8v14.4M3.4 6.2h3.2M3.4 10h3.2M3.4 13.8h3.2"/></svg><span>Workbook</span></button>
     <button data-nav="browse" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.6" cy="5" r=".9" fill="currentColor"/><circle cx="3.6" cy="10" r=".9" fill="currentColor"/><circle cx="3.6" cy="15" r=".9" fill="currentColor"/></svg><span>Cards</span></button>
     <button data-nav="papers" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2.8h6.6L15.5 6.7V17.2H5z"/><path d="M11.4 2.8v4h4M7.8 10.5h4.8M7.8 13.6h4.8"/></svg><span>Papers</span></button>
     <button data-nav="questions" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 3h11.6a1.2 1.2 0 0 1 1.2 1.2v11.6a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 15.8V4.2A1.2 1.2 0 0 1 4.2 3z"/><path d="M7.9 7.7a2.1 2.1 0 1 1 3 1.9c-.6.3-.9.8-.9 1.4v.3"/><circle cx="10" cy="13.9" r=".55" fill="currentColor" stroke="none"/></svg><span>Questions</span></button>
@@ -8263,7 +8311,8 @@ function renderAppbar(){
   let title = '', act = '', prog = '';
   if (view.name === 'decks'){ title = `<b>Today</b><span class="abmeta">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</span>`; }
   else if (view.name === 'overview' && nodeOf(view.node)){ title = crumbsB(view.node); }
-  else if (view.name === 'browse' || view.name === 'work') title = '<b>Library</b>';
+  else if (view.name === 'browse') title = '<b>Library</b>';
+  else if (view.name === 'work'){ const r = wbAppbar(); title = r.title; act = r.act; }
   else if (view.name === 'papers' || view.name === 'ppmark'){ const r = ppAppbar(); title = r.title; act = r.act; }
   else if (view.name === 'stats') title = '<b>Progress</b>';
   else if (view.name === 'exam') title = '<b>Exam timer</b>';
@@ -24636,12 +24685,12 @@ const hqPad = (() => {
    Questions, Mistakes and Memorise. The pages themselves are unchanged: a hub opens the one used last, and each page's
    toolbar (or, on iPad, the top of the page) shows the hub's tabs while you're at that page's top level. On phones the
    bottom bar still lists every page (the hubs are hidden there). ===== */
-const HUBS = { plan: [['todo', 'Plan'], ['cal', 'Calendar']], library: [['browse', 'Cards'], ['resources', 'Resources'], ['work', 'Workbook']], practice: [['papers', 'Papers'], ['questions', 'Questions'], ['mistakes', 'Notes'], ['memo', 'Memorise']], progress: [['stats', 'Cards'], ['hours', 'Study time'], ['tasks', 'Tasks'], ['ppres', 'Papers'], ['qres', 'Questions']] };
+const HUBS = { plan: [['todo', 'Plan'], ['cal', 'Calendar']], library: [['browse', 'Cards'], ['resources', 'Resources']], practice: [['papers', 'Papers'], ['questions', 'Questions'], ['mistakes', 'Notes'], ['memo', 'Memorise']], progress: [['stats', 'Cards'], ['hours', 'Study time'], ['tasks', 'Tasks'], ['ppres', 'Papers'], ['qres', 'Questions']] };
 const hubOf = v => Object.keys(HUBS).find(h => HUBS[h].some(x => x[0] === v)) || null;
 const hubOpen = h => { const v = ls.get('md-hub-' + h, HUBS[h][0][0]); return HUBS[h].some(x => x[0] === v) ? v : HUBS[h][0][0]; };
 function hubTop(){
   const v = view.name;
-  if (v === 'resources' || v === 'work') return !view.node;
+  if (v === 'resources') return !view.node;
   if (v === 'memo') return !(typeof mm !== 'undefined' && mm.run);
   return ['todo', 'cal', 'browse', 'papers', 'questions', 'mistakes', 'stats', 'hours', 'tasks', 'ppres', 'qres'].includes(v);
 }
@@ -25515,7 +25564,7 @@ function llSheet(rows, label){
 }
 function llMore(){
   const ic = k => document.querySelector(`.toolbar nav [data-nav="${k}"] .ni`)?.outerHTML || '', plan = todoTasks(todoList(null, 'today')).length;
-  llSheet([['todo', 'Plan', plan ? plan + ' today' : ''], ['stats', 'Progress'], ['group', 'Group study'], ['exam', 'Exam timer'], ['themes', 'Settings']].map(([k, l, n]) => `<button role="menuitem" data-nav="${k}" ${view.name === k ? 'aria-current="true"' : ''}>${ic(k)}<span>${l}</span>${n ? `<small>${n}</small>` : ''}</button>`).join('') +
+  llSheet([['work', 'Workbook'], ['todo', 'Plan', plan ? plan + ' today' : ''], ['stats', 'Progress'], ['group', 'Group study'], ['exam', 'Exam timer'], ['themes', 'Settings']].map(([k, l, n]) => `<button role="menuitem" data-nav="${k}" ${view.name === k ? 'aria-current="true"' : ''}>${ic(k)}<span>${l}</span>${n ? `<small>${n}</small>` : ''}</button>`).join('') +
     (cloudConfigured() && !cloudOn() ? `<button role="menuitem" data-act="cloud"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 15.5a3.7 3.7 0 0 1-.3-7.4 4.6 4.6 0 0 1 8.9 1.1 3.2 3.2 0 0 1-.4 6.3z"/></svg><span>Sign in to back up your cards</span></button>` : ''), 'More');
 }
 /* photo capture: the photo, its topic, save. The full card builder is one tap away. */
@@ -26074,7 +26123,7 @@ function inkMetaJoin(a, b){
 const inkCols = dark => dark ? ['#f2f2f2', ...PAD_INKS_DARK.slice(1)] : PAD_INKS.map(x => x[0]);
 function inkBoard(o){
   const B = { tool: 'pen', sfs: new Set(), H: [], R: [], doc: o.doc };
-  const bar = () => o.bar(), btn = k => bar()?.querySelector(`.inkt [data-pad="${k}"]`), cur = () => o.page?.();
+  const bar = () => o.bar(), btn = k => bar()?.querySelector(`.inkt [data-pad="${k}"]`) || o.root()?.querySelector(`.inkt [data-pad="${k}"]`), cur = () => o.page?.();
   B.show = () => { const u = btn('undo'), r = btn('redo'), c = btn('clear'); if (u) u.disabled = !B.H.length; if (r) r.disabled = !B.R.length; if (c) c.disabled = !B.doc.get(cur()).length; inkPress(bar(), B.tool); };
   B.set = t => { B.tool = t; for (const f of B.sfs){ f.erasing = t === 'eraser'; if (t === 'pen') f.hideRing(); } o.root()?.classList.toggle('rub', t === 'eraser'); B.show(); };
   B.tidy = () => { for (const f of B.sfs) if (!f.cv.isConnected) B.sfs.delete(f); };
@@ -26097,11 +26146,13 @@ document.addEventListener('touchend', () => { inkMid = null; }); document.addEve
 document.addEventListener('contextmenu', e => { if (e.target.closest?.('.ppink,.wbink')){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
 /* ---------- Workbook: folders of notebooks to write in ----------
-   S.settings['wb:<id>'] = { k: 'f' folder | 'n' notebook, n name, up folder it's in, at made, r paper (lines, grid, blank), s subject (a folder's
+   S.settings['wb:<id>'] = { k: 'f' folder | 'n' notebook, n name, up folder it's in, at made, r paper (lines, grid, blank), b page colour (none: the app's, w, c, k), s subject (a folder's
    colour) }. One key each, so two devices can change different ones. A notebook's pages are its ink document (inkMeta(id).p is their order).
    The last page is always an empty one: writing on it keeps it and adds the next. ---------- */
-const WB_W = 900, WB_H = 1260, WB_ZOOMS = [.5, .75, 1, 1.25, 1.5, 2, 3];
-const WB_PAPER = [['lines', 'Lined'], ['grid', 'Grid'], ['blank', 'Blank']];
+const WB_W = 900, WB_H = 1260, WB_ZOOMS = [.5, .75, 1, 1.25, 1.5, 2, 2.5, 3];   // 100% is a page as wide as the screen
+const WB_PAPER = [['lines', 'Lined'], ['grid', 'Grid'], ['blank', 'Blank']], WB_BG = [['', 'Match the app'], ['w', 'White'], ['c', 'Cream'], ['k', 'Black']];
+const wbCols = x => x?.b ? inkCols(x.b === 'k') : PAD_COLORS(), wbSkin = x => `wbp-${x.r || 'lines'}${x.b ? ' wbb-' + x.b : ''}`;
+const wbIc = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const wb = { f: ls.get('md-wb-f', null), z: Math.min(3, Math.max(.5, +ls.get('md-wb-z', 1) || 1)) };
 let wbk = null;   // the open notebook
 const wbAll = () => Object.entries(S.settings || {}).filter(([k, v]) => k.startsWith('wb:') && v && typeof v === 'object').map(([k, v]) => ({ id: k.slice(3), ...v }));
@@ -26122,43 +26173,43 @@ function wbTile(x){
 }
 function wbCover(x){
   const n = wbPages(x.id), t = wbWhen(x);
-  return `<div class="wbi"><button type="button" class="wbn" data-wb="open" data-id="${esc(x.id)}" draggable="true"><span class="wbc wbp-${esc(x.r || 'lines')}"><canvas data-th="${esc(x.id)}" aria-hidden="true"></canvas></span><b>${esc(x.n)}</b><span>${n ? `${n} page${n === 1 ? '' : 's'}, ` : ''}${relTime(t)}</span></button>${wbDots(x)}</div>`;
+  return `<div class="wbi"><button type="button" class="wbn" data-wb="open" data-id="${esc(x.id)}" draggable="true"><span class="wbc ${esc(wbSkin(x))}"><canvas data-th="${esc(x.id)}" aria-hidden="true"></canvas></span><b>${esc(x.n)}</b><span>${n ? `${n} page${n === 1 ? '' : 's'}, ` : ''}${relTime(t)}</span></button>${wbDots(x)}</div>`;
 }
+const wbCrumbs = cls => { const path = wbPath(wb.f), b = (id, n) => `<button type="button" class="${cls}" data-wb="up" data-id="${esc(id)}" data-drop="${esc(id)}">${esc(n)}</button>`; return path.length ? b('', 'Workbook') + path.map((p, i) => '<i>›</i>' + (i < path.length - 1 ? b(p.id, p.n) : `<b>${esc(p.n)}</b>`)).join('') : '<b>Workbook</b>'; };
+const wbNewBtns = () => `<button type="button" class="btn" data-wb="newf">New folder</button><button type="button" class="btn primary" data-wb="newn">New notebook</button>`;
+const wbAppbar = () => { if (wb.f && !wbGet(wb.f)) wb.f = null; return { title: wbCrumbs('abcr'), act: wbNewBtns() }; };
 function renderWork(){
   if (view.node){ if (!wbGet(view.node)){ wbkClose(); view = { name: 'work', node: null }; } else { if (wbk?.id !== view.node) wbkOpen(view.node); else wbkHead(); } }
   if (!view.node) wbkClose();
   if (wb.f && !wbGet(wb.f)) wb.f = null;
-  const xs = wbIn(wb.f), fs = xs.filter(x => x.k === 'f').sort(wbByName), ns = xs.filter(x => x.k === 'n').sort((a, b) => wbWhen(b) - wbWhen(a)), path = wbPath(wb.f), subs = kids(null);
-  const top = !path.length, none = !xs.length;
-  $('#root').innerHTML = `<div class="wbh">
-    <header class="wbtop"><h1>${top ? 'Workbook' : `<button type="button" class="wbcr" data-wb="up" data-id="" data-drop="">Workbook</button>${path.map((p, i) => `<i>›</i>${i < path.length - 1 ? `<button type="button" class="wbcr" data-wb="up" data-id="${esc(p.id)}" data-drop="${esc(p.id)}">${esc(p.n)}</button>` : `<span>${esc(p.n)}</span>`}`).join('')}`}</h1><span class="grow"></span><button type="button" class="btn" data-wb="newf">New folder</button><button type="button" class="btn primary" data-wb="newn">New notebook</button></header>
-    ${none ? `<div class="wbnone"><p>${top ? 'Pages to work things out on, kept in folders. What you write saves by itself.' : 'Nothing in this folder yet.'}</p>${top && subs.length ? `<button type="button" class="btn" data-wb="subs">Make a folder for each subject</button>` : ''}</div>` : ''}
+  const xs = wbIn(wb.f), fs = xs.filter(x => x.k === 'f').sort(wbByName), ns = xs.filter(x => x.k === 'n').sort((a, b) => wbWhen(b) - wbWhen(a)), top = !wb.f, subs = kids(null);
+  $('#root').innerHTML = `<div class="wbh"><header class="wbtop"><h1>${wbCrumbs('wbcr')}</h1><span class="grow"></span>${wbNewBtns()}</header>
+    ${!xs.length ? `<div class="wbnone"><p>${top ? 'Pages to work things out on, kept in folders. What you write saves by itself.' : 'Nothing in this folder yet.'}</p>${top && subs.length ? `<button type="button" class="btn" data-wb="subs">Make a folder for each subject</button>` : ''}</div>` : ''}
     ${fs.length ? `<div class="wbfs">${fs.map(wbTile).join('')}</div>` : ''}
     ${ns.length ? `<div class="wbns">${ns.map(wbCover).join('')}</div>` : ''}</div>`;
   wbThumbs();
 }
+/* a page drawn small: covers, and the pages panel */
+function wbPaint(cv, st, x){ const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w) return; cv.width = w * d; cv.height = h * d; const g = cv.getContext('2d'), u = cv.width / WB_W, cols = wbCols(x); for (const s of st) inkDraw(g, s, 1, u, Math.max(s.e ? 0 : .7 * d, (s.e || s.w) * u), cols, true); }
 /* a notebook's cover is its first page */
 async function wbThumbs(){
   for (const cv of document.querySelectorAll('#root canvas[data-th]')){
     const id = cv.dataset.th, p = inkMeta(id)?.p?.[0]; if (!p) continue;
-    try { let rec = await inkRec(id + '|' + p); if ((!rec || (inkMeta(id)?.v?.[p]?.[0] || 0) > rec.t) && await inkPullPage(id, p)) rec = await inkRec(id + '|' + p); if (!cv.isConnected) continue; if (!rec) continue;
-      const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w) continue; cv.width = w * d; cv.height = h * d; const g = cv.getContext('2d'), u = cv.width / WB_W, cols = PAD_COLORS();
-      for (const s of inkUnpack(rec.s)) inkDraw(g, s, 1, u, Math.max(s.e ? 0 : .9 * d, (s.e || s.w) * u), cols, true);
-    } catch (e){ console.warn('cover', e); }
+    try { let rec = await inkRec(id + '|' + p); if ((!rec || (inkMeta(id)?.v?.[p]?.[0] || 0) > rec.t) && await inkPullPage(id, p)) rec = await inkRec(id + '|' + p); if (cv.isConnected && rec) wbPaint(cv, inkUnpack(rec.s), wbGet(id)); } catch (e){ console.warn('cover', e); }
   }
 }
 
 /* ---- making, naming, moving, deleting ---- */
-function wbNameDialog({ title, name = '', goL, paper, done }){
+function wbNameDialog({ title, name = '', goL, paper, bg = '', done }){
   openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wbdh" style="max-width:420px"><header><h2 id="wbdh">${title}</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
-    <div class="body"><div class="field"><label for="wbname">Name</label><input class="in" id="wbname" maxlength="60" autocomplete="off" value="${esc(name)}" data-enter="#wbgo"></div>${paper ? `<div class="field"><span class="lbl">Paper</span><div class="inkseg" id="wbpaper" role="radiogroup" aria-label="Paper">${WB_PAPER.map(([k, l]) => `<button type="button" role="radio" data-wbr="${k}" aria-checked="${k === paper}">${l}</button>`).join('')}</div></div>` : ''}</div>
+    <div class="body"><div class="field"><label for="wbname">Name</label><input class="in" id="wbname" maxlength="60" autocomplete="off" value="${esc(name)}" data-enter="#wbgo"></div>${paper ? `<div class="field"><span class="lbl">Paper</span><div class="inkseg" id="wbpaper" role="radiogroup" aria-label="Paper">${WB_PAPER.map(([k, l]) => `<button type="button" role="radio" data-wbr="${k}" aria-checked="${k === paper}">${l}</button>`).join('')}</div></div><div class="field"><span class="lbl">Page colour</span><div class="inkseg" id="wbbg" role="radiogroup" aria-label="Page colour">${WB_BG.map(([k, l]) => `<button type="button" role="radio" data-wbbg="${k}" aria-checked="${k === bg}">${k ? l : 'Auto'}</button>`).join('')}</div></div>` : ''}</div>
     <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" id="wbgo">${goL}</button></footer></div>`, d => {
-    const i = d.querySelector('#wbname'); setTimeout(() => { i.focus(); i.select(); }, 30); let r = paper;
-    d.addEventListener('click', e => { const b = e.target.closest('[data-wbr]'); if (b){ r = b.dataset.wbr; d.querySelectorAll('[data-wbr]').forEach(x => x.setAttribute('aria-checked', String(x === b))); } });
-    d.querySelector('#wbgo').addEventListener('click', e => { e.stopPropagation(); const n = i.value.trim().replace(/\s+/g, ' '); closeDialog(); done(n, r); }); });
+    const i = d.querySelector('#wbname'); setTimeout(() => { i.focus(); i.select(); }, 30); let r = paper, c = bg;
+    d.addEventListener('click', e => { const b = e.target.closest('[data-wbr],[data-wbbg]'); if (!b) return; if (b.dataset.wbr) r = b.dataset.wbr; else c = b.dataset.wbbg; [...b.parentElement.children].forEach(x => x.setAttribute('aria-checked', String(x === b))); });
+    d.querySelector('#wbgo').addEventListener('click', e => { e.stopPropagation(); const n = i.value.trim().replace(/\s+/g, ' '); closeDialog(); done(n, r, c); }); });
 }
 const wbNewFolder = () => wbNameDialog({ title: 'New folder', goL: 'Make folder', done: async n => { await wbSet(uid('wf'), { k: 'f', n: n || 'New folder', up: wb.f || null, at: Date.now() }, 'new folder'); render(); } });
-const wbNewBook = () => wbNameDialog({ title: 'New notebook', goL: 'Start writing', paper: ls.get('md-wb-r', 'lines'), done: async (n, r) => { const id = uid('wn'); ls.set('md-wb-r', r); await wbSet(id, { k: 'n', n: n || new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long' }), up: wb.f || null, at: Date.now(), r }, 'new notebook'); go('work', id); } });
+const wbNewBook = () => wbNameDialog({ title: 'New notebook', goL: 'Start writing', paper: ls.get('md-wb-r', 'lines'), bg: ls.get('md-wb-b', ''), done: async (n, r, b) => { const id = uid('wn'); ls.set('md-wb-r', r); ls.set('md-wb-b', b); await wbSet(id, { k: 'n', n: n || new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long' }), up: wb.f || null, at: Date.now(), r, ...(b ? { b } : {}) }, 'new notebook'); go('work', id); } });
 async function wbSubjects(){ const have = new Set(wbIn(null).map(x => x.n.toLowerCase())), add = {}; for (const s of kids(null)) if (!have.has(s.name.toLowerCase())) add['wb:' + uid('wf')] = { k: 'f', n: s.name, up: null, at: Date.now(), s: s.id }; undoTx = null; undoLabel = 'subject folders'; S.settings = { ...S.settings, ...add }; await saveSettings(); render(); }
 function wbRename(id){ const x = wbGet(id); if (x) wbNameDialog({ title: x.k === 'f' ? 'Rename folder' : 'Rename notebook', name: x.n, goL: 'Rename', done: async n => { if (n && n !== x.n) await wbSet(id, { n }, 'rename'); render(); } }); }
 /* a folder can't go inside itself */
@@ -26194,56 +26245,85 @@ document.addEventListener('dragover', e => { document.querySelectorAll('.wbover'
 document.addEventListener('drop', e => { const d = wbDropAt(e); if (d){ e.preventDefault(); e.stopPropagation(); wbMove(wbDrag, d.f || null); } }, true);
 document.addEventListener('dragend', () => { wbDrag = null; document.querySelectorAll('.wbover').forEach(x => x.classList.remove('wbover')); });
 
-/* ---- an open notebook fills the screen: a strip with the way out, the tools, then its pages ---- */
+/* ---- an open notebook is the whole screen: one bar (the way out, the pages, the pens, the page itself), then pages as wide as the screen ---- */
+const WB_IC = { back: '<path d="M14.5 5.5 8 12l6.5 6.5"/>', side: '<path d="M4 5h16v14H4zM9.5 5v14M6.2 8.5h1M6.2 11.5h1"/>', add: '<path d="M6 3.5h8.5L18.5 7.5v13H6z"/><path d="M12.2 10v6.4M9 13.2h6.4"/>', paper: '<path d="M5 3.5h14v17H5zM5 8.2h14M5 12.6h14M5 17h14"/>', more: '<g fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></g>' };
+const wbNewId = () => 'p' + Date.now().toString(36) + inkR();
 async function wbkOpen(id){
-  wbkClose(); const K = wbk = { id, pages: [], B: null, doc: null, root: document.createElement('div'), io: null };
-  K.root.className = 'wbv'; K.root.setAttribute('role', 'dialog'); K.root.setAttribute('aria-label', 'Notebook');
-  const z = (a, l, t) => `<button type="button" class="inkb${l.length > 1 ? ' wide' : ''}" data-wb="${a}" aria-label="${t}" title="${t}">${l}</button>`;
-  K.root.innerHTML = `<div class="inktop"><button type="button" class="inkl wbname" data-wb="kren" title="Rename"></button><span class="inkn wbpos" role="status"></span><span class="grow"></span><button type="button" class="inkl" data-wb="paper" aria-haspopup="menu">Paper</button><button type="button" class="btn sm primary" data-wb="kdone" title="Back to the workbook (Esc)">Done</button></div>
-    <div class="wbbar"><div class="inkbar" role="toolbar" aria-label="Pen tools">${inkTools('pen', true)}<div class="inkm">${z('zout', '−', 'Zoom out')}${z('z100', '100%', 'Back to 100%')}${z('zin', '+', 'Zoom in')}</div><div class="inka"><span class="inkn inksv" role="status">${inkSaid()}</span></div></div></div>
-    <div class="wbscroll" tabindex="-1"><div class="wbpages"></div></div>`;
-  document.body.appendChild(K.root); document.body.classList.add('wbopen'); wbkHead(); K.sc = K.root.querySelector('.wbscroll'); K.host = K.root.querySelector('.wbpages');
-  const bar = K.root.querySelector('.inkbar'); bar._cols = PAD_COLORS; inkQSync();
+  wbkClose(); const K = wbk = { id, B: null, doc: null, root: document.createElement('div'), io: null, side: false };
+  K.root.className = 'wbv'; K.root.setAttribute('role', 'dialog'); K.root.setAttribute('aria-label', 'Notebook'); K.cols = () => wbCols(wbGet(id));
+  const z = (a, t, menu) => `<button type="button" class="wbb" data-wb="${a}" aria-label="${t}" title="${t}"${menu ? ' aria-haspopup="menu"' : ''}>${wbIc(WB_IC[a.slice(1)])}</button>`;
+  K.root.innerHTML = `<div class="wbar"><div class="wbl">${z('kback', 'Back to the workbook (Esc)')}${z('kside', 'All pages')}<div class="wbtt"><button type="button" class="wbname" data-wb="kren" title="Rename"></button><span><span class="wbpos" role="status"></span><span class="inksv" role="status">${inkSaid()}</span></span></div></div>
+    <div class="inkbar" role="toolbar" aria-label="Pen tools">${inkTools('pen', true)}</div>
+    <div class="wbr"><button type="button" class="wbb wbz" data-wb="z100" title="Back to the full width" hidden></button>${z('kpaper', 'Paper', 1)}${z('kadd', 'Add a page')}${z('kmore', 'More', 1)}</div></div>
+    <div class="wbbody"><div class="wbscroll" tabindex="-1"><div class="wbpages"></div></div><div class="wbundo inkt" role="group" aria-label="Undo and redo"></div><aside class="wbside" aria-label="Pages" hidden><div class="wbths"></div></aside></div>`;
+  document.body.appendChild(K.root); document.body.classList.add('wbopen'); K.sc = K.root.querySelector('.wbscroll'); K.host = K.root.querySelector('.wbpages');
+  /* undo and redo float on the page's corner; clearing a page is in More */
+  const bar = K.root.querySelector('.inkbar'), fl = K.root.querySelector('.wbundo'); bar._cols = K.cols; for (const a of ['undo', 'redo']) fl.appendChild(bar.querySelector(`[data-pad="${a}"]`)); bar.querySelector('[data-pad="clear"]').remove(); wbkHead(); inkQSync();
   let D = null; try { D = await inkDocOpen(id); } catch (e){ console.error('ink', e); toast('Couldn’t open this notebook on this device.', 4000); if (wbk === K) go('work'); return; }
   if (wbk !== K) return inkDocClose(id); K.doc = D;
-  K.B = inkBoard({ doc: D, bar: () => K.root.querySelector('.inkbar'), root: () => K.root, page: wbkPage, cols: PAD_COLORS, changed: (key, st) => { if (key === K.blank && st.length) wbkKeep(); },
-    reveal: k => { const el = K.host.querySelector(`[data-pg="${k}"]`), r = el?.getBoundingClientRect(); if (r && (r.bottom < 120 || r.top > innerHeight - 60)) el.scrollIntoView({ block: 'center' }); } });
-  bar.addEventListener('click', e => { K.B.press(e); });
-  K.pull = got => { wbkLay(); got.forEach(k => K.B.draw(k)); }; D.on.add(K.pull);
-  K.io = new IntersectionObserver(es => es.forEach(e => { e.target._near = e.isIntersecting; if (e.isIntersecting) wbkDraw(e.target); else e.target._ik?.drop(); }), { root: K.sc, rootMargin: '900px 400px' });
+  K.B = inkBoard({ doc: D, bar: () => bar, root: () => K.root, page: wbkPage, cols: K.cols, changed: (key, st) => { wbkMini(key); if (key === K.blank && st.length) wbkKeep(); },
+    reveal: k => { const el = wbkEl(k), r = el?.getBoundingClientRect(); if (r && (r.bottom < 160 || r.top > innerHeight - 80)) wbkGo(k); } });
+  bar.addEventListener('click', e => { K.B.press(e); }); fl.addEventListener('click', e => { K.B.press(e); });
+  K.pull = got => { wbkLay(); got.forEach(k => { K.B.draw(k); wbkMini(k); }); }; D.on.add(K.pull);
+  K.io = new IntersectionObserver(es => es.forEach(e => { e.target._near = e.isIntersecting; if (e.isIntersecting) wbkDraw(e.target); else e.target._ik?.drop(); }), { root: K.sc, rootMargin: '700px 300px' });
   K.sc.addEventListener('scroll', () => { cancelAnimationFrame(K.raf); K.raf = requestAnimationFrame(wbkPos); }, { passive: true });
+  K.sc.addEventListener('pointerdown', () => { if (K.side) wbkSide(false); });
   K.ro = new ResizeObserver(() => wbkFit()); K.ro.observe(K.sc); wbkFit(); wbkLay(); K.B.set('pen');
-  const last = ls.get('md-wb-pg', {})[id], el = last && K.host.querySelector(`[data-pg="${CSS.escape(last)}"]`); if (el) K.sc.scrollTop = el.offsetTop - 12; wbkPos();
+  const last = ls.get('md-wb-pg', {})[id]; if (last) wbkGo(last); wbkPos();
 }
 function wbkClose(){ const K = wbk; if (!K) return; wbk = null; if (K.B){ const p = ls.get('md-wb-pg', {}); p[K.id] = K.at; ls.set('md-wb-pg', p); } inkPopClose(); K.io?.disconnect(); K.ro?.disconnect(); K.doc?.on.delete(K.pull); K.B?.off(); K.root.remove(); document.body.classList.remove('wbopen'); inkDocClose(K.id).then(() => { if (view.name === 'work' && !view.node) wbThumbs(); }); }
-function wbkHead(){ const x = wbGet(wbk.id); if (!x) return; wbk.root.querySelector('.wbname').textContent = x.n; for (const [k] of WB_PAPER) wbk.root.classList.toggle('wbp-' + k, (x.r || 'lines') === k); }
+/* the name, the paper and the page's colour (which the inks follow) */
+function wbkHead(){ const K = wbk, x = wbGet(K.id); if (!x) return; K.root.querySelector('.wbname').textContent = x.n; const look = wbSkin(x) + padDark(); if (K.look === look) return; K.look = look; K.root.className = `wbv ${wbSkin(x)}${K.B?.tool === 'eraser' ? ' rub' : ''}`; inkQSync(); if (K.B){ for (const f of K.B.sfs) f.redraw(); wbkSideDraw(); } }
+const wbkEl = p => p && wbk.host.querySelector(`[data-pg="${CSS.escape(p)}"]`), wbkGo = p => { const el = wbkEl(p); if (el) wbk.sc.scrollTop = el.offsetTop; };
 /* the pages, plus the empty one at the end */
 function wbkLay(){
-  const K = wbk, p = inkMeta(K.id)?.p || []; if (!K.blank || p.includes(K.blank)) K.blank = 'p' + Date.now().toString(36) + inkR(); const want = [...p, K.blank], old = new Map([...K.host.children].map(e => [e.dataset.pg, e]));
-  want.forEach((id, i) => { let el = old.get(id); old.delete(id); if (!el){ el = document.createElement('div'); el.className = 'wbpage'; el.dataset.pg = id; el.innerHTML = `<canvas class="wbink" aria-label="Page"></canvas><button type="button" class="wbno" data-wb="pg" aria-haspopup="menu"></button>`; K.io.observe(el); }
-    const no = el.querySelector('.wbno'); no.textContent = i + 1; no.setAttribute('aria-label', `Page ${i + 1}: insert, clear or delete`); if (K.host.children[i] !== el) K.host.insertBefore(el, K.host.children[i] || null); });
-  old.forEach(el => { K.io.unobserve(el); el.remove(); }); K.B.tidy(); wbkPos();
+  const K = wbk, p = inkMeta(K.id)?.p || []; if (!K.blank || p.includes(K.blank)) K.blank = wbNewId(); const want = [...p, K.blank], old = new Map([...K.host.children].map(e => [e.dataset.pg, e]));
+  want.forEach((id, i) => { let el = old.get(id); old.delete(id); if (!el){ el = document.createElement('div'); el.className = 'wbpage'; el.dataset.pg = id; el.innerHTML = '<canvas class="wbink"></canvas>'; K.io.observe(el); }
+    el.firstChild.setAttribute('aria-label', 'Page ' + (i + 1)); if (K.host.children[i] !== el) K.host.insertBefore(el, K.host.children[i] || null); });
+  old.forEach(el => { K.io.unobserve(el); el.remove(); }); K.B.tidy(); wbkSideDraw(); wbkPos();
 }
 function wbkDraw(el){ const K = wbk; if (!K?.B) return; if (!el._ik) el._ik = K.B.surf(el.querySelector('canvas'), el.dataset.pg, WB_W, 1); el._ik.fit(); }
 const wbkOrder = p => inkMetaSet({ ['ink:' + wbk.id]: { ...(inkMeta(wbk.id) || {}), p, pt: Date.now() } });
 async function wbkKeep(){ const K = wbk, id = K.blank, p = inkMeta(K.id)?.p || []; if (p.includes(id)) return; await wbkOrder([...p, id]); if (wbk === K) wbkLay(); }
 function wbkPage(){ const K = wbk; let best = null, bd = 1e9; const r0 = K.sc.getBoundingClientRect(), mid = r0.top + r0.height * .4; for (const el of K.host.children){ const r = el.getBoundingClientRect(), d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0; if (d < bd){ bd = d; best = el; } } return best?.dataset.pg || K.blank; }
-function wbkPos(){ const K = wbk; if (!K?.host) return; const p = wbkPage(), i = [...K.host.children].findIndex(e => e.dataset.pg === p), n = K.host.children.length - 1; K.at = p; K.root.querySelector('.wbpos').textContent = i >= n ? (n ? 'New page' : '') : `Page ${i + 1} of ${n}`; K.B?.show(); }
-function wbkFit(){ const K = wbk; if (!K?.sc) return; const base = Math.min(WB_W, K.sc.clientWidth - (K.sc.clientWidth < 700 ? 0 : 48)); K.root.style.setProperty('--wbw', Math.round(base * wb.z) + 'px'); K.root.style.setProperty('--wbb', base + 'px'); const l = K.root.querySelector('[data-wb="z100"]'); if (l) l.textContent = Math.round(wb.z * 100) + '%'; clearTimeout(K.ft); K.ft = setTimeout(() => { if (wbk === K) for (const el of K.host.children) if (el._near) wbkDraw(el); }, 120); }
+function wbkPos(){ const K = wbk; if (!K?.B) return; const p = wbkPage(), xs = [...K.host.children], i = xs.findIndex(e => e.dataset.pg === p), n = xs.length - 1; K.at = p; K.root.querySelector('.wbpos').textContent = i >= n ? (n ? 'New page' : 'Page 1') : `Page ${i + 1} of ${n}`; if (K.side) K.root.querySelectorAll('.wbth').forEach(e => e.classList.toggle('on', e.dataset.pg === p)); K.B.show(); }
+/* 100% is the full width of the screen; turning the iPad keeps the place */
+const wbkMax = () => Math.max(2, Math.min(3, 3300 / (wbk.base || 900)));
+function wbkFit(){
+  const K = wbk; if (!K?.sc) return; const base = K.sc.clientWidth; if (!base) return; const at = K.base && K.base !== base ? K.sc.scrollTop / K.sc.scrollHeight : null; K.base = base; wb.z = Math.min(wb.z, wbkMax());
+  K.root.style.setProperty('--wbw', Math.round(base * wb.z) + 'px'); if (at != null) K.sc.scrollTop = at * K.sc.scrollHeight; const l = K.root.querySelector('.wbz'); l.textContent = Math.round(wb.z * 100) + '%'; l.hidden = wb.z === 1;
+  clearTimeout(K.ft); K.ft = setTimeout(() => { if (wbk === K) for (const el of K.host.children) if (el._near) wbkDraw(el); }, 120);
+}
 function wbkZoom(z, ax, ay){
-  const K = wbk; z = Math.min(3, Math.max(.5, Math.round(z * 100) / 100)); const s = K.sc.getBoundingClientRect(); ax ??= s.left + s.width / 2; ay ??= s.top + s.height / 2;
+  const K = wbk; z = Math.min(wbkMax(), Math.max(.5, Math.round(z * 100) / 100)); if (Math.abs(z - 1) < .03) z = 1; const s = K.sc.getBoundingClientRect(); ax ??= s.left + s.width / 2; ay ??= s.top + s.height / 2;
   let el = null, bd = 1e9; for (const x of K.host.children){ const r = x.getBoundingClientRect(), d = ay < r.top ? r.top - ay : ay > r.bottom ? ay - r.bottom : 0; if (d < bd){ bd = d; el = x; } } const a = el.getBoundingClientRect(), fx = (ax - a.left) / a.width, fy = (ay - a.top) / a.height;
   wb.z = z; ls.set('md-wb-z', z); wbkFit(); const b = el.getBoundingClientRect(); K.sc.scrollLeft += b.left + fx * b.width - ax; K.sc.scrollTop += b.top + fy * b.height - ay;
 }
+/* ---- all the pages, small, over the left of the page: press one to go to it ---- */
+function wbkSide(on){ const K = wbk; K.side = on; K.root.querySelector('.wbside').hidden = !on; K.root.querySelector('[data-wb="kside"]').setAttribute('aria-pressed', String(on)); if (on){ inkPopClose(); wbkSideDraw(); wbkPos(); K.root.querySelector('.wbth.on')?.scrollIntoView({ block: 'nearest' }); } }
+function wbkSideDraw(){
+  const K = wbk; if (!K.side || !K.doc) return; const p = inkMeta(K.id)?.p || [], h = K.root.querySelector('.wbths'), skin = wbSkin(wbGet(K.id)); K.sio?.disconnect();
+  h.innerHTML = p.map((id, i) => `<div class="wbth${id === K.at ? ' on' : ''}" data-pg="${esc(id)}"><button type="button" class="wbtb" data-wb="ktopg" aria-label="Page ${i + 1}"><span class="wbc ${skin}"><canvas aria-hidden="true"></canvas></span><span>${i + 1}</span></button><button type="button" class="wbmore" data-wb="kpg" aria-haspopup="menu" aria-label="More for page ${i + 1}">${wbIc(WB_IC.more)}</button></div>`).join('') + `<div class="wbth new${K.at === K.blank ? ' on' : ''}" data-pg="${K.blank}"><button type="button" class="wbtb" data-wb="ktopg" aria-label="New page"><span class="wbc ${skin.replace(/wbp-\w+/, 'wbp-blank')}">${wbIc('<path d="M12 6v12M6 12h12"/>')}</span><span>New page</span></button></div>`;
+  K.sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && wbk === K){ K.sio.unobserve(e.target); wbPaint(e.target, K.doc.get(e.target.closest('[data-pg]').dataset.pg), wbGet(K.id)); } }), { root: K.root.querySelector('.wbside'), rootMargin: '200px' }); h.querySelectorAll('canvas').forEach(c => K.sio.observe(c));
+}
+function wbkMini(k){ const K = wbk; if (!K?.side) return; const c = K.root.querySelector(`.wbth[data-pg="${CSS.escape(k)}"] canvas`); if (c) wbPaint(c, K.doc.get(k), wbGet(K.id)); }
+const wbkPgMenu = pg => { const x = `data-pgid="${esc(pg)}"`, p = inkMeta(wbk.id)?.p || [], i = p.indexOf(pg), m = (a, l) => `<button data-wb="${a}" ${x}>${l}</button>`; return i < 0 ? '' : m('pgin', 'Add a page after it') + m('pgdup', 'Duplicate') + (i ? m('pgup', 'Move up') : '') + (i < p.length - 1 ? m('pgdn', 'Move down') : '') + '<hr>' + (wbk.doc.get(pg).length ? m('pgcl', 'Clear page') : '') + m('pgdel', 'Delete page'); };
 async function wbkAct(a, b){
-  const K = wbk, r = b.getBoundingClientRect(), at = { x: r.left, y: r.bottom + 4 }, m = (a2, l, x = '') => `<button data-wb="${a2}" ${x}>${l}</button>`, meta = inkMeta(K.id), p = meta?.p || [], id = b.dataset.pgid;
-  inkPopClose();
-  if (a === 'kdone') return go('work'); if (a === 'kren') return wbRename(K.id);
+  const K = wbk, r = b.getBoundingClientRect(), at = { x: r.left, y: r.bottom + 4 }, m = (a2, l, x = '') => `<button data-wb="${a2}" ${x}>${l}</button>`, meta = inkMeta(K.id), p = meta?.p || [], id = b.dataset.pgid, x = wbGet(K.id);
+  inkPopClose(); if (!K.B && a !== 'kback') return;
+  if (a === 'kback') return go('work'); if (a === 'kren') return wbRename(K.id); if (a === 'kside') return wbkSide(!K.side);
+  if (a === 'ktopg'){ wbkGo(b.closest('[data-pg]').dataset.pg); wbkPos(); if (innerWidth < 700) wbkSide(false); return; }
   if (a === 'zin') return wbkZoom(WB_ZOOMS.find(z => z > wb.z + .001) || 3); if (a === 'zout') return wbkZoom([...WB_ZOOMS].reverse().find(z => z < wb.z - .001) || .5); if (a === 'z100') return wbkZoom(1);
-  if (a === 'paper'){ const cur = wbGet(K.id).r || 'lines'; return menuAt(WB_PAPER.map(([k, l]) => m('rule', l + (k === cur ? ' ✓' : ''), `data-r="${k}"`)).join(''), { x: at.x - 20, y: at.y }); }
+  if (a === 'kpaper') return menuAt('<div class="wbmh">Paper</div>' + WB_PAPER.map(([k, l]) => m('rule', l + (k === (x.r || 'lines') ? '<i>✓</i>' : ''), `data-r="${k}"`)).join('') + '<div class="wbmh">Page colour</div>' + WB_BG.map(([k, l]) => m('bg', l + (k === (x.b || '') ? '<i>✓</i>' : ''), `data-b="${k}"`)).join(''), { x: at.x - 60, y: at.y });
   if (a === 'rule'){ await wbSet(K.id, { r: b.dataset.r }, 'paper'); ls.set('md-wb-r', b.dataset.r); return wbkHead(); }
-  if (a === 'pg'){ const pg = b.closest('.wbpage').dataset.pg, x = `data-pgid="${esc(pg)}"`; if (pg === K.blank) return toast('This is the next empty page. Just start writing.', 1800); return menuAt(m('pgin', 'Insert a page after this', x) + m('pgcl', 'Clear this page', x) + '<hr>' + m('pgdel', 'Delete this page', x), at); }
-  if (a === 'pgin'){ const i = p.indexOf(id), n = 'p' + Date.now().toString(36) + inkR(); await wbkOrder([...p.slice(0, i + 1), n, ...p.slice(i + 1)]); wbkLay(); return K.host.querySelector(`[data-pg="${n}"]`)?.scrollIntoView({ block: 'start' }); }
+  if (a === 'bg'){ await wbSet(K.id, { b: b.dataset.b }, 'page colour'); ls.set('md-wb-b', b.dataset.b); return wbkHead(); }
+  if (a === 'kmore'){ const pm = wbkPgMenu(wbkPage()); return menuAt(m('kren', 'Rename notebook…') + m('zin', 'Zoom in') + m('zout', 'Zoom out') + (pm ? '<div class="wbmh">This page</div>' + pm : ''), { x: at.x - 140, y: at.y }); }
+  if (a === 'kpg') return menuAt(wbkPgMenu(b.closest('[data-pg]').dataset.pg), at);
+  const put = async (n, i) => { await wbkOrder([...p.slice(0, i), n, ...p.slice(i)]); wbkLay(); wbkGo(n); wbkPos(); };
+  if (a === 'kadd'){ const pg = wbkPage(), i = p.indexOf(pg); if (i >= 0) return put(wbNewId(), i + 1); await wbkOrder([...p, K.blank]); wbkLay(); wbkGo(K.blank); return wbkPos(); }   // on the empty last page: keep it, and go to the next
+  if (a === 'pgin') return put(wbNewId(), p.indexOf(id) + 1);
+  if (a === 'pgdup'){ const n = wbNewId(); K.doc.put(n, inkUnpack(inkPack(K.doc.get(id)).map(({ i, ...s }) => s))); return put(n, p.indexOf(id) + 1); }
+  if (a === 'pgup' || a === 'pgdn'){ const i = p.indexOf(id), j = i + (a === 'pgup' ? -1 : 1), q = [...p]; [q[i], q[j]] = [q[j], q[i]]; await wbkOrder(q); wbkLay(); if (!K.side) wbkGo(id); return wbkPos(); }
   if (a === 'pgcl') return K.B.clear(id);
   if (a === 'pgdel'){ const i = p.indexOf(id), v = meta?.v?.[id]; await inkMetaSet({ ['ink:' + K.id]: { ...meta, p: p.filter(x => x !== id), pt: Date.now(), v: { ...(meta.v || {}), [id]: [Date.now(), null] } } }); wbkLay();
     toastUndo('Page deleted', async () => { const now = inkMeta(K.id), q = [...(now.p || [])]; q.splice(Math.min(i, q.length), 0, id); const vs = { ...now.v }; if (v?.[1]) vs[id] = [Date.now(), v[1]]; else delete vs[id]; await inkMetaSet({ ['ink:' + K.id]: { ...now, p: q, pt: Date.now(), v: vs } }); const rec = await inkRec(K.id + '|' + id); if (rec){ inkWait.add(rec.k); inkWaitSave(); await inkRecPut({ ...rec, t: Date.now(), up: true }); inkUpSoon(); } if (wbk === K) wbkLay(); }); }
@@ -26254,7 +26334,7 @@ addEventListener('keydown', e => {
   if (!wbk || dialogOpen() || $('#menu') || $('.inkpop') || isTyping(document.activeElement)) return; const k = e.key.toLowerCase(), c = e.metaKey || e.ctrlKey, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
   if (c && k === 'z'){ stop(); return e.shiftKey ? wbk.B?.redo() : wbk.B?.undo(); } if (c && k === 'y'){ stop(); return wbk.B?.redo(); }
   if (c && (k === '=' || k === '+' || k === '-' || k === '0')){ stop(); return wbkZoom(k === '0' ? 1 : k === '-' ? wb.z / 1.25 : wb.z * 1.25); } if (c || e.altKey) return;
-  if (k === 'escape'){ stop(); return go('work'); } if (k === 'p' || k === 'e'){ stop(); return wbk.B?.set(k === 'p' ? 'pen' : 'eraser'); }
+  if (k === 'escape'){ stop(); return wbk.side ? wbkSide(false) : go('work'); } if (k === 'p' || k === 'e'){ stop(); return wbk.B?.set(k === 'p' ? 'pen' : 'eraser'); }
   if (e.key.length === 1 && e.key !== ' ') e.stopImmediatePropagation();
 }, true);
 document.addEventListener('wheel', e => { if (!wbk || !(e.ctrlKey || e.metaKey) || !e.target.closest?.('.wbscroll')) return; e.preventDefault(); wbkZoom(wb.z * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * .01), e.clientX, e.clientY); }, { passive: false });
