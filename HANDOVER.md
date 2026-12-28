@@ -1366,3 +1366,19 @@ From Jeremy's iPad recording and screenshot of the build above. This wins over a
 - It's also drawn sharp while you hold a pinch still, not only on letting go.
 - **Tests:** `fling_t.js` (24 pinches with fingers played at an exact speed; all 24 fail on the build before). `tools/tests/webkit/` drives Safari's engine and takes real pictures of the screen; `zoom.py` makes canvases behave as on an iPad (`willReadFrequently`) and shows the blur on the build before. Use it for anything about sharpness.
 - Not confirmed on his iPad yet. Papers zoom by layout, not by scaling, so they never had this fault.
+
+## 28 Dec 2026 (evening): Remove from this deck (page build 20261228163958)
+Before, only a card *shown* in a second deck could be taken out of it; in its own deck the only way out was Delete.
+- **The rule** (`cardOut`): the card is never deleted. In other decks too: it stays there, and if this was its home the first of them becomes the home. Nowhere else: it goes up to the topic above (as "Delete, keep cards" does for a deck); from a main deck it only loses the type. From a whole subject with no other deck there's nowhere to go, so a box offers Move or Delete (`cardOutStuck`).
+- **"This deck"** (`outRef`) is the one open in Cards, on its page or being studied. With none open it's the card's own, and the button names it.
+- **Where:** the card's right-click / ⋯ menu, the panel for several cards, the edit page on a phone (saves what was typed first), and the Delete box, which is the way in while studying. `cardsOut` does all of them, with one Undo.
+- **Test:** `tools/tests/out_t.js` (also `W=390 H=844`). `calm_t.js` crashes waiting for a selector on this and the build before.
+
+## 28 Dec 2026 (night): a palm isn't a finger (page build 20261228191452)
+Jeremy: "its too sensitive to my palm and keeps accidentally moving and zooming". Includes Remove from this deck, above, which had been built in another chat and not pushed.
+- **Why:** size was the only test, and the side of a hand often lands as two or three finger-sized touches. A hand still resting when the Pencil lifted became a finger again as soon as anything else touched. And Safari sends its own "gesture" for any two touches, so a palm that was rightly ignored zoomed the page anyway through that path.
+- **`tools/write/palm.js` (`inkHand`)** follows every touch from landing to lifting. It's the hand, until it lifts, if it landed while the Pencil was down or just after (0.5 s where the hand rests, 0.22 s elsewhere), is wider than `INK_PALM`, has lain still 0.7 s when another lands, is under 50 px from another, or is a third beside a pinch. One that lands where the hand rests within 4 s of writing has to move 30 px within 0.6 s, or pinch, before it counts. Which side the hand rests on is learnt. **Anything that listens to touches must ask it** (`good`, `list`, `hands`, `no`); never act on a Safari gesture while `inkHand.T.size`.
+- **`C.hand()`**: if a touch that was moving the page turns out to be the hand within 0.9 s, the page goes back to where it was, before the Pencil's first point is read.
+- Papers and the scratchpads' pinch use it too; so do the ruler, a selection, and drawing with a finger. Two fingers that landed at the same instant now undo (they had to land one after the other).
+- **Writing settings, "Two fingers to move the page"** (`wbo.two`, off to start with): the sure way out if a hand still gets through.
+- **Tests:** `palm_t.js` (11 hands, 10 fingers; 9 of the hands fail on the build before) and `palm_paper_t.js`. Not confirmed on his iPad: the times and sizes above are the ones to change if it's still too eager, or too deaf.

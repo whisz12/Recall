@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261228140146 min-shell:1.27.0 -->
+<!-- recall-build:20261228191452 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1597,7 +1597,7 @@ html:not(.desktop) .builder > .bhead,html.hosted .builder > .bhead{padding-left:
 .bback svg{width:14px;height:14px}
 .bdraft{font:400 12px var(--ui);color:var(--fg-3);white-space:nowrap;margin-right:var(--s2)}
 .bdraft .link{font-size:12px;padding:0}
-.bdanger{display:none;gap:8px;padding-top:var(--s4);border-top:1px solid var(--border)}
+.bdanger{display:none;flex-wrap:wrap;gap:8px;padding-top:var(--s4);border-top:1px solid var(--border)}
 .bsep{width:1px;height:18px;background:var(--border);margin:0 4px}
 .builder .bhead kbd{margin-left:8px}
 .bcols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -7510,6 +7510,7 @@ html:is(.lh,#_#__) .inkq::after{display:none}
 @media (pointer:coarse){ .inkany{width:40px;height:40px} }
 .ppink,.wbhit{touch-action:none;cursor:crosshair}
 html.inkpen .ppink{touch-action:pan-x pan-y}
+html.inkpen.ink2 .ppink{touch-action:none}
 .rub :is(.ppink,.wbhit){cursor:none}
 /* papers: a clear layer on each page, and the tools joined to the top of the paper */
 .pppage .ppink{position:absolute;inset:0;pointer-events:none}
@@ -9502,6 +9503,46 @@ document.addEventListener('change', e => { if (e.target.id !== 'inkany') return;
 document.addEventListener('pointerdown', e => { if ($('.inkpop') && !e.target.closest?.('.inkpop,.inkt :is([data-pad="pen"],[data-pad="eraser"],[data-pad="hl"],[data-pad="lasso"],[data-pad="tape"])')) inkPopClose(); }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('.inkpop')){ e.preventDefault(); e.stopImmediatePropagation(); const t = $('.inkpop').dataset.t, b = $('.inkpop').closest('.inkbar').querySelector(`[data-pad="${t}"][aria-pressed="true"]`); inkPopClose(); b?.focus(); } }, true);
 
+/* ---------- which touches are fingers, and which are the hand holding the Pencil ----------
+   (28 Dec 2026: Jeremy's palm kept moving and zooming the page.) Size alone can't tell them apart: the side of a hand often lands as two or three finger-sized
+   touches, and Safari adds a "gesture" of its own for any two of them. So every touch is followed from landing to lifting, and one that's found to be the hand
+   stays the hand until it lifts (`bad`): it landed while the Pencil was down or just after, it's too wide, it has lain still, or it's a third one beside a pinch.
+   One that lands where the hand rests, soon after writing, has to move like a finger first (`wait`). Everything that listens to touches asks this. */
+const inkHand = (() => {
+  const T = new Map(), H = { T, down: false, at: -1e9, up: -1e9, hov: -1e9, x: 0, y: 0, lean: 0 }, now = () => performance.now(), rad = t => Math.max(t.radiusX || 0, t.radiusY || 0);
+  /* where the hand rests, seen from the Pencil's point: below it, and to the right, or to the left if that's where it has been (or Left-handed is on) */
+  const zone = (x, y) => { const s = Math.abs(H.lean) > .5 ? Math.sign(H.lean) : wbo.left ? -1 : 1, dx = (x - H.x) * s, dy = y - H.y; return dx > -120 && dx < 460 && dy > -130 && dy < 560; };
+  H.near = (x, y, ms) => inkPen && now() - Math.max(H.up, H.hov) < ms && zone(x, y);
+  /* certainly the hand, going by where, when and how wide it landed */
+  H.no = (x, y, r = 0) => H.down || r > INK_PALM || now() - H.up < (zone(x, y) ? 500 : 220) || (r > 40 && H.near(x, y, 4000));
+  H.good = t => { const q = T.get(t.identifier); return !q || (!q.bad && !q.wait); };
+  /* the fingers among an event's touches */
+  H.list = e => [...e.touches].filter(t => t.touchType !== 'stylus' && H.good(t));
+  H.hands = e => [...e.changedTouches].some(t => t.touchType !== 'stylus' && !H.good(t));
+  H.recent = ms => H.down || now() - H.up < ms;
+  const on = (type, f) => addEventListener(type, f, { passive: true, capture: true });
+  on('pointerdown', e => { if (e.pointerType !== 'pen') return; H.down = true; H.at = now(); H.x = e.clientX; H.y = e.clientY; for (const q of T.values()){ q.bad = q.bad || 'hand'; lean(q); } });
+  on('pointermove', e => { if (e.pointerType !== 'pen') return; H.x = e.clientX; H.y = e.clientY; if (!e.buttons && !e.pressure){ if (H.down){ H.down = false; H.up = now(); } H.hov = now(); } });
+  const lift = e => { if (e.pointerType === 'pen' && H.down){ H.down = false; H.up = now(); } }; on('pointerup', lift); on('pointercancel', lift);
+  const lean = q => { const d = q.x - H.x; if (Math.abs(d) > 30) H.lean = H.lean * .8 + Math.sign(d) * .2; };
+  on('touchstart', e => {
+    const n = now(), ids = new Set([...e.touches].map(t => t.identifier)); for (const k of [...T.keys()]) if (!ids.has(k)) T.delete(k);
+    /* a Pencil whose lifting never got here */
+    if (H.down && n - H.at > 300 && e.touches[0]?.touchType && ![...e.touches].some(t => t.touchType === 'stylus')){ H.down = false; H.up = n; }
+    if (inkPen) for (const q of T.values()) if (!q.bad && n - q.t > 700 && q.far < 12) q.bad = 'still';
+    for (const t of e.changedTouches){ if (t.touchType === 'stylus') continue;
+      const x = t.clientX, y = t.clientY, r = rad(t), q = { x0: x, y0: y, x, y, t: n, far: 0, bad: '', wait: false }, live = [...T.values()].filter(p => !p.bad); if (H.no(x, y, r)){ q.bad = 'hand'; if (H.down) lean(q); } else if (inkPen){
+        if (live.length > 1) q.bad = 'third'; else { q.wait = H.near(x, y, 4000); for (const p of live) if (Math.hypot(p.x - x, p.y - y) < 50) p.bad = q.bad = 'close'; } }
+      T.set(t.identifier, q); } });
+  on('touchmove', e => { const n = now(); for (const t of e.changedTouches){ const q = T.get(t.identifier); if (!q) continue; q.x = t.clientX; q.y = t.clientY; q.far = Math.max(q.far, Math.hypot(q.x - q.x0, q.y - q.y0)); if (q.bad) continue;
+      const r = rad(t); if (r > INK_PALM || (q.wait && r > 40)){ q.bad = 'wide'; continue; } if (q.wait){ if (n - q.t > 600) q.bad = 'still'; else if (q.far > 30){ q.wait = false; q.shown = true; } } }
+    /* two that landed together and are drawing apart, or together, are a pinch */
+    const W = [...T.values()].filter(q => !q.bad); if (W.length === 2 && W.some(q => q.wait) && Math.abs(W[0].t - W[1].t) < 250 && Math.abs(Math.hypot(W[0].x - W[1].x, W[0].y - W[1].y) - Math.hypot(W[0].x0 - W[1].x0, W[0].y0 - W[1].y0)) > 24) for (const q of W){ q.wait = false; q.shown = true; } });
+  const gone = e => { for (const t of e.changedTouches) T.delete(t.identifier); };
+  /* after everyone else has heard it lift */
+  addEventListener('touchend', e => { setTimeout(gone, 0, { changedTouches: [...e.changedTouches].filter(t => ![...e.touches].some(q => q.identifier === t.identifier)) }); }, { passive: true, capture: true }); on('touchcancel', gone);
+  return H;
+})();
 /* ---------- a canvas to write on (27 Dec 2026): used by the question bank's pads, papers and the workbook ----------
    opt.w: how many units wide the page is, so ink keeps its place at any zoom (without it a unit is a CSS pixel); opt.nom: units in one
    pixel of the page at its usual size, for the pen's thickness; opt.cols: the ink colours. Once a Pencil has been used on this device, fingers
@@ -9623,7 +9664,7 @@ function inkSurface(cv, strokes, onChange, opt = {}){
   Sf.abort = () => { if (!cur) return; letGo(); const c = cur; cur = null; inkLive = null; Sf.strokes = c.was; Sf.hideRing(); Sf.redraw(); };
   const r1 = v => opt.w ? Math.round(v * 320) / 320 : +v.toFixed(2), at = e => { const r = cv.getBoundingClientRect(), k = wide(r); return [r1(ox + (e.clientX - r.left) * k), r1(oy + (e.clientY - r.top) * k), inkP(e, vel)]; };
   const es = () => ink.es * wide(cv.getBoundingClientRect());
-  const draws = e => Sf.mode !== 'hand' && (e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0) || (e.pointerType === 'touch' && e.isPrimary !== false && inkFinger() && Date.now() - upAt > 300 && !((+e.width || 0) > INK_PALM * 2 || (+e.height || 0) > INK_PALM * 2)));
+  const draws = e => Sf.mode !== 'hand' && (e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0) || (e.pointerType === 'touch' && e.isPrimary !== false && inkFinger() && Date.now() - upAt > 300 && !inkHand.no(e.clientX, e.clientY, Math.max(+e.width || 0, +e.height || 0) / 2)));
   function eraseAt(pt){ const r = es() / 2, r2 = r * r, hit = Sf.strokes.filter(s => ink.eo && opt.w && s.k !== 'h' ? false : s.t ? s.t === 'tape' && pt[0] > s.pts[0][0] - r && pt[0] < s.pts[1][0] + r && pt[1] > s.pts[0][1] - r && pt[1] < s.pts[1][1] + r : !s.e && (!s.b || (pt[0] > s.b[0] - r && pt[0] < s.b[2] + r && pt[1] > s.b[1] - r && pt[1] < s.b[3] + r)) && s.pts.some((q, j) => padSegD2(pt, s.pts[Math.max(0, j - 1)], q) < (s.k === 'h' ? (r + s.w * .4) ** 2 : r2))); if (hit.length){ Sf.strokes = Sf.strokes.filter(s => !hit.includes(s)); if (hit.every(s => s.b)) hit.forEach(s => Sf.redraw(s.b)); else Sf.redraw(); } }
   const showRing = e => {
     /* a Pencil held just above the page shows where it will write, how thick and in what colour */
@@ -9631,7 +9672,7 @@ function inkSurface(cv, strokes, onChange, opt = {}){
     if (!Sf.erasing || (e.pointerType === 'touch' && !inkFinger())) return Sf.hideRing(); const r = rb.getBoundingClientRect(); inkRing(ring, e.clientX - r.left, e.clientY - r.top); };
   hit.addEventListener('pointermove', showRing); hit.addEventListener('pointerleave', () => { if (!cur) Sf.hideRing(); });
   /* Safari: the Pencil (and a finger that draws) never scrolls the page; a finger that doesn't, does */
-  const stop = e => { if (e.touches.length > 1 || Sf.mode === 'hand') return; if ([...e.touches].some(t => t.touchType === 'stylus') || inkFinger() || cur || Date.now() - upAt < 250) e.preventDefault(); };
+  const stop = e => { if (inkHand.hands(e)) return e.preventDefault(); if (e.touches.length > 1 || Sf.mode === 'hand') return; if ([...e.touches].some(t => t.touchType === 'stylus') || inkFinger() || cur || Date.now() - upAt < 250) e.preventDefault(); };
   hit.addEventListener('touchstart', stop, { passive: false }); hit.addEventListener('touchmove', stop, { passive: false });
   hit.addEventListener('pointerdown', e => {
     if (e.pointerType === 'pen' && !inkPen){ inkPen = true; ls.set('md-pen', true); inkTouchCss(); }
@@ -9742,7 +9783,7 @@ function padMount(){
   cv.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); padZoom(pad.zoom * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY); }, { passive: false });
   // iPad with a Pencil in use: fingers scroll the page natively, so the pinch comes from Safari's own gesture events
   let gz = 1; cv.addEventListener('gesturestart', e => { if (!pad.penSeen) return; e.preventDefault(); gz = pad.zoom; });
-  cv.addEventListener('gesturechange', e => { if (!pad.penSeen) return; e.preventDefault(); padZoom(gz * e.scale, e.clientX, e.clientY); });
+  cv.addEventListener('gesturechange', e => { if (!pad.penSeen) return; e.preventDefault(); if (inkHand.T.size && [...inkHand.T.values()].filter(q => !q.bad && !q.wait).length !== 2) return; padZoom(gz * e.scale, e.clientX, e.clientY); });
   if (full){ typeset($('#padq')); }
   const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.width, inkP(e, pad.v)]; };
   // Safari on iPad: stop the page from treating pencil/finger touches on the pad as scrolls, zooms, text selection or Scribble
@@ -10524,6 +10565,44 @@ async function moveCardFrom(id, fromRef, toRef){
   }
   return moveCardTo(id, toRef);
 }
+/* take a card out of a deck without deleting it. It stays in the other decks it's in; if this was its home, one of those
+   becomes the home; with no other deck it goes up to the topic above (a main deck: it just loses that type).
+   null: the deck is a whole subject and the card is nowhere else, so there's nowhere for it to go */
+function cardOut(c, ref){
+  const [b, k] = String(ref).split('::'), set = subtree(b), nc = { ...c }, fits = id => (typeHost(id)?.types || []).some(t => t.k === c.qtype);
+  let also = (c.also || []).filter(r => !refIn(r, set, k));
+  if (set.has(c.nodeId) && (!k || c.qtype === k)){
+    const next = (k && also.find(r => nodeOf(r) && r.startsWith(c.nodeId + '::'))) || (!k && also.find(r => nodeOf(r)));
+    if (next){ const [nb, nk] = next.split('::'); nc.nodeId = nb; if (nk) nc.qtype = nk; else if (c.qtype && !fits(nb)) delete nc.qtype; also = also.filter(r => r !== next && r !== nb); }
+    else if (k) delete nc.qtype;
+    else { const up = S.nodes[b]?.parentId; if (!up || !S.nodes[up]) return null; nc.nodeId = up; if (c.qtype && !fits(up)) delete nc.qtype; }
+  }
+  if (also.length) nc.also = also; else delete nc.also;
+  return nc;
+}
+/* the deck "this deck" means: the one open in Cards, on its page or being studied; with none open, the card's own */
+function outRef(c){ const h = view.name === 'browse' ? brRef() : view.name === 'overview' ? view.node : view.name === 'study' ? study?.node : null; return h && nodeOf(h) && cardsIn(h).some(x => x.id === c.id) ? h : c.nodeId; }
+const outLabel = c => { const r = outRef(c), open = view.name === 'browse' ? brRef() : view.name === 'overview' ? view.node : view.name === 'study' ? study?.node : null; return r === open ? 'Remove from this deck' : `Remove from ${nodeOf(r)?.name || 'its deck'}`; };
+async function cardsOut(ids){
+  ids = ids.filter(x => S.cards[x]); if (!ids.length) return;
+  const plan = ids.map(x => { const c = S.cards[x], ref = outRef(c); return { x, ref, nc: cardOut(c, ref) }; }), go1 = plan.filter(q => q.nc), n = go1.length, stuck = plan.length - n;
+  closeMenu(); $('#layer').innerHTML = '';
+  if (!n) return cardOutStuck(ids, plan[0].ref);
+  const inStudy = view.name === 'study' && study;
+  if (view.name === 'browse' && browse.ids){ const at = browse.ids.indexOf(browse.sel), gone = new Set(go1.map(q => q.x)); if (gone.has(browse.sel)) browse.sel = browse.ids.slice(at).find(i => !gone.has(i)) || browse.ids.slice(0, at).reverse().find(i => !gone.has(i)) || null; }
+  undoTx = null; undoLabel = 'remove from deck';
+  for (const q of go1) await put('cards', q.nc);
+  if (ids.length > 1){ brMulti.clear(); brPick = false; }
+  if (inStudy) studyAfterDel(ids[0]); else render();
+  const from = nodeOf(go1[0].ref)?.name || 'the deck';
+  toast((n === 1 ? `Removed from ${from}, still in ${refName(homeRef(go1[0].nc))}` : `${n} cards removed from ${go1.every(q => q.ref === go1[0].ref) ? from : 'their decks'}`) + (stuck ? `. ${stuck} stayed, not in any other deck` : '') + ' · ⌘Z to undo', 4000);
+}
+function cardOutStuck(ids, ref){
+  const one = ids.length === 1, nm = esc(nodeOf(ref)?.name || 'this subject');
+  openDialog(`<div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="xo" style="max-width:440px"><header><h2 id="xo">Only in ${nm}</h2></header>
+    <div class="body"><p style="margin:0;color:var(--fg-2)">${one ? "This card isn't" : "These cards aren't"} in any other deck, so ${one ? 'it has' : 'they have'} nowhere to go. Move ${one ? 'it' : 'them'} to another deck, or delete ${one ? 'it' : 'them'}.</p></div>
+    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn danger" data-act="${one ? 'cm-delete' : 'bm-delete'}" data-id="${ids[0]}">Delete…</button><button class="btn primary" data-act="${one ? 'cm-move' : 'bm-move'}" data-id="${ids[0]}">Move to…</button></footer></div>`, d => d.querySelector('.btn.primary').focus());
+}
 async function moveCardTo(id, ref){
   const c = S.cards[id]; if (!c) return;
   const [b, k] = ref.split('::'); const nc = { ...c, nodeId: b };
@@ -10743,7 +10822,7 @@ function brMultiPanel(){
   const ids = [...brMulti].filter(id => S.cards[id]), n = ids.length, shown = ids.slice(0, 5);
   return `<div class="bmpanel"><div class="bmstack" aria-hidden="true">${shown.map((id, i) => { const c = S.cards[id], im = qImgsOf(c)[0]; return `<span class="bmcard" style="--k:${i};--n:${shown.length}">${im ? `<img src="${esc(imgSrc(im))}" alt="">` : `<span>${esc((plainMd(c.qText) || c.label || 'Card').slice(0, 80))}</span>`}</span>`; }).join('')}</div>
     <h2>${n} card${n === 1 ? '' : 's'} selected</h2><p>⌘-click to add or remove one, Shift-click to select a run, ⌘A for all, Delete to delete.</p>
-    <div class="bmacts"><button class="btn" data-act="bm-practise" ${n ? '' : 'disabled'}>Practise ${n}</button><button class="btn" data-act="bm-link" ${n ? '' : 'disabled'}>Add to a deck…</button><button class="btn" data-act="bm-move" ${n ? '' : 'disabled'}>Move to…</button><button class="btn" data-act="bm-print" ${n ? '' : 'disabled'}>Print…</button><button class="btn danger" data-act="bm-delete" ${n ? '' : 'disabled'}>Delete ${n}</button></div>
+    <div class="bmacts"><button class="btn" data-act="bm-practise" ${n ? '' : 'disabled'}>Practise ${n}</button><button class="btn" data-act="bm-link" ${n ? '' : 'disabled'}>Add to a deck…</button><button class="btn" data-act="bm-move" ${n ? '' : 'disabled'}>Move to…</button><button class="btn" data-act="bm-out" ${n ? '' : 'disabled'}>${brRef() ? 'Remove from this deck' : 'Remove from their decks'}</button><button class="btn" data-act="bm-print" ${n ? '' : 'disabled'}>Print…</button><button class="btn danger" data-act="bm-delete" ${n ? '' : 'disabled'}>Delete ${n}</button></div>
     ${n ? `<div class="bmrate"><span>Set rating without practising</span>${rateRowHtml('bm-rate')}</div>` : ''}
     <button class="link sm" data-act="bm-done">Clear the selection</button></div>`;
 }
@@ -10773,7 +10852,7 @@ function brDeleteMany(){
   const ids = [...brMulti].filter(id => S.cards[id]); if (!ids.length) return;
   openDialog(`<div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="xcm" style="max-width:440px"><header><h2 id="xcm">Delete ${ids.length} card${ids.length === 1 ? '' : 's'}?</h2></header>
     <div class="body"><p style="margin:0;color:var(--fg-2)">They're removed from every deck they're in. You can undo with ⌘Z.</p></div>
-    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn danger" data-act="bm-dodel">Delete ${ids.length}</button></footer></div>`, d => d.querySelector('.btn.danger').focus());
+    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button>${ids.some(x => cardOut(S.cards[x], outRef(S.cards[x]))) ? `<button class="btn" data-act="bm-out">${brRef() ? 'Remove from this deck' : 'Remove from their decks'}</button>` : ''}<button class="btn danger" data-act="bm-dodel">Delete ${ids.length}</button></footer></div>`, d => d.querySelector('.btn.danger').focus());
 }
 let brMoveSel = new Set();
 function brMoveMany(){
@@ -12359,7 +12438,7 @@ function editor(cardId, presetNode, pasted){
         ${hquBuilderRow()}
         <label class="check"><input type="checkbox" id="eauto" ${ls.get('md-autoclean', false) ? 'checked' : ''}> Clean up photos automatically when adding them (white background, sharper, PNG)</label>
         <input type="file" id="efile" accept="image/*,.heic,.heif" multiple hidden>
-        ${ex ? '<div class="bdanger"><button class="btn" data-act="reset-srs">Reset progress</button><button class="btn danger" data-act="del-card">Delete card</button></div>' : ''}
+        ${ex ? '<div class="bdanger"><button class="btn" data-act="ed-out">' + esc(outLabel(ex)) + '</button><button class="btn" data-act="reset-srs">Reset progress</button><button class="btn danger" data-act="del-card">Delete card</button></div>' : ''}
       </div>
       <div class="bprev" aria-label="Preview">
         <div class="bprevh"><span>Preview · how it looks when you study</span><div class="seg" id="bside"><button type="button" data-act="bside" data-side="front" aria-pressed="false">Front</button><button type="button" data-act="bside" data-side="back" aria-pressed="true">Back</button></div></div>
@@ -14398,7 +14477,9 @@ document.addEventListener('click', async e => {
     case 'cm-practise': return startStudy(null, true, id);
     case 'cm-move': return cardMoveDialog(id);
     case 'cm-also': return cardAlsoDialog(id);
-    case 'cm-unlink': { const c = S.cards[id], here = brRef(); if (!c || !here) return; const [b, k] = here.split('::'), set = subtree(b); const also = (c.also || []).filter(r => !refIn(r, set, k)); const nc = { ...c }; if (also.length) nc.also = also; else delete nc.also; await put('cards', nc); closeMenu(); render(); return toast('Removed from this deck · ⌘Z to undo'); }
+    case 'cm-unlink': return cardsOut(cmTargets(id));
+    case 'ed-out': { const x = ed?.card.id; if (!x || await saveCard(true) !== true) return; ed = null; return cardsOut([x]); } /* keeps what you typed */
+    case 'bm-out': return cardsOut([...brMulti]);
     case 'cm-reset': { const ids = cmTargets(id).filter(x => S.cards[x]); if (!ids.length) return; undoTx = null; undoLabel = 'reset progress'; for (const x of ids) await put('cards', { ...S.cards[x], srs: freshSrs() }); closeMenu(); render(); return toast(`${ids.length > 1 ? ids.length + ' cards reset' : 'Progress reset'} · ⌘Z to undo`); }
     case 'cm-rate': return cardsSetRating(cmTargets(id), +a.dataset.r);
     case 'bm-rate': return cardsSetRating([...brMulti], +a.dataset.r);
@@ -14552,13 +14633,12 @@ async function cardsSetRating(ids, r){
 }
 function cardMenu(id, at){
   closeMenu(); const c = S.cards[id]; if (!c) return;
-  const here = view.name === 'browse' ? brRef() : null, linked = linkedHere(c, here);
   const many = cmTargets(id).length;
   const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
   m.innerHTML = `<button data-act="edit" data-id="${id}">Edit card</button><button data-act="cm-practise" data-id="${id}">Practise this card</button><hr>
     <div class="mlabel">${many > 1 ? `Set rating for ${many} cards` : 'Set rating'}</div>${rateRowHtml('cm-rate', id)}<hr>
     <button data-act="card-flag" data-id="${id}">${c.flag ? 'Unflag' : 'Flag'}</button><button data-act="cm-move" data-id="${id}">Move to…</button><button data-act="cm-also" data-id="${id}">Show in decks…</button>
-    ${linked ? `<button data-act="cm-unlink" data-id="${id}">Remove from ${esc(nodeOf(here)?.name || 'this deck')}</button>` : ''}
+    <button data-act="cm-unlink" data-id="${id}">${many > 1 ? `Remove ${many} cards from ${outLabel(c) === 'Remove from this deck' ? 'this deck' : 'their decks'}` : esc(outLabel(c))}</button>
     <button data-act="cm-reset" data-id="${id}">${many > 1 ? `Reset progress of ${many} cards` : 'Reset progress'}</button><hr><button class="danger" data-act="cm-delete" data-id="${id}">Delete card…</button>`;
   document.body.appendChild(m);
   const w = m.offsetWidth, h = m.offsetHeight;
@@ -14589,7 +14669,7 @@ function confirmCardDelete(id){
   const c = S.cards[id]; if (!c) return;
   openDialog(`<div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="xc" style="max-width:440px"><header><h2 id="xc">Delete this card?</h2></header>
     <div class="body"><p style="margin:0;color:var(--fg-2)">“${esc(c.label || (c.qText || 'Card').slice(0, 60))}” is removed from every deck it's in. You can undo with ⌘Z.</p></div>
-    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn danger" data-act="do-del-card" data-id="${id}">Delete</button></footer></div>`, d => d.querySelector('.btn.danger').focus());
+    <footer><span class="grow"></span><button class="btn" data-act="close">Cancel</button>${cardOut(c, outRef(c)) ? `<button class="btn" data-act="cm-unlink" data-id="${id}">${esc(outLabel(c))}</button>` : ''}<button class="btn danger" data-act="do-del-card" data-id="${id}">Delete</button></footer></div>`, d => d.querySelector('.btn.danger').focus());
 }
 let lpress = null, lpressAt = 0, lpressXY = [0, 0];
 document.addEventListener('pointerdown', e => {
@@ -15900,11 +15980,12 @@ document.addEventListener('wheel', e => {
   e.preventDefault(); const side = ppzSideOf(e.target); ppzPick(side); ppmZoom(ppzOf(side) * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * .01), e.clientX, e.clientY, side);
 }, { passive: false });
 const ppTouchMid = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1 });
-document.addEventListener('touchstart', e => { if (e.touches.length === 2 && ppInStage(e)){ e.preventDefault(); const side = ppzSideOf(e.target); ppzPick(side); ppPinch = { side, z0: ppzOf(side), d0: ppTouchMid(e.touches).d }; } }, { passive: false });
-document.addEventListener('touchmove', e => { if (!ppPinch || e.touches.length !== 2) return; e.preventDefault(); const t = ppTouchMid(e.touches); ppmZoom(ppPinch.z0 * t.d / ppPinch.d0, t.x, t.y, ppPinch.side); }, { passive: false });
-document.addEventListener('touchend', e => { if (ppPinch && e.touches.length < 2) ppPinch = null; });
+const ppPinchOn = (e, L) => { e.preventDefault(); const side = ppzSideOf(e.target); ppzPick(side); ppPinch = { side, z0: ppzOf(side), d0: ppTouchMid(L).d }; };
+document.addEventListener('touchstart', e => { const L = inkHand.list(e); if (L.length === 2 && ppInStage(e)) ppPinchOn(e, L); }, { passive: false });
+document.addEventListener('touchmove', e => { const L = inkHand.list(e); if (L.length !== 2) return; if (!ppPinch && ppInStage(e)) ppPinchOn(e, L); if (!ppPinch) return; e.preventDefault(); const t = ppTouchMid(L); ppmZoom(ppPinch.z0 * t.d / ppPinch.d0, t.x, t.y, ppPinch.side); }, { passive: false });
+document.addEventListener('touchend', e => { if (ppPinch && inkHand.list(e).length < 2) ppPinch = null; });
 document.addEventListener('touchcancel', () => { ppPinch = null; });
-document.addEventListener('gesturestart', e => { if (!ppInStage(e)) return; e.preventDefault(); const side = ppzSideOf(e.target); ppzPick(side); ppGest = ppPinch ? null : { side, z0: ppzOf(side) }; });
+document.addEventListener('gesturestart', e => { if (!ppInStage(e)) return; e.preventDefault(); const side = ppzSideOf(e.target); ppzPick(side); ppGest = ppPinch || inkHand.T.size ? null : { side, z0: ppzOf(side) }; });
 document.addEventListener('gesturechange', e => { if (view.name !== 'ppmark' || !(ppGest || ppPinch)) return; e.preventDefault(); if (ppGest) ppmZoom(ppGest.z0 * e.scale, e.clientX, e.clientY, ppGest.side); });
 document.addEventListener('gestureend', () => { ppGest = null; });
 /* touching or clicking a side makes it the one the bar's zoom works on */
@@ -26646,7 +26727,7 @@ function inkBoard(o){
 }
 /* two fingers move the page (and pinch), whatever one finger does */
 let inkMid = null;
-document.addEventListener('touchstart', e => { if (e.touches.length !== 2 || !e.target.closest?.('#ppstage') || [...e.touches].some(t => t.touchType === 'stylus')) return; inkLive?.abort(); inkMid = ppTouchMid(e.touches); }, { passive: true, capture: true });
+document.addEventListener('touchstart', e => { const L = inkHand.list(e); if (L.length !== 2 || !e.target.closest?.('#ppstage') || inkHand.down) return; inkLive?.abort(); inkMid = ppTouchMid(L); }, { passive: true, capture: true });
 document.addEventListener('touchend', () => { inkMid = null; }); document.addEventListener('touchcancel', () => { inkMid = null; });
 document.addEventListener('contextmenu', e => { if (e.target.closest?.('.ppink,.wbink')){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
@@ -26770,41 +26851,44 @@ function wbCam(K){
     C.W = W; C.H = H; C.B = W; C.places(); K.root.style.setProperty('--wbw', W + 'px'); C.quiet = !was; C.homeWas = C.home(); if (fitted) C.z = C.homeWas; C.z = Math.max(C.min(), Math.min(WBC.max, C.z)); const e = C.edge(C.z); C.stop(); C.to = null; if (was){ C.tx = clamp(W / 2 - cx * W * C.z, e.x); C.ty = clamp(H / 2 - cy * W * C.z, e.y); } else { C.tx = clamp(0, e.x); C.ty = clamp(0, e.y); } C.repaint();
   };
   /* ---- fingers, wheel, trackpad ---- */
-  const rc = () => sc.getBoundingClientRect(), fingers = e => [...e.touches].filter(t => t.touchType !== 'stylus' && sc.contains(t.target));
+  const rc = () => sc.getBoundingClientRect(), fingers = e => [...e.touches].filter(t => t.touchType !== 'stylus' && sc.contains(t.target) && inkHand.good(t));
   const mid = F => { const r = rc(), n = F.length, x = F.reduce((a, t) => a + t.clientX, 0) / n - r.left, y = F.reduce((a, t) => a + t.clientY, 0) / n - r.top; return { x, y, d: n > 1 ? Math.hypot(F[0].clientX - F[1].clientX, F[0].clientY - F[1].clientY) : 1 }; };
   const ids = F => F.slice(0, 2).map(t => t.identifier).join();
   /* how fast the fingers were carrying the page. Zooming moves the page's corner too, the further down the notebook the faster, and counting that flung him
      pages away after a pinch: so with two fingers it's the point between them that counts, and nothing if they were zooming */
   const speed = (G, t) => { const h = G.h, a = h[0], b = h[h.length - 1]; return !G.on || !a || b[0] - a[0] <= 8 || t - b[0] >= 60 || (G.n > 1 && Math.abs(b[3] / a[3] - 1) > .025) ? [0, 0] : [(b[1] - a[1]) / (b[0] - a[0]), (b[2] - a[2]) / (b[0] - a[0])]; };
   function begin(F, on){ F = F.slice(0, 2); const now = performance.now(), one = F.length < 2, two = one && C.G?.n > 1, pz = two ? now : one && C.G?.pz || 0, pv = two ? speed(C.G, now) : C.G?.pv || [0, 0];   /* two fingers never lift quite together: the last one goes by what both were doing */
-    const m = mid(F), free = C.G?.free || F.length > 1, slop = C.G?.slop || (F.length === 1 && Date.now() - penUp < 1500 ? 18 : 4); C.stop(); C.to = null; clearTimeout(C.zt); C.zooming = false; const e = C.edge(C.z); C.G = { n: Math.min(2, F.length), m0: m, m, tx: free ? C.tx : unrub(C.tx, e.x, C.W), ty: free ? C.ty : unrub(C.ty, e.y, C.H), z: C.z, on: !!on, free, slop, ids: ids(F), h: [], pz, pv }; }
+    const m = mid(F), free = C.G?.free || F.length > 1, slop = C.G?.slop || (F.length === 1 && Date.now() - penUp < 1500 ? 18 : inkPen ? 12 : 4), s0 = C.G?.s0 || { tx: C.tx, ty: C.ty, z: C.z, t: now }; C.stop(); C.to = null; clearTimeout(C.zt); C.zooming = false; const e = C.edge(C.z); C.G = { n: Math.min(2, F.length), m0: m, m, tx: free ? C.tx : unrub(C.tx, e.x, C.W), ty: free ? C.ty : unrub(C.ty, e.y, C.H), z: C.z, on: !!on, free, slop, ids: ids(F), h: [], pz, pv, s0 }; }
   function drag(m){
-    const G = C.G; if (!G.on){ if (Math.hypot(m.x - G.m0.x, m.y - G.m0.y) < G.slop && Math.abs(m.d - G.m0.d) < 6) return; G.on = true; G.m0 = m; inkPopClose(); if (K.side) wbkSide(false); } G.m = m;
+    const G = C.G; if (!G.on){ if (Math.hypot(m.x - G.m0.x, m.y - G.m0.y) < G.slop && Math.abs(m.d - G.m0.d) < (inkPen ? 10 : 6)) return; G.on = true; G.m0 = m; inkPopClose(); if (K.side) wbkSide(false); } G.m = m;
     if (G.n > 1){ let z = G.z * m.d / G.m0.d; const lo = C.min(); if (z < lo) z = lo * Math.pow(z / lo, .6); if (z > WBC.max) z = WBC.max * Math.pow(z / WBC.max, .3); C.z = z; const k = z / G.z; C.tx = m.x - (G.m0.x - G.tx) * k; C.ty = m.y - (G.m0.y - G.ty) * k; }
     else { const e = C.edge(C.z), x = G.tx + m.x - G.m0.x, y = G.ty + m.y - G.m0.y; if (G.free){ C.tx = x; C.ty = y; } else { C.tx = rub(x, e.x, C.W); C.ty = rub(y, e.y, C.H); } }
     const t = performance.now(); G.h.push([t, G.n > 1 ? m.x : C.tx, G.n > 1 ? m.y : C.ty, m.d]); while (G.h.length > 2 && t - G.h[0][0] > 90) G.h.shift(); C.kick();
   }
+  /* it was the hand after all: stop, and if it had only just begun, put the page back where it was */
+  C.hand = () => { const G = C.G; C.G = null; C.pull = 0; if (!G?.on) return; C.stop(); C.to = null; if (performance.now() - G.s0.t < 900){ C.tx = G.s0.tx; C.ty = G.s0.ty; C.z = G.s0.z; } C.show(); C.kick(); if (!inkHand.down) C.settle(); };
   function letGo(){ const G = C.G; C.G = null; if (!G?.on){ if (G?.n === 1 && wbAud.pl){ const r = rc(); wbAud.tap(K, G.m0.x + r.left, G.m0.y + r.top); } return C.kick(); } if (C.pull >= WBC.pull){ C.pull = 0; return wbkAddEnd(); } C.pull = 0; const t = performance.now(), [vx, vy] = G.pz && t - G.pz < 180 ? G.pv : speed(G, t); const lim = v => Math.max(-9, Math.min(9, v)); C.release(lim(vx), lim(vy), G.m.x, G.m.y); }
   /* a Pencil that lands takes over from a palm or a finger that was moving the page, and nothing moves while it's down */
   sc.addEventListener('pointerdown', e => { if (e.pointerType === 'pen' && wbAud.pl) wbAud.tap(K, e.clientX, e.clientY); });
-  var penOn = false, penUp = 0; const palm = t => (t.radiusX || 0) > INK_PALM, lift = e => { if (e.pointerType !== 'pen' || !penOn) return; penOn = false; penUp = Date.now(); setTimeout(() => { if (!C.dead) C.settle(); }, 240); };
-  sc.addEventListener('pointerdown', e => { if (e.pointerType === 'pen'){ penOn = true; C.G = null; } }, true); addEventListener('pointerup', lift, true); addEventListener('pointercancel', lift, true);
+  var penOn = false, penUp = 0; const lift = e => { if (e.pointerType !== 'pen' || !penOn) return; penOn = false; penUp = Date.now(); setTimeout(() => { if (!C.dead) C.settle(); }, 240); };
+  sc.addEventListener('pointerdown', e => { if (e.pointerType === 'pen'){ penOn = true; C.hand(); } }, true); addEventListener('pointerup', lift, true); addEventListener('pointercancel', lift, true);
   /* Safari says which touch is the Pencil; elsewhere go by the last pen that came down */
   const penNow = e => e.touches[0]?.touchType ? [...e.touches].some(t => t.touchType === 'stylus') : penOn;
+  const alone = F => F.length === 1 && !C.G && wbo.two && inkPen && K.B?.tool !== 'hand', lost = () => C.G.ids && C.G.ids.split(',').some(k => inkHand.T.get(+k)?.bad);
   sc.addEventListener('touchstart', e => {
-    const F = fingers(e); if (!F.length || penNow(e) || (F.length === 1 && Date.now() - penUp < 220) || F.some(palm)) return; const t = e.target, own = t.closest?.('.wbsel,.wbta'); if (F.length === 1 && (own || (inkFinger() && K.B?.tool !== 'hand' && t.closest?.('.wbhit')))) return;
+    const F = fingers(e), t = e.target; if (inkHand.hands(e) && !t.closest?.('button')) e.preventDefault(); if (!F.length || penNow(e) || (C.G && C.G.ids === ids(F)) || alone(F)) return; const own = t.closest?.('.wbsel,.wbta'); if (F.length === 1 && (own || (inkFinger() && K.B?.tool !== 'hand' && t.closest?.('.wbhit')))) return;
     if (F.length > 1) inkLive?.abort(); if (!t.closest?.('button')) e.preventDefault(); begin(F, C.G?.on || !!C.A); }, { passive: false });
-  sc.addEventListener('touchmove', e => { const F = fingers(e); if (!C.G){ if (F.length < 2 || penNow(e) || F.some(palm)) return; inkLive?.abort(); begin(F); } e.preventDefault(); if (!F.length) return; if (C.G.ids !== ids(F)) begin(F, C.G.on); drag(mid(F.slice(0, 2))); }, { passive: false });
-  const up = e => { if (!C.G) return; const F = fingers(e); if (F.length) begin(F, C.G.on); else letGo(); }; sc.addEventListener('touchend', up); sc.addEventListener('touchcancel', up);
+  sc.addEventListener('touchmove', e => { if (C.G && lost()) C.hand(); const F = fingers(e); if (!C.G){ const new1 = F.length === 1 && inkHand.T.get(F[0].identifier)?.shown && !alone(F) && !F[0].target.closest?.('.wbsel,.wbta,button') && !(inkFinger() && K.B?.tool !== 'hand'); if (!F.length || (F.length < 2 && !new1) || penNow(e)) return; if (F.length > 1) inkLive?.abort(); begin(F, new1); } e.preventDefault(); if (!F.length) return; if (C.G.ids !== ids(F)) begin(F, C.G.on); drag(mid(F.slice(0, 2))); }, { passive: false });
+  const up = e => { if (!C.G) return; if (lost()) return C.hand(); const F = fingers(e); if (F.length && !(wbo.two && inkPen && F.length === 1 && K.B?.tool !== 'hand')) begin(F, C.G.on); else letGo(); }; sc.addEventListener('touchend', up); sc.addEventListener('touchcancel', up);
   /* a mouse drags the page with Read only in hand */
   sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || (e.button !== 1 && (e.button || K.B?.tool !== 'hand')) || e.target.closest('button,.wbsel,.wbta')) return; e.preventDefault(); const f = x => [{ clientX: x.clientX, clientY: x.clientY }], mv = x => C.G && drag(mid(f(x))), end = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); letGo(); }; begin(f(e)); addEventListener('pointermove', mv); addEventListener('pointerup', end); });
   sc.addEventListener('wheel', e => {
     e.preventDefault(); if (C.G) return; const r = rc(), un = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? C.H : 1; if (e.ctrlKey || e.metaKey) return C.zoomAt((C.to || C).z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY * un)) * .01), e.clientX - r.left, e.clientY - r.top);
     let dx = e.deltaX * un, dy = e.deltaY * un; if (e.shiftKey && !dx){ dx = dy; dy = 0; } const ed = C.edge(C.z), notch = un > 1 || (Math.abs(dy) >= 90 && !dx && Number.isInteger(dy));
     if (notch){ const o = C.to || C; return C.glide({ tx: clamp(o.tx - dx, ed.x), ty: clamp(o.ty - dy, ed.y), z: C.z }, .02); } C.stop(); C.to = null; C.tx = clamp(C.tx - dx, ed.x); C.ty = clamp(C.ty - dy, ed.y); C.kick(); }, { passive: false });
-  /* Safari's own pinch: a Mac's trackpad, and an iPad if its touches didn't get here. It carries the page with it too */
-  let gs = null; sc.addEventListener('gesturestart', e => { e.preventDefault(); const r = rc(); gs = C.G ? null : { z: C.z, tx: C.tx, ty: C.ty, x: e.clientX - r.left, y: e.clientY - r.top }; if (gs){ C.stop(); C.to = null; } });
-  sc.addEventListener('gesturechange', e => { e.preventDefault(); if (!gs || C.G) return; const r = rc(), z = Math.max(C.min() * .8, Math.min(WBC.max, gs.z * e.scale)), k = z / gs.z; C.z = z; C.tx = e.clientX - r.left - (gs.x - gs.tx) * k; C.ty = e.clientY - r.top - (gs.y - gs.ty) * k; C.zooming = true; C.kick(); });
+  /* Safari's own pinch, for a trackpad. It's also sent for any two touches, a palm's too, and those have been judged above: never act on it while something is touching */
+  let gs = null; sc.addEventListener('gesturestart', e => { e.preventDefault(); const r = rc(); gs = C.G || inkHand.T.size ? null : { z: C.z, tx: C.tx, ty: C.ty, x: e.clientX - r.left, y: e.clientY - r.top }; if (gs){ C.stop(); C.to = null; } });
+  sc.addEventListener('gesturechange', e => { e.preventDefault(); if (!gs || C.G || inkHand.T.size) return; const r = rc(), z = Math.max(C.min() * .8, Math.min(WBC.max, gs.z * e.scale)), k = z / gs.z; C.z = z; C.tx = e.clientX - r.left - (gs.x - gs.tx) * k; C.ty = e.clientY - r.top - (gs.y - gs.ty) * k; C.zooming = true; C.kick(); });
   sc.addEventListener('gestureend', e => { e.preventDefault(); if (!gs || C.G){ gs = null; return; } gs = null; C.zooming = false; const r = rc(); C.release(0, 0, e.clientX - r.left, e.clientY - r.top); });
   /* the browser itself scrolling to something (a tape reached with Tab, a line being typed) becomes a move of the camera */
   sc.addEventListener('scroll', () => { const x = sc.scrollLeft, y = sc.scrollTop; if (!x && !y) return; sc.scrollTop = sc.scrollLeft = 0; C.stop(); C.to = null; C.tx -= x; C.ty -= y; C.kick(); });
@@ -27151,7 +27235,7 @@ addEventListener('keydown', e => {
    { k: 'h' } a highlighter stroke, drawn under whatever is there; { t: 'tape', pts: [corner, corner] } hides what's under it until it's tapped;
    { t: 'img', f: file, pts }; { t: 'txt', x: words, z: size, w: width to wrap at, c, pts }.
    Photos, text and tape are elements over or under the ink (so a screen reader can read them), not ink. */
-const wbo = { tap: true, left: false, big: false, strong: false, ...(ls.get('md-wb-o', null) || {}) }, wboSave = () => ls.set('md-wb-o', { ...wbo });
+const wbo = { tap: true, left: false, big: false, strong: false, two: false, ...(ls.get('md-wb-o', null) || {}) }, wboTwo = () => document.documentElement.classList.toggle('ink2', !!wbo.two), wboSave = () => { ls.set('md-wb-o', { ...wbo }); wboTwo(); }; wboTwo();
 /* the page being written on is a notebook's (wbk) or a paper's (ppi). Both have B, doc, open, cols(), rootEl(), body(), view(), el(key) and page();
    a surface f knows its own page's size in units (f.W, f.H), who it belongs to (f.C) and f.z1, how its units compare with a notebook's 900 */
 const wbC = () => wbk || (ppi.on && ppi.B ? ppi : null);
@@ -27278,7 +27362,7 @@ function wbSelClear(){ const S2 = wbS; if (!S2) return; wbS = null; S2.el.remove
 /* moved by dx, dy and scaled by k about ox, oy */
 const wbMap = (s, k, ox, oy, dx, dy) => ({ ...wbPlain(s), pts: s.pts.map(p => [ox + (p[0] - ox) * k + dx, oy + (p[1] - oy) * k + dy, p[2]]), ...(s.w ? { w: s.w * k } : {}), ...(s.z ? { z: s.z * k } : {}) });
 function wbSelPut(items){ const S2 = wbS, f = S2.f; S2.keep = true; f.C.B.edit(f.key, [...S2.rest, ...items]); S2.keep = false; S2.items = items; wbSelFit(); }
-function wbSelDrag(e){
+function wbSelDrag(e){ if (e.pointerType === 'touch' && inkHand.no(e.clientX, e.clientY, Math.max(e.width || 0, e.height || 0) / 2)) return;
   if (e.pointerType === 'mouse' && e.button) return; const S2 = wbS; if (!S2) return; e.preventDefault(); e.stopPropagation(); if (e.target.dataset.h === 'rot') return wbSelTurn(e); const f = S2.f, el = S2.el, h = e.target.dataset.h, b = S2.box, page = el.parentElement, u = page.offsetWidth / f.W, x0 = e.clientX, y0 = e.clientY, id = e.pointerId;
   const ox = h ? (h[1] === 'w' ? b[2] : b[0]) : b[0], oy = h ? (h[0] === 'n' ? b[3] : b[1]) : b[1]; let k = 1, dx = 0, dy = 0, on = false; try { el.setPointerCapture(id); } catch {}
   const start = () => { on = true; const d = Math.min(2, devicePixelRatio || 1, 2600 / (Math.max(b[2] - b[0], b[3] - b[1]) * u)), g = document.createElement('canvas'); g.width = Math.max(1, (b[2] - b[0]) * u * d); g.height = Math.max(1, (b[3] - b[1]) * u * d); el.prepend(g); wbDrawAll(g.getContext('2d'), S2.items, u * d, f.C.cols(), { dx: b[0], dy: b[1] }); S2.f.strokes = S2.rest; S2.f.redraw(); S2.sb.style.visibility = 'hidden'; };
@@ -27327,9 +27411,9 @@ function wbTape(e, f){
 
 /* ---------- two fingers tapped undo, three redo: once, not Goodnotes' twice ---------- */
 let wbTap = null;
-document.addEventListener('touchstart', e => { if (!wbC() || !wbo.tap || !e.target.closest?.('.wbscroll,#ppstage')) return; const now = Date.now(); if (e.touches.length === 1) wbTap = { t: now, n: 1, p: [], bad: false }; if (!wbTap) return; wbTap.n = Math.max(wbTap.n, e.touches.length); for (const t of e.changedTouches){ wbTap.p.push([t.identifier, t.clientX, t.clientY]); if ((t.radiusX || 0) > INK_PALM || t.touchType === 'stylus') wbTap.bad = true; } }, { passive: true, capture: true });
+document.addEventListener('touchstart', e => { if (!wbC() || !wbo.tap || !e.target.closest?.('.wbscroll,#ppstage')) return; const now = Date.now(); if (e.touches.length === e.changedTouches.length) wbTap = { t: now, n: 1, p: [], bad: false }; if (!wbTap) return; wbTap.n = Math.max(wbTap.n, e.touches.length); for (const t of e.changedTouches){ wbTap.p.push([t.identifier, t.clientX, t.clientY]); const q = inkHand.T.get(t.identifier); if (t.touchType === 'stylus' || (q?.bad && q.bad !== 'third') || inkHand.recent(800)) wbTap.bad = true; } }, { passive: true, capture: true });
 document.addEventListener('touchmove', e => { if (wbTap && !wbTap.bad) for (const t of e.changedTouches){ const p = wbTap.p.find(q => q[0] === t.identifier); if (p && Math.hypot(t.clientX - p[1], t.clientY - p[2]) > 14) wbTap.bad = true; } }, { passive: true, capture: true });
-document.addEventListener('touchend', e => { const w = wbTap; if (!w || e.touches.length) return; wbTap = null; if (w.bad || w.n < 2 || w.n > 3 || Date.now() - w.t > 320 || !wbC()?.B) return; const B = wbC().B, un = w.n === 2; if (!(un ? B.H : B.R).length) return; un ? B.undo() : B.redo(); wbSay(un ? 'Undone' : 'Redone'); toast(un ? 'Undone' : 'Redone', 900); }, { passive: true, capture: true });
+document.addEventListener('touchend', e => { const w = wbTap; if (!w || e.touches.length) return; wbTap = null; if (w.bad || w.n < 2 || w.n > 3 || Date.now() - w.t > 320 || inkHand.recent(800) || !wbC()?.B) return; const B = wbC().B, un = w.n === 2; if (!(un ? B.H : B.R).length) return; un ? B.undo() : B.redo(); wbSay(un ? 'Undone' : 'Redone'); toast(un ? 'Undone' : 'Redone', 900); }, { passive: true, capture: true });
 
 /* ---------- pasting a screenshot, or dropping one in ---------- */
 document.addEventListener('paste', e => {
@@ -27361,7 +27445,7 @@ function wbSettings(){
   const ck = (k, on, l, s) => `<label class="wbset"><span><b>${l}</b><small>${s}</small></span><input type="checkbox" data-wbo="${k}"${on ? ' checked' : ''}></label>`;
   openDialog(`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wbsh" style="max-width:520px"><header><h2 id="wbsh">Writing settings</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header><div class="body wbsets">
     <div class="field"><span class="lbl">Steady my pen</span><div class="inkseg" role="radiogroup" aria-label="Steady my pen">${['Off', 'A little', 'A lot'].map((l, i) => `<button type="button" role="radio" data-wbst="${i}" aria-checked="${(ink.st || 0) === i}">${l}</button>`).join('')}</div></div>
-    ${ck('sc', ink.sc, 'Scribble to rub out', 'Scribble over some writing with the pen and it goes')}${ck('sh', ink.sh !== false, 'Neat shapes', 'Hold still at the end of a line, circle, curve or box to tidy it')}${ck('tap', wbo.tap, 'Tap to undo', 'Two fingers undo, three redo')}${ck('fg', ink.fg, 'Draw with a finger too', 'Even after you’ve used a Pencil')}
+    ${ck('sc', ink.sc, 'Scribble to rub out', 'Scribble over some writing with the pen and it goes')}${ck('sh', ink.sh !== false, 'Neat shapes', 'Hold still at the end of a line, circle, curve or box to tidy it')}${ck('tap', wbo.tap, 'Tap to undo', 'Two fingers undo, three redo')}${ck('fg', ink.fg, 'Draw with a finger too', 'Even after you’ve used a Pencil')}${ck('two', wbo.two, 'Two fingers to move the page', 'One finger does nothing, so your hand can’t drag it')}
     ${ck('left', wbo.left, 'Left-handed', 'Undo and the pages move to the right')}${ck('big', wbo.big, 'Bigger buttons', 'For the writing tools')}${ck('strong', wbo.strong, 'Darker lines', 'Makes a notebook’s ruling easier to see')}
     <details class="wbkeys"><summary>Keyboard shortcuts</summary><dl>${WB_KEYS.map(([k, l]) => `<dt>${k}</dt><dd>${l}</dd>`).join('')}</dl></details></div><footer><span class="grow"></span><button class="btn primary" data-act="close">Done</button></footer></div>`, d => {
     d.addEventListener('change', e => { const k = e.target.dataset?.wbo, on = e.target.checked; if (!k) return; e.stopPropagation(); if (['sh', 'sc', 'fg'].includes(k)){ ink[k] = on; inkSave(); inkTouchCss(); } else { wbo[k] = on; wboSave(); } wbkOpts(); });
@@ -27422,7 +27506,7 @@ wbRule.hands = () => {
   const R = wbRule, el = R.el, P = new Map(); let g = null; const dial = el.querySelector('.wbdial');
   const start = () => { const p = [...P.values()]; g = { x: R.x, y: R.y, a: R.raw ?? R.a, p: p.map(q => q.slice()), an: p.length > 1 ? Math.atan2(p[1][1] - p[0][1], p[1][0] - p[0][0]) : 0 }; };
   el.addEventListener('pointerdown', e => {
-    if (e.target.closest('.wbrx')) return; e.preventDefault(); e.stopPropagation();
+    if (e.target.closest('.wbrx')) return; e.preventDefault(); e.stopPropagation(); if (e.pointerType === 'touch' && inkHand.no(e.clientX, e.clientY, Math.max(e.width || 0, e.height || 0) / 2)) return;
     /* the Pencil draws, it doesn't push the ruler about: hand it to the page underneath */
     if (e.pointerType === 'pen'){ el.style.pointerEvents = 'none'; const t = document.elementFromPoint(e.clientX, e.clientY); el.style.pointerEvents = ''; if (t?.closest('.wbhit,.ppink')) t.dispatchEvent(new PointerEvent('pointerdown', e)); return; }
     try { el.setPointerCapture(e.pointerId); } catch {} P.set(e.pointerId, [e.clientX, e.clientY]); R.raw = R.a; start(); g.dial = e.target.closest('.wbdial') && P.size === 1; g.moved = false; });
@@ -27766,7 +27850,7 @@ addEventListener('keydown', e => {
   if (wbKeys(e, k, c)){ e.preventDefault(); e.stopImmediatePropagation(); } else if (k === 'escape'){ e.preventDefault(); e.stopImmediatePropagation(); ppiSet(false); }
 }, true);
 document.addEventListener('scroll', () => { if (!ppi.on || !wbS) return; cancelAnimationFrame(ppi.raf); ppi.raf = requestAnimationFrame(wbSelBar); }, { passive: true, capture: true });
-document.addEventListener('touchmove', e => { if (e.touches.length !== 2 || !inkMid || !ppPinch) return; const m = ppTouchMid(e.touches), sc = $(ppPinch.side === 's' ? '#ppsolscroll' : '#ppscroll'); if (sc){ sc.scrollLeft -= m.x - inkMid.x; if (ppmOwnScroll()) sc.scrollTop -= m.y - inkMid.y; else window.scrollBy(0, inkMid.y - m.y); } inkMid = m; }, { passive: true, capture: true });
+document.addEventListener('touchmove', e => { const L = inkHand.list(e); if (L.length !== 2 || !ppPinch) return; const m = ppTouchMid(L); if (!inkMid){ inkMid = m; return; } const sc = $(ppPinch.side === 's' ? '#ppsolscroll' : '#ppscroll'); if (sc){ sc.scrollLeft -= m.x - inkMid.x; if (ppmOwnScroll()) sc.scrollTop -= m.y - inkMid.y; else window.scrollBy(0, inkMid.y - m.y); } inkMid = m; }, { passive: true, capture: true });
 addEventListener('scroll', () => { if (ppi.on && !ppmOwnScroll()) ppiTop(); }, { passive: true }); addEventListener('resize', () => { if (ppi.on) requestAnimationFrame(ppiTop); });
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); qlCheck(); });
