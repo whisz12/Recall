@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261228191452 min-shell:1.27.0 -->
+<!-- recall-build:20261228201547 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -2469,6 +2469,10 @@ html:not(.dk) .cdcard{box-shadow:0 1px 1px rgba(20,20,40,.04),0 8px 18px -12px r
 .tdr.tdon .tdck:hover .tdcr{fill:color-mix(in srgb,var(--sc) 70%,transparent)}
 .tdclear{display:block;width:100%;text-align:left;padding:12px 16px;border:0;border-top:1px solid var(--border);background:none;color:var(--fg-3);font:500 12px var(--ui);cursor:pointer}
 .tdclear:hover{color:var(--fg)}
+html:is(.lh,#_#__) .tdclr{flex:none;border:0;background:none;padding:4px 0;margin-left:12px;color:var(--fg-3);font:400 13px/1.3 var(--ui);text-decoration:none;white-space:nowrap;cursor:pointer}
+html:is(.lh,#_#__) .tdclr:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.plh .tdclr{margin:0 16px 0 0}
+@media (pointer:coarse){ html:is(.lh,#_#__) .tdclr{padding:12px 0;margin-top:-8px;margin-bottom:-8px} }
 /* round 13: edit tasks in place; slide between subjects */
 .tdt[data-tedit]{cursor:text}
 .tdt[data-tedit]:hover .tdtx{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--fg) 30%,transparent);text-underline-offset:3px}
@@ -7585,11 +7589,11 @@ html:is(.lh,#_#__) :is(.wbn,.wbf){display:grid;gap:3px;align-content:start;min-w
 /* an open notebook: the whole screen, one bar, then pages edge to edge */
 body.wbopen{overflow:hidden}
 body.wbopen:not(.desktop) .toolbar{visibility:hidden}
-:is(.wbv,.ppstage){--wbf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--wbs:#2a4c7f;--wbt:#3362a3;--wbi:#fff;--tile:#e7eff8;--gap:#e3e3e6;}
+:is(.wbv,.ppstage,.padx){--wbf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--wbs:#2a4c7f;--wbt:#3362a3;--wbi:#fff;--tile:#e7eff8;--gap:#e3e3e6;}
 .wbv{position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;background:var(--wbt);color:var(--fg);font-family:var(--wbf);animation:hq-padin .2s cubic-bezier(.2,.7,.2,1)}
 /* dark: the colours in Jeremy's recording of Goodnotes: deep blue bars, a grey page on a darker surround, greys for everything that opens over it */
-html.dk :is(.wbv,.ppstage){--wbs:#1c2a53;--wbt:#254173;--wbi:#f0f2f6;--tile:#c1cbdb;--gap:#1a191b}
-html.dk :is(.wbv,body.wbopen #menu,.ppib,.ppstage > .wbsb){--bg:#1f1f21;--surface:#2c2c2e;--surface-2:#3a3a3c;--border:rgba(255,255,255,.1);--border-2:rgba(255,255,255,.16);--hover:rgba(255,255,255,.09)}
+html.dk :is(.wbv,.ppstage,.padx){--wbs:#1c2a53;--wbt:#254173;--wbi:#f0f2f6;--tile:#c1cbdb;--gap:#1a191b}
+html.dk :is(.wbv,body.wbopen #menu,.ppib,:is(.ppstage,.padx) > .wbsb,body.padover #menu){--bg:#1f1f21;--surface:#2c2c2e;--surface-2:#3a3a3c;--border:rgba(255,255,255,.1);--border-2:rgba(255,255,255,.16);--hover:rgba(255,255,255,.09)}
 html.dk :is(.wbv,.wbc):not(.wbb-w,.wbb-c),.wbb-k{--padpg:#2d2d2d;--padrule:#4b4b4b}
 .wbv button{-webkit-tap-highlight-color:transparent}
 .wbstrip{flex:none;display:flex;align-items:flex-end;height:calc(40px + var(--sat));padding:var(--sat) max(12px, env(safe-area-inset-right,0px)) 0 max(6px, env(safe-area-inset-left,0px));background:var(--wbs);color:var(--wbi);-webkit-app-region:drag}
@@ -7718,8 +7722,8 @@ html:is(.lh,#_#__) .wbo-tape.open{background:none;box-shadow:none;outline:1px da
 .wbo-tape.open span{display:block;position:absolute;left:100%;top:-1px;width:26px;height:min(26px,100%);background:#e3d197;pointer-events:auto}
 .wbo-tape.open.edge span{left:auto;right:-1px;top:auto;bottom:100%}
 .wbo-tape.open span::after{content:"";position:absolute;inset:-8px}
-:is(.wbv,.ppstage):is([data-tool="lasso"],[data-tool="eraser"]) .wbo-tape{pointer-events:none}
-:is(.wbv,.ppstage):is([data-tool="lasso"],[data-tool="eraser"]) .wbo-tape span{pointer-events:none}
+:is(.wbv,.ppstage,.padx):is([data-tool="lasso"],[data-tool="eraser"]) .wbo-tape{pointer-events:none}
+:is(.wbv,.ppstage,.padx):is([data-tool="lasso"],[data-tool="eraser"]) .wbo-tape span{pointer-events:none}
 .wbo-tape:focus-visible,.wbsel:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .wbloop path{fill:color-mix(in srgb, var(--fg) 8%, transparent);stroke:var(--fg-2);stroke-width:2;stroke-dasharray:8 6;vector-effect:non-scaling-stroke}
 .wbsel{position:absolute;z-index:4;box-sizing:border-box;outline:0;cursor:move;touch-action:none;--sl:#4d8dff;border:1.5px dashed var(--sl)}
@@ -7734,7 +7738,7 @@ html:is(.lh,#_#__) .wbsb button:hover{background:var(--hover)}
 html:is(.lh,#_#__) .wbsc button{position:relative;width:32px;padding:0}
 .wbsc button::after{content:"";position:absolute;left:7px;top:11px;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--border-2)}
 .wbsay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.wbv[data-tool="lasso"] .wbhit{cursor:crosshair}:is(.wbv,.ppstage)[data-tool="text"] :is(.wbhit,.ppink){cursor:text}
+.wbv[data-tool="lasso"] .wbhit{cursor:crosshair}:is(.wbv,.ppstage,.padx)[data-tool="text"] :is(.wbhit,.ppink){cursor:text}
 .wbv[data-tool="hand"] .wbhit{cursor:grab}
 .inkpop p{margin:0;color:var(--fg-2);font-size:14px;line-height:1.5}
 /* settings for writing */
@@ -7927,6 +7931,45 @@ html:is(.lh,#_#__) .wbfr button:hover{background:var(--hover)}
 /* a phone: the pages cover everything, so undo steps aside; the card bar takes the width it needs */
 @media (max-width:640px){ .wbv:has(.wbside:not([hidden])) .wbundo{display:none} .wbcard{width:max-content} .wbcard span{flex:1 1 auto;min-width:0} }
 @media (max-width:480px){ .wbcard{width:calc(100vw - 24px)} }
+
+/* ===== the scratchpads: the paper's tools, on the notebook's page (pads.js) ===== */
+.padx{--padpg:#fff;--padrule:#d6d6da;--pgbg:var(--bg)}
+html.dk .padx{--padpg:#2d2d2d;--padrule:#4b4b4b}
+.padhs{position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;background:var(--padpg)}
+.padsheet{position:relative;isolation:isolate;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html:is(.lh,#_#__) :is(#pad,.hq-wsheet,.hq-padsheet).padsheet{display:block;max-width:none;margin:0;border:0;overflow:visible;cursor:auto;background-color:var(--padpg);background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--padrule) calc(100% - 1px));background-size:100% calc(36px * var(--z,1))}
+.hq-padq > .hq-padqi{position:absolute;inset:0;--padpg:var(--bg)}
+.padink,.padsheet > .wbhl{position:absolute;pointer-events:none}
+.padsheet > .wbhl{width:auto;height:auto}
+.padhit{position:absolute;inset:0}
+html.inkpen .padhit{touch-action:pan-x pan-y}
+html.inkpen.ink2 .padhit{touch-action:none}
+.padsheet :is(.wbo-txt,.wbta){font-family:var(--wbf)}
+.padsheet .wbo-tape{z-index:2}
+.padwrap.padx:not(.full){position:relative;border:0;border-radius:14px;background:var(--padpg);box-shadow:0 0 0 1px var(--border-2)}
+.hq-work.padx{position:relative;border-radius:14px;box-shadow:0 0 0 1px var(--border-2);background:var(--padpg)}
+.hq-work.padx > .padhs{border-radius:0 0 14px 14px}
+html .padx .padib{position:sticky;top:var(--padtop,0px);left:auto;right:auto;max-width:none;margin:0;z-index:8;container-type:inline-size}
+html .padx .padib .wbar{border-radius:14px 14px 0 0;box-shadow:none;padding:4px 8px}
+html .padx .padib .inkbar{position:relative;top:auto;max-width:none;margin:0;padding:0;border:0;background:none}
+html:is(.lh,#_#__) .padx .padib .wbar .wbz{position:absolute;right:8px;top:calc(100% + 8px);width:auto;height:32px;padding:0 12px;border-radius:99px;background:color-mix(in srgb, var(--wbt) 88%, transparent)}
+html:is(.lh,#_#__) .padx .padib .wbar .wbz[hidden]{display:none}
+.padwrap.full.padx .padscroll{background:var(--bg)}
+.padwrap.full.padx .padib,.padwrap.full.padx .padhs,.hq-pad.padx .padib,.hq-pad.padx .padhs{max-width:1000px;margin:0 auto}
+.padwrap.full.padx .padib,.hq-pad.padx .padib{margin-top:20px;padding-top:8px;background:var(--pgbg)}
+.hq-pad.padx .padhs{margin-bottom:24px}
+.padwrap.full.padx .padq[hidden] + .padib{margin-top:0}
+.inktop .hq-wnote{color:var(--fg-3);font-size:13px}
+/* a narrow pad: the tools on a row of their own */
+@container (max-width:640px){
+  html .padx .padib .wbar{grid-template-columns:auto minmax(0,1fr);gap:2px 8px}
+  .padib .wbl{order:0} .padib .wbr{order:0} html .padx .padib .inkbar{grid-row:2;grid-column:1/3}
+  html:is(.lh,#_#__) .padib .wbar .inkt.quick .inkb:not(.inkq),html:is(.lh,#_#__) .padib .wbar .inkt.quick .inkb:not(.inkq)[aria-pressed="true"][aria-haspopup]{width:calc((100cqw - 128px) / 7)}
+  html:is(.lh,#_#__) .padib .wbar .inkt.quick .inkb:not(.inkq)[aria-haspopup]::after{display:none}
+}
+/* over a full-screen pad: its menus, settings and messages */
+body.padover .menu{z-index:121} body.padover .scrim{z-index:120} body.padover .toast{z-index:122} body.padover .wbrule{z-index:96}
+html:is(.lh,#_#__) body.padover #menu{border:1px solid var(--border-2);border-radius:13px;background:var(--surface);overflow:hidden}
 </style>
 
 <div id="gxintro" class="gxi" hidden aria-hidden="true"><div class="gxi-w"><span class="gxi-t">Recall</span><i class="gxi-c"></i></div></div>
@@ -9716,236 +9759,52 @@ const padDark = () => getComputedStyle(document.documentElement).getPropertyValu
 const PAD_COLORS = () => { const fg = getComputedStyle(document.documentElement).getPropertyValue('--fg').trim(), d = padDark(); return PAD_INKS.map((x, i) => i === 0 ? (fg || (d ? PAD_INKS_DARK[0] : x[0])) : d ? PAD_INKS_DARK[i] : x[0]); };
 /* line width in CSS pixels on a page this wide */
 const padLw = (w, wCss) => w * Math.max(0.8, wCss / PAD_W / 760);
+/* the card's scratchpad (28 Dec 2026: the notebook's drawing board, pads.js). What's written stays with the card until the session ends */
 function padHtml(){
   if (!padOpen) return '';
-  const c = study?.cur ? S.cards[study.cur] : null, full = pad.full && !!c;
-  const sheet = `<div class="padcv"><canvas id="pad" class="${pad.tool === 'eraser' ? 'erasing' : ''}${pad.penSeen ? ' fscroll' : ''}"></canvas><div class="padcur" id="padcur"></div></div>`;
-  const now = Date.now(), s = c?.srs || freshSrs();
+  const c = study?.cur ? S.cards[study.cur] : null, full = pad.full && !!c, now = Date.now(), s = c?.srs || freshSrs(), sheet = '<div class="padhs"><div id="pad"></div></div>';
   const foot = !full ? '' : study.shown
     ? `<div class="padfoot">${[['Again'], ['Hard'], ['Good'], ['Easy']].map(([l], i) => `<button class="btn r${i + 1}" data-act="rate" data-r="${i + 1}" title="Shortcut: ${i + 1}">${l} <small>${fmtIvl(schedule(s, i + 1, now).due - now)}</small></button>`).join('')}</div>`
     : `<div class="padfoot"><button class="btn primary" data-act="show" title="Shortcut: Space">${c.kind === 'learn' ? 'Show explanation' : occOf(c) ? 'Show all' : 'Show answer'}</button></div>`;
-  const l = (k, t, title = '') => `<button type="button" class="inkl" data-pad="${k}"${title ? ` title="${title}"` : ''}>${t}</button>`;
-  const barH = `<div class="inkbar" role="toolbar" aria-label="Scratchpad tools">${inkTools(pad.tool)}<div class="inkm"><button type="button" class="inkb inkz" data-pad="zout" title="Zoom out" aria-label="Zoom out" ${pad.zoom <= PAD_ZMIN ? 'disabled' : ''}>−</button><button type="button" class="inkb wide inkz" data-pad="z100" id="padzv" title="Back to 100%">${Math.round(pad.zoom * 100)}%</button><button type="button" class="inkb inkz" data-pad="zin" title="Zoom in. You can also pinch, or hold ⌘ and scroll" aria-label="Zoom in" ${pad.zoom >= PAD_ZMAX ? 'disabled' : ''}>+</button></div>
-    <div class="inka">${l('save', 'Save to card', 'Add this working to the card’s solution images')}${full ? '' : l('full', 'Full screen', 'Full screen, with the question above your working')}${full ? '' : l('close', 'Close', 'Close the scratchpad (P)')}</div></div>`;
-  if (!full) return `<div class="padwrap" id="padwrap" role="region" aria-label="Scratchpad">${barH}${sheet}</div>`;
-  return `<div class="padwrap full" id="padwrap" role="region" aria-label="Scratchpad"><div class="inktop">${l('q', pad.qHide ? 'Show question' : 'Hide question')}<span class="grow"></span><button type="button" class="btn sm primary" data-pad="full" title="Exit full screen (Esc)">Done</button></div>
-    <div class="padscroll" id="padscroll"><aside class="padq" id="padq" aria-label="Question" style="--pqfs:${pad.qFs}px"${pad.qHide ? ' hidden' : ''}><div class="padqsz" role="group" aria-label="Question text size"><button type="button" data-pad="qsmall" aria-label="Smaller question text" title="Smaller text">A</button><button type="button" data-pad="qbig" aria-label="Bigger question text" title="Bigger text">A</button></div><div class="qa padqa">${front(c)}${study.shown ? '<hr>' + back(c) : ''}</div></aside>${barH}${sheet}</div>${foot}</div>`;
+  if (!full) return `<div class="padwrap padx" id="padwrap" role="region" aria-label="Scratchpad">${padBar('Scratchpad tools', padBtn('full', 'Full screen, with the question above your working', PAD_FULL) + padBtn('close', 'Close the scratchpad (P)', PAD_X))}${sheet}</div>`;
+  return `<div class="padwrap full padx" id="padwrap" role="region" aria-label="Scratchpad"><div class="inktop"><button type="button" class="inkl" data-pad="q">${pad.qHide ? 'Show question' : 'Hide question'}</button><span class="grow"></span><button type="button" class="btn sm primary" data-pad="full" title="Exit full screen (Esc)">Done</button></div>
+    <div class="padscroll" id="padscroll"><aside class="padq" id="padq" aria-label="Question" style="--pqfs:${pad.qFs}px"${pad.qHide ? ' hidden' : ''}><div class="padqsz" role="group" aria-label="Question text size"><button type="button" data-pad="qsmall" aria-label="Smaller question text" title="Smaller text">A</button><button type="button" data-pad="qbig" aria-label="Bigger question text" title="Bigger text">A</button></div><div class="qa padqa">${front(c)}${study.shown ? '<hr>' + back(c) : ''}</div></aside>${padBar('Scratchpad tools')}${sheet}</div>${foot}</div>`;
 }
-function padState(){
-  study.padBy = study.padBy || {};
-  const st = study.padBy[study.cur] = study.padBy[study.cur] || { strokes: [], hist: [], redo: [], h: PAD_H0 };
-  pad.strokes = st.strokes; pad.hist = st.hist; pad.redo = st.redo; pad.h = st.h; pad.st = st;
-}
-/* what the page scrolls in: its own pane in full screen, otherwise the window */
-const padScroller = () => $('#padwrap.full #padscroll') || $('#padwrap .padcv') || document.scrollingElement;
-/* the scratchpad's tools stick just under whatever bar is fixed at the top of the screen */
-function padStickTop(){
-  const w = $('#padwrap'); if (!w || w.classList.contains('full')) return;
-  const bars = [$('#appbar'), document.body.classList.contains('desktop') ? null : $('.toolbar')].filter(b => b && getComputedStyle(b).display !== 'none' && /fixed|sticky/.test(getComputedStyle(b).position));
-  const sat = parseFloat(getComputedStyle(document.body, '::before').height) || 0;
-  w.style.setProperty('--padtop', Math.round(Math.max(sat, ...bars.map(b => b.getBoundingClientRect().bottom))) + 'px');
-}
-/* the phone's top bar gets shorter once you scroll, so follow it */
-let padStickRaf = 0; const padStickSoon = () => { if (!padStickRaf && padOpen) padStickRaf = requestAnimationFrame(() => { padStickRaf = 0; padStickTop(); }); };
+/* the scratchpad's tools stick just under whatever bar is fixed at the top of the screen; on a phone that gets shorter once you scroll, so follow it */
+function padStickTop(){ for (const w of document.querySelectorAll('.padx')) w.style.setProperty('--padtop', (w.matches('.full,.hq-pad') ? 0 : inkTopY()) + 'px'); }
+let padStickRaf = 0; const padStickSoon = () => { if (!padStickRaf && padNow) padStickRaf = requestAnimationFrame(() => { padStickRaf = 0; padStickTop(); }); };
 addEventListener('resize', padStickSoon); addEventListener('scroll', padStickSoon, { passive: true });
-/* zoom: the page is drawn pad.zoom times wider (and so taller, since strokes live in width units) and scrolls sideways inside its frame.
-   Buttons step through PAD_ZOOMS; pinch (two fingers, or the trackpad) and ⌘/Ctrl + scroll zoom around where you are pointing. */
-const PAD_ZOOMS = [0.5, 0.75, 1, 1.5, 2], PAD_ZMAX = 2;
-const padHScroller = () => $('#padwrap .padcv');
-function padZoom(z, ax, ay){
-  const cv = $('#pad'); if (!cv) return; z = Math.max(PAD_ZMIN, Math.min(PAD_ZMAX, z)); if (Math.abs(z - pad.zoom) < 0.005) return;
-  const hs = padHScroller(), vs = padScroller(), r = cv.getBoundingClientRect(), box = hs.getBoundingClientRect();
-  if (ax == null){ ax = (Math.max(r.left, box.left, 0) + Math.min(r.right, box.right, innerWidth)) / 2; ay = (Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2; }
-  const fx = (ax - r.left) / r.width, fy = (ay - r.top) / r.height;
-  pad.zoom = z; cv.style.width = z * PAD_W * 100 + '%'; pad.fit?.();
-  const r2 = cv.getBoundingClientRect(); hs.scrollLeft += r2.left + fx * r2.width - ax; vs.scrollTop += r2.top + fy * r2.height - ay;
-  const v = $('#padzv'); if (v) v.textContent = Math.round(z * 100) + '%';
-  const o = $('#padwrap [data-pad="zout"]'), i = $('#padwrap [data-pad="zin"]'); if (o) o.disabled = z <= PAD_ZMIN; if (i) i.disabled = z >= PAD_ZMAX;
-}
+const padMine = () => padNow?.root.id === 'padwrap' && padNow.root.isConnected ? padNow : null;
 function padMount(){
-  const cv = $('#pad'); if (!cv) return; padStickTop();
-  padState(); cv.style.height = pad.h + 'px'; cv.style.width = pad.zoom * PAD_W * 100 + '%';
-  const full = !!$('#padwrap.full'), scroller = $('#padscroll');
-  let lastW = 0;
-  const fit = () => {
-    let r = cv.getBoundingClientRect(); if (!r.width) return;
-    // strokes live in width units, so when the page gets wider (full screen) the page gets proportionally taller too
-    if (pad.st.w && Math.abs(pad.st.w - r.width) > 1){ pad.h = Math.max(PAD_H0 * Math.min(1, pad.zoom), Math.round(pad.h * r.width / pad.st.w)); pad.st.h = pad.h; cv.style.height = pad.h + 'px'; }
-    pad.st.w = r.width;
-    if (full && scroller){ const want = scroller.clientHeight - 40; if (pad.h < want){ pad.h = want; pad.st.h = pad.h; cv.style.height = pad.h + 'px'; } }
-    r = cv.getBoundingClientRect();
-    // zoomed in, the page can get bigger than a canvas is allowed to be (iPad stops near 16 million pixels), so it is drawn a little less finely instead
-    const d = pad.d = Math.min(devicePixelRatio || 1, Math.sqrt(14e6 / (r.width * r.height)));
-    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); lastW = r.width; cv.style.backgroundSize = `100% ${36 * pad.zoom}px`; padRedraw();
-  };
-  pad.fit = fit;
-  fit(); new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (Math.abs(r.width - lastW) > 0.5 || Math.abs(Math.round(r.height * (pad.d || 1)) - cv.height) > 1) fit(); }).observe(cv);
-  cv.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); padZoom(pad.zoom * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY); }, { passive: false });
-  // iPad with a Pencil in use: fingers scroll the page natively, so the pinch comes from Safari's own gesture events
-  let gz = 1; cv.addEventListener('gesturestart', e => { if (!pad.penSeen) return; e.preventDefault(); gz = pad.zoom; });
-  cv.addEventListener('gesturechange', e => { if (!pad.penSeen) return; e.preventDefault(); if (inkHand.T.size && [...inkHand.T.values()].filter(q => !q.bad && !q.wait).length !== 2) return; padZoom(gz * e.scale, e.clientX, e.clientY); });
-  if (full){ typeset($('#padq')); }
-  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.width, inkP(e, pad.v)]; };
-  // Safari on iPad: stop the page from treating pencil/finger touches on the pad as scrolls, zooms, text selection or Scribble
-  // once a Pencil is in use, a finger scrolls the page (#pad.fscroll lets the browser pan); the Pencil, and fingers while it's writing, never do
-  let penUpAt = 0;
-  const stop = e => { if (e.touches && [...e.touches].some(t => t.touchType === 'stylus') || !pad.penSeen || (pad.cur && pad.cur.pen) || Date.now() - penUpAt < 250) e.preventDefault(); };
-  cv.addEventListener('touchstart', stop, { passive: false }); cv.addEventListener('touchmove', stop, { passive: false });
-  // eraser ring: shows exactly what the eraser will touch (follows the Pencil while hovering on iPads that support it, and the mouse on a Mac)
-  const ring = $('#padcur');
-  const showRing = e => {
-    if (!ring) return;
-    if (pad.tool !== 'eraser' || (e.pointerType === 'touch' && pad.penSeen)){ ring.style.display = 'none'; return; }
-    const r = cv.getBoundingClientRect(); inkRing(ring, e.clientX - r.left, e.clientY - r.top);
-  };
-  cv.addEventListener('pointermove', showRing); cv.addEventListener('pointerleave', () => { if (ring && !pad.cur) ring.style.display = 'none'; });
-  // double-tap with a finger (once the Pencil is in use) swaps pen ⇄ eraser. Safari doesn't pass the Pencil's own double-tap to web pages.
-  let tap = null, lastTap = null;
-  // drawing with a finger (no Pencil yet): two fingers scroll the page instead of drawing
-  const fingers = new Map(); let pan = null, pinch = null;
-  const spread = () => { const f = [...fingers.values()]; return f.length < 2 ? 0 : Math.hypot(f[0][0] - f[1][0], f[0][1] - f[1][1]); };
-  const mid = () => { let x = 0, y = 0; fingers.forEach(f => { x += f[0]; y += f[1]; }); return [x / fingers.size, y / fingers.size]; };
-  const padAbort = () => {   // drop the stroke the first finger started
-    const c = pad.cur; if (!c) return; pad.cur = null; document.body.classList.remove('padding');
-    if (c.erase){ if (c.removed.length){ pad.hist.push({ t: 'erase', items: c.removed }); pad.redo.length = 0; } return; }
-    const i = pad.strokes.indexOf(c); if (i >= 0) pad.strokes.splice(i, 1); padRedraw();
-  };
-  cv.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'pen' && !pad.penSeen){ pad.penSeen = true; cv.classList.add('fscroll'); }
-    if (e.pointerType === 'touch' && !pad.penSeen){
-      fingers.set(e.pointerId, [e.clientX, e.clientY]);
-      if (fingers.size >= 2 || pan){ e.preventDefault(); if (pad.cur && fingers.has(pad.cur.id)) padAbort(); pan = mid(); pinch = fingers.size === 2 ? { d: spread(), z: pad.zoom } : null; return; }
-    }
-    if (e.pointerType === 'touch' && pad.penSeen){   // palm rejection once a pencil has been used
-      if (tap || pad.cur || Date.now() - penUpAt < 300){ tap = null; lastTap = null; return; }
-      tap = { id: e.pointerId, t: Date.now(), x: e.clientX, y: e.clientY }; return;
-    }
-    if (e.button > 0) return;
-    e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
-    document.body.classList.add('padding'); showRing(e); pad.v = {};
-    if (pad.tool === 'eraser' && ink.er === 'stroke'){ pad.cur = { erase: true, id: e.pointerId, removed: [], pen: e.pointerType === 'pen' }; padStrokeErase(pt(e)); return; }
-    pad.cur = { ...(pad.tool === 'eraser' ? { tool: 'eraser', e: ink.es / cv.getBoundingClientRect().width } : { tool: 'pen', k: ink.k, w: ink.w, c: ink.c }), pts: [pt(e)], id: e.pointerId, drawn: 0, pen: e.pointerType === 'pen' }; pad.strokes.push(pad.cur); padRedraw(true);
-  });
-  cv.addEventListener('pointermove', e => {
-    if (!fingers.has(e.pointerId)) return; fingers.set(e.pointerId, [e.clientX, e.clientY]);
-    if (!pan) return; e.preventDefault(); const m = mid(), sc = padScroller();
-    if (pinch && pinch.d > 20 && fingers.size === 2){ const k = spread() / pinch.d; if (pinch.on || Math.abs(k - 1) > 0.06){ pinch.on = true; padZoom(pinch.z * k, m[0], m[1]); } }
-    sc.scrollTop -= m[1] - pan[1]; padHScroller().scrollLeft -= m[0] - pan[0]; pan = m;
-  });
-  const lift = e => { if (!fingers.delete(e.pointerId)) return; pinch = null; if (!fingers.size) pan = null; else if (pan) pan = mid(); };
-  cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
-  cv.addEventListener('pointerup', e => {
-    if (!tap || e.pointerId !== tap.id) return;
-    const now = Date.now(), ok = now - tap.t < 280 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 14; tap = null;
-    if (!ok){ lastTap = null; return; }
-    if (lastTap && now - lastTap.t < 450 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 70){ lastTap = null; padSwap(); }
-    else lastTap = { t: now, x: e.clientX, y: e.clientY };
-  });
-  cv.addEventListener('pointermove', e => {
-    if (!pad.cur || e.pointerId !== pad.cur.id) return; e.preventDefault();
-    const evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || []; const list = evs.length ? evs : [e];
-    if (pan) return;
-    if (pad.cur.erase){ list.forEach(ev => padStrokeErase(pt(ev))); return; }
-    list.forEach(ev => pad.cur.pts.push(pt(ev))); padRedraw(true);
-    const last = pad.cur.pts[pad.cur.pts.length - 1], r = cv.getBoundingClientRect();
-    if (last[1] * r.width > pad.h - 600) padGrow(PAD_STEP * 2);
-  });
-  const end = e => {
-    if (!pad.cur || e.pointerId !== pad.cur.id) return;
-    const c = pad.cur; pad.cur = null; document.body.classList.remove('padding'); if (e.pointerType === 'pen') penUpAt = Date.now();
-    delete c.pen;
-    if (e.pointerType !== 'mouse' && e.type !== 'pointermove' && ring && !matchMedia('(hover: hover)').matches) ring.style.display = 'none';
-    if (c.erase){ if (c.removed.length){ pad.hist.push({ t: 'erase', items: c.removed }); pad.redo.length = 0; } padBtns(); if (ink.eb && e.type === 'pointerup') padTool('pen'); return; }
-    if (c.pts.length === 1) c.pts.push([c.pts[0][0] + 0.0005, c.pts[0][1], c.pts[0][2]]);
-    delete c.id; delete c.drawn;
-    if (c.tool === 'pen' && ink.sc && padScribble(c)) return;
-    pad.hist.push({ t: 'add', s: c }); pad.redo.length = 0; padRedraw(); if (c.tool === 'eraser' && ink.eb && e.type === 'pointerup') padTool('pen');
-  };
-  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('lostpointercapture', end);
+  const el = $('#pad'); document.body.classList.toggle('padover', !!$('#padwrap.full')); if (!el){ if (padNow?.root.id === 'padwrap') padNow.off(); return; } padStickTop(); study.padBy = study.padBy || {};
+  const st = study.padBy[study.cur] = study.padBy[study.cur] || { doc: padDoc(), H: [], R: [], h: PAD_H0, z: 1 }, full = !!$('#padwrap.full'), sc = $('#padscroll');
+  if (padNow?.root.id === 'padwrap') padNow.off(); if (full) typeset($('#padq'));
+  wbPad({ root: $('#padwrap'), doc: st.doc, hist: st, tool: pad.tool, onTool: t => { pad.tool = t; }, z: st.z, onZoom: z => { st.z = z; }, grew: (k, h) => { st.h = h; }, sheets: [{ key: '1', el, hs: el.parentElement, h: st.h, grow: PAD_STEP * 2, min: full ? () => sc.clientHeight - 40 : null }] });
 }
-/* pen ⇄ eraser without rebuilding the pad */
-function padTool(t){ pad.tool = t; padSyncBar(); }
-function padSwap(){ padTool(pad.tool === 'eraser' ? 'pen' : 'eraser'); toast(pad.tool === 'eraser' ? 'Eraser' : 'Pen', 900); }
-function padSyncBar(){ inkPress($('#padwrap'), pad.tool); $('#pad')?.classList.toggle('erasing', pad.tool === 'eraser'); if (pad.tool !== 'eraser'){ const r = $('#padcur'); if (r) r.style.display = 'none'; } padBtns(); }
-function padBtns(){ const w = $('#padwrap'); if (!w) return; for (const [k, off] of [['undo', !pad.hist.length], ['redo', !pad.redo.length], ['clear', !pad.strokes.length]]){ const b = w.querySelector(`.inkt [data-pad="${k}"]`); if (b) b.disabled = off; } }
-/* stroke eraser: anything the eraser touches disappears as a whole stroke */
 const padSegD2 = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy; let t = L ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); const x = a[0] + t * dx - p[0], y = a[1] + t * dy - p[1]; return x * x + y * y; };
-function padStrokeErase(p){
-  const cv = $('#pad'); if (!cv) return; const er = ink.es / 2 / cv.getBoundingClientRect().width, r2 = er * er;
-  let hit = false;
-  for (let i = pad.strokes.length - 1; i >= 0; i--){
-    const s = pad.strokes[i]; if (s.tool === 'eraser') continue;
-    const P = s.pts; let on = P.length === 1 ? padSegD2(p, P[0], P[0]) < r2 : false;
-    for (let j = 1; j < P.length && !on; j++) on = padSegD2(p, P[j - 1], P[j]) < r2;
-    if (on){ pad.cur.removed.push({ s, i }); pad.strokes.splice(i, 1); hit = true; }
-  }
-  if (hit) padRedraw();
-}
-/* scribble to erase: scrub back and forth over some working and it disappears (the scribble too). ⌘Z brings it back. */
-function padScribble(c){
-  const hits = inkScribble(c.pts, pad.strokes.map(s => s === c || s.tool === 'eraser' || s.e ? null : s), 1).reverse();
-  if (!hits.length) return false;
-  const ci = pad.strokes.lastIndexOf(c); if (ci >= 0) pad.strokes.splice(ci, 1);
-  const items = hits.map(i => { const s = pad.strokes[i]; pad.strokes.splice(i, 1); return { s, i }; });
-  pad.hist.push({ t: 'erase', items }); pad.redo.length = 0; padRedraw(); return true;
-}
-function padRedraw(incremental){
-  const cv = $('#pad'); if (!cv) return; const g = cv.getContext('2d'), W = cv.width, H = cv.height, cols = PAD_COLORS(), dpr = pad.d || devicePixelRatio || 1;
-  const lw = s => s.e ? s.e * W : padLw(s.w, W / dpr) * dpr;
-  if (incremental && pad.cur && !pad.cur.erase){ const s = pad.cur; inkDraw(g, s, s.drawn || 0, W, lw(s), cols, false); s.drawn = s.pts.length - 1; }
-  else { g.clearRect(0, 0, W, H); for (const s of pad.strokes){ inkDraw(g, s, 1, W, lw(s), cols, s !== pad.cur); if (s === pad.cur) s.drawn = s.pts.length - 1; } padBtns(); }
-}
-function padGrow(d){ pad.h = Math.max(380, pad.h + d); if (pad.st) pad.st.h = pad.h; const cv = $('#pad'); if (cv) cv.style.height = pad.h + 'px'; const m = $('#padwrap .padmore'); if (m && pad.h > 380 && !m.querySelector('[data-pad="less"]')) m.querySelector('[data-pad="more"]').insertAdjacentHTML('afterend', '<button class="padb" data-pad="less">− Less</button>'); }
-const padCanUndo = () => padOpen && !!$('#pad') && pad.hist.length > 0;
-const padCanRedo = () => padOpen && !!$('#pad') && pad.redo.length > 0;
-function padUndo(){
-  const op = pad.hist.pop(); if (!op) return false;
-  if (op.t === 'add'){ const i = pad.strokes.lastIndexOf(op.s); if (i >= 0) pad.strokes.splice(i, 1); }
-  else if (op.t === 'erase') [...op.items].reverse().forEach(({ s, i }) => pad.strokes.splice(Math.min(i, pad.strokes.length), 0, s));
-  else if (op.t === 'clear') pad.strokes.push(...op.items);
-  pad.redo.push(op); padRedraw(); return true;
-}
-function padRedo(){
-  const op = pad.redo.pop(); if (!op) return false;
-  if (op.t === 'add') pad.strokes.push(op.s);
-  else if (op.t === 'erase') op.items.forEach(({ s }) => { const i = pad.strokes.indexOf(s); if (i >= 0) pad.strokes.splice(i, 1); });
-  else if (op.t === 'clear') pad.strokes.length = 0;
-  pad.hist.push(op); padRedraw(); return true;
-}
-function padRefresh(){ const w = $('#padwrap'); if (!w) return; const sc = $('#padscroll')?.scrollTop || 0; const h = document.createElement('div'); h.innerHTML = padHtml(); w.replaceWith(h.firstElementChild); padMount(); const ns = $('#padscroll'); if (ns) ns.scrollTop = sc; }
+const padCanUndo = () => padOpen && !!padMine()?.B.H.length, padCanRedo = () => padOpen && !!padMine()?.B.R.length;
+function padUndo(){ if (!padCanUndo()) return false; padMine().B.undo(); return true; }
+function padRedo(){ if (!padCanRedo()) return false; padMine().B.redo(); return true; }
+function padRefresh(){ const w = $('#padwrap'); if (!w) return; const sc = $('#padscroll')?.scrollTop || 0, h = document.createElement('div'); h.innerHTML = padHtml(); if (!h.firstElementChild) return; w.replaceWith(h.firstElementChild); padMount(); const ns = $('#padscroll'); if (ns) ns.scrollTop = sc; }
 async function padAction(k){
-  if (k === 'pen' || k === 'eraser'){ if (pad.tool === k) return inkPop($('#padwrap .inkbar'), k); inkPopClose(); return padTool(k); }
-  inkPopClose();
-  if (k === 'zin') return padZoom(PAD_ZOOMS.find(z => z > pad.zoom + 0.01) || PAD_ZMAX);
-  if (k === 'zout') return padZoom([...PAD_ZOOMS].reverse().find(z => z < pad.zoom - 0.01) || PAD_ZMIN);
-  if (k === 'z100') return padZoom(1);
-  if (k === 'undo') return padUndo();
-  if (k === 'redo') return padRedo();
-  if (k === 'clear'){ if (!pad.strokes.length) return; pad.hist.push({ t: 'clear', items: pad.strokes.splice(0) }); pad.redo.length = 0; return padRedraw(); }
-  if (k === 'more'){ padGrow(PAD_STEP); return; }
-  if (k === 'less'){ const maxY = Math.max(0, ...pad.strokes.flatMap(s => s.pts.map(p => p[1]))) * ($('#pad')?.getBoundingClientRect().width || 0); pad.h = Math.max(380, maxY + 60, pad.h - PAD_STEP); if (pad.st) pad.st.h = pad.h; return padRefresh(); }
+  inkPopClose(); if (k === 'undo') return padUndo(); if (k === 'redo') return padRedo();
   if (k === 'full'){ pad.full = !pad.full; padRefresh(); if (!pad.full) $('#padwrap')?.scrollIntoView({ block: 'nearest' }); return; }
   if (k === 'q'){ pad.qHide = !pad.qHide; return padRefresh(); }
   if (k === 'qbig' || k === 'qsmall'){ pad.qFs = Math.max(15, Math.min(34, pad.qFs + (k === 'qbig' ? 2 : -2))); ls.set('md-padqfs', pad.qFs); $('#padq')?.style.setProperty('--pqfs', pad.qFs + 'px'); return; }
   if (k === 'close'){ pad.full = false; return padToggle(false); }
-  if (k === 'save'){
-    const cv = $('#pad'), c = S.cards[study?.cur]; if (!cv || !c || !pad.strokes.length) return toast('Draw something first.');
-    /* the page has no edges, so only the part with writing on it is saved */
-    const pts = pad.strokes.filter(s => s.tool !== 'eraser').flatMap(s => s.pts), W = cv.width, m = 0.02;
-    const x0 = Math.max(0, Math.floor((Math.min(...pts.map(p => p[0])) - m) * W)), y0 = Math.max(0, Math.floor((Math.min(...pts.map(p => p[1])) - m) * W));
-    const x1 = Math.min(cv.width, Math.ceil((Math.max(...pts.map(p => p[0])) + m) * W)), y1 = Math.min(cv.height, Math.ceil((Math.max(...pts.map(p => p[1])) + m) * W));
-    const out = document.createElement('canvas'); out.width = Math.max(1, x1 - x0); out.height = Math.max(1, y1 - y0); const g = out.getContext('2d');
-    g.fillStyle = getComputedStyle(cv).backgroundColor || '#ffffff'; g.fillRect(0, 0, out.width, out.height); g.drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
-    const blob = await new Promise(r => out.toBlob(r, 'image/png')); const im = await storeImage(new File([blob], 'cleaned-scratch.png', { type: 'image/png' }));
-    undoTx = null; undoLabel = 'save scratchpad'; await put('cards', { ...c, solImgs: [...(c.solImgs || []), im] });
-    return toast('Saved to the card’s solution images');
-  }
+  if (k === 'save') return padSave();
+}
+/* the part with writing on it, as it looks on the page */
+async function padSave(){
+  const P = padMine(), c = S.cards[study?.cur], st = P?.doc.get('1') || [], on = st.filter(s => !s.e); if (!c || !on.length) return toast('Draw something first.');
+  const b = wbSelBox(on), m = 16, x = Math.max(0, b[0] - m), y = Math.max(0, b[1] - m), w = b[2] + m - x, h = b[3] + m - y, u = Math.min(2, 4000 / w, 4000 / h), out = document.createElement('canvas'); out.width = Math.ceil(w * u); out.height = Math.ceil(h * u); const g = out.getContext('2d');
+  await wbDrawAll(g, st, u, P.cols(), { dx: x, dy: y, tape: 'none' }); g.globalCompositeOperation = 'destination-over'; g.fillStyle = getComputedStyle($('#pad')).backgroundColor || '#fff'; g.fillRect(0, 0, out.width, out.height);
+  const blob = await new Promise(r => out.toBlob(r, 'image/png')), im = await storeImage(new File([blob], 'cleaned-scratch.png', { type: 'image/png' })); undoTx = null; undoLabel = 'save scratchpad'; await put('cards', { ...c, solImgs: [...(c.solImgs || []), im] }); toast('Saved to the card’s solution images');
 }
 function padToggle(on){
   padOpen = on ?? !padOpen; ls.set('md-pad', padOpen); if (!padOpen) pad.full = false;
   if (view.name === 'study' && study?.cur){ renderStudy(); typeset($('#root')); if (padOpen) $('#padwrap')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
 }
-
 /* ---------- Harness study layout: the card reads like a page, and you commit to a confidence before you look ---------- */
 const isLH = () => document.documentElement.classList.contains('lh');
 function renderStudyLH(c, ps, left, pct){
@@ -13292,7 +13151,7 @@ function todoRow(x, i){
   if (x.k === 'h') return `<div class="tdr tdh ${x.c ? 'folded' : ''} ${sel}" data-tid="${x.id}" title="Drag to reorder" style="--i:${Math.min(i || 0, 12)}">
     <button class="tdselb" data-act="todo-sel" data-id="${x.id}" role="checkbox" aria-checked="${todoSel.has(x.id)}" aria-label="Select ${esc(x.t || 'blank space')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.3 6.8 11 12 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="tdfold" data-act="todo-fold" data-id="${x.id}" aria-expanded="${!x.c}" aria-label="${x.c ? 'Show' : 'Hide'} the tasks under ${esc(x.t)}">${TD_FOLD_IC}</button>
     <span class="tdt" data-tedit="${x.id}" title="Click to rename"><span class="tdtx">${esc(x.t)}</span></span>
-    ${x._n ? `<span class="tdhn">${x._n}</span>` : ''}<span class="grow"></span>${x._m ? `<span class="tdhm" title="Time estimated for the tasks under this heading">${fmtMin(x._m)}</span>` : ''}
+    ${x._n ? `<span class="tdhn">${x._n}</span>` : ''}${x._d ? tdClr(x._d, todoTab, x.id, x.t) : ''}<span class="grow"></span>${x._m ? `<span class="tdhm" title="Time estimated for the tasks under this heading">${fmtMin(x._m)}</span>` : ''}
     ${tdMoreBtn(x, x.t)}
   </div>`;
   const sn = x.s && nodeOf(x.s), late = todoLate(x), fNow = todoEff($('#tdo')?.dataset.subj || todoRowSubj || null), cat = x.tc && todoCat(x.tc);
@@ -13308,14 +13167,24 @@ function todoRow(x, i){
   </div>`;
 }
 let todoRowSubj = null;
+/* Clear, for one heading's ticked tasks or one list's (28 Dec 2026). What's cleared is what you can see ticked there, nothing else */
+const tdClr = (n, tab, h, nm) => `<button type="button" class="tdclr" data-act="todo-clrin" data-v="${tab}"${h ? ` data-h="${h}"` : ''} title="${tab === 'today' ? `Take the ticked tasks off ${esc(todoTabName('today'))}. Ones from another list stay there, ticked` : `Clear the ticked tasks ${h ? 'under ' : 'in '}${esc(nm)}`}" aria-label="Clear ${n} done ${h ? 'under' : 'from'} ${esc(nm)}">Clear ${n} done</button>`;
+const todoTicked = (tab, h) => { const t = todoTab; todoTab = tab; try { let l = todoListShow(view.name === 'todo' ? null : todoRowSubj); if (h){ const i = l.findIndex(x => x.id === h), j = l.findIndex((x, k) => k > i && x.k === 'h'); l = i < 0 ? [] : l.slice(i + 1, j < 0 ? undefined : j); } return l.filter(x => x.done && !x.k); } finally { todoTab = t; } };
+function todoClearIn(tab, h){
+  const xs = todoTicked(tab, h), ids = new Set(xs.map(x => x.id)), kept = xs.filter(todoAlso); if (!ids.size) return;
+  todoSave(todoAll().flatMap(x => !ids.has(x.id) ? [x] : !todoAlso(x) ? [] : [tab === 'today' ? todoNoTd(x) : todoOnlyToday(x)]), 'clear done tasks'); todoRefresh();
+  const at = [...new Set(kept.map(x => tab === 'today' ? todoTabName(todoL(x)) : todoTabName('today')))];
+  toast(`Cleared ${ids.size} from ${todoTabName(tab)}${kept.length ? ` · ${kept.length === ids.size ? '' : kept.length + ' '}still ticked in ${at.length > 1 ? 'their own lists' : at[0]}` : ''} · ⌘Z to undo`, 2600);
+}
 /* finished tasks sit under their own heading; it's always there when something's ticked off and can't be moved or renamed */
 const todoDoneHead = n => `<div class="tdr tdh tdon tddh" role="heading" aria-level="3"><span class="tdselb ghost" aria-hidden="true"></span><span class="tdfold" aria-hidden="true"></span><span class="tdt">Finished before today</span><span class="tdhn">${n}</span></div>`;
 /* what shows: tasks under a folded heading stay hidden until you open it again */
 function todoShown(open){
   let h = null; const out = [];
   for (const x of open){
-    if (x.k === 'h'){ h = x; h._m = 0; h._n = 0; out.push(x); continue; }
+    if (x.k === 'h'){ h = x; h._m = 0; h._n = 0; h._d = 0; out.push(x); continue; }
     if (h && !x.k && !x.done){ h._m += x.m || 0; h._n++; }
+    if (h && !x.k && x.done) h._d++;
     if (h?.c) continue;
     out.push(x);
   }
@@ -14311,6 +14180,7 @@ document.addEventListener('click', async e => {
     case 'todo-repday': { const v = $('#tdoin')?.value || '', d = +a.dataset.d; todoRepDays.has(d) ? todoRepDays.delete(d) : todoRepDays.add(d); todoRefresh(); const i = $('#tdoin'); if (i){ i.value = v; i.focus(); } return; }
     case 'todo-reps': return todoRepsDialog();
     case 'todo-repsave': return todoRepSave();
+    case 'todo-clrin': return todoClearIn(a.dataset.v, a.dataset.h);
     case 'todo-clear': return todoClearDone($('#tdo')?.dataset.subj || null);
     case 'todo-tab': { const v = todoKeys().includes(a.dataset.v) ? a.dataset.v : todoKeys()[0];
       if (v === todoTab && a.dataset.own){ e.stopPropagation(); return $('#menu') ? closeMenu() : todoTabMenu(v, a); }
@@ -25183,83 +25053,39 @@ window.addEventListener('keydown', e => {
 }, true);
 function hqFocusQ(qs, i){ const q = qs[i]; if (!q) return; qs.forEach(x => x.classList.toggle('hq-cur', x === q)); q.tabIndex = -1; q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'start', behavior: hqStill() ? 'auto' : 'smooth' }); }
 
-/* ---------- Try: a full-screen pad (the site's pad.js). The question is pinned on top and can be written on; the page
-   below grows as you write. Pressure-sensitive pen, eraser, undo, clear; once a pen is seen a finger scrolls instead
-   of drawing. Ink is kept on this device per question (ls md-hq-ink.<id>), never synced. ---------- */
+/* ---------- the question bank's pads (28 Dec 2026: the notebook's drawing board, pads.js). Try opens one over the whole screen: the question, which can
+   be written on, then a page that grows. Work it out opens the same page under the question. Kept on this device per question (ls md-hq-ink.<id>,
+   v 2: { q, w } packed as a notebook's pages are, h and ih the page's length in each), never synced. ---------- */
 const hqPad = (() => {
-  const KEY = 'md-hq-ink.', GROW = 900, Surface = (cv, st, ch) => inkSurface(cv, st, ch, { max: 15e6 });
-  let ui = null;
-  const clean = a => (Array.isArray(a) ? a : []).filter(s => s && Array.isArray(s.pts) && s.pts.length).map(s => ({ pts: s.pts, ...(s.e > 0 ? { e: +s.e } : { ...(s.k === 'f' || s.k === 'b' ? { k: s.k } : {}), ...(s.w > 0 ? { w: +s.w } : {}), c: inkIsC(s.c) ? s.c : 0 }) }));
-  /* every change keeps the page before and after it, so undo and redo put strokes back in the order they were drawn */
-  function history(root, save){
-    const H = [], R = [], b = k => root.querySelector(`.inkt [data-pad="${k}"]`), show = () => { b('undo').disabled = !H.length; b('redo').disabled = !R.length; };
-    const step = (from, to, i) => { const h = from.pop(); if (!h) return; for (const x of h){ x[0].strokes = x[i].slice(); x[0].redraw(); } to.push(h); show(); save(); };
-    return { add: h => { H.push(h); if (H.length > 200) H.shift(); R.length = 0; show(); save(); }, undo: () => step(H, R, 1), redo: () => step(R, H, 2) };
-  }
-  function toolbar(root, Sfs, hist, more){
-    const bar = root.querySelector('.inkbar'); let tool = 'pen'; const set = t => { tool = t; for (const Sf of Sfs){ Sf.erasing = t === 'eraser'; if (t === 'pen') Sf.hideRing(); } root.classList.toggle('rub', t === 'eraser'); inkPress(root, t); };
-    for (const Sf of Sfs) Sf.onRubbed = () => set('pen');
-    return e => { const b = e.target.closest('[data-pad]'); if (!b) return; const a = b.dataset.pad;
-      if (a === 'pen' || a === 'eraser') return tool === a ? inkPop(bar, a) : (inkPopClose(), set(a));
-      inkPopClose(); if (a === 'undo') hist.undo(); else if (a === 'redo') hist.redo();
-      else if (a === 'clear'){ const h = Sfs.filter(Sf => Sf.strokes.length).map(Sf => [Sf, Sf.strokes.slice(), []]); if (!h.length) return; for (const x of h){ x[0].strokes = []; x[0].redraw(); } hist.add(h); }
-      else more(a); };
-  }
+  const KEY = 'md-hq-ink.', GROW = 900; let ui = null, inl = null;
+  const old = a => (Array.isArray(a) ? a : []).filter(s => s && Array.isArray(s.pts) && s.pts.length).map(s => ({ i: inkR(), pts: s.pts.map(p => [+p[0] || 0, +p[1] || 0, p[2] ?? .5]), ...(s.e > 0 ? { e: +s.e } : { k: s.k === 'b' ? 'b' : 'f', w: s.w > 0 ? +s.w : 2.4, c: inkIsC(s.c) ? s.c : 0 }) }));
+  const load = id => { let d = {}; try { d = JSON.parse(localStorage.getItem(KEY + id) || '{}') || {}; } catch {} const f = d.v === 2 ? inkUnpack : old; return { q: f(d.q), w: f(d.w), h: +d.h || 0, ih: +d.ih || 0 }; };
+  /* one question's working, saved a moment after each change */
+  function keep(id){ const had = load(id), size = { h: had.h, ih: had.ih }; let t = 0; const write = () => { clearTimeout(t); t = 0; const q = D.get('q'), w = D.get('w'); try { if (q.length || w.length) localStorage.setItem(KEY + id, JSON.stringify({ v: 2, q: inkPack(q), w: inkPack(w), ...size })); else localStorage.removeItem(KEY + id); } catch { toast('Couldn’t keep your working: this device’s storage is full.'); } }, D = padDoc({ q: had.q, w: had.w }, () => { clearTimeout(t); t = setTimeout(write, 300); }); return { D, had, size, write }; }
   function open(q, html){
-    if (!q) return; close();
-    let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY + (q.dup || q.id)) || '{}') || {}; } catch {}
-    const root = document.createElement('div'); root.className = 'hq-pad'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Try it: work out the question by hand');
-    root.innerHTML = `<div class="inktop"><span class="inkn">${esc(hqSrcLine(q) || '')}</span><span class="grow"></span><button type="button" class="btn sm primary" data-pad="close">Done</button></div>
-      <div class="hq-padpage"><div class="hq-padq"><div class="hq-b hq-padqb">${html}</div><canvas class="hq-padcv" aria-hidden="true"></canvas></div><div class="inkbar" role="toolbar" aria-label="Pen tools">${inkTools('pen')}<div class="inka"><span class="hq-wnote">Kept on this device</span></div></div><div class="hq-padsheet"><canvas class="hq-padcv" aria-hidden="true"></canvas></div></div>`;
-    document.body.appendChild(root); document.body.classList.add('hq-padding');
-    const [qcv, wcv] = root.querySelectorAll('canvas'), sheet = root.querySelector('.hq-padsheet'), page = root.querySelector('.hq-padpage');
-    let saveT = 0;
-    const data = () => ({ q: clean(qS.strokes), w: clean(wS.strokes), h: sheet.offsetHeight });
-    const write = () => { const d = data(); try { if (d.q.length || d.w.length) localStorage.setItem(KEY + (q.dup || q.id), JSON.stringify(d)); else localStorage.removeItem(KEY + (q.dup || q.id)); } catch { toast('Couldn’t keep your working: this device’s storage is full.'); } };
-    const save = () => { clearTimeout(saveT); saveT = setTimeout(write, 300); };
-    const hist = history(root, save), changed = hist.add;
-    const qS = Surface(qcv, clean(saved.q), changed), wS = Surface(wcv, clean(saved.w), changed);
-    sheet.style.height = Math.max(page.clientHeight + GROW / 2, +saved.h || 0) + 'px';
-    wS.onDraw = y => { if (y > sheet.offsetHeight - 300){ sheet.style.height = (sheet.offsetHeight + GROW) + 'px'; wS.fit(); } };
-    const fitAll = () => { qcv.style.height = root.querySelector('.hq-padqb').scrollHeight + 'px'; qS.fit(); wS.fit(); };
-    const pq = root.querySelector('.hq-padqb'); hqFigures(pq); pq.querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', () => requestAnimationFrame(fitAll), { once: true }));
-    requestAnimationFrame(fitAll);
-    root.addEventListener('click', toolbar(root, [qS, wS], hist, a => { if (a === 'close') close(); }));
-    const onKey = e => { if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); close(); } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); e.stopImmediatePropagation(); if (e.shiftKey) hist.redo(); else hist.undo(); } };
-    const onResize = () => requestAnimationFrame(fitAll);
-    addEventListener('keydown', onKey, true); addEventListener('resize', onResize);
-    const was = document.activeElement;
-    ui = { root, id: q.dup || q.id, flush: () => { clearTimeout(saveT); write(); }, off: () => { removeEventListener('keydown', onKey, true); removeEventListener('resize', onResize); try { was?.focus?.({ preventScroll: true }); } catch {} } };
-    if (window.renderMathInElement) requestAnimationFrame(fitAll);
-    root.querySelector('[data-pad="close"]').focus({ preventScroll: true });
+    if (!q) return; close(); const id = q.dup || q.id, was = document.activeElement, K = keep(id), root = document.createElement('div'); root.className = 'hq-pad padx'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Try it: work out the question by hand');
+    root.innerHTML = `<div class="inktop"><span class="inkn">${esc(hqSrcLine(q) || '')}</span><span class="grow"></span><span class="hq-wnote">Kept on this device</span><button type="button" class="btn sm primary" data-pad="close">Done</button></div>
+      <div class="hq-padpage"><div class="hq-padq"><div class="hq-b hq-padqb">${html}</div><div class="hq-padqi"></div></div>${padBar('Pen tools')}<div class="padhs"><div class="hq-padsheet"></div></div></div>`;
+    document.body.appendChild(root); document.body.classList.add('hq-padding', 'padover'); const page = root.querySelector('.hq-padpage'), el = root.querySelector('.hq-padsheet'), pq = root.querySelector('.hq-padqb'); hqFigures(pq);
+    const P = wbPad({ root, all: true, doc: K.D, sheets: [{ key: 'q', el: root.querySelector('.hq-padqi') }, { key: 'w', el, hs: el.parentElement, h: Math.max(K.had.h, 600), grow: GROW, min: () => page.clientHeight + GROW / 2 }], grew: (k, h) => { K.size.h = h; } });
+    root.addEventListener('click', e => { if (e.target.closest('[data-pad="close"]')) close(); });
+    const onKey = e => { if (e.key !== 'Escape' || $('#menu') || dialogOpen() || $('.inkpop') || isTyping(document.activeElement)) return; if (wbS || !['pen', 'eraser'].includes(P.B.tool)) return; e.preventDefault(); e.stopImmediatePropagation(); close(); }; addEventListener('keydown', onKey, true);
+    ui = { root, id, flush: K.write, off: () => { P.off(); removeEventListener('keydown', onKey, true); try { was?.focus?.({ preventScroll: true }); } catch {} } }; root.querySelector('[data-pad="close"]').focus({ preventScroll: true });
   }
-  /* inline: a working area under a question in the set; same ink as the full-screen pad (its page), grows as you write */
-  let inl = null;
+  /* inline: a working area under a question in the set; the same page as the full screen's */
   function inline(host, q, html, onToggle){
-    closeInline(); if (!host || !q) return;
-    const id = q.dup || q.id; let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY + id) || '{}') || {}; } catch {}
-    host.hidden = false;
-    host.innerHTML = `<div class="inkbar" role="toolbar" aria-label="Pen tools">${inkTools('pen')}<div class="inka"><span class="hq-wnote">Kept on this device</span><button type="button" class="inkl" data-pad="full">Full screen</button></div></div><div class="hq-wsheet"><canvas class="hq-padcv" aria-label="Working area: draw with a pen, mouse or finger"></canvas></div>`;
-    const cv = host.querySelector('canvas'), sheet = host.querySelector('.hq-wsheet'); let saveT = 0;
-    sheet.style.height = Math.max(280, Math.min(+saved.ih || 0, 6000)) + 'px';
-    const write = () => { let d = {}; try { d = JSON.parse(localStorage.getItem(KEY + id) || '{}') || {}; } catch {} d.w = clean(S.strokes); d.ih = sheet.offsetHeight;
-      try { if ((d.q || []).length || d.w.length) localStorage.setItem(KEY + id, JSON.stringify(d)); else localStorage.removeItem(KEY + id); } catch { toast('Couldn’t keep your working: this device’s storage is full.'); } };
-    const save = () => { clearTimeout(saveT); saveT = setTimeout(write, 300); };
-    const hist = history(host, save), S = Surface(cv, clean(saved.w), hist.add);
-    S.onDraw = y => { if (y > sheet.offsetHeight - 90){ sheet.style.height = (sheet.offsetHeight + 280) + 'px'; S.fit(); } };
-    requestAnimationFrame(() => S.fit());
-    const onClick = toolbar(host, [S], hist, a => { if (a === 'full'){ closeInline(); open(q, html); } });
-    host.addEventListener('click', onClick);
-    const onResize = () => requestAnimationFrame(() => S.fit()); addEventListener('resize', onResize);
-    inl = { id, host, onToggle, flush: () => { clearTimeout(saveT); write(); }, off: () => { host.removeEventListener('click', onClick); removeEventListener('resize', onResize); } };
-    onToggle?.(true);
+    closeInline(); if (!host || !q) return; const id = q.dup || q.id, K = keep(id); host.hidden = false; host.classList.add('padx');
+    host.innerHTML = `${padBar('Pen tools', padBtn('full', 'Full screen', PAD_FULL))}<div class="padhs"><div class="hq-wsheet" aria-label="Working area: draw with a pen, mouse or finger"></div></div>`; const el = host.querySelector('.hq-wsheet');
+    const P = wbPad({ root: host, doc: K.D, sheets: [{ key: 'w', el, hs: el.parentElement, h: Math.max(360, Math.min(K.had.ih, 6000)), grow: 280 }], grew: (k, h) => { K.size.ih = h; } }); padStickTop();
+    const onClick = e => { if (e.target.closest('[data-pad="full"]')){ closeInline(); open(q, html); } }; host.addEventListener('click', onClick);
+    inl = { id, host, onToggle, flush: K.write, off: () => { P.off(); host.removeEventListener('click', onClick); host.classList.remove('padx'); } }; onToggle?.(true);
   }
   function closeInline(gone){ if (!inl) return; const u = inl; inl = null; u.flush(); u.off(); if (!gone){ u.host.hidden = true; u.host.innerHTML = ''; u.onToggle?.(false); } }
   function close(){
-    if (!ui) return; const u = ui; ui = null; u.flush(); u.off(); document.body.classList.remove('hq-padding');
-    u.root.classList.add('out'); setTimeout(() => u.root.remove(), hqStill() ? 0 : 160);
+    if (!ui) return; const u = ui; ui = null; u.flush(); u.off(); document.body.classList.remove('hq-padding', 'padover'); u.root.classList.add('out'); setTimeout(() => u.root.remove(), hqStill() ? 0 : 160);
     const b = $(`#root .hq-q[data-id="${CSS.escape(u.id)}"] .hq-try`); if (b) b.classList.toggle('inked', hqInked(u.id));
   }
+  addEventListener('pagehide', () => { ui?.flush(); inl?.flush(); }); document.addEventListener('visibilitychange', () => { if (document.hidden){ ui?.flush(); inl?.flush(); } });
   return { open, close, isOpen: () => !!ui, inline, closeInline, inlineId: () => inl?.id || null };
 })();
 
@@ -26255,9 +26081,9 @@ function plBar(){
 }
 /* your other lists: a heading each, in one box that scrolls */
 function plListHead(k){
-  const nm = todoTabName(k), n = plWith(k, () => todoTasks(todoList(null)).length);
+  const nm = todoTabName(k), n = plWith(k, () => todoTasks(todoList(null)).length), done = todoTicked(k).length;
   if (todoTabRen === k) return `<div class="plh"><input class="tdtabin" data-ren="${k}" maxlength="40" value="${esc(nm)}" aria-label="Rename list" size="${Math.max(6, nm.length + 1)}"></div>`;
-  return `<div class="plh"><h2><button type="button" data-act="pl-list" data-v="${k}" aria-haspopup="true" title="Rename, move or delete this list">${esc(nm)}</button></h2><small>${n || ''}</small><span class="grow"></span><button type="button" class="plq" data-act="pl-add" data-v="${k}" aria-label="Add to ${esc(nm)}">Add</button></div>`;
+  return `<div class="plh"><h2><button type="button" data-act="pl-list" data-v="${k}" aria-haspopup="true" title="Rename, move or delete this list">${esc(nm)}</button></h2><small>${n || ''}</small><span class="grow"></span>${done ? tdClr(done, k, '', nm) : ''}<button type="button" class="plq" data-act="pl-add" data-v="${k}" aria-label="Add to ${esc(nm)}">Add</button></div>`;
 }
 const plAddBox = k => plAddTo === k ? `<input class="in plin" data-l="${k}" maxlength="200" autocomplete="off" placeholder="Add to ${esc(todoTabName(k))}" aria-label="Add to ${esc(todoTabName(k))}">` : '';
 const plNewList = () => todoTabNew ? `<div class="plh"><input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="16"></div>` : `<button type="button" class="plq plnew" data-act="pl-newlist">New list</button>`;
@@ -26317,7 +26143,7 @@ function plHtml(){
   todoSpawn(); calRoll(); todoRowSubj = null; if (view.name === 'cal') return plCalPage(); const lead = plLead(), f = todoEff(null), d = new Date(), keys = todoKeys(), main = lead;
   if (!keys.includes(todoTab)) todoTab = lead;
   const vis = new Set(keys.flatMap(k => plWith(k, () => todoShown(todoListShow(null)).map(x => x.id)))); for (const id of [...todoSel]) if (!vis.has(id)) todoSel.delete(id);
-  const nSel = todoSel.size, selOn = todoSelMode || nSel > 0, open = plCand(), mins = todoMins(open), nr = todoRules().filter(r => todoMatch(r, f)).length, anyDone = plWith(lead, () => todoDoneList(null)).some(x => x.done >= today0());
+  const nSel = todoSel.size, selOn = todoSelMode || nSel > 0, open = plCand(), mins = todoMins(open), nr = todoRules().filter(r => todoMatch(r, f)).length, anyDone = plWith(lead, () => todoDoneList(null)).some(x => x.done >= today0()), nDone = todoTicked(lead).length;
   const say = open.length ? `${open.length} to do${mins ? ', about ' + plMin(mins) : ''}` : anyDone ? 'All done for today' : lead === 'today' ? 'Nothing for today yet' : 'Nothing here yet';
   const act = todoNewKind || todoNewMin || todoRepDays.size || todoRepOpen, anName = todoFName(f), rows = plRows(main);
   return `<div class="tdo calm tdpg pl pll ${plIcons() ? 'plico' : 'plcol'} ${selOn ? 'selmode' : ''}" id="tdo" data-subj="" data-page="1" style="--sc:${todoFCol(f)}"><div class="plpg">
@@ -26325,7 +26151,7 @@ function plHtml(){
     <header class="pltop">${plSubs(f)}<div class="placts"><button type="button" class="plq" data-act="todo-selmode" aria-pressed="${selOn}" title="Select several tasks to move, tick or delete together">${selOn ? 'Done' : 'Select'}</button><button type="button" class="plcb plmore" data-act="pl-more" aria-haspopup="true" aria-label="More for Plan" title="How Plan looks, and more">${TD_MORE_IC}</button></div></header>
     <div class="plcols"><section class="pll1" data-pl="${main}" data-v="${main}" aria-label="${esc(todoTabName(main))}">
       ${selOn ? `<div class="tdselbar" role="toolbar" aria-label="Selected tasks"><b>${nSel} selected</b>${nSel ? '<button type="button" data-act="todo-bmove" aria-haspopup="true">Move to…</button><button type="button" data-act="todo-bsubj" aria-haspopup="true">Subject…</button><button type="button" data-act="todo-btick">Tick off</button><button type="button" class="danger" data-act="todo-bdel">Delete</button>' : ''}<span class="grow"></span><button type="button" data-act="todo-selclear">Done</button></div>` : ''}
-      <h1>${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</h1>${todoTabRen === lead ? plListHead(lead) : ''}<p class="plsum">${lead === 'today' ? '' : esc(todoTabName(lead)) + ': '}${say}${nr ? `<button type="button" class="plq" data-act="todo-reps">${nr} repeating</button>` : ''}</p>
+      <h1>${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</h1>${todoTabRen === lead ? plListHead(lead) : ''}<p class="plsum">${lead === 'today' ? '' : esc(todoTabName(lead)) + ': '}${say}${nr ? `<button type="button" class="plq" data-act="todo-reps">${nr} repeating</button>` : ''}${nDone ? tdClr(nDone, lead, '', todoTabName(lead)) : ''}</p>
       ${dnCard()}
       <div class="plbx pltd"><div class="tdl" data-pl="${main}">${rows}</div></div>
       <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : 'New task'}${anName && todoNewKind !== 'h' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
@@ -26409,7 +26235,7 @@ document.addEventListener('dblclick', e => { const b = e.target.closest?.('#tdo.
 function plRename(k){ todoTabRen = k; todoTabNew = false; todoRefresh(); const i = $('.tdtabin[data-ren]'); i?.focus(); i?.select(); }
 function plMenu(anchor, at){
   closeMenu(); const lead = plLead(), nd = todoAll().filter(x => x.done && todoMatch(x, todoEff(null))).length, nr = todoRules().length, m = document.createElement('div'); m.id = 'menu'; m.className = 'menu plmenu'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'More for Plan');
-  m.innerHTML = `${llPhone() ? '<button data-act="todo-selmode">Select several tasks</button><hr>' : ''}${nr ? `<button data-act="todo-reps">Repeating tasks <small>${nr}</small></button>` : ''}<button data-act="pl-newlist">New list</button><button data-act="todo-catnew">New subject for Plan</button><button data-act="pl-list" data-v="${lead}">Rename or move “${esc(todoTabName(lead))}”…</button>${todoHid().map(k => `<button data-act="todo-tabback" data-v="${k}">Bring back ${esc(TODO_TABS0.find(t => t[0] === k)[1])}</button>`).join('')}${nd ? `<hr><button data-act="pl-clear">Clear ${nd} done</button>` : ''}`;
+  m.innerHTML = `${llPhone() ? '<button data-act="todo-selmode">Select several tasks</button><hr>' : ''}${nr ? `<button data-act="todo-reps">Repeating tasks <small>${nr}</small></button>` : ''}<button data-act="pl-newlist">New list</button><button data-act="todo-catnew">New subject for Plan</button><button data-act="pl-list" data-v="${lead}">Rename or move “${esc(todoTabName(lead))}”…</button>${todoHid().map(k => `<button data-act="todo-tabback" data-v="${k}">Bring back ${esc(TODO_TABS0.find(t => t[0] === k)[1])}</button>`).join('')}${nd ? `<hr><button data-act="pl-clear">Clear ${nd} done from every list</button>` : ''}`;
   document.body.appendChild(m); const r = anchor.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.right - m.offsetWidth)) + 'px'; m.style.top = Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6) + 'px'; (m.querySelector(at || 'button') || m.querySelector('button')).focus();
 }
 function plAction(act, a, e){
@@ -27096,7 +26922,7 @@ document.addEventListener('click', e => {
   if (a === 'menu') return wbMenu(id, { x: r.left - 60, y: r.bottom + 4 });
   if (a === 'pdfin') return wbPdfPick(); if (a === 'find') return wbFind(); if (a === 'col') return wbColour(id); if (a === 'newf') return wbNewFolder(); if (a === 'newn') return wbNewBook(); if (a === 'subs') return wbSubjects();
   if (a === 'ren') return wbRename(id); if (a === 'mv') return wbMoveMenu(id, at); if (a === 'mvto') return wbMove(id, b.dataset.f || null); if (a === 'del') return wbDelete(id);
-  if (wbk) wbkAct(a, b); else ppiAct(a, b);
+  if (wbk) wbkAct(a, b); else if (wbC()?.pad) padAct(a, b); else ppiAct(a, b);
 }, true);
 document.addEventListener('contextmenu', e => { const b = e.target.closest?.('#root [data-wb="open"]'); if (!b) return; e.preventDefault(); e.stopPropagation(); wbMenu(b.dataset.id, { x: e.clientX, y: e.clientY }); }, true);
 let wbDrag = null; const wbDropAt = e => { const t = wbDrag && e.target.closest?.('.wbf[data-id],[data-drop]'); if (!t) return null; const f = t.dataset.drop ?? t.dataset.id; return wbCanPut(wbDrag, f || null) ? { t, f } : null; };
@@ -27236,9 +27062,9 @@ addEventListener('keydown', e => {
    { t: 'img', f: file, pts }; { t: 'txt', x: words, z: size, w: width to wrap at, c, pts }.
    Photos, text and tape are elements over or under the ink (so a screen reader can read them), not ink. */
 const wbo = { tap: true, left: false, big: false, strong: false, two: false, ...(ls.get('md-wb-o', null) || {}) }, wboTwo = () => document.documentElement.classList.toggle('ink2', !!wbo.two), wboSave = () => { ls.set('md-wb-o', { ...wbo }); wboTwo(); }; wboTwo();
-/* the page being written on is a notebook's (wbk) or a paper's (ppi). Both have B, doc, open, cols(), rootEl(), body(), view(), el(key) and page();
+/* the page being written on is a notebook's (wbk), a paper's (ppi) or a scratchpad's (padNow, pads.js). All have B, doc, open, cols(), rootEl(), body(), view(), el(key) and page();
    a surface f knows its own page's size in units (f.W, f.H), who it belongs to (f.C) and f.z1, how its units compare with a notebook's 900 */
-const wbC = () => wbk || (ppi.on && ppi.B ? ppi : null);
+const wbC = () => wbk || (ppi.on && ppi.B ? ppi : padNow?.root.isConnected ? padNow : null);
 const wbSay = t => { const e = wbC()?.rootEl().querySelector('.wbsay'); if (e) e.textContent = t; };
 /* what's laid over a page (the selection, the box being typed in): on the page itself for a paper, in a layer of its own in a notebook, so its lines and text don't stretch with the zoom */
 const wbOver = f => f.C.cam ? f.C.cam.host(f.key) : f.cv.parentElement, wbRect = f => (f.hit || f.cv).getBoundingClientRect();
@@ -27350,7 +27176,7 @@ function wbSelShow(f, items, rest){
   const el = document.createElement('div'); el.className = 'wbsel'; el.tabIndex = 0; el.setAttribute('role', 'group'); const n = items.length;
   el.setAttribute('aria-label', `${n} thing${n === 1 ? '' : 's'} selected. Arrow keys move it, plus and minus resize it, Delete removes it`); el.innerHTML = [...['nw', 'ne', 'sw', 'se'], ...(items.every(s => !s.t) ? ['rot'] : [])].map(h => `<i data-h="${h}"></i>`).join(''); wbOver(f).appendChild(el);
   const one = n === 1 && items[0], cols = f.C.cols(), sb = document.createElement('div'); sb.className = 'wbsb'; sb.setAttribute('role', 'toolbar'); sb.setAttribute('aria-label', 'What to do with the selection');
-  sb.innerHTML = (items.some(s => !s.t || s.t === 'txt') ? `<span class="wbsc">${[0, 1, 2, 3, 4].map(c => `<button type="button" data-wb="skcol" data-c="${c}" style="--c:${inkCol(c, cols)}" aria-label="Make it ${inkName(c, cols).toLowerCase()}" title="${inkName(c, cols)}"></button>`).join('')}</span>` : '') + (one?.t === 'txt' ? '<button type="button" data-wb="skedit">Edit</button>' : '') + (wbCardQ ? '<button type="button" class="go" data-wb="skcans">Use as the answer</button>' : '') + '<button type="button" data-wb="skcopy">Copy</button><button type="button" data-wb="skcut">Cut</button><button type="button" data-wb="skdup">Duplicate</button><button type="button" data-wb="skdel">Delete</button>' + (wbCardQ ? '' : '<button type="button" data-wb="skcard">Make card</button>') + '<button type="button" data-wb="skmore" aria-haspopup="menu">More</button>';
+  sb.innerHTML = (items.some(s => !s.t || s.t === 'txt') ? `<span class="wbsc">${[0, 1, 2, 3, 4].map(c => `<button type="button" data-wb="skcol" data-c="${c}" style="--c:${inkCol(c, cols)}" aria-label="Make it ${inkName(c, cols).toLowerCase()}" title="${inkName(c, cols)}"></button>`).join('')}</span>` : '') + (one?.t === 'txt' ? '<button type="button" data-wb="skedit">Edit</button>' : '') + (wbCardQ ? '<button type="button" class="go" data-wb="skcans">Use as the answer</button>' : '') + '<button type="button" data-wb="skcopy">Copy</button><button type="button" data-wb="skcut">Cut</button><button type="button" data-wb="skdup">Duplicate</button><button type="button" data-wb="skdel">Delete</button>' + (wbCardQ || f.C.pad ? '' : '<button type="button" data-wb="skcard">Make card</button>') + '<button type="button" data-wb="skmore" aria-haspopup="menu">More</button>';
   f.C.body().appendChild(sb); wbS = { f, items, rest, el, sb }; wbSelFit(); el.addEventListener('pointerdown', wbSelDrag); wbSay(`${n} selected`);
 }
 function wbSelFit(){
@@ -27411,18 +27237,18 @@ function wbTape(e, f){
 
 /* ---------- two fingers tapped undo, three redo: once, not Goodnotes' twice ---------- */
 let wbTap = null;
-document.addEventListener('touchstart', e => { if (!wbC() || !wbo.tap || !e.target.closest?.('.wbscroll,#ppstage')) return; const now = Date.now(); if (e.touches.length === e.changedTouches.length) wbTap = { t: now, n: 1, p: [], bad: false }; if (!wbTap) return; wbTap.n = Math.max(wbTap.n, e.touches.length); for (const t of e.changedTouches){ wbTap.p.push([t.identifier, t.clientX, t.clientY]); const q = inkHand.T.get(t.identifier); if (t.touchType === 'stylus' || (q?.bad && q.bad !== 'third') || inkHand.recent(800)) wbTap.bad = true; } }, { passive: true, capture: true });
+document.addEventListener('touchstart', e => { if (!wbC() || !wbo.tap || !e.target.closest?.('.wbscroll,#ppstage,.padsheet')) return; const now = Date.now(); if (e.touches.length === e.changedTouches.length) wbTap = { t: now, n: 1, p: [], bad: false }; if (!wbTap) return; wbTap.n = Math.max(wbTap.n, e.touches.length); for (const t of e.changedTouches){ wbTap.p.push([t.identifier, t.clientX, t.clientY]); const q = inkHand.T.get(t.identifier); if (t.touchType === 'stylus' || (q?.bad && q.bad !== 'third') || inkHand.recent(800)) wbTap.bad = true; } }, { passive: true, capture: true });
 document.addEventListener('touchmove', e => { if (wbTap && !wbTap.bad) for (const t of e.changedTouches){ const p = wbTap.p.find(q => q[0] === t.identifier); if (p && Math.hypot(t.clientX - p[1], t.clientY - p[2]) > 14) wbTap.bad = true; } }, { passive: true, capture: true });
 document.addEventListener('touchend', e => { const w = wbTap; if (!w || e.touches.length) return; wbTap = null; if (w.bad || w.n < 2 || w.n > 3 || Date.now() - w.t > 320 || inkHand.recent(800) || !wbC()?.B) return; const B = wbC().B, un = w.n === 2; if (!(un ? B.H : B.R).length) return; un ? B.undo() : B.redo(); wbSay(un ? 'Undone' : 'Redone'); toast(un ? 'Undone' : 'Redone', 900); }, { passive: true, capture: true });
 
 /* ---------- pasting a screenshot, or dropping one in ---------- */
 document.addEventListener('paste', e => {
-  const C = wbC(); if (!C?.B || dialogOpen() || isTyping(document.activeElement)) return; const cd = e.clipboardData, pics = [...(cd?.items || [])].filter(i => i.kind === 'file' && i.type.startsWith('image/')).map(i => i.getAsFile()).filter(Boolean), t = cd?.getData('text/plain') || ''; e.preventDefault(); e.stopImmediatePropagation();
-  if (pics.length) return wbAddPics(pics); if (wbClip && (!t || t === 'Recall page selection')) return wbPaste(); if (!t.trim()) return; const pg = C.page(), f = C.el(pg)?._ik; if (!f) return; const z = 26 * f.z1, it = { i: inkR(), t: 'txt', x: t.trim().slice(0, 4000), z, w: f.W - 120 * f.z1, c: ink.c, pts: [[60 * f.z1, Math.max(20, wbMid(f) - 60 * f.z1), .5], [0, 0, .5]] }; it.pts[1] = [60 * f.z1 + wbTxtW(it), it.pts[0][1] + wbLines(it).length * z * WB_LH, .5]; C.B.edit(pg, [...C.doc.get(pg), it]); C.B.set('lasso'); wbSelIds(pg, [it.i]);
+  const C = wbC(); if (!C?.B || dialogOpen() || isTyping(document.activeElement) || (C.pad && !(wbClip && (C.all || C.hot)))) return; const cd = e.clipboardData, pics = [...(cd?.items || [])].filter(i => i.kind === 'file' && i.type.startsWith('image/')).map(i => i.getAsFile()).filter(Boolean), t = cd?.getData('text/plain') || ''; e.preventDefault(); e.stopImmediatePropagation();
+  if (pics.length && !C.pad) return wbAddPics(pics); if (wbClip && (!t || t === 'Recall page selection')) return wbPaste(); if (!t.trim()) return; const pg = C.page(), f = C.el(pg)?._ik; if (!f) return; const z = 26 * f.z1, it = { i: inkR(), t: 'txt', x: t.trim().slice(0, 4000), z, w: f.W - 120 * f.z1, c: ink.c, pts: [[60 * f.z1, Math.max(20, wbMid(f) - 60 * f.z1), .5], [0, 0, .5]] }; it.pts[1] = [60 * f.z1 + wbTxtW(it), it.pts[0][1] + wbLines(it).length * z * WB_LH, .5]; C.B.edit(pg, [...C.doc.get(pg), it]); C.B.set('lasso'); wbSelIds(pg, [it.i]);
 }, true);
-document.addEventListener('dragover', e => { if (wbC() && [...(e.dataTransfer?.types || [])].includes('Files')){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
-document.addEventListener('dragenter', e => { if (wbC()) e.stopImmediatePropagation(); }, true);
-document.addEventListener('drop', e => { if (!wbC()?.B) return; const fs = [...(e.dataTransfer?.files || [])].filter(f => f.type.startsWith('image/')); if (!fs.length) return; e.preventDefault(); e.stopImmediatePropagation(); wbAddPics(fs); }, true);
+document.addEventListener('dragover', e => { if (wbC() && !wbC().pad && [...(e.dataTransfer?.types || [])].includes('Files')){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+document.addEventListener('dragenter', e => { if (wbC() && !wbC().pad) e.stopImmediatePropagation(); }, true);
+document.addEventListener('drop', e => { if (!wbC()?.B || wbC().pad) return; const fs = [...(e.dataTransfer?.files || [])].filter(f => f.type.startsWith('image/')); if (!fs.length) return; e.preventDefault(); e.stopImmediatePropagation(); wbAddPics(fs); }, true);
 
 /* ---------- a PDF of the notebook, on white with dark ink so it prints ---------- */
 async function wbPdf(some){
@@ -27451,7 +27277,7 @@ function wbSettings(){
     d.addEventListener('change', e => { const k = e.target.dataset?.wbo, on = e.target.checked; if (!k) return; e.stopPropagation(); if (['sh', 'sc', 'fg'].includes(k)){ ink[k] = on; inkSave(); inkTouchCss(); } else { wbo[k] = on; wboSave(); } wbkOpts(); });
     d.addEventListener('click', e => { const b = e.target.closest('[data-wbst]'); if (!b) return; ink.st = +b.dataset.wbst; inkSave(); [...b.parentElement.children].forEach(x => x.setAttribute('aria-checked', String(x === b))); }); });
 }
-function wbkOpts(){ for (const r of [wbk?.root, $('#ppib')]) if (r) for (const k of ['left', 'big', 'strong']) r.classList.toggle('wbo-' + k, !!wbo[k]); }
+function wbkOpts(){ for (const r of [wbk?.root, $('#ppib'), ...document.querySelectorAll('.padib')]) if (r) for (const k of ['left', 'big', 'strong']) r.classList.toggle('wbo-' + k, !!wbo[k]); }
 
 /* ---------- the highlighter's and the tape's settings, under their buttons ---------- */
 const HL_COLS = ['#ffe14d', '#7ee787', '#ff9ecb', '#8ecbff', '#ffb86b'];
@@ -27472,12 +27298,95 @@ function wbKeys(e, k, c){
   if (k === '[' || k === ']'){ const xs = [...wbk.host.children], i = xs.findIndex(x => x.dataset.pg === wbkPage()) + (k === ']' ? 1 : -1); if (xs[i]) wbkGo(xs[i].dataset.pg); return true; } return false;
 }
 
+/* ===== The scratchpads, on the notebook's drawing board (28 Dec 2026) =====
+   One pad for the cards, the question bank and both of their full screens: the paper's tools on top, the notebook's pens, page and sharpness.
+   wbPad(o): root; sheets [{ key, el, hs, h, grow }] (el is the page, hs what it scrolls sideways in when zoomed; no hs: a clear layer over something, as
+   big as that is); doc from padDoc; tool, z. A sheet's units are screen pixels at 100%. Its canvas (.padink) holds only the part in view, at one canvas
+   pixel to one screen pixel, so a long page or a zoomed one is as sharp as a short one; .wbhit over it listens. */
+let padNow = null;
+function padDoc(pages, save){ const D = { pg: new Map(Object.entries(pages || {})), get: k => D.pg.get(k) || [], put: (k, s) => { D.pg.set(k, s); save?.(); }, flush: async () => {}, on: new Set() }; return D; }
+function wbPad(o){
+  const root = o.root, P = { pad: true, root, doc: o.doc, open: new Set(), all: o.all, cols: () => inkCols(padDark()), rootEl: () => root, body: () => root, key: o.sheets[o.sheets.length - 1].key, page: () => P.key, S: new Map(), el: k => P.S.get(k)?.el }, MAXZ = 6;
+  const bar = root.querySelector('.padib'), dpr = () => Math.min(3, devicePixelRatio || 1), vs = el => { for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) if (!e.classList.contains('padhs') && /auto|scroll/.test(getComputedStyle(e).overflowY)) return e; return document.scrollingElement; };
+  /* what can be seen of a sheet, on the screen */
+  const clip = S => { let t = 0, l = 0, r = innerWidth, b = innerHeight; for (const e of [S.hs, S.vs]) if (e && e !== document.scrollingElement){ const q = e.getBoundingClientRect(); t = Math.max(t, q.top); l = Math.max(l, q.left); r = Math.min(r, q.right); b = Math.min(b, q.bottom); } return { t, l, r, b }; };
+  P.view = () => { const S = P.S.get(P.key), c = clip(S), e = S.el.getBoundingClientRect(), t = Math.max(c.t, e.top, bar.getBoundingClientRect().bottom), b = Math.max(t + 60, Math.min(c.b, e.bottom)), l = Math.max(c.l, e.left), r = Math.min(c.r, e.right); return { top: t, bottom: b, left: l, right: r, width: r - l, height: b - t }; };
+  P.B = inkBoard({ doc: P.doc, bar: () => bar.querySelector('.inkbar'), root: () => root, page: P.page, cols: P.cols, ctx: P, stepped: wbSelClear,
+    surf: { objs: wbObjs, tool: wbTool, neat: k => wbSay('Tidied into a ' + k), ready: f => { P.key = f.key; draw(P.S.get(f.key)); } },
+    tool: t => { if (t !== 'lasso') wbSelClear(); if (root.dataset.tool && root.dataset.tool !== t) wbSay(WB_TOOLS[t] || ''); root.dataset.tool = t; o.onTool?.(t); const b = bar.querySelector('[data-pad="pen"]:not([data-q])'); if (b) b.innerHTML = INK_IC[ink.k === 'b' ? 'ball' : 'pen']; },
+    changed: k => { if (wbS && !wbS.keep) wbSelClear(); room(P.S.get(k)); },
+    reveal: k => { const S = P.S.get(k), v = P.view(), r = S?.el.getBoundingClientRect(); if (r && (r.bottom < v.top || r.top > v.bottom)) S.el.scrollIntoView({ block: 'nearest' }); } });
+  if (o.hist){ P.B.H = o.hist.H; P.B.R = o.hist.R; }
+  /* the page's size: as wide as its frame at 100%; what you write makes it longer */
+  function size(S){ if (S.hs){ const w = S.hs.clientWidth; if (w) S.W = w; S.el.style.width = S.W * S.z + 'px'; S.el.style.height = S.H * S.z + 'px'; S.el.style.setProperty('--z', S.z); } else { S.W = S.el.clientWidth || S.W; S.H = S.el.clientHeight || S.H; } S.f.W = S.W; S.f.H = S.H; }
+  function room(S, y = 0){ if (!S?.grow) return; for (const s of P.doc.get(S.key)) if (!s.e) for (const p of s.pts) if (p[1] > y) y = p[1]; if (y < S.H - 300) return; S.H = Math.ceil((y + 300 + S.grow) / 100) * 100; size(S); wbObjs(S.f); o.grew?.(S.key, S.H); }
+  const place = S => { const f = S.f, w = S.win; if (!w) return; const css = `left:${w.ox * S.z}px;top:${w.oy * S.z}px;width:${w.W / w.u * S.z}px;height:${w.H / w.u * S.z}px`; f.cv.style.cssText = css; };
+  /* the part in view and some round it (less of it before it's ever drawn less finely) */
+  function draw(S, force){
+    if (!S || (inkLive && inkLive === S.f)) return; const e = S.el.getBoundingClientRect(), c = clip(S), z = S.z, d = dpr(), v = [Math.max(0, (c.l - e.left) / z), Math.max(0, (c.t - e.top) / z), Math.min(S.W, (c.r - e.left) / z), Math.min(S.H, (c.b - e.top) / z)]; if (v[2] <= v[0] || v[3] <= v[1]) return;
+    const w = S.win; if (!force && w && w.z === z && w.b[0] <= v[0] + .5 && w.b[1] <= v[1] + .5 && w.b[2] >= v[2] - .5 && w.b[3] >= v[3] - .5) return; let b, u = z * d;
+    for (const q of [1, .5, .2, 0]){ const mx = (v[2] - v[0]) * .2 * q, my = (v[3] - v[1]) * .7 * q; b = [Math.max(0, v[0] - mx), Math.max(0, v[1] - my), Math.min(S.W, v[2] + mx), Math.min(S.H, v[3] + my)]; if ((b[2] - b[0]) * (b[3] - b[1]) * u * u <= 9e6) break; }
+    const area = (b[2] - b[0]) * (b[3] - b[1]) * u * u; if (area > 9e6) u *= Math.sqrt(9e6 / area);
+    /* start on a whole pixel of the screen, so nothing is smudged between two */
+    const on = (x, at) => x - (((at + x * z) * d) % 1 + 1) % 1 / d / z; b[0] = on(b[0], e.left); b[1] = on(b[1], e.top); const W = Math.ceil((b[2] - b[0]) * u), H = Math.ceil((b[3] - b[1]) * u); S.win = { u, ox: b[0], oy: b[1], W, H, z, b: [b[0], b[1], b[0] + W / u, b[1] + H / u] }; place(S); S.f.window({ u, ox: b[0], oy: b[1], W, H });
+  }
+  P.draw = force => { for (const S of P.S.values()) draw(S, force); }; let raf = 0; const soon = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (P.dead) return; P.draw(); if (wbS?.f.C === P) wbSelBar(); }); }; P.soon = soon;
+  P.fit = () => { for (const S of P.S.values()){ if (S.min) S.H = Math.max(S.H, S.min()); size(S); room(S); } P.draw(true); if (wbS?.f.C === P) wbSelFit(); };
+  /* zoom, keeping the point (ax, ay) of the screen where it is. The last picture is stretched while fingers move, and drawn again as soon as they stop */
+  let zt = 0; const M = P.S;
+  P.zoom = (z, ax, ay, dx = 0, dy = 0) => {
+    const S = M.get(o.sheets.find(s => s.hs)?.key); if (!S) return; z = Math.max(1, Math.min(MAXZ, z)); if (Math.abs(z - 1) < .02) z = 1; const v = P.view(); if (ax == null){ ax = (v.left + v.right) / 2; ay = (v.top + v.bottom) / 2; } const r = S.el.getBoundingClientRect(), fx = (ax - dx - r.left) / S.z, fy = (ay - dy - r.top) / S.z;
+    if (z !== S.z){ S.z = z; P.z = z; size(S); place(S); } const q = S.el.getBoundingClientRect(); S.hs.scrollLeft += q.left + fx * z - ax; S.vs.scrollTop += q.top + fy * z - ay; const b = bar.querySelector('[data-pad="z100"]'); if (b){ b.hidden = z === 1; b.textContent = Math.round(z * 100) + '%'; } o.onZoom?.(z); clearTimeout(zt); zt = setTimeout(() => { if (!P.dead) P.draw(); }, 70); if (wbS?.f.C === P) wbSelBar();
+  };
+  let pin = null; const two = e => inkHand.list(e).filter(t => t.target.closest?.('.padsheet') && root.contains(t.target)), on = (t, f) => root.addEventListener(t, f, { passive: false });
+  const start = L => { const m = ppTouchMid(L); inkLive?.abort(); pin = { z: P.z, d: m.d, m, live: false }; };
+  on('touchstart', e => { const L = two(e); if (L.length !== 2 || inkHand.down) return; e.preventDefault(); start(L); });
+  on('touchmove', e => { const L = two(e); if (L.length !== 2){ pin = null; return; } if (!pin){ if (inkHand.down) return; start(L); } if (e.cancelable) e.preventDefault(); const m = ppTouchMid(L); if (!pin.live && Math.abs(m.d - pin.d) > 12){ pin.live = true; pin.d = m.d; } P.zoom(pin.live ? pin.z * m.d / pin.d : P.z, m.x, m.y, m.x - pin.m.x, m.y - pin.m.y); pin.m = m; });
+  const up = e => { if (two(e).length < 2) pin = null; }; on('touchend', up); on('touchcancel', up);
+  let gz = 1; on('gesturestart', e => { if (!e.target.closest?.('.padsheet')) return; e.preventDefault(); gz = P.z; }); on('gesturechange', e => { if (!e.target.closest?.('.padsheet')) return; e.preventDefault(); if (!inkHand.T.size) P.zoom(gz * e.scale, e.clientX, e.clientY); });
+  on('wheel', e => { if ((!e.ctrlKey && !e.metaKey) || !e.target.closest('.padsheet')) return; e.preventDefault(); P.zoom(P.z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .01), e.clientX, e.clientY); });
+  on('click', e => { if (P.B.press(e)) return void e.stopPropagation(); const a = e.target.closest('[data-pad]')?.dataset.pad; if (a === 'z100'){ e.stopPropagation(); P.zoom(1); } else if (a === 'more'){ e.stopPropagation(); padMore(P, e.target.closest('[data-pad]')); } });
+  P.z = o.z || 1;
+  for (const s of o.sheets){
+    const cv = document.createElement('canvas'), hit = document.createElement('div'); cv.className = 'ppink padink'; cv.setAttribute('aria-hidden', 'true'); hit.className = 'wbhit padhit'; s.el.classList.add('padsheet'); s.el.append(cv, hit); cv._hit = hit; cv._ring = s.el;
+    const S = { ...s, H: s.h || 400, W: 400, z: s.hs ? P.z : 1, vs: vs(s.el) }; S.f = P.B.surf(cv, s.key, 900, 1, 1260); S.f.z1 = 1; S.f.onDraw = y => { if (S.grow && y > S.H - 300) room(S, y); }; s.el._ik = S.f; P.S.set(s.key, S);
+  }
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => { if (!P.dead && root.isConnected) P.fit(); })); for (const s of o.sheets) ro.observe(s.hs || s.el); document.addEventListener('scroll', soon, { passive: true, capture: true }); addEventListener('resize', soon);
+  P.off = () => { if (P.dead) return; P.dead = true; ro.disconnect(); document.removeEventListener('scroll', soon, true); removeEventListener('resize', soon); clearTimeout(zt); if (wbS?.f.C === P) wbSelClear(); if (padNow === P){ wbRule.set(false); padNow = null; } $('.wbta')?.blur(); P.B.off(); };
+  if (padNow && !padNow.root.isConnected) padNow.off(); padNow = P; bar.querySelector('.inkbar')._cols = P.cols; wbkOpts(); wbkHl(); inkQSync(); P.B.set(['pen', 'eraser', 'hl', 'lasso', 'tape', 'text'].includes(o.tool) ? o.tool : 'pen'); P.zoom(P.z); P.fit(); return P;
+}
+/* the tools, as on a paper: press the one in hand for its settings */
+function padBar(label, right = ''){
+  const tb = (a, l, set) => `<button type="button" class="inkb" data-pad="${a}" aria-pressed="false"${set ? ' aria-haspopup="dialog"' : ''} aria-label="${l}" title="${l}${set ? '. Press again for its settings' : ''}">${WB_IC[a] ? wbIc(WB_IC[a]) : INK_IC[a === 'pen' && ink.k === 'b' ? 'ball' : a]}</button>`;
+  return `<div class="ppib padib"><div class="wbar"><div class="wbl inkt">${[['undo', 'Undo'], ['redo', 'Redo']].map(([a, l]) => `<button type="button" class="inkb" data-pad="${a}" aria-label="${l}" title="${l}" disabled>${INK_IC[a]}</button>`).join('')}</div>
+    <div class="inkbar" role="toolbar" aria-label="${label}"><div class="inkt quick">${tb('lasso', 'Lasso', 1)}${tb('pen', 'Pen', 1)}${tb('hl', 'Highlighter', 1)}${tb('eraser', 'Eraser', 1)}${tb('tape', 'Tape', 1)}${tb('text', 'Text')}<button type="button" class="inkb" data-wb="kkit" aria-pressed="false" aria-haspopup="menu" aria-label="Toolbox" title="Toolbox: diagrams, ruler, laser">${wbIc(WB_IC.kit)}</button><span class="wbdiv"></span>${[0, 1, 2].map(q => `<button type="button" class="inkb inkq" data-pad="pen" data-q="${q}" aria-pressed="false" aria-haspopup="dialog"></button>`).join('')}</div></div>
+    <div class="wbr"><button type="button" class="wbb wbz" data-pad="z100" title="Back to 100%" hidden></button><button type="button" class="wbb" data-pad="more" aria-haspopup="menu" aria-label="More" title="More">${wbIc(WB_IC.more)}</button>${right}</div></div><span class="wbsay" role="status"></span></div>`;
+}
+const padBtn = (a, l, ic) => `<button type="button" class="wbb" data-pad="${a}" aria-label="${l}" title="${l}">${wbIc(ic)}</button>`, PAD_FULL = '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>', PAD_X = '<path d="M6 6l12 12M18 6 6 18"/>';
+function padMore(P, b){ inkPopClose(); const r = b.getBoundingClientRect(), any = P.doc.get(P.page()).length; menuAt((wbClip ? '<button data-wb="ktpaste">Paste</button>' : '') + (P.root.id === 'padwrap' && any ? '<button data-wb="pdsave">Save to this card</button>' : '') + '<button data-wb="kset">Writing settings…</button>' + (any ? '<hr><button data-wb="pdclr">Clear the page</button>' : ''), { x: r.left - 140, y: r.bottom + 6 }); }
+/* what a button with data-wb does on a pad */
+function padAct(a, b){
+  const P = wbC(); if (!P?.pad) return; if (a === 'ktape') return wbTapeFlip(b.dataset.i, undefined, P); inkPopClose(); if (a === 'kkit' || a.startsWith('kt-')) return wbKitAct(a, b); if (a.startsWith('sk')) return wbSelAct(a, b);
+  if (a === 'ktcov' || a === 'ktlift') return wbTapeAll(a === 'ktlift'); if (a === 'ktall') return wbSelAll(P.page()); if (a === 'ktpaste') return wbPaste(); if (a === 'kset') return wbSettings(); if (a === 'pdclr') return P.B.clear(P.page()); if (a === 'pdsave') return padSave();
+}
+/* which of them ⌘Z and the keys are for: the one you last touched */
+document.addEventListener('pointerdown', e => { if (padNow && !e.target.closest?.('#menu,#layer,#tpop,.wbrule,.toast')) padNow.hot = padNow.root.contains(e.target); }, true);
+addEventListener('keydown', e => {
+  const P = wbC(); if (!P?.pad || dialogOpen() || $('#menu') || $('#tpop') || $('.inkpop') || $('.lightbox') || isTyping(document.activeElement) || e.altKey) return; const k = e.key.toLowerCase(), c = e.metaKey || e.ctrlKey;
+  if (c && k === 'z' && (P.all || P.hot) && (e.shiftKey ? P.B.R : P.B.H).length){ e.preventDefault(); e.stopImmediatePropagation(); return e.shiftKey ? P.B.redo() : P.B.undo(); }
+  if (k === 'i' || (!P.all && !wbS && !(k === 'escape' && P.hot && !['pen', 'eraser'].includes(P.B.tool)))) return; if (wbKeys(e, k, c)){ e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+/* the page it was on has gone: the ruler and the rest go with it */
+{ const o = render; render = function(...a){ const r = o.apply(this, a); if (padNow && !padNow.root.isConnected) padNow.off(); document.body.classList.toggle('padover', !!$('#padwrap.full, .hq-pad:not(.out)')); return r; }; }
+/* closing a box draws the page again, which would shut the pad under a question: a box opened from a pad changes nothing on the page, so it just goes */
+{ const o = closeDialog; closeDialog = function(...a){ if (wbC()?.pad && (padNow.all || padNow.hot) && view.name !== 'study' && !ed){ $('#layer').innerHTML = ''; return; } return o.apply(this, a); }; }
+
 /* ===== The toolbox (28 Dec 2026, night), after going through Goodnotes and Notability: a ruler, a laser pointer, line styles, turning a selection,
    and what neither has: a flashcard straight from your working. Works the same on notebooks and papers (wbC()). ===== */
 Object.assign(WB_IC, { kit: '<path d="M4 9.500h16v9.500H4zM9 9.500V6.500h6v3M4 13.500h16M12 12.200v2.600"/>', ruler: '<path d="M3.500 15.500 15.500 3.500l5 5-12 12z"/><path d="M7 12l2 2M10 9l2.700 2.700M13 6l2 2"/>', zoom: '<rect x="3.500" y="4" width="17" height="16" rx="2.5"/><path d="M3.500 13h17"/><rect x="7" y="6.500" width="5" height="3.500" rx="1"/>', laser: '<path d="M5 19 13 11"/><circle cx="16" cy="8" r="1.800" fill="currentColor"/><path d="M16 2.5v2M21.5 8h-2M20 4l-1.5 1.5M20 12l-1.5-1.5M12 4l1.5 1.5"/>', shapes: '<path d="M4 20V5M4 20h16"/><path d="M5 17c4 0 5-9 14-10"/>', mic: '<rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.5a6.500 6.500 0 0 0 13 0M12 18v3"/>', find: '<circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500 20.500 20.500"/>' });
 function wbKitMenu(b){
   const r = b.getBoundingClientRect(), row = (a, ic, l, on) => `<button data-wb="${a}" class="wbkr">${wbIc(WB_IC[ic])}<span>${l}</span>${on ? '<i>✓</i>' : ''}</button>`, C = wbC(), n = wbk ? wbRecs(wbk.id).length : 0;
-  menuAt(row('kt-shapes', 'shapes', 'Diagrams…') + row('kt-ruler', 'ruler', 'Ruler', wbRule.on) + (wbk ? row('kt-zoom', 'zoom', 'Zoom window', !!wbk.zw) : '') + row('kt-laser', 'laser', 'Laser pointer', C?.B?.tool === 'laser') + (wbk ? '<hr>' + (wbAud.rec ? row('kt-stop', 'mic', 'Stop recording') : row('kt-rec', 'mic', 'Record audio')) + (n ? row('kt-recs', 'mic', `Recordings (${n})`) : '') : '') + (innerWidth <= 800 ? '<hr>' + row('kpic', 'pic', 'Add a photo') : ''), { x: r.left - 60, y: r.bottom + 6 });
+  menuAt(row('kt-shapes', 'shapes', 'Diagrams…') + row('kt-ruler', 'ruler', 'Ruler', wbRule.on) + (wbk ? row('kt-zoom', 'zoom', 'Zoom window', !!wbk.zw) : '') + row('kt-laser', 'laser', 'Laser pointer', C?.B?.tool === 'laser') + (wbk ? '<hr>' + (wbAud.rec ? row('kt-stop', 'mic', 'Stop recording') : row('kt-rec', 'mic', 'Record audio')) + (n ? row('kt-recs', 'mic', `Recordings (${n})`) : '') : '') + (innerWidth <= 800 && !C?.pad ? '<hr>' + row('kpic', 'pic', 'Add a photo') : ''), { x: r.left - 60, y: r.bottom + 6 });
 }
 function wbKitAct(a, b){
   const C = wbC(); if (!C?.B) return; if (a === 'kkit') return wbKitMenu(b); if (a === 'kt-ruler') return wbRule.set(!wbRule.on); if (a === 'kt-laser') return C.B.set(C.B.tool === 'laser' ? 'pen' : 'laser'); if (a === 'kt-shapes') return wbElems(); if (a === 'kt-zoom') return wbZoomWin(!wbk.zw);
@@ -28083,8 +27992,8 @@ let cmQf = !!ls.get('md-qf', false);
 let cmOpen = ls.get('md-plopen', null), cmNote = false;
 function cmListHead(k, open){
   if (todoTabRen === k) return plListHead(k);
-  const nm = todoTabName(k), n = plWith(k, () => todoTasks(todoList(null)).length);
-  return `<div class="plh"><h2><button type="button" data-act="cm-fold" data-v="${k}" aria-expanded="${open}">${CM_CHEV}${esc(nm)}</button></h2><small>${n || ''}</small><span class="grow"></span>${open ? `<button type="button" class="cm-q" data-act="pl-add" data-v="${k}" aria-label="Add to ${esc(nm)}">Add</button><button type="button" class="abi cm-dots" data-act="pl-list" data-v="${k}" aria-haspopup="true" aria-label="Rename, move or delete ${esc(nm)}" title="Rename, move or delete this list">${MO_DOTS}</button>` : ''}</div>`;
+  const nm = todoTabName(k), n = plWith(k, () => todoTasks(todoList(null)).length), done = todoTicked(k).length;
+  return `<div class="plh"><h2><button type="button" data-act="cm-fold" data-v="${k}" aria-expanded="${open}">${CM_CHEV}${esc(nm)}</button></h2><small>${n || ''}</small><span class="grow"></span>${open && done ? tdClr(done, k, '', nm) : ''}${open ? `<button type="button" class="cm-q" data-act="pl-add" data-v="${k}" aria-label="Add to ${esc(nm)}">Add</button><button type="button" class="abi cm-dots" data-act="pl-list" data-v="${k}" aria-haspopup="true" aria-label="Rename, move or delete ${esc(nm)}" title="Rename, move or delete this list">${MO_DOTS}</button>` : ''}</div>`;
 }
 function cmLists(f){
   const ks = todoKeys().filter(k => k !== plLead()), has = k => plWith(k, () => todoTasks(todoList(null)).length);
