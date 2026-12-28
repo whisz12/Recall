@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261228044733 min-shell:1.27.0 -->
+<!-- recall-build:20261228140146 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7650,16 +7650,19 @@ html:is(.lh,#_#__):not(#_) body.wbopen #toast button{font-family:var(--wbf)}
 html:is(.lh,#_#__) body.wbopen #menu{border:1px solid var(--border-2);border-radius:13px;background:var(--surface);overflow:hidden}
 html:is(.lh,#_#__) body.wbopen #menu :is(button,.wbmh){font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 .wbbody{position:relative;flex:1;min-height:0}
-/* camera.js moves .wbpages; nothing here scrolls by itself. A page is --wbw wide at 100% and everything in it is scaled with it, except .wbpo, which lies over a page in screen pixels */
+/* camera.js moves .wbpages; nothing here scrolls by itself. A page is --wbw wide at 100% and everything in it is scaled with it, and on an iPad blurred by it, so only the rough picture is in there. .wbpv (the sharp ink and the tape) and .wbpo lie over a page in screen pixels */
 .wbscroll{position:absolute;inset:0;overflow:hidden;outline:0;background:var(--gap);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .wbpages{position:absolute;left:0;top:0;width:var(--wbw,900px);transform-origin:0 0;will-change:transform}
 .wbpage{position:absolute;left:0;top:0;width:var(--wbw,900px);height:calc(var(--wbw,900px) * 1.4);transform-origin:0 0;background-color:var(--padpg)}
 .wbbase{position:absolute;inset:0;width:100%;height:100%}
-.wbpap,.wbink{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.wbsharp{position:absolute;inset:0;pointer-events:none}
+.wbpv{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.wbwin{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.wbpap,.wbink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .wbhit{position:absolute;inset:0}
 .wbpo{position:absolute;z-index:3;pointer-events:none}
 .wbpo > .wbsel{pointer-events:auto}
-.wbpage .wbun{opacity:0}
+.wbpv .wbun{opacity:0}
 .wbface,.wbcov{background:linear-gradient(to right, transparent 85%, #000 85%, #000 90%, transparent 90%) var(--cv,#393335)}
 .wbface{position:absolute;inset:0;pointer-events:none}
 .wbscroll > .padcur{z-index:4}
@@ -7685,9 +7688,9 @@ html:is(.lh,#_#__) .wbpull.bt:hover{color:var(--fg)}
 .wbv[data-st="grow"] .wbscroll{overflow:visible;background:none}
 .wbv[data-st="grow"]::before{content:"";position:absolute;inset:0;background:var(--gap)}
 html:is(.lh,#_#__) .wbv[data-st="grow"]::before,html:is(.lh,#_#__) .wbv[data-st="grow"] :is(.wbstrip,.wbar,.wbpull){animation:wbfade .32s ease backwards !important}
-.wbv[data-st="grow"] .wbpage:not(.me){opacity:0}
+.wbv[data-st="grow"] :is(.wbpage,.wbpv):not(.me){opacity:0}
 .wbv[data-st="grow"] .wbbody{z-index:9}
-.wbpage.me{z-index:2}
+:is(.wbpage,.wbpv).me{z-index:2}
 .wbv[data-st="leave"]{pointer-events:none;animation:none}
 .wbfly{position:fixed;inset:0;z-index:39;pointer-events:none;overflow:hidden}
 .wbfly > div{position:absolute;left:0;top:0;width:var(--wbw);transform-origin:0 0;will-change:transform}
@@ -7707,7 +7710,7 @@ body.wbopen #root,body:has(> .wbfly) #root{animation:none !important}
 .wbo-txt{position:absolute;z-index:1;line-height:1.35;white-space:pre;font-family:inherit}
 html:is(.lh,#_#__):not(#_) .wbta{font-family:var(--wbf);line-height:1.35}
 .wbta{position:absolute;z-index:6;box-sizing:content-box;margin:-7px;padding:6px;border:1px dashed var(--fg-3);border-radius:0;background:var(--padpg);font-family:inherit;line-height:1.35;resize:none;overflow:hidden;outline:0;touch-action:auto}
-html:is(.lh,#_#__) .wbo-tape{position:absolute;padding:0;border:0;border-radius:0;background:repeating-linear-gradient(115deg, #e9d9a6 0 14px, #e3d197 14px 28px);box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:pointer;pointer-events:auto}
+html:is(.lh,#_#__) .wbo-tape{position:absolute;padding:0;border:0;border-radius:0;background:repeating-linear-gradient(115deg, #e9d9a6 0 calc(14px * var(--z,1)), #e3d197 calc(14px * var(--z,1)) calc(28px * var(--z,1)));box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:pointer;pointer-events:auto}
 .wbo-tape.live{opacity:.8;pointer-events:none}
 html:is(.lh,#_#__) .wbo-tape.open{background:none;box-shadow:none;outline:1px dashed #b89c4a;pointer-events:none}
 .wbo-tape span{display:none}
@@ -7894,8 +7897,8 @@ html:is(.lh,#_#__) .wbor{display:flex;justify-content:space-between;gap:12px;wid
 html:is(.lh,#_#__) .wbor:hover{background:var(--hover)}
 .wbor em{font-style:normal;color:var(--fg-3);font-variant-numeric:tabular-nums}
 .wbor i{display:inline-block;width:9px;height:13px;margin-right:9px;background:#ff5a4f;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
-.wbth.mk .wbc::after,.wbpage.mk::after{content:"";position:absolute;right:9%;top:0;width:15px;height:23px;background:#ff5a4f;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);pointer-events:none}
-.wbpage.mk::after{right:5%;width:3%;height:auto;aspect-ratio:15/23}
+.wbth.mk .wbc::after,:is(.wbpage,.wbpv).mk::after{content:"";position:absolute;right:9%;top:0;width:15px;height:23px;background:#ff5a4f;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);pointer-events:none}
+:is(.wbpage,.wbpv).mk::after{right:5%;width:3%;height:auto;aspect-ratio:15/23}
 .wbth.picked .wbc{outline:3px solid #4d8dff;outline-offset:1px}
 .wbth.picked .wbc::before{content:"✓";position:absolute;right:6px;bottom:6px;z-index:1;width:22px;height:22px;border-radius:50%;background:#4d8dff;color:#fff;font:600 13px/22px var(--wbf);text-align:center}
 .wbtb > span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -9580,7 +9583,7 @@ function inkSurface(cv, strokes, onChange, opt = {}){
   }
   /* while it's being drawn a highlighter stroke has a layer of its own under the ink: solid, the layer see-through, so it doesn't darken where it overlaps */
   function liveHl(s){
-    if (!hv){ hv = document.createElement('canvas'); hv.className = 'wbhl'; const k = Math.min(1, 1600 / cv.width); hv.width = cv.width * k; hv.height = cv.height * k; if (cv._hit) hv.style.cssText = cv.style.cssText + ';transform-origin:0 0'; cv.before(hv); s.drawn = 0; }
+    if (!hv){ hv = document.createElement('canvas'); hv.className = 'wbhl'; const k = Math.min(1, 2600 / cv.width); hv.width = cv.width * k; hv.height = cv.height * k; if (cv._hit) hv.style.cssText = cv.style.cssText + ';transform-origin:0 0'; cv.before(hv); s.drawn = 0; }
     const g = hv.getContext('2d'), k = u * hv.width / cv.width, P = s.pts; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, hv.width, hv.height); g.translate(-ox * k, -oy * k);
     const o = { ...s, q: null }; g.scale(k, k); g.lineWidth = s.w; g.lineJoin = 'round'; g.lineCap = P.length < 3 ? 'round' : 'butt'; g.strokeStyle = inkCol(s.c, cols()); if (s.g) inkFill(g, s, 1, cols()); if (s.y) inkDash(g, s, 1, cols()); else g.stroke(inkHlPath(o)); hv.style.opacity = s.y ? 1 : ''; s.drawn = P.length - 1;
   }
@@ -26653,7 +26656,10 @@ document.addEventListener('contextmenu', e => { if (e.target.closest?.('.ppink,.
    (UIScrollView's rate), and anything past an edge glides back on a critically damped spring: 14.5 a second is what the recording measures (56%, 21%, 7%
    of the way left after each tenth). The zoom stays exactly where it's left, up to 10 times.
    Each near page has a rough picture of the whole page (wbbase), and over it a sharp one of only the part in view: wbpap (paper, photos, text) and
-   wbink (the ink, an inkSurface). The sharp ones are drawn again when the camera rests or runs off their edge, so zooming in never needs a huge canvas. */
+   wbink (the ink, an inkSurface). The sharp ones are drawn again when the camera rests or runs off their edge, so zooming in never needs a huge canvas.
+   The rough pictures are in wbpages, which is scaled. The sharp ones, and tape, must never be inside anything scaled: an iPad keeps a scaled layer as a
+   picture at normal size and stretches it, so at 10 times the ink was a tenth as sharp as it was drawn. They're in wbsharp, in screen pixels: a wbpv lies over
+   each page, and its wbwin holds the canvases at one canvas pixel to one screen pixel (scaled only during a pinch, until it's drawn again). */
 const WBC = { spring: .0145, coast: 500, max: 10, home: .926, gap: .0115, pull: 105 };
 const wbStill = () => reducedMotion();
 function wbCam(K){
@@ -26709,14 +26715,18 @@ function wbCam(K){
   /* a layer in screen pixels over one page, for what mustn't grow with the zoom: the lasso, the typing box */
   C.host = key => { let el = C.over.get(key); if (!el){ el = document.createElement('div'); el.className = 'wbpo'; C.over.set(key, el); sc.appendChild(el); C.lay1(key, el); } return el; };
   C.lay1 = (key, el) => { const i = C.keys.indexOf(key); if (i < 0) return void (el.remove(), C.over.delete(key)); const r = C.rect(i); el.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; };
+  /* the screen-pixel layer over page i; near pages follow every frame, the rest when the camera stops (a tape far away can still be reached with Tab) */
+  let laid = new Set(); const lay = (el, i) => { const pv = el._pv, r = C.rect(i); pv.style.transform = `translate(${r.x}px,${r.y}px)`; if (pv._w !== r.w || pv._h !== r.h){ pv._w = r.w; pv._h = r.h; pv.style.width = r.w + 'px'; pv.style.height = r.h + 'px'; pv.style.setProperty('--z', C.z / WBC.home); } win(el); };
+  const win = el => { if (!el._w) return; const k = C.z * dpr() / el._zr; el._win.style.transform = `translate3d(${el._w[0] * C.z}px,${el._w[1] * C.z}px,0)` + (Math.abs(k - 1) < 1e-6 ? '' : ` scale(${k})`); };
+  const layAll = all => { const xs = host.children, n = xs.length; if (!n) return; const a = all ? 0 : Math.max(0, ix(-C.ty / C.z) - 1), b = all ? n - 1 : Math.min(n - 1, ix((C.H - C.ty) / C.z) + 1), now = new Set(); for (let i = a; i <= b; i++) if (xs[i]._pv){ lay(xs[i], i); now.add(xs[i]); } for (const el of laid) if (!now.has(el) && el.isConnected && el.parentElement === host){ const i = C.keys.indexOf(el.dataset.pg); if (i >= 0) lay(el, i); } laid = all ? new Set() : now; };
   C.show = () => {
-    host.style.transform = `translate3d(${C.tx}px,${C.ty}px,0) scale(${C.z})`; if (wbRule.on) wbRule.ticks(); for (const [k, el] of C.over) C.lay1(k, el); wbSelBar();
+    host.style.transform = `translate3d(${C.tx}px,${C.ty}px,0) scale(${C.z})`; layAll(); if (wbRule.on) wbRule.ticks(); for (const [k, el] of C.over) C.lay1(k, el); wbSelBar();
     /* past the last page: pull to add one */
     const e = C.edge(C.z), low = Math.max(0, e.y[0] - C.ty), pl = K.pullEl; C.pull = C.G ? low : Math.min(C.pull, low); if (pl){ const r = C.rect(C.keys.length - 1), y = r.y + r.h, on = C.pull >= WBC.pull; if (mouse){ pl.style.transform = `translate(-50%,${y + 18}px)`; pl.style.visibility = y < C.H ? '' : 'hidden'; } else if (low < 6) pl.style.opacity = 0; else { pl.style.opacity = Math.min(1, low / 40); pl.style.transform = `translate(-50%,${Math.max(y + 26, C.H - 150)}px)`; pl.style.setProperty('--p', Math.min(1, C.pull / WBC.pull)); if (pl.classList.contains('on') !== on){ pl.classList.toggle('on', on); pl.querySelector('b').textContent = on ? 'Release to add a page' : 'Pull to add a page'; } } }
     const gh = K.ghost; if (gh){ const on = low > 6; gh.style.opacity = on ? Math.min(.45, low / 160) : 0; if (on){ const r = C.rect(C.keys.length); gh.style.cssText += `;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; } }
     const n = C.on(), t = `${n + 1} of ${C.keys.length}`; if (t !== C.said){ C.said = t; wbkPos(C.quiet); }
   };
-  C.rest = () => { if (K.zw && K.zw.key !== C.page()){ const r = K.zw.box.getBoundingClientRect(), v = sc.getBoundingClientRect(); if (r.bottom < v.top || r.top > v.bottom){ const f = K.el(C.page())?._ik; wbZwPage(C.page()); wbZwTo(K.zw.x0, f ? Math.round((wbMid(f) - 60) / 30) * 30 : 0, true); } }
+  C.rest = () => { layAll(true); if (K.zw && K.zw.key !== C.page()){ const r = K.zw.box.getBoundingClientRect(), v = sc.getBoundingClientRect(); if (r.bottom < v.top || r.top > v.bottom){ const f = K.el(C.page())?._ik; wbZwPage(C.page()); wbZwTo(K.zw.x0, f ? Math.round((wbMid(f) - 60) / 30) * 30 : 0, true); } }
     for (const [k, el] of C.over) if (!el.firstChild){ el.remove(); C.over.delete(k); } C.quiet = false; };
   /* ---- pictures ---- */
   const els = () => host.children;
@@ -26734,8 +26744,8 @@ function wbCam(K){
     const MAX = 9e6, sy = C.tops[i]; let zr = C.z * dpr(), w; for (const q of [1, .6, .3, 0]){ const m = .3 * q * C.H / C.z, mx = C.B * C.z <= C.W * 1.35 ? 1e9 : .25 * q * C.W / C.z; w = [Math.max(0, v[0] - mx), Math.max(0, v[1] - m), Math.min(C.B, v[2] + mx), Math.min(ph(i), v[3] + m)]; if ((w[2] - w[0]) * (w[3] - w[1]) * zr * zr <= MAX) break; }
     const area = (w[2] - w[0]) * (w[3] - w[1]) * zr * zr; if (area > MAX) zr *= Math.sqrt(MAX / area);
     /* start on a whole pixel of the screen, so nothing is smudged between two */
-    w[0] = Math.floor(w[0] * zr) / zr; w[1] = Math.floor((sy + w[1]) * zr) / zr - sy; const W = Math.ceil((w[2] - w[0]) * zr), H = Math.ceil((w[3] - w[1]) * zr), u = zr * C.B / WB_W, o = { u, ox: w[0] * WB_W / C.B, oy: w[1] * WB_W / C.B, W, H }, css = `width:${W}px;height:${H}px;transform:translate(${w[0]}px,${w[1]}px) scale(${1 / zr})`;
-    el._w = w; el._z = C.z; el._o = o; el._pap.width = W; el._pap.height = H; el._pap.style.cssText = css; wbkPaper(el._pap.getContext('2d'), o, K, el.dataset.pg, el._ik.strokes, () => C.papers(el, true)); el._ik.cv.style.cssText = css; el._ik.window(o);
+    w[0] = Math.floor(w[0] * zr) / zr; w[1] = Math.floor((sy + w[1]) * zr) / zr - sy; const W = Math.ceil((w[2] - w[0]) * zr), H = Math.ceil((w[3] - w[1]) * zr), u = zr * C.B / WB_W, o = { u, ox: w[0] * WB_W / C.B, oy: w[1] * WB_W / C.B, W, H }, d = dpr();
+    el._w = w; el._z = C.z; el._zr = zr; el._o = o; el._win.style.width = W / d + 'px'; el._win.style.height = H / d + 'px'; win(el); el._pap.width = W; el._pap.height = H; wbkPaper(el._pap.getContext('2d'), o, K, el.dataset.pg, el._ik.strokes, () => C.papers(el, true)); el._ik.window(o);
   }
   /* photos, text or the paper changed, the window didn't */
   const sig = st => st.filter(s => s.t === 'img' || s.t === 'txt').map(s => [s.i, s.x, s.c, s.z, s.pts]).map(a => JSON.stringify(a)).join();
@@ -26744,11 +26754,11 @@ function wbCam(K){
   C.ready = el => { const i = C.keys.indexOf(el.dataset.pg); C.G = null; if (C.A || C.zooming){ C.stop(); C.to = null; C.done = null; clearTimeout(C.zt); C.zooming = false; } settlePx(); C.show(); if (!el._ik) wbkMount(el); const v = seen(i); if (v && !(el._z === C.z && covers(el._w, v))) sharp(el, v, i); };
   /* draws what's most needed, a little each frame; true while there's more to do */
   C.draw = now => {
-    if (!K.B) return false; const xs = els(), i0 = ix(-C.ty / C.z), i1 = ix((C.H - C.ty) / C.z), busy = !!(C.G?.on || C.A), pinch = C.G?.n > 1 || C.zooming, fast = Math.hypot(C.vx, C.vy) > 2.6; let more = false, t = performance.now();
+    if (!K.B) return false; const xs = els(), i0 = ix(-C.ty / C.z), i1 = ix((C.H - C.ty) / C.z), busy = !!(C.G?.on || C.A), pinch = C.G?.n > 1 || C.zooming, steady = pinch && C.z === C.zl ? now - C.zAt > 110 : false, fast = Math.hypot(C.vx, C.vy) > 2.6; if (C.z !== C.zl){ C.zl = C.z; C.zAt = now; } let more = false, t = performance.now();
     for (let i = 0; i < xs.length; i++){ const el = xs[i], near = i >= i0 - 1 && i <= i1 + 1; if (near && !el._ik) wbkMount(el); else if (!near && el._base?.width && (i < i0 - 2 || i > i1 + 2)){ el._base.width = el._pap.width = 0; el._ik.drop(); el._w = null; el._bd = true; wbPdfDrop(K, el.dataset.pg); } }
     for (let i = i0; i <= i1; i++) if (!xs[i]._base.width) rough(xs[i], i);
     for (let i = i0; i <= i1; i++){ const el = xs[i], v = seen(i); if (!v || (inkLive && inkLive === el._ik)) continue; const same = el._z === C.z, ok = same && covers(el._w, v); if (ok) continue;
-      if (pinch ? !(C.z / (el._z || C.z) > 2.2 && now - (C.sh || 0) > 220) : busy && fast){ more = more || busy; continue; }
+      if (pinch ? !(steady || (C.z / (el._z || C.z) > 1.7 && now - (C.sh || 0) > 200)) : busy && fast){ more = more || busy || pinch; continue; }
       if (busy && performance.now() - t > 5){ more = true; continue; } sharp(el, v, i); C.sh = now; }
     if (!busy && !inkLive) for (let i = Math.max(0, i0 - 1); i <= Math.min(xs.length - 1, i1 + 1); i++) if (xs[i]._bd || !xs[i]._base?.width){ if (performance.now() - t > 9){ more = true; break; } rough(xs[i], i); }
     return more;
@@ -26762,14 +26772,19 @@ function wbCam(K){
   /* ---- fingers, wheel, trackpad ---- */
   const rc = () => sc.getBoundingClientRect(), fingers = e => [...e.touches].filter(t => t.touchType !== 'stylus' && sc.contains(t.target));
   const mid = F => { const r = rc(), n = F.length, x = F.reduce((a, t) => a + t.clientX, 0) / n - r.left, y = F.reduce((a, t) => a + t.clientY, 0) / n - r.top; return { x, y, d: n > 1 ? Math.hypot(F[0].clientX - F[1].clientX, F[0].clientY - F[1].clientY) : 1 }; };
-  function begin(F, on){ const m = mid(F), free = C.G?.free || F.length > 1, slop = C.G?.slop || (F.length === 1 && Date.now() - penUp < 1500 ? 18 : 4); C.stop(); C.to = null; clearTimeout(C.zt); C.zooming = false; const e = C.edge(C.z); C.G = { n: Math.min(2, F.length), m0: m, m, tx: free ? C.tx : unrub(C.tx, e.x, C.W), ty: free ? C.ty : unrub(C.ty, e.y, C.H), z: C.z, on: !!on, free, slop, h: C.G?.h || [] }; }
+  const ids = F => F.slice(0, 2).map(t => t.identifier).join();
+  /* how fast the fingers were carrying the page. Zooming moves the page's corner too, the further down the notebook the faster, and counting that flung him
+     pages away after a pinch: so with two fingers it's the point between them that counts, and nothing if they were zooming */
+  const speed = (G, t) => { const h = G.h, a = h[0], b = h[h.length - 1]; return !G.on || !a || b[0] - a[0] <= 8 || t - b[0] >= 60 || (G.n > 1 && Math.abs(b[3] / a[3] - 1) > .025) ? [0, 0] : [(b[1] - a[1]) / (b[0] - a[0]), (b[2] - a[2]) / (b[0] - a[0])]; };
+  function begin(F, on){ F = F.slice(0, 2); const now = performance.now(), one = F.length < 2, two = one && C.G?.n > 1, pz = two ? now : one && C.G?.pz || 0, pv = two ? speed(C.G, now) : C.G?.pv || [0, 0];   /* two fingers never lift quite together: the last one goes by what both were doing */
+    const m = mid(F), free = C.G?.free || F.length > 1, slop = C.G?.slop || (F.length === 1 && Date.now() - penUp < 1500 ? 18 : 4); C.stop(); C.to = null; clearTimeout(C.zt); C.zooming = false; const e = C.edge(C.z); C.G = { n: Math.min(2, F.length), m0: m, m, tx: free ? C.tx : unrub(C.tx, e.x, C.W), ty: free ? C.ty : unrub(C.ty, e.y, C.H), z: C.z, on: !!on, free, slop, ids: ids(F), h: [], pz, pv }; }
   function drag(m){
     const G = C.G; if (!G.on){ if (Math.hypot(m.x - G.m0.x, m.y - G.m0.y) < G.slop && Math.abs(m.d - G.m0.d) < 6) return; G.on = true; G.m0 = m; inkPopClose(); if (K.side) wbkSide(false); } G.m = m;
     if (G.n > 1){ let z = G.z * m.d / G.m0.d; const lo = C.min(); if (z < lo) z = lo * Math.pow(z / lo, .6); if (z > WBC.max) z = WBC.max * Math.pow(z / WBC.max, .3); C.z = z; const k = z / G.z; C.tx = m.x - (G.m0.x - G.tx) * k; C.ty = m.y - (G.m0.y - G.ty) * k; }
     else { const e = C.edge(C.z), x = G.tx + m.x - G.m0.x, y = G.ty + m.y - G.m0.y; if (G.free){ C.tx = x; C.ty = y; } else { C.tx = rub(x, e.x, C.W); C.ty = rub(y, e.y, C.H); } }
-    const t = performance.now(); G.h.push([t, C.tx, C.ty]); while (G.h.length > 2 && t - G.h[0][0] > 90) G.h.shift(); C.kick();
+    const t = performance.now(); G.h.push([t, G.n > 1 ? m.x : C.tx, G.n > 1 ? m.y : C.ty, m.d]); while (G.h.length > 2 && t - G.h[0][0] > 90) G.h.shift(); C.kick();
   }
-  function letGo(){ const G = C.G; C.G = null; if (!G?.on){ if (G?.n === 1 && wbAud.pl){ const r = rc(); wbAud.tap(K, G.m0.x + r.left, G.m0.y + r.top); } return C.kick(); } if (C.pull >= WBC.pull){ C.pull = 0; return wbkAddEnd(); } C.pull = 0; const h = G.h, t = performance.now(), a = h[0], b = h[h.length - 1]; let vx = 0, vy = 0; if (a && b[0] - a[0] > 8 && t - b[0] < 60){ vx = (b[1] - a[1]) / (b[0] - a[0]); vy = (b[2] - a[2]) / (b[0] - a[0]); } const lim = v => Math.max(-9, Math.min(9, v)); C.release(lim(vx), lim(vy), G.m.x, G.m.y); }
+  function letGo(){ const G = C.G; C.G = null; if (!G?.on){ if (G?.n === 1 && wbAud.pl){ const r = rc(); wbAud.tap(K, G.m0.x + r.left, G.m0.y + r.top); } return C.kick(); } if (C.pull >= WBC.pull){ C.pull = 0; return wbkAddEnd(); } C.pull = 0; const t = performance.now(), [vx, vy] = G.pz && t - G.pz < 180 ? G.pv : speed(G, t); const lim = v => Math.max(-9, Math.min(9, v)); C.release(lim(vx), lim(vy), G.m.x, G.m.y); }
   /* a Pencil that lands takes over from a palm or a finger that was moving the page, and nothing moves while it's down */
   sc.addEventListener('pointerdown', e => { if (e.pointerType === 'pen' && wbAud.pl) wbAud.tap(K, e.clientX, e.clientY); });
   var penOn = false, penUp = 0; const palm = t => (t.radiusX || 0) > INK_PALM, lift = e => { if (e.pointerType !== 'pen' || !penOn) return; penOn = false; penUp = Date.now(); setTimeout(() => { if (!C.dead) C.settle(); }, 240); };
@@ -26779,7 +26794,7 @@ function wbCam(K){
   sc.addEventListener('touchstart', e => {
     const F = fingers(e); if (!F.length || penNow(e) || (F.length === 1 && Date.now() - penUp < 220) || F.some(palm)) return; const t = e.target, own = t.closest?.('.wbsel,.wbta'); if (F.length === 1 && (own || (inkFinger() && K.B?.tool !== 'hand' && t.closest?.('.wbhit')))) return;
     if (F.length > 1) inkLive?.abort(); if (!t.closest?.('button')) e.preventDefault(); begin(F, C.G?.on || !!C.A); }, { passive: false });
-  sc.addEventListener('touchmove', e => { const F = fingers(e); if (!C.G){ if (F.length < 2 || penNow(e) || F.some(palm)) return; inkLive?.abort(); begin(F); } e.preventDefault(); if (F.length) drag(mid(F.slice(0, 2))); }, { passive: false });
+  sc.addEventListener('touchmove', e => { const F = fingers(e); if (!C.G){ if (F.length < 2 || penNow(e) || F.some(palm)) return; inkLive?.abort(); begin(F); } e.preventDefault(); if (!F.length) return; if (C.G.ids !== ids(F)) begin(F, C.G.on); drag(mid(F.slice(0, 2))); }, { passive: false });
   const up = e => { if (!C.G) return; const F = fingers(e); if (F.length) begin(F, C.G.on); else letGo(); }; sc.addEventListener('touchend', up); sc.addEventListener('touchcancel', up);
   /* a mouse drags the page with Read only in hand */
   sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || (e.button !== 1 && (e.button || K.B?.tool !== 'hand')) || e.target.closest('button,.wbsel,.wbta')) return; e.preventDefault(); const f = x => [{ clientX: x.clientX, clientY: x.clientY }], mv = x => C.G && drag(mid(f(x))), end = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); letGo(); }; begin(f(e)); addEventListener('pointermove', mv); addEventListener('pointerup', end); });
@@ -27020,12 +27035,12 @@ async function wbkOpen(id){
     <div class="wbar"><div class="wbl">${z('kside', 'All pages')}<div class="wbundo inkt" role="group" aria-label="Undo and redo">${ur}</div></div>
       <div class="inkbar" role="toolbar" aria-label="Tools"><div class="inkt quick">${tb('hand', 'Read only')}<span class="wbdiv"></span>${tb('lasso', 'Lasso', 1)}${tb('pen', 'Pen', 1)}${tb('hl', 'Highlighter', 1)}${tb('eraser', 'Eraser', 1)}${tb('tape', 'Tape', 1)}${tb('text', 'Text')}<button type="button" class="inkb" data-wb="kpic" aria-label="Add a photo" title="Add a photo">${wbIc(WB_IC.pic)}</button><button type="button" class="inkb" data-wb="kkit" aria-pressed="false" aria-haspopup="menu" aria-label="Toolbox" title="Toolbox: diagrams, ruler, zoom window, laser, audio">${wbIc(WB_IC.kit)}</button><span class="wbdiv"></span>${[0, 1, 2].map(q => `<button type="button" class="inkb inkq" data-pad="pen" data-q="${q}" aria-pressed="false" aria-haspopup="dialog"></button>`).join('')}</div></div>
       <div class="wbr">${z('kpaper', 'Paper', 1)}${z('kadd', 'Add a page')}${z('kpdf', 'Save as PDF')}${z('kmore', 'More', 1)}</div></div>
-    <div class="wbbody"><div class="wbscroll" tabindex="-1"><div class="wbghost" aria-hidden="true"></div><div class="wbpages"></div><button type="button" class="wbpull" data-wb="kaddend"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21" pathLength="1"/><g class="up"><path d="M24 33V16M17 22.500 24 15.500l7 7"/></g><g class="pg"><path d="M17.500 14h9l4.500 4.500V34H17.500z"/><path d="M24.200 21.500v8M20.200 25.500h8"/></g></svg><b>Add a page</b></button></div><span class="wbpos" role="status"></span><aside class="wbside" aria-label="Pages" hidden><div class="wbths"></div></aside></div><span class="wbsay" role="status"></span>`;
-  document.body.appendChild(K.root); document.body.classList.add('wbopen'); K.sc = K.root.querySelector('.wbscroll'); K.host = K.root.querySelector('.wbpages'); K.pullEl = K.root.querySelector('.wbpull'); K.ghost = K.root.querySelector('.wbghost'); const cam = K.cam = wbCam(K); K.pullEl.classList.toggle('bt', cam.mouse); if (!cam.mouse) K.pullEl.querySelector('b').textContent = 'Pull to add a page';
+    <div class="wbbody"><div class="wbscroll" tabindex="-1"><div class="wbghost" aria-hidden="true"></div><div class="wbpages"></div><div class="wbsharp"></div><button type="button" class="wbpull" data-wb="kaddend"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21" pathLength="1"/><g class="up"><path d="M24 33V16M17 22.500 24 15.500l7 7"/></g><g class="pg"><path d="M17.500 14h9l4.500 4.500V34H17.500z"/><path d="M24.200 21.500v8M20.200 25.500h8"/></g></svg><b>Add a page</b></button></div><span class="wbpos" role="status"></span><aside class="wbside" aria-label="Pages" hidden><div class="wbths"></div></aside></div><span class="wbsay" role="status"></span>`;
+  document.body.appendChild(K.root); document.body.classList.add('wbopen'); K.sc = K.root.querySelector('.wbscroll'); K.host = K.root.querySelector('.wbpages'); K.top = K.root.querySelector('.wbsharp'); K.pullEl = K.root.querySelector('.wbpull'); K.ghost = K.root.querySelector('.wbghost'); const cam = K.cam = wbCam(K); K.pullEl.classList.toggle('bt', cam.mouse); if (!cam.mouse) K.pullEl.querySelector('b').textContent = 'Pull to add a page';
   const bar = K.root.querySelector('.inkbar'), fl = K.root.querySelector('.wbundo'); bar._cols = () => K.colsOf(K.at); wbTabAdd(id); wbkHead(); wbkHl(); inkQSync();
   let D = null; try { D = await inkDocOpen(id); } catch (e){ console.error('ink', e); toast('Couldn’t open this notebook on this device.', 4000); if (wbk === K) go('work'); return; }
   if (wbk !== K) return inkDocClose(id); K.doc = D;
-  K.B = inkBoard({ doc: D, bar: () => bar, root: () => K.root, page: wbkPage, cols: K.cols, colsOf: K.colsOf, ctx: K, surf: { objs: f => { if (f.zw) return wbZwPaper(); wbObjs(f); cam.papers(f.cv.parentElement); }, tool: (e, f) => wbTool(e, f), ready: f => { if (!f.zw) cam.ready(f.cv.parentElement); }, stamp: () => wbAud.stamp(K), neat: k => wbSay('Tidied into a ' + k) }, tool: wbkTool, stepped: wbSelClear, changed: (key, st) => { if (wbS && !wbS.keep) wbSelClear(); wbkMini(key); cam.dirty(key); if (key === K.blank && st.length) wbkKeep(); if (wbS) wbSelBar(); },
+  K.B = inkBoard({ doc: D, bar: () => bar, root: () => K.root, page: wbkPage, cols: K.cols, colsOf: K.colsOf, ctx: K, surf: { objs: f => { if (f.zw) return wbZwPaper(); wbObjs(f); cam.papers(f.cv.parentElement._el); }, tool: (e, f) => wbTool(e, f), ready: f => { if (!f.zw) cam.ready(f.cv.parentElement._el); }, stamp: () => wbAud.stamp(K), neat: k => wbSay('Tidied into a ' + k) }, tool: wbkTool, stepped: wbSelClear, changed: (key, st) => { if (wbS && !wbS.keep) wbSelClear(); wbkMini(key); cam.dirty(key); if (key === K.blank && st.length) wbkKeep(); if (wbS) wbSelBar(); },
     reveal: k => { const el = wbkEl(k), r = el?.getBoundingClientRect(); if (r && (r.bottom < 160 || r.top > innerHeight - 80)) wbkGo(k); } });
   bar.addEventListener('click', e => { K.B.press(e); }); fl.addEventListener('click', e => { K.B.press(e); });
   K.pull = got => { wbSelClear(); wbkLay(); got.forEach(k => { K.B.draw(k); wbkMini(k); cam.dirty(k); }); }; D.on.add(K.pull);
@@ -27043,16 +27058,17 @@ function wbkClose(home){
 /* ---- opening and closing, as Goodnotes does it: the notebook grows out of its cover on the shelf, and goes back into it ----
    Only transforms and opacity, run by the browser itself, so it stays smooth while the page behind is being drawn. */
 const WB_EASE = 'cubic-bezier(.32,.72,0,1)';
-function wbFace(x, el, from, to, o){ if (!wbHasCover(x) || el.dataset.pg === 'cover') return; const f = document.createElement('div'); f.className = 'wbface'; f.style.setProperty('--cv', wbCoverCol(x)); el.appendChild(f); f.animate([{ opacity: from }, { opacity: to }], { fill: 'both', easing: 'ease', ...o }).finished.then(() => { if (!to) f.remove(); }, () => {}); }
+function wbFace(x, el, from, to, o){ if (!wbHasCover(x) || (el.dataset.of || el.dataset.pg) === 'cover') return; const f = document.createElement('div'); f.className = 'wbface'; f.style.setProperty('--cv', wbCoverCol(x)); el.appendChild(f); f.animate([{ opacity: from }, { opacity: to }], { fill: 'both', easing: 'ease', ...o }).finished.then(() => { if (!to) f.remove(); }, () => {}); }
 function wbkGrow(K, from){
   if (from) requestAnimationFrame(() => { if (wbk === K) scrollTo(0, from.y); }); const el = wbkEl(K.cam.page(), K); if (!el || wbStill()) return; const r = el.getBoundingClientRect(), z = K.cam.z, m = r.width * .05, t = from?.r || { left: r.left + m, top: r.top + m * 1.4, width: r.width - 2 * m };
-  K.root.dataset.st = 'grow'; el.classList.add('me'); wbFace(wbGet(K.id), el, from ? 1 : 0, 0, { duration: 240, delay: 40 }); if (!from) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
-  el.animate([{ transform: `translate(${(t.left - r.left) / z}px,${(t.top - r.top) / z}px) scale(${t.width / r.width})` }, { transform: 'none' }], { duration: 460, easing: WB_EASE }).finished.catch(() => {}).then(() => { el.classList.remove('me'); if (K.root.dataset.st !== 'grow') return; K.root.dataset.st = ''; for (const e of K.host.children) if (e !== el) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease' }); });
+  const pv = el._pv, o = K.sc.getBoundingClientRect(), mv = { duration: 460, easing: WB_EASE }; K.root.dataset.st = 'grow'; el.classList.add('me'); pv.classList.add('me'); wbFace(wbGet(K.id), pv, from ? 1 : 0, 0, { duration: 240, delay: 40 }); if (!from) for (const e of [el, pv]) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+  pv.animate([{ transform: `translate(${t.left - o.left}px,${t.top - o.top}px) scale(${t.width / r.width})` }, { transform: `translate(${r.left - o.left}px,${r.top - o.top}px)` }], mv);
+  el.animate([{ transform: `translate(${(t.left - r.left) / z}px,${(t.top - r.top) / z}px) scale(${t.width / r.width})` }, { transform: 'none' }], mv).finished.catch(() => {}).then(() => { el.classList.remove('me'); pv.classList.remove('me'); if (K.root.dataset.st !== 'grow') return; K.root.dataset.st = ''; for (const e of [...K.host.children, ...K.top.children]) if (e !== el && e !== pv) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease' }); });
 }
 /* the page itself is lifted out and flown; the rest of the notebook fades behind it */
 function wbkLeave(K){
-  const el = wbkEl(K.at || K.cam.page(), K); if (!el) return K.root.remove(); const r = el.getBoundingClientRect(), fly = document.createElement('div'), box = document.createElement('div'); wb.fly?.fly.remove(); fly.className = 'wbfly'; fly.style.setProperty('--wbw', K.cam.B + 'px'); box.style.transform = `translate(${r.left}px,${r.top}px) scale(${K.cam.z})`; el.style.top = 0; box.appendChild(el); fly.appendChild(box); document.body.appendChild(fly);
-  wb.fly = { fly, box, el, id: K.id, r, B: K.cam.B, z: K.cam.z }; K.root.dataset.st = 'leave'; K.root.setAttribute('aria-hidden', 'true'); K.root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease', fill: 'both' }).finished.catch(() => {}).then(() => K.root.remove());
+  const el = wbkEl(K.at || K.cam.page(), K); if (!el) return K.root.remove(); const r = el.getBoundingClientRect(), fly = document.createElement('div'), box = document.createElement('div'); wb.fly?.fly.remove(); fly.className = 'wbfly'; fly.style.setProperty('--wbw', K.cam.B + 'px'); box.style.transform = `translate(${r.left}px,${r.top}px) scale(${K.cam.z})`; el.style.top = 0; box.appendChild(el); const pv = el._pv; pv.style.transform = `scale(${1 / K.cam.z})`; box.appendChild(pv); fly.appendChild(box); document.body.appendChild(fly);
+  wb.fly = { fly, box, el: pv, id: K.id, r, B: K.cam.B, z: K.cam.z }; K.root.dataset.st = 'leave'; K.root.setAttribute('aria-hidden', 'true'); K.root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease', fill: 'both' }).finished.catch(() => {}).then(() => K.root.remove());
 }
 function wbFlyHome(){
   const F = wb.fly; wb.fly = null; requestAnimationFrame(() => {
@@ -27071,12 +27087,12 @@ const wbkEl = (p, K = wbk) => p && K?.host.querySelector(`[data-pg="${CSS.escape
 /* the cover and the pages; a new notebook has one that isn't kept until it's written on */
 function wbkLay(){
   const K = wbk, p = inkMeta(K.id)?.p || []; if (!K.blank || p.includes(K.blank)) K.blank = wbNewId(); const want = [...(wbHasCover(wbGet(K.id)) ? ['cover'] : []), ...(p.length ? p : [K.blank])], old = new Map([...K.host.children].map(e => [e.dataset.pg, e])); let n = 0;
-  want.forEach((id, i) => { let el = old.get(id); old.delete(id); if (!el){ el = document.createElement('div'); el.className = 'wbpage'; el.dataset.pg = id; el.innerHTML = '<canvas class="wbbase"></canvas><canvas class="wbpap"></canvas><canvas class="wbink"></canvas><div class="wbhit"></div>'; }
-    const cv = el.querySelector('.wbink'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', (id === 'cover' ? 'Cover' : 'Page ' + ++n) + (K.doc.get(id).length ? '' : ', empty')); if (K.host.children[i] !== el) K.host.insertBefore(el, K.host.children[i] || null); });
-  old.forEach(el => { el._ik?.ring.remove(); el.remove(); }); K.cam.keys = want; K.cam.rat = want.map(k => K.bg(k)?.[2] || 1.4); K.cam.places(); K.B.tidy(); wbkSideDraw(); K.cam.said = ''; K.cam.kick(); wbMarkSync(); if (K.zw && !want.includes(K.zw.key)) wbZwPage(K.cam.page()), wbZwTo(K.zw.x, K.zw.y, true);
+  want.forEach((id, i) => { let el = old.get(id); old.delete(id); if (!el){ el = document.createElement('div'); el.className = 'wbpage'; el.dataset.pg = id; el.innerHTML = '<canvas class="wbbase"></canvas><div class="wbhit"></div>'; const pv = el._pv = document.createElement('div'); pv.className = 'wbpv'; pv.dataset.of = id; pv.innerHTML = '<div class="wbwin"><canvas class="wbpap"></canvas><canvas class="wbink"></canvas></div>'; el._win = pv.firstChild; el._win._el = el; K.top.appendChild(pv); }
+    const cv = el._pv.querySelector('.wbink'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', (id === 'cover' ? 'Cover' : 'Page ' + ++n) + (K.doc.get(id).length ? '' : ', empty')); for (const [box, x] of [[K.host, el], [K.top, el._pv]]) if (box.children[i] !== x) box.insertBefore(x, box.children[i] || null); });
+  old.forEach(el => { el._ik?.ring.remove(); el._pv.remove(); el.remove(); }); K.cam.keys = want; K.cam.rat = want.map(k => K.bg(k)?.[2] || 1.4); K.cam.places(); K.B.tidy(); wbkSideDraw(); K.cam.said = ''; K.cam.kick(); wbMarkSync(); if (K.zw && !want.includes(K.zw.key)) wbZwPage(K.cam.page()), wbZwTo(K.zw.x, K.zw.y, true);
 }
 /* a page's canvases are made when it comes near */
-function wbkMount(el){ const K = wbk, cv = el.querySelector('.wbink'); el._base = el.querySelector('.wbbase'); el._pap = el.querySelector('.wbpap'); for (const c of [el._base, el._pap, cv]) c.width = c.height = 0; cv._hit = el.querySelector('.wbhit'); cv._ring = K.sc; el._ik = K.B.surf(cv, el.dataset.pg, WB_W, 1, (K.bg(el.dataset.pg)?.[2] || 1.4) * WB_W); wbObjs(el._ik); }
+function wbkMount(el){ const K = wbk, cv = el._pv.querySelector('.wbink'); el._base = el.querySelector('.wbbase'); el._pap = el._pv.querySelector('.wbpap'); for (const c of [el._base, el._pap, cv]) c.width = c.height = 0; cv._hit = el.querySelector('.wbhit'); cv._ring = K.sc; el._ik = K.B.surf(cv, el.dataset.pg, WB_W, 1, (K.bg(el.dataset.pg)?.[2] || 1.4) * WB_W); wbObjs(el._ik); }
 const wbkOrder = p => inkMetaSet({ ['ink:' + wbk.id]: { ...(inkMeta(wbk.id) || {}), p, pt: Date.now() } });
 async function wbkKeep(){ const K = wbk, id = K.blank, p = inkMeta(K.id)?.p || []; if (p.length) return; await wbkOrder([id]); if (wbk === K) wbkLay(); }
 /* a page at the end, and go to it */
@@ -27200,8 +27216,8 @@ function wbType(f, at, old){
 
 /* ---------- photos, text and tape as elements: called whenever a page is drawn again ---------- */
 function wbObjs(f){
-  const el = f.cv.parentElement; if (!el) return; let un = el.querySelector('.wbun'), ov = el.querySelector('.wbov'); const list = f.strokes.filter(s => s.t);
-  if (!list.length && !un) return; if (!un){ un = document.createElement('div'); un.className = 'wbun'; f.cv.before(un); ov = document.createElement('div'); ov.className = 'wbov'; el.appendChild(ov); }
+  const el = f.cv.closest('.wbpv') || f.cv.parentElement; if (!el) return; let un = el.querySelector('.wbun'), ov = el.querySelector('.wbov'); const list = f.strokes.filter(s => s.t);
+  if (!list.length && !un) return; if (!un){ un = document.createElement('div'); un.className = 'wbun'; el.classList.contains('wbpv') ? el.prepend(un) : f.cv.before(un); ov = document.createElement('div'); ov.className = 'wbov'; el.appendChild(ov); }
   const have = new Map([...un.children, ...ov.children].map(e => [e.dataset.i, e]));
   for (const s of list){ let e = have.get(s.i); have.delete(s.i); if (!e){ e = wbObjEl(s); (s.t === 'tape' ? ov : un).appendChild(e); } e._f = f; wbObjFit(e, s, f); }
   have.forEach(e => e.remove());
@@ -27304,7 +27320,7 @@ function wbSelAct(a, b){
 
 /* ---------- tape: drag over something to hide it, tap it to look ---------- */
 function wbTape(e, f){
-  const box = document.createElement('div'); box.className = 'wbo-tape live'; const a = wbDrag1(e, f, { move(p){ const b = fit(p); box.style.left = b[0] / f.W * 100 + '%'; box.style.top = b[1] / f.H * 100 + '%'; box.style.width = (b[2] - b[0]) / f.W * 100 + '%'; box.style.height = (b[3] - b[1]) / f.H * 100 + '%'; if (!box.isConnected) f.cv.after(box); }, cancel(){ box.remove(); }, up(p){ box.remove(); const b = fit(p); if (b[2] - b[0] < 14 * f.z1) return; f.C.B.edit(f.key, [...f.C.doc.get(f.key), { i: inkR(), t: 'tape', pts: [[b[0], b[1], .5], [b[2], b[3], .5]] }]); wbSay('Covered'); } });
+  const box = document.createElement('div'); box.className = 'wbo-tape live'; const a = wbDrag1(e, f, { move(p){ const b = fit(p); box.style.left = b[0] / f.W * 100 + '%'; box.style.top = b[1] / f.H * 100 + '%'; box.style.width = (b[2] - b[0]) / f.W * 100 + '%'; box.style.height = (b[3] - b[1]) / f.H * 100 + '%'; if (!box.isConnected) wbOver(f).appendChild(box); }, cancel(){ box.remove(); }, up(p){ box.remove(); const b = fit(p); if (b[2] - b[0] < 14 * f.z1) return; f.C.B.edit(f.key, [...f.C.doc.get(f.key), { i: inkR(), t: 'tape', pts: [[b[0], b[1], .5], [b[2], b[3], .5]] }]); wbSay('Covered'); } });
   /* a mostly sideways drag covers one line of writing; a taller one covers a box */
   function fit(p){ const y0 = Math.min(a[1], p[1]), y1 = Math.max(a[1], p[1]), flat = y1 - y0 < 26 * f.z1, m = (y0 + y1) / 2; return [Math.max(0, Math.min(a[0], p[0])), Math.max(0, flat ? m - 19 * f.z1 : y0), Math.min(f.W, Math.max(a[0], p[0])), Math.min(f.H, flat ? m + 19 * f.z1 : y1)]; }
 }
@@ -27629,7 +27645,7 @@ const wbMetaPut = async (id, k, pg, v) => { const m = inkMeta(id) || {}; await i
 const wbPaper = (id, pg) => inkMeta(id)?.pr?.[pg] || wbGet(id)?.r || 'lines';
 const wbPgNo = (id, pg) => (inkMeta(id)?.p || []).indexOf(pg) + 1;
 async function wbMark(pg){ const K = wbk; if (!pg || pg === 'cover') return; const on = !inkMeta(K.id)?.mk?.[pg]; if (pg === K.blank) await wbkKeep(); await wbMetaPut(K.id, 'mk', pg, on ? 1 : 0); toast(on ? 'Bookmarked' : 'Bookmark removed', 1200); wbkSideDraw(); wbMarkSync(); }
-const wbMarkSync = () => { const K = wbk; if (!K?.cam) return; for (const el of K.host.children) el.classList.toggle('mk', !!inkMeta(K.id)?.mk?.[el.dataset.pg]); };
+const wbMarkSync = () => { const K = wbk; if (!K?.cam) return; for (const el of K.host.children) for (const e of [el, el._pv]) e.classList.toggle('mk', !!inkMeta(K.id)?.mk?.[el.dataset.pg]); };
 function wbPgName(pg){ const K = wbk; wbNameDialog({ title: 'Name this page', name: inkMeta(K.id)?.tt?.[pg] || '', goL: 'Done', done: async n => { if (pg === K.blank) await wbkKeep(); await wbMetaPut(K.id, 'tt', pg, n); if (wbk === K) wbkSideDraw(); } }); }
 /* ---- the pages panel: Pages, Outline ---- */
 function wbSideHead(){
