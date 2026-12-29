@@ -1391,3 +1391,9 @@ Jeremy: "its too sensitive to my palm and keeps accidentally moving and zooming"
 - The question bank's working is kept as `v: 2` in `md-hq-ink.<id>`; older working is read and converted. A device still on an older build can't read `v: 2`, but it was never synced.
 - Closing a box opened from a pad must not call `render`: it shut the pad under a question (`closeDialog` wrapper).
 - **Tests:** `pads_t.js` (92 checks, with a real question), `palm_pads_t.js`, `todo_clear_t.js`, `tools/tests/webkit/pads.py`. `ink_t.js`, `pad_*`, `pz_pad*` and `shot29.js` tested the old pads and are gone. `plan_t.js 1440 900` crashes on this and the builds before; its phone run passes.
+
+## Build 20261229132959: ticked tasks stay until you clear them (29 Dec 2026)
+- He asked "why does all my ticked stuff disappear": `todoListShow` only kept a ticked task while `done >= today0()`, so everything went at midnight (hidden, never deleted). Now they stay ticked in place, in Today and in the lists, until Clear.
+- `TD_KEEP` / `todoKept(x, tab)`: tasks ticked before 22 Dec 2026 (28 Dec for Today) stay hidden, so months of old ones don't flood back. The dates are fixed on purpose.
+- Home's Today panel (`h7PlanTasks`) has no Clear, so it still shows only what was ticked today. A repeating task still drops its old tick when it comes round again (`todoSpawn`).
+- Test: `tools/tests/todo_clear_t.js` (includes nine days passing).

@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261228201547";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261229132959";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 /* side tabs on any screen with room: an iPad held upright too (from 28 Dec 2026), so turning it doesn't change the app. A phone on its side is wide but not tall, and keeps the phone's layout */
 if (innerWidth >= 900 || (innerWidth >= 700 && Math.min(screen.width, screen.height) >= 700)) document.documentElement.classList.add('desktop', 'hosted');
@@ -13052,10 +13052,11 @@ function todoTidy(l){
   return out;
 }
 const todoTasks = l => l.filter(x => !x.k && !x.done);
-/* what the list shows: open tasks plus the ones ticked off today, each left where it was so you can see the day's work.
-   Anything finished before today goes down to Finished. (21 Nov 2026) */
+/* what the list shows: open tasks, and ticked ones where they were until you clear them (29 Dec 2026: they used to go at midnight, and Jeremy asked why all
+   his ticked things disappear). Ones ticked long before that stay hidden, or years of them would come back at once: a week's worth returned to the lists, a day's to Today */
+const TD_KEEP = [+new Date(2026, 11, 22), +new Date(2026, 11, 28)], todoKept = (x, tab) => x.done >= TD_KEEP[tab === 'today' ? 1 : 0];
 function todoListShow(subj, tab = todoTab){
-  const f = todoEff(subj), t0 = today0(), l = todoAll().filter(x => (!x.done || (!x.k && x.done >= t0)) && todoIn(x, tab) && (x.k || todoMatch(x, f))).sort((a, b) => todoOrd(a, tab) - todoOrd(b, tab));
+  const f = todoEff(subj), l = todoAll().filter(x => (!x.done || (!x.k && todoKept(x, tab))) && todoIn(x, tab) && (x.k || todoMatch(x, f))).sort((a, b) => todoOrd(a, tab) - todoOrd(b, tab));
   return f ? todoTidy(l) : l;
 }
 function todoDoneList(subj, tab = todoTab){
@@ -13116,7 +13117,7 @@ function todoSection(subj, page){
   todoSpawn(); calRoll(); todoRowSubj = subj || null; if (!todoKeys().includes(todoTab)) todoTab = todoKeys()[0] || 'today';
   const f = todoEff(subj), addTo = f || subj, anName = todoFName(addTo);
   const nr = todoRules().filter(r => todoMatch(r, f)).length;
-  const open = todoList(subj), doneAll = todoDoneList(subj), t0 = today0(), done = doneAll.filter(x => x.done < t0), today = doneAll.length - done.length, nTask = todoTasks(open).length, shown = todoShown(todoListShow(subj));
+  const open = todoList(subj), doneAll = todoDoneList(subj), t0 = today0(), done = doneAll.filter(x => !todoKept(x, todoTab)), today = doneAll.filter(x => x.done >= t0).length, nTask = todoTasks(open).length, shown = todoShown(todoListShow(subj));
   const nOf = k => todoTasks(todoList(subj, k)).length, mins = todoMins(open), minsDone = todoMins(doneAll.filter(x => x.done >= t0));
   const tm = mins ? ` · <span class="tdtot" title="Time estimated for the tasks left${minsDone ? ', ' + fmtMin(minsDone) + ' done' : ''}">${fmtMin(mins)}</span>` : '';
   const cap = todoTab === 'doing'
@@ -25040,7 +25041,8 @@ function h7Week(){
   let wrong = 0; for (const c of Object.values(S.cards)) for (const r of c.revs || []) if (r.r === 1 && r.t >= mon) wrong++;
   return { days, total: days.reduce((a, d) => a + d.n, 0), studied: days.filter(d => d.n).length, sofar: dow + 1, wrong };
 }
-const h7PlanTasks = () => todoListShow(null, 'today').filter(x => !x.k);
+/* no Clear here, so only what was ticked today */
+const h7PlanTasks = () => { const t0 = today0(); return todoListShow(null, 'today').filter(x => !x.k && (!x.done || x.done >= t0)); };
 /* five rows; once those are all ticked, the next five come in under them */
 function h7PlanRows(ts){ let n = 5; while (n < ts.length && ts.slice(0, n).every(x => x.done)) n += 5; return ts.slice(0, n); }
 function h7SideKind(subj){
