@@ -1397,3 +1397,10 @@ Jeremy: "its too sensitive to my palm and keeps accidentally moving and zooming"
 - `TD_KEEP` / `todoKept(x, tab)`: tasks ticked before 22 Dec 2026 (28 Dec for Today) stay hidden, so months of old ones don't flood back. The dates are fixed on purpose.
 - Home's Today panel (`h7PlanTasks`) has no Clear, so it still shows only what was ticked today. A repeating task still drops its old tick when it comes round again (`todoSpawn`).
 - Test: `tools/tests/todo_clear_t.js` (includes nine days passing).
+
+## Build 20261230145923: a topic's rows add up to its total (30 Dec 2026)
+- He asked why Topic 1 says 124 when his two subtopics hold 8. The other 116 are his own Economics notes cards: they live in Topic 1 with `qtype: 'flashcards'` (or none), a main deck Topic 1 no longer has (removing one leaves its cards in the topic, on purpose). Nearly all also show in Economics > Flashcards.
+- `looseIn(id)`: cards in a topic that are in none of its subtopics or main decks. Shown as "Not in a subtopic" on Today and on topic pages ("None of these" beside the question types); it opens just those in Cards (`browse.loose`, only while `browse.node` is the same deck). `looseDue` is what's left of the topic's own due figure, because new cards share one daily limit.
+- None of his cards were changed. His Physics topics have main decks removed the same way.
+- Test: `tools/tests/loose_t.js` (also `W=834 H=1194`, `W=390 H=844`).
+- The source in the repo is `mistake-deck.html` at the top level, not in `src/`.
