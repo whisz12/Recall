@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261230145923 min-shell:1.27.0 -->
+<!-- recall-build:20261230151520 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1831,6 +1831,12 @@ html.lh body.desktop .page.v-browse{padding:0;overflow:hidden;height:calc(100vh 
 .brclr:hover{background:var(--hover);color:var(--fg)}
 .brmeta2{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font:500 12px var(--ui);color:var(--fg-3)}
 .brmeta2 .grow{flex:1}
+.brkind{display:flex;gap:20px;border-bottom:1px solid var(--border)}
+.brkind button{min-height:34px;padding:0;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--fg-3);font:400 14px var(--ui);cursor:pointer;white-space:nowrap}
+.brkind button:hover{color:var(--fg)}.brkind button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--accent)}.brkind small{font-size:12px;color:var(--fg-3);margin-left:3px}
+@media (pointer:coarse){ .brkind button{min-height:44px} }
+.sakind{display:flex;align-items:center;gap:12px;margin:0 0 12px}.sakind>span{color:var(--fg-3);font-size:13px}
+.sadlg header h2{flex:1 1 auto;min-width:0}.sadlg header .grow{flex:0 0 0}.sadlg header .link{flex:none}
 .brrows{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:2px}
 .brow{display:flex;gap:12px;width:100%;padding:8px;border:0;border-radius:0;background:transparent;color:var(--fg);text-align:left;cursor:pointer;transition:background var(--t-fast)}
 .brow:hover{background:rgba(var(--ovr),.04)}
@@ -8325,7 +8331,7 @@ function cardsIn(id){ if (!id) return Object.values(S.cards); const [b, k] = Str
 /* cards in a deck that are in none of the decks listed inside it: straight on the topic, or left there when their main deck was removed. Lists name them,
    so what's inside adds up to the total (30 Dec 2026: "why does it say 124 even though i have only 8 in there") */
 function looseIn(id){ if (!S.nodes[id]) return []; const inner = new Set([...typesOf(id).map(t => id + '::' + t.k), ...kids(id).map(n => n.id)].flatMap(r => cardsIn(r).map(c => c.id))); return inner.size ? cardsIn(id).filter(c => !inner.has(c.id)) : []; }
-const looseName = id => `Not in a ${S.nodes[id]?.parentId ? 'subtopic' : 'topic'}`;
+const looseName = () => 'Unsorted';   // was "Not in a subtopic": Jeremy doesn't like it
 /* due in them: what's left of the topic's own figure, since new cards share one daily limit */
 function looseDue(id, xs){ const now = Date.now(), own = xs.filter(c => !snoozed(c) && kind(c) !== 'new' && (c.srs?.due || 0) <= now).length, nw = xs.filter(c => !snoozed(c) && kind(c) === 'new').length;
   const rest = toStudy(counts(id)) - [...typesOf(id).map(t => id + '::' + t.k), ...kids(id).map(n => n.id)].reduce((a, r) => a + toStudy(counts(r)), 0); return Math.max(own, Math.min(own + nw, rest)); }
@@ -8350,12 +8356,14 @@ function sortCards(cs){ return cs.sort((a,b) => nodeOrder(a.nodeId).localeCompar
 let view = { name:'decks', node:null };
 let study = null;
 let collapsed = new Set(ls.get('md-collapsed', []));
-let browse = { node:null, q:'', status:'all', rate:0 };
+let browse = { node:null, q:'', status:'all', rate:0, kind:'all' };
+/* the two kinds of card: a question you got wrong, or something to know (card.kind 'learn'). Not to be confused with kind(c), which is where it's up to in the schedule */
+const cardK = c => c.kind === 'learn' ? 'learn' : 'mistake', CARD_KINDS = [['all', 'All'], ['mistake', 'Mistakes'], ['learn', 'Knowledge']];
 /* Browse can also show Paper mistakes: browse.node = 'pp:' for all of them, 'pp:<paper id>' for one paper's. brRef() is the real deck, if any */
 const brPP = () => /^pp:/.test(browse.node || '') ? (browse.node.slice(3) || true) : null;
 const brRef = () => brPP() ? null : browse.node;
 const brLoose = () => !!browse.loose && browse.loose === browse.node && !!S.nodes[browse.node];   // only the cards in none of its decks
-function browsePapers(pid){ browse = { ...browse, node: 'pp:' + (pid || ''), q: '', status: 'all', rate: 0 }; study = null; go('browse'); }
+function browsePapers(pid){ browse = { ...browse, node: 'pp:' + (pid || ''), kind: 'all', q: '', status: 'all', rate: 0 }; study = null; go('browse'); }
 let bexp = new Set(ls.get('md-bexp', []));
 const dialogOpen = () => !!$('#layer .scrim');
 
@@ -9187,22 +9195,26 @@ document.addEventListener('click', e => {
 let saOpen = null, saMode = 'study', saRoot = null;
 const saEx = () => new Set((saRoot ? ls.get('md-study-exn', {})[saRoot] || [] : ls.get('md-study-ex', [])).filter(id => S.nodes[id]));
 const saPut = ids => { if (!saRoot) return ls.set('md-study-ex', ids); const m = ls.get('md-study-exn', {}); if (ids.length) m[saRoot] = ids; else delete m[saRoot]; ls.set('md-study-exn', m); };
-const saCards = ex => (saRoot ? cardsIn(saRoot) : Object.values(S.cards)).filter(c => !ex.has(c.nodeId));
+let saKind = 'all';
+const saKeep = c => saKind === 'all' || cardK(c) === saKind;
+const saCards = ex => (saRoot ? cardsIn(saRoot) : Object.values(S.cards)).filter(c => !ex.has(c.nodeId) && saKeep(c));
+function saNum(id){ if (saKind === 'all') return [toStudy(counts(id)), cardsIn(id).length]; const now = Date.now(), cs = cardsIn(id).filter(saKeep); let nw = 0, n = 0; for (const c of cs){ if (snoozed(c)) continue; const k = kind(c); if (k === 'new') nw++; else if ((c.srs.due || 0) <= now) n++; } return [n + Math.min(nw, newLeft()), cs.length]; }
 const saLeftOut = id => (ls.get('md-study-exn', {})[id] || []).filter(x => S.nodes[x]).length;
 function saState(id, ex){ const ids = [...subtree(id)], off = ids.filter(i => ex.has(i)).length; return !off ? 'on' : off === ids.length ? 'off' : 'mixed'; }
 function saDue(ex){ const now = Date.now(); let nw = 0, n = 0; for (const c of saCards(ex)){ const k = kind(c); if (k === 'new') nw++; else if ((c.srs.due || 0) <= now) n++; } return n + Math.min(nw, newLeft()); }
 function saRows(ex){
   const row = (n, d) => {
-    const ch = kids(n.id), st = saState(n.id, ex), open = saOpen.has(n.id), due = toStudy(counts(n.id)), tot = cardsIn(n.id).length;
-    if (!tot && !ch.length) return '';
+    const ch = kids(n.id), st = saState(n.id, ex), open = saOpen.has(n.id), [due, tot] = saNum(n.id);
+    if (!tot && (!ch.length || saKind !== 'all')) return '';
     return `<div class="sarow ${st === 'off' ? 'saoff' : ''}" style="--d:${d}">
       <button type="button" class="caret ${ch.length ? '' : 'blank'}" data-sa-tog="${n.id}" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${esc(n.name)}">${I.caret}</button>
       <label><input type="checkbox" data-sa="${n.id}" ${st === 'on' ? 'checked' : ''} data-mixed="${st === 'mixed'}">${d ? '' : `<span class="sdot2" style="--sc:${scol(n.id)}"></span>`}<span class="san">${esc(n.name)}</span></label>
       <span class="sac">${due ? `<b>${due}</b> due` : `${tot} card${tot === 1 ? '' : 's'}`}</span></div>` + (open ? ch.map(k => row(k, d + 1)).join('') : '');
   };
   if (!saRoot) return kids(null).map(s => row(s, 0)).join('');
-  const own = Object.values(S.cards).filter(c => c.nodeId === saRoot).length;   // cards sitting straight on the topic, in no subtopic
-  return kids(saRoot).map(s => row(s, 0)).join('') + (own ? `<div class="sarow ${ex.has(saRoot) ? 'saoff' : ''}" style="--d:0"><span class="caret blank" aria-hidden="true"></span><label><input type="checkbox" data-sa="${saRoot}" data-self="1" ${ex.has(saRoot) ? '' : 'checked'}><span class="san">Cards not in a ${nodeOf(saRoot)?.parentId ? 'subtopic' : 'topic'}</span></label><span class="sac">${own} card${own === 1 ? '' : 's'}</span></div>` : '');
+  const ownC = Object.values(S.cards).filter(c => c.nodeId === saRoot && saKeep(c)), own = ownC.length;   // cards sitting straight on the topic, in no subtopic: its question types, or not sorted yet
+  const ownT = typesOf(saRoot).filter(t => ownC.some(c => c.qtype === t.k)).map(t => t.name), ownN = own && ownC.every(c => typesOf(saRoot).some(t => t.k === c.qtype)) ? ownT.join(', ').replace(/, ([^,]*)$/, ' and $1') : ownT.length ? 'Everything else' : 'Unsorted';
+  return kids(saRoot).map(s => row(s, 0)).join('') + (own ? `<div class="sarow ${ex.has(saRoot) ? 'saoff' : ''}" style="--d:0"><span class="caret blank" aria-hidden="true"></span><label><input type="checkbox" data-sa="${saRoot}" data-self="1" ${ex.has(saRoot) ? '' : 'checked'}><span class="san">${esc(ownN)}</span></label><span class="sac">${own} card${own === 1 ? '' : 's'}</span></div>` : '');
 }
 function saFoot(ex){
   const due = saDue(ex), all = saCards(ex).length, practise = saMode === 'practise' || !due;
@@ -9217,20 +9229,20 @@ function saDraw(){
 let saShuf = false;
 function studyAllDialog(mode, root, mix){
   saRoot = root && nodeOf(root) ? root : null; const rn = saRoot && nodeOf(saRoot), word = rn ? (rn.parentId ? 'subtopics' : 'topics') : '';
-  saMode = mode; saShuf = false; if (!saRoot) saOpen = new Set(); else if (!saOpen) saOpen = new Set(kids(null).map(n => n.id));
+  saMode = mode; saShuf = false; saKind = 'all'; if (!saRoot) saOpen = new Set(); else if (!saOpen) saOpen = new Set(kids(null).map(n => n.id));
   openDialog(`<div class="dialog sadlg" role="dialog" aria-modal="true" aria-labelledby="sah" style="max-width:520px"><header><h2 id="sah">${rn ? `${mode === 'practise' ? 'Practise' : 'Study'} ${esc(rn.name)}` : mode === 'practise' ? 'Practise several subjects' : 'Study several subjects'}</h2><span class="grow"></span><button class="link sm" data-act="sa-all">Pick all</button><button class="link sm" data-act="sa-none">Clear</button></header>
-    <div class="body"><p class="hint" style="margin:0 0 10px">${rn ? `Untick the ${word} you want to leave out this time. Recall remembers what you pick for ${esc(rn.name)}.` : 'Tick the subjects you want to study together. Open a subject to pick its topics. Recall remembers what you pick.'}</p><div class="salist"></div></div><footer></footer></div>`, d => {
+    <div class="body"><p class="hint" style="margin:0 0 10px">${rn ? `Untick the ${word} you want to leave out this time. Recall remembers what you pick for ${esc(rn.name)}.` : 'Tick the subjects you want to study together. Open a subject to pick its topics. Recall remembers what you pick.'}</p>${(cs => cs.some(c => cardK(c) === 'learn') && cs.some(c => cardK(c) !== 'learn'))(saRoot ? cardsIn(saRoot) : Object.values(S.cards)) ? `<div class="sakind"><span>Cards</span><div class="seg" role="group" aria-label="Kind of card">${CARD_KINDS.map(([v, l]) => `<button type="button" data-sa-kind="${v}" aria-pressed="${v === 'all'}">${v === 'all' ? 'Both' : l}</button>`).join('')}</div></div>` : ''}<div class="salist"></div></div><footer></footer></div>`, d => {
       d.addEventListener('change', e => { const i = e.target.closest('[data-sa]'); if (!i) return; const ex = saEx(), self = !!i.dataset.self, ids = self ? [i.dataset.sa] : [...subtree(i.dataset.sa)], on = self ? !ex.has(i.dataset.sa) : saState(i.dataset.sa, ex) === 'on'; ids.forEach(id => on ? ex.add(id) : ex.delete(id)); saPut([...ex]); saDraw(); d.querySelector(`[data-sa="${i.dataset.sa}"]`)?.focus(); });
-      d.addEventListener('click', e => { const t = e.target.closest('[data-sa-tog]'); if (!t || t.classList.contains('blank')) return; e.preventDefault(); const id = t.dataset.saTog; saOpen.has(id) ? saOpen.delete(id) : saOpen.add(id); saDraw(); });
+      d.addEventListener('click', e => { const kb = e.target.closest('[data-sa-kind]'); if (kb){ saKind = kb.dataset.saKind; d.querySelectorAll('[data-sa-kind]').forEach(b => b.setAttribute('aria-pressed', String(b === kb))); return saDraw(); } const t = e.target.closest('[data-sa-tog]'); if (!t || t.classList.contains('blank')) return; e.preventDefault(); const id = t.dataset.saTog; saOpen.has(id) ? saOpen.delete(id) : saOpen.add(id); saDraw(); });
     });
   saDraw(); $('#layer .sadlg footer .btn.primary')?.focus();
 }
 function saGo(mode){
-  const ex = saEx(), root = saRoot, shuf = saShuf; closeDialog(); study = null;
+  const ex = saEx(), root = saRoot, shuf = saShuf, keep = saKind === 'all' ? null : new Set(saCards(ex).map(c => c.id)); closeDialog(); study = null;
   const was = shuffleOn; shuffleOn = shuf;
   try {
     if (mode === 'practise') return startStudy(root, true, null, sortCards(saCards(ex)).map(c => c.id));
-    startStudy(root, false, null, null, ex);
+    startStudy(root, false, null, null, ex, keep);
   } finally { shuffleOn = was; }
 }
 document.addEventListener('change', e => { if (e.target.id === 'sashuf') saShuf = e.target.checked; });
@@ -10592,10 +10604,12 @@ function browseList(){
   const pp = brPP();
   let cs = sortCards(pp ? ppCards(pp === true ? undefined : c => c.paper.id === pp) : brLoose() ? looseIn(browse.node) : cardsIn(browse.node));
   if (ws.length) cs = cs.filter(c => { const t = brHay(c) + ' ' + cardOcr(c).toLowerCase(); return ws.every(w => t.includes(w)); });
+  const kn = { all: cs.length, learn: 0 }; for (const c of cs) if (cardK(c) === 'learn') kn.learn++; kn.mistake = kn.all - kn.learn;
+  if (browse.kind && browse.kind !== 'all') cs = cs.filter(c => cardK(c) === browse.kind);
   const scope = cs;
   if (browse.status === 'done') cs = cs.filter(isDone); else if (browse.status === 'todo') cs = cs.filter(c => !isDone(c)); else if (browse.status === 'leech') cs = cs.filter(isLeech); else if (browse.status === 'flag') cs = cs.filter(c => c.flag); else if (browse.status === 'due') cs = cs.filter(c => kind(c) !== 'new' && c.srs.due <= Date.now());
   if (browse.rate) cs = cs.filter(c => lastRate(c) === browse.rate);
-  return { cs, scope };
+  return { cs, scope, kn };
 }
 function browseRow(c){
   const r = lastRate(c), sel = browse.sel === c.id;
@@ -10632,7 +10646,7 @@ function brToggle(){
 }
 function renderBrowse(){
   ocrSoon();
-  const { cs, scope } = browseList();
+  const { cs, scope, kn } = browseList(), bk = browse.kind || 'all';
   browse.ids = cs.map(c => c.id);
   if (!browse.sel || !browse.ids.includes(browse.sel)) browse.sel = browse.ids[0] || null;
   const brBox = $('#brrows'), brFirst = Math.min(400, Math.max(30, browse.ids.indexOf(browse.sel) + 15, brBox ? Math.ceil((brBox.scrollTop + brBox.clientHeight) / 80) + 10 : 0));
@@ -10642,6 +10656,7 @@ function renderBrowse(){
     <section class="brlist" aria-label="Cards">
       <div class="brhead">
         <label class="brsearch"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="bsearch" type="search" placeholder="Search cards and text in pictures" value="${esc(browse.q)}" aria-label="Search cards"></label>
+        ${(kn.learn && kn.mistake) || bk !== 'all' ? `<div class="brkind" role="group" aria-label="Kind of card">${CARD_KINDS.map(([v, l]) => `<button type="button" data-act="bkind" data-v="${v}" aria-pressed="${bk === v}">${l} <small>${kn[v].toLocaleString()}</small></button>`).join('')}</div>` : ''}
         <div class="brfil">
           <span class="field brdeckf"><button type="button" class="brdeck pickbtn ${browse.node ? 'on' : ''}" id="bdeckbtn" aria-haspopup="true" aria-expanded="false">${brPP() ? `${esc(brPP() === true ? 'Paper mistakes' : 'Paper mistakes · ' + (ppPapers()[brPP()] ? ppTitle(ppPapers()[brPP()]) : 'a paper'))}` : browse.node ? `<span class="sdot2" style="--sc:${scol(browse.node)}"></span>${esc(deckShort(browse.node))}${brLoose() ? ', ' + looseName(browse.node).toLowerCase() : ''}` : 'All decks'}<span class="pkcar">▾</span></button></span>
           ${!browse.node && ppCards().length ? `<button type="button" class="brppb" data-act="bpp" title="Cards from past papers you marked">Paper mistakes</button>` : ''}
@@ -10651,7 +10666,7 @@ function renderBrowse(){
         </div>
         <div class="brmeta2" id="brmeta2">${brMetaHtml(cs.length)}</div>
       </div>
-      <div class="brrows" id="brrows">${cs.length ? cs.slice(0, brFirst).map(browseRow).join('') : `<p class="brnone">No cards match.${browse.q || browse.status !== 'all' || browse.rate ? ' <button class="link" data-act="bclear">Clear the filters</button>' : ''}</p>`}${cs.length > 400 ? `<p class="brnone">Showing the first 400. Search or filter to narrow it down.</p>` : ''}</div>
+      <div class="brrows" id="brrows">${cs.length ? cs.slice(0, brFirst).map(browseRow).join('') : `<p class="brnone">No cards match.${browse.q || browse.status !== 'all' || browse.rate || bk !== 'all' ? ' <button class="link" data-act="bclear">Clear the filters</button>' : ''}</p>`}${cs.length > 400 ? `<p class="brnone">Showing the first 400. Search or filter to narrow it down.</p>` : ''}</div>
     </section>
     <section class="brprev" id="brprev" aria-label="Selected card"></section>
   </div>`;
@@ -14266,7 +14281,8 @@ document.addEventListener('click', async e => {
     case 'subj-bgclear': { closeMenu(); const nn = { ...S.nodes[id] }; delete nn.bg; undoTx = null; undoLabel = 'subject picture'; await put('nodes', nn); return render(); }
     case 'nav-stats': study = null; return go('stats');
     case 'bsel': return browseClick(id, e);
-    case 'bclear': browse.q = ''; browse.status = 'all'; browse.rate = 0; return renderBrowse();
+    case 'bkind': { browse.kind = a.dataset.v; const rs = $('#brrows'); if (rs) rs.scrollTop = 0; renderBrowse(); return $(`#root .brkind [data-v="${browse.kind}"]`)?.focus({ preventScroll: true }); }
+    case 'bclear': browse.kind = 'all'; browse.q = ''; browse.status = 'all'; browse.rate = 0; return renderBrowse();
     case 'brmore': { const r = a.getBoundingClientRect(); return cardMenu(id, { x: r.left - 160, y: r.bottom + 6 }); }
     case 'stat-scope': statScope = id || ''; return renderStats();
     case 'th-new': return customNew();
@@ -14322,7 +14338,7 @@ document.addEventListener('click', async e => {
     case 'side-go': { const q = $('#sidesq'); q.value = ''; sideSearch(''); study = null; return go('overview', id); }
     case 'side-card': { const q = $('#sidesq'); q.value = ''; sideSearch(''); const c = S.cards[id]; if (!c) return; return startStudy(c.nodeId, true, id); }
     case 'hq-find': $('#sidesq').value = ''; sideSearch(''); return hqFindGo(id);   // the words come with the button: the box is already empty by now
-    case 'side-cards': { const q = $('#sidesq'), v = q.value.trim() || id || ''; q.value = ''; sideSearch(''); browse.node = null; browse.q = v; browse.status = 'all'; browse.rate = 0; study = null; return go('browse'); }
+    case 'side-cards': { const q = $('#sidesq'), v = q.value.trim() || id || ''; q.value = ''; sideSearch(''); browse.node = null; browse.kind = 'all'; browse.q = v; browse.status = 'all'; browse.rate = 0; study = null; return go('browse'); }
     case 'cloud-tosignup': case 'cloud-tosignin': { const e = $('#cem')?.value || '', w = $('#cpw')?.value || ''; cloudDialog(act === 'cloud-tosignup'); $('#cem').value = e; $('#cpw').value = w; return; }
     case 'un-edit': return unDialog();
     case 'un-save': return unSave();
@@ -14419,13 +14435,13 @@ document.addEventListener('click', async e => {
     case 'ltest': return ltDialog();
     case 'save-options': { const v = parseInt($('#npd').value, 10); S.settings.newPerDay = isNaN(v) ? 20 : Math.max(0, Math.min(999, v)); await saveSettings(); closeDialog(); return toast('Saved'); }
     case 'add-here': return editor(null, id);
-    case 'browse-loose': browse = { ...browse, node: id, loose: id, q: '', status: 'all', rate: 0 }; study = null; return go('browse');
-    case 'browse-here': browse.loose = null; browse.node = id; browse.q = ''; browse.status = 'all'; browse.rate = 0; return go('browse');
+    case 'browse-loose': browse = { ...browse, node: id, loose: id, kind: 'all', q: '', status: 'all', rate: 0 }; study = null; return go('browse');
+    case 'browse-here': browse.loose = null; browse.kind = 'all'; browse.node = id; browse.q = ''; browse.status = 'all'; browse.rate = 0; return go('browse');
     case 'bnode': browse.loose = null; browse.node = id || null; return renderBrowse();
     case 'bpp': browse.node = 'pp:'; return renderBrowse();
     case 'bfilter': browse.status = a.dataset.st; browse.rate = +a.dataset.r || 0; return renderBrowse();
-    case 'browse-status': e.stopPropagation(); browse = { ...browse, node: id || null, loose: null, q:'', status: a.dataset.st, rate: 0 }; return go('browse');
-    case 'browse-rate': browse = { ...browse, node: id || null, loose: null, q:'', status: 'all', rate: +a.dataset.r }; return go('browse');
+    case 'browse-status': e.stopPropagation(); browse = { ...browse, node: id || null, loose: null, kind: 'all', q:'', status: a.dataset.st, rate: 0 }; return go('browse');
+    case 'browse-rate': browse = { ...browse, node: id || null, loose: null, kind: 'all', q:'', status: 'all', rate: +a.dataset.r }; return go('browse');
     case 'practise-list': return startStudy(brRef(), true, null, browse.ids || []);
     case 'reset-deck': return resetDialog(id);
     case 'reset-all': return fullResetStep1();
@@ -14622,7 +14638,7 @@ document.addEventListener('keydown', e => {
     if (e.key === 'a') { e.preventDefault(); return editor(null, nodeOf(view.node) ? view.node : brRef()); }
     if (e.key === 'd') return go('decks');
     /* on a deck page, B opens Browse showing just that deck (like "See all … in Browse") */
-    if (e.key === 'b' && view.name === 'overview' && nodeOf(view.node)){ browse.loose = null; browse.node = view.node; browse.q = ''; browse.status = 'all'; browse.rate = 0; return go('browse'); }
+    if (e.key === 'b' && view.name === 'overview' && nodeOf(view.node)){ browse.loose = null; browse.kind = 'all'; browse.node = view.node; browse.q = ''; browse.status = 'all'; browse.rate = 0; return go('browse'); }
     if (e.key === 'b') return go('browse');
     if (e.key === 't' && view.name !== 'todo') return go('todo');
     if (e.key === 'c' && view.name !== 'cal') return go('cal');
@@ -16678,7 +16694,7 @@ function renderOverview(){
         <div class="h7sech"><h2>${n.parentId ? 'Subtopics' : 'Topics'}</h2><span>${n.virtual ? '' : `<button class="link" data-act="add-child" data-id="${esc(n.id)}">New ${n.parentId ? 'subtopic' : 'topic'}</button>${kids(n.id).length ? `<button class="link" data-act="manage" data-id="${esc(n.id)}">Rename or delete ${n.parentId ? 'subtopics' : 'topics'}</button>` : ''}`}</span></div>
         ${chips.length ? chips.map(s => { const sc = cardsIn(s.id), sn = sc.length, sd = toStudy(counts(s.id)), sk = h7Known(sc); return `<button class="h7ovr" data-act="open" data-id="${esc(s.id)}" data-drop="${esc(s.id)}"><b>${esc(s.name)}</b><span class="h7bar" aria-hidden="true"><span style="width:${Math.max(4, sn / maxN * 100)}%"><i style="width:${sn ? sk / sn * 100 : 0}%"></i></span></span><span class="h7tk">${sk} of ${sn} known</span><span class="h7td">${sd ? sd + ' due' : ''}</span></button>`; }).join('') : `<p class="h7none">Nothing inside ${esc(n.name)} yet.</p>`}
         ${chips.length && loose.length ? `<button class="h7ovr loose" data-act="browse-loose" data-id="${esc(n.id)}"><b>${looseName(n.id)}</b><span class="h7bar" aria-hidden="true"><span style="width:${Math.max(4, Math.min(100, loose.length / maxN * 100))}%"><i style="width:${h7Known(loose) / loose.length * 100}%"></i></span></span><span class="h7tk">${h7Known(loose)} of ${loose.length} known</span><span class="h7td">${(d => d ? d + ' due' : '')(looseDue(n.id, loose))}</span></button>` : ''}
-        ${bubbles.length ? `<div class="h7types"><span>By question type</span>${bubbles.map(b => `<button class="link" data-act="open" data-id="${esc(b.id)}">${esc(b.name)} <small>${cardsIn(b.id).length}</small></button>`).join('')}${!chips.length && loose.length ? `<button class="link" data-act="browse-loose" data-id="${esc(n.id)}">None of these <small>${loose.length}</small></button>` : ''}</div>` : ''}
+        ${bubbles.length ? `<div class="h7types"><span>By question type</span>${bubbles.map(b => `<button class="link" data-act="open" data-id="${esc(b.id)}">${esc(b.name)} <small>${cardsIn(b.id).length}</small></button>`).join('')}${!chips.length && loose.length ? `<button class="link" data-act="browse-loose" data-id="${esc(n.id)}">Unsorted <small>${loose.length}</small></button>` : ''}</div>` : ''}
         ${wrong.length ? `<section class="h7wrong"><div class="h7lh"><h2>Got wrong lately</h2><button class="link" data-act="practise-forgot" data-id="${esc(n.id)}">Practise these</button></div>${wrong.map(x => h7CardRow(x, `Again ${failCount(x)} time${failCount(x) === 1 ? '' : 's'}${lastMissed(x) ? ', last ' + esc(dayWord(lastMissed(x))) : ''}`)).join('')}</section>` : ''}
         <p class="h7more1"><button class="link" data-act="browse-here" data-id="${esc(n.id)}" title="Shortcut: B">See all ${h7Plural(cs.length, 'card')} in Cards</button></p>
       </div>

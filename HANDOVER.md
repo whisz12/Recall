@@ -1404,3 +1404,10 @@ Jeremy: "its too sensitive to my palm and keeps accidentally moving and zooming"
 - None of his cards were changed. His Physics topics have main decks removed the same way.
 - Test: `tools/tests/loose_t.js` (also `W=834 H=1194`, `W=390 H=844`).
 - The source in the repo is `mistake-deck.html` at the top level, not in `src/`.
+
+## Build 20261230151520: Mistakes or Knowledge, and his Economics cards sorted (30 Dec 2026)
+- **Cards** has All / Mistakes / Knowledge with counts under the search (`browse.kind`, `cardK(c)`: `card.kind === 'learn'` is knowledge, anything else a mistake). Shown only when the deck has both. It goes back to All when you arrive from "See all", a search or a status link.
+- **Study picker** (Choose topics / subtopics, Mix subjects) has Both / Mistakes / Knowledge (`saKind`), back to Both each time it opens, so cards don't go missing quietly. Studying uses `study.keep`.
+- "Not in a subtopic" is now "Unsorted": Jeremy doesn't like the old name. In the picker, cards straight on a topic go by their question types.
+- **His library, changed at his request, not by the app:** the 148 Economics cards got homes in subtopics (Topic 1: Globalisation; Trade, finance and investment flows; World growth; International business cycle; Free trade and specialisation; Protection; Trading blocs and organisations; Economic development. Topic 3: Unemployment and inflation). Done by editing `~/Recall/data.json` with Recall open, which reloads and syncs it (`onLibraryChanged`, `cloudDiff`). Backup: `~/Recall/backups/before-economics-sort-2026-12-30.json`. The Flashcards topic still shows the same cards.
+- Tests: `tools/tests/kind_t.js`, `loose_t.js`.
