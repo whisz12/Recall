@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261231232706";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261231233217";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 /* side tabs on any screen with room: an iPad held upright too (from 28 Dec 2026), so turning it doesn't change the app. A phone on its side is wide but not tall, and keeps the phone's layout */
 if (innerWidth >= 900 || (innerWidth >= 700 && Math.min(screen.width, screen.height) >= 700)) document.documentElement.classList.add('desktop', 'hosted');
@@ -7501,6 +7501,59 @@ html:is(.lh,#_#__) .nn :is(.nnhr,.nnhn){display:flex;align-items:center;gap:14px
 @media (max-width:1000px){.nntabs nav{gap:18px}.nnf.two{grid-template-columns:minmax(0,1fr);gap:22px}}
 @media (pointer:coarse){html:is(.lh,#_#__) .nn :is(.nnib){width:44px;height:44px}html:is(.lh,#_#__) .nn :is(.nnbk,.nntab,.nnmeta button){min-height:44px}html:is(.lh,#_#__) .nn .nnv{padding:11px 8px}.nnp > span{padding:11px 0}html:is(.lh,#_#__) .nn .nlfig figcaption button{height:44px;padding:0 13px}html:is(.lh,#_#__) :is(#nnmenu button,#nnbar button,#nneq button){min-height:44px}html:is(.lh,#_#__) #nneq textarea{height:44px;font-size:16px;padding-top:11px}.nnr{padding:9px 0}.nlfig,.nnpics,.nnrow{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
 /* end of Notes */
+/* ===================== Counting tasks, and the year in the calendar (31 Dec 2026) =====================
+   .tdnc: − 3 of 10 + on a task you count up. .yr*: the calendar's Year view and the day marks, only when they're switched on in Settings.
+   Marks go from a soft red to a soft green (Jeremy: the normal red and green, not too vibrant), darker at both ends than in the middle, and the
+   word is always in the day's label. Days are round-cornered bubbles, the one place in the app that isn't square: he asked for it. */
+:root{--y0:color-mix(in srgb,var(--fg) 20%,var(--bg));--yf:color-mix(in srgb,var(--fg) 6.5%,var(--bg));--y1:#a8544d;--y2:#bd8160;--y3:#b9a877;--y4:#8aa574;--y5:#54955c}
+html:not(.dk){--y0:color-mix(in srgb,var(--fg) 34%,var(--bg));--yf:color-mix(in srgb,var(--fg) 7%,var(--bg));--y1:#b9564e;--y2:#d3946c;--y3:#d6c48c;--y4:#97b67f;--y5:#4a8f54}
+/* a counted task */
+.tdnc{flex:none;display:inline-flex;align-items:center;font:400 13px var(--ui);color:var(--fg-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tdnc > span{min-width:56px;text-align:center}
+html:is(.lh,#_#__) .tdnc button{width:30px;height:34px;min-height:0;min-width:0;display:grid;place-items:center;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--fg-3);cursor:pointer}
+html:is(.lh,#_#__) .tdnc button:hover:not(:disabled){color:var(--fg);background:var(--hover)}html:is(.lh,#_#__) .tdnc button:disabled{opacity:.3;cursor:default}.tdnc svg{width:14px;height:14px}
+.h7ptt small.tdnt{flex:none;font-size:13px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+/* which of the five: the same row under the year and in a day's box */
+.yrp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line-2)}
+html:is(.lh,#_#__) .yrp button{display:flex;align-items:center;justify-content:center;gap:9px;height:42px;min-height:0;min-width:0;padding:0;margin:0;border:0;border-right:1px solid var(--line);border-radius:0;background:none;box-shadow:none;font:400 15px var(--ui);color:var(--fg-2);cursor:pointer;transition:background .14s,color .14s}
+html:is(.lh,#_#__) .yrp button:last-child{border-right:0}html:is(.lh,#_#__) .yrp button:hover{color:var(--fg);background:var(--hover)}html:is(.lh,#_#__) .yrp button[aria-pressed="true"]{background:var(--sel);color:var(--fg)}
+.yrp i{width:13px;height:13px;border-radius:50%;flex:none;background:var(--c)}
+.dmd{margin:0 0 20px}.dmd p{margin:0 0 8px;font:400 15px var(--ui);color:var(--fg)}
+/* a marked day in Month and 7 weeks */
+html:is(.lh,#_#__) .plcalp .plcg button{position:relative}.plcg .dmk{position:absolute;top:14px;right:12px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+/* the Year view: months down the side, days across. A day fills its whole step of the grid, so there are no gaps to miss */
+.yrpc{display:flex;align-items:baseline;gap:12px;font:400 13px var(--ui);color:var(--fg-3);font-variant-numeric:tabular-nums;white-space:nowrap}.yrpc b{font:400 24px/1.25 var(--ui);color:var(--accent)}
+.yrw{--h:34px;display:flex;flex-direction:column;gap:24px;width:min(100%,calc((100dvh - 292px) / 12 * 31 + 48px));min-width:min(100%,720px)}
+.yrg{display:grid;grid-template-columns:48px repeat(31,minmax(0,1fr))}
+.yrg small{font:400 13px/1 var(--ui);color:var(--fg-3);display:flex;align-items:center;white-space:nowrap;height:0;align-self:center}
+.yrg small.m{grid-column:1;grid-row:calc(var(--m) + 1)}.yrg small.d{grid-row:1;grid-column:calc(var(--d) + 1);height:24px;justify-content:center;padding-bottom:6px;box-sizing:border-box}
+html:is(.lh,#_#__) .yrg .yd{--c:var(--yf);grid-row:calc(var(--m) + 1);grid-column:calc(var(--d) + 1);position:relative;display:block;aspect-ratio:1;width:auto;height:auto;min-width:0;min-height:0;margin:0;padding:2px;border:0;border-radius:40%;box-shadow:none;background:var(--c) content-box;cursor:pointer}
+html:is(.lh,#_#__) .yrg .yd.p{--c:var(--y0)}
+html:is(.lh,#_#__) .yrg .yd.m1{--c:var(--y1)}html:is(.lh,#_#__) .yrg .yd.m2{--c:var(--y2)}html:is(.lh,#_#__) .yrg .yd.m3{--c:var(--y3)}html:is(.lh,#_#__) .yrg .yd.m4{--c:var(--y4)}html:is(.lh,#_#__) .yrg .yd.m5{--c:var(--y5)}
+.yd::after{content:"";position:absolute;inset:-1px;border:2px solid transparent;border-radius:40%;pointer-events:none}.yd.t::after{border-color:var(--accent)}.yd.s:not(.t)::after,html .yd:focus-visible::after{border-color:var(--fg)}
+@media (hover:hover){.yd:not(.t,.s):hover::after{border-color:var(--fg-3)}}html:is(.lh,#_#__) .yrg .yd:focus-visible{outline:none}
+.yd.x::before{content:"";position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:var(--accent)}.yd.x.p::before{background:var(--bg)}
+.yrm{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}.yrq{display:flex;align-items:center;gap:4px;font:400 15px/1.35 var(--ui);color:var(--fg);min-width:240px}.yrq > span{margin-right:auto}
+html:is(.lh,#_#__) .yrm .yrar{width:34px;height:34px;min-height:0;min-width:0;padding:0;margin:0;border:0;background:none;box-shadow:none;display:grid;place-items:center;color:var(--fg-3);cursor:pointer}html:is(.lh,#_#__) .yrm .yrar:hover:not(:disabled){color:var(--fg)}html:is(.lh,#_#__) .yrm .yrar:disabled{opacity:.3;cursor:default}.yrar svg{width:16px;height:16px}
+.yrm .yrp{width:532px;max-width:100%}.yrt i{display:inline-block;width:8px;height:8px;margin:0 7px 0 20px;border-radius:50%;background:var(--accent)}.yrt.solo i{margin-left:0}.yrt{margin:0;font:400 13px/20px var(--ui);color:var(--fg-3)}.yrm .cm-q{margin-left:-8px}
+html:is(.lh,#_#__) body.desktop .page.v-cal .yrw{padding-bottom:24px}
+@media (max-width:700px){
+/* a phone is tall, so the year stands up: months across, days down */
+.yrw{width:100%;gap:18px}.yrw .yrm{order:-1}.yrg{grid-template-columns:26px repeat(12,minmax(0,1fr))}
+.yrg small.m{grid-row:1;grid-column:calc(var(--m) + 1);height:26px;justify-content:center;overflow:hidden}.yrg small.m span{display:none}.yrg small.d{grid-column:1;grid-row:calc(var(--d) + 1);height:0;padding:0;justify-content:flex-start}
+html:is(.lh,#_#__) .yrg .yd{grid-column:calc(var(--m) + 1);grid-row:calc(var(--d) + 1);aspect-ratio:1.35}
+.yrq{min-width:0;width:100%}html:is(.lh,#_#__) .yrm .yrar{width:44px;height:44px}.yrm .yrp{width:100%}
+html:is(.lh,#_#__) .yrp button{flex-direction:column;gap:6px;height:60px;font-size:13px}
+html:is(.lh,#_#__) .plcalp .yrpc{order:3;width:100%}
+.plcg .dmk{top:auto;bottom:5px;left:50%;right:auto;margin-left:-4px;width:8px;height:8px}
+.yrm .cm-q{margin-left:0;height:44px}
+/* the count goes under the words, so a long task keeps the width of the phone */
+html:is(.lh,#_#__) .tdo .tdl > .tdr.tdcnt{flex-wrap:wrap;row-gap:0}.tdr.tdcnt > .tdt{flex:1 1 55%}.tdr > .tdnc{order:99;flex:1 0 100%;margin:-8px 0 0 21px}
+}
+@media (pointer:coarse){html:is(.lh,#_#__) .tdnc button{height:44px;width:40px}}
+/* the subject tabs that stay at the top on a phone or iPad: the page showed through them */
+html:is(.lh,#_#__) body:not(.desktop) #root .stabs.h7tabs{background:var(--bg);padding-top:8px;margin-top:-8px}html:is(.lh,#_#__).hosted body.desktop #root .stabs.h7tabs{background:var(--bg)}
+/* end of counting and the year */
 
 /* iPad / browser tweaks */
 html.hosted body.desktop .toolbar{padding-top:max(22px, var(--sat))}
@@ -12627,7 +12680,7 @@ const todoDay = d => { if (!d) return ''; const t = new Date(d + 'T00:00'), n = 
 const todoLate = () => false;
 /* time estimates: minutes on each task, added up per list */
 const fmtMin = m => { m = Math.round(m); if (m < 60) return m + 'm'; const hh = Math.floor(m / 60), mm = m % 60; return hh + 'h' + (mm ? ' ' + mm + 'm' : ''); };
-let todoNewMin = 0;
+let todoNewMin = 0; const TD_N_IC = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h5M4.5 3v5M9 11h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 const CLOCK_IC = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const todoMins = list => list.reduce((s, x) => s + (x.m || 0), 0);
 function todoTimeMenu(id, anchor){
@@ -12689,12 +12742,12 @@ function todoRow(x, i){
   const sn = x.s && nodeOf(x.s), late = todoLate(x), fNow = todoEff($('#tdo')?.dataset.subj || todoRowSubj || null), cat = x.tc && todoCat(x.tc);
   const pt = plOn() && plTag(x), tag = plOn() ? pt && { c: todoXCol(x), n: pt.n } : cat && fNow !== 'tc:' + cat.id ? { c: cat.color, n: cat.name } : !fNow && sn ? { c: scol(x.s), n: sn.name } : null;
   const dot = t => pt ? plIc(pt) : `<span class="sdot2" style="--sc:${t.c}"></span>`;
-  return `<div class="tdr ${x.done ? 'tdon' : ''} ${sel}" data-tid="${x.id}" ${x.done ? '' : 'title="Drag to reorder"'} style="--sc:${todoXCol(x)};--i:${Math.min(i || 0, 12)}">
+  return `<div class="tdr ${x.done ? 'tdon' : ''} ${x.of ? 'tdcnt' : ''} ${sel}" data-tid="${x.id}" ${x.done ? '' : 'title="Drag to reorder"'} style="--sc:${todoXCol(x)};--i:${Math.min(i || 0, 12)}">
     ${x.done ? '<span class="tdselb ghost" aria-hidden="true"></span>' : `<button class="tdselb" data-act="todo-sel" data-id="${x.id}" role="checkbox" aria-checked="${todoSel.has(x.id)}" aria-label="Select ${esc(x.t || 'blank space')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.3 6.8 11 12 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}<button class="tdck" data-act="todo-tick" data-id="${x.id}" role="checkbox" aria-checked="${!!x.done}" aria-label="${x.done ? 'Untick' : 'Tick off'}: ${esc(x.t)}${pt ? ', ' + esc(pt.n) : ''}" ${pt ? `title="${esc(pt.n)}"` : ''}><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="tdcr" cx="11" cy="11" r="9"/><rect class="tdcr tdcq" x="2" y="2" width="18" height="18" rx="5"/><path class="tdcv" d="M6.6 11.4 9.6 14.3 15.6 8"/></svg><span class="tdburst" aria-hidden="true"></span></button>
     <span class="tdt" data-tedit="${x.id}" title="Click to edit"><span class="tdtx">${esc(x.t)}</span></span>${x.pp ? `<button class="tdpp" data-act="pp-open" data-k="${esc(x.pp)}" title="Open the paper" aria-label="Open the paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.2L12 5.3v8.2H4z M9.2 2.5v2.8H12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button>` : ''}
     ${x.r && todoRule(x.r) ? `<span class="tdrep" title="Repeats every ${esc(repWords(todoRule(x.r).days))}">${REP_IC}${esc(repShort(todoRule(x.r).days))}</span>` : ''}
     ${todoAlso(x) ? `<span class="tdalso" title="${todoTab === 'today' ? 'Also in ' + esc(todoTabName(todoL(x))) + '. Ticking it here ticks it there' : 'Also in ' + esc(todoTabName('today'))}">${todoTab === 'today' ? esc(todoTabName(todoL(x))) : 'In ' + esc(todoTabName('today'))}</span>` : ''}${late ? `<span class="tdodue late">From ${todoDay(x.due).toLowerCase()}</span>` : ''}${x.day && !x.done ? `<button class="tdday ${x.day < dayKey() ? 'late' : ''}" data-act="cal-edit" data-id="${x.id}" title="On the calendar · click to change the day">${x.day < dayKey() ? 'From ' : ''}${esc(todoDay(x.day))}</button>` : ''}
-    <span class="tdmeta">${x.done ? (tag ? `<span class="tdsub" ${pt ? `title="${esc(tag.n)}"` : ''}>${dot(tag)}<span class="tdsubn">${esc(tag.n)}</span></span>` : '') : `<button class="tdsub ${tag ? '' : 'empty'}" data-act="todo-subjmenu" data-id="${x.id}" title="${pt && tag ? esc(tag.n) : 'Change the subject'}" aria-haspopup="true" aria-label="${tag ? 'Subject: ' + esc(tag.n) + ', change' : 'Set a subject'}">${tag ? `${dot(tag)}<span class="tdsubn">${esc(tag.n)}</span>` : `<span class="sdot2" style="--sc:var(--fg-3)"></span><span class="tdsubn">Subject</span>`}</button>`}<button class="tdtime ${x.m ? 'set' : ''}" data-act="todo-time" data-id="${x.id}" title="${x.m ? 'About ' + fmtMin(x.m) + ' · change' : 'Set how long it will take'}" aria-label="${x.m ? 'Time: about ' + fmtMin(x.m) : 'Set time'}" aria-haspopup="true">${x.m ? (plOn() ? plMin(x.m) : fmtMin(x.m)) : CLOCK_IC}</button></span>
+    ${x.of ? tdCount(x) : ''}<span class="tdmeta">${x.done ? (tag ? `<span class="tdsub" ${pt ? `title="${esc(tag.n)}"` : ''}>${dot(tag)}<span class="tdsubn">${esc(tag.n)}</span></span>` : '') : `<button class="tdsub ${tag ? '' : 'empty'}" data-act="todo-subjmenu" data-id="${x.id}" title="${pt && tag ? esc(tag.n) : 'Change the subject'}" aria-haspopup="true" aria-label="${tag ? 'Subject: ' + esc(tag.n) + ', change' : 'Set a subject'}">${tag ? `${dot(tag)}<span class="tdsubn">${esc(tag.n)}</span>` : `<span class="sdot2" style="--sc:var(--fg-3)"></span><span class="tdsubn">Subject</span>`}</button>`}<button class="tdtime ${x.m ? 'set' : ''}" data-act="todo-time" data-id="${x.id}" title="${x.m ? 'About ' + fmtMin(x.m) + ' · change' : 'Set how long it will take'}" aria-label="${x.m ? 'Time: about ' + fmtMin(x.m) : 'Set time'}" aria-haspopup="true">${x.m ? (plOn() ? plMin(x.m) : fmtMin(x.m)) : CLOCK_IC}</button></span>
     ${x.done ? '' : tdMoreBtn(x, x.t)}
   </div>`;
 }
@@ -12733,7 +12786,7 @@ function todoSection(subj, page){
     ? `${nTask} in progress${f ? ` in ${esc(todoFName(f))}` : ''}${tm}${today ? ` · ${today} done today` : ''}`
     : `${nTask ? `${nTask} left` : today ? 'All done for today' : todoTab === 'today' ? 'Nothing for today yet' : todoTab === 'hw' ? 'No homework to hand in' : todoTab === 'later' ? 'Nothing waiting' : todoTab === 'all' ? 'Nothing to revise yet' : 'Nothing here'}${tm}${today && nTask ? ` · ${today} done today` : ''}${nr ? ` · <button class="tdrepl" data-act="todo-reps">${nr} repeating</button>` : ''}`;
   const subs = kids(null), fl = f ? esc(todoFName(f)) : 'All subjects';
-  const act = todoNewKind || todoNewMin || todoRepDays.size || todoRepOpen;
+  const act = todoNewKind || todoNewOf || todoNewMin || todoRepDays.size || todoRepOpen;
   /* selection: only rows you can see stay selected */
   { const vis = new Set(shown.map(x => x.id)); for (const id of [...todoSel]) if (!vis.has(id)) todoSel.delete(id); }
   const nSel = todoSel.size, selOn = todoSelMode || nSel > 0;
@@ -12747,7 +12800,7 @@ function todoSection(subj, page){
         return `<button type="button" role="tab" data-act="todo-tab" data-v="${k}" aria-selected="${todoTab === k}" data-own="1" aria-haspopup="true" title="${todoTab === k ? 'Rename, move or delete this list' : esc(l)}">${esc(l)}${n ? `<b>${n}</b>` : ''}${todoTab === k ? '<svg class="tdtabm" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</button>`; }).join('')}</span>${todoTabNew ? `<input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="12">` : `<button type="button" class="tdtabadd" data-act="todo-tabnew" title="New list, like Assignments" aria-label="New list">${'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}</button>`}</div>
       ${nSel ? `<div class="tdselbar" role="toolbar" aria-label="Selected tasks"><b>${nSel} selected</b><button type="button" data-act="todo-bmove" aria-haspopup="true">Move to…</button><button type="button" data-act="todo-bsubj" aria-haspopup="true">Subject…</button><button type="button" data-act="todo-btick">Tick off</button><button type="button" class="danger" data-act="todo-bdel">Delete</button><span class="grow"></span><span class="tdselhint">Drag any of them to bring them all</span><button type="button" data-act="todo-selclear" aria-label="Clear the selection">${I.x}</button></div>` : ''}
       ${shown.length + done.length ? `<div class="tdl">${shown.map(todoRow).join('')}${done.length ? todoDoneHead(done.length) + done.map((x, i) => todoRow(x, shown.length + 1 + i)).join('') : ''}</div>` : ''}
-      <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : todoTab === 'doing' ? 'Something you’re working on now' : todoTab === 'hw' ? 'New homework' : 'New task'}${anName && todoNewKind !== 'h' && todoTab !== 'doing' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
+      <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : todoTab === 'doing' ? 'Something you’re working on now' : todoTab === 'hw' ? 'New homework' : 'New task'}${anName && todoNewKind !== 'h' && todoTab !== 'doing' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoNewOf ? 'on' : ''}" data-act="todo-of" data-id="__new" aria-haspopup="true" title="Count up to a number, like 10 questions">${TD_N_IC}<span>${todoNewOf ? 'Up to ' + todoNewOf : 'Count'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
       ${todoRepOpen && todoNewKind !== 'h' ? `<div class="tdrepdays" role="group" aria-label="Repeat on"><span>Every</span>${REP_DAYS.map(([d, l]) => `<button type="button" data-act="todo-repday" data-d="${d}" aria-pressed="${todoRepDays.has(d)}" title="${REP_NAMES[d]}">${l}</button>`).join('')}<span class="grow"></span><span class="tdrephint">${todoRepDays.size ? 'It shows up in Today on those days' : 'Pick the days it should show up'}</span></div>` : ''}
       ${doneAll.length ? `<button class="tdclear" data-act="todo-clear" title="${today && done.length ? 'Removes today’s ticked tasks too' : ''}">Clear ${doneAll.length} done</button>` : ''}
     </div>
@@ -12925,7 +12978,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('focusin', e => { if (e.target.id === 'tdoin') e.target.closest('.tdadd')?.classList.add('act'); });
 document.addEventListener('focusout', e => {
   if (e.target.id !== 'tdoin') return; const row = e.target.closest('.tdadd');
-  setTimeout(() => { if (!row?.isConnected || row.contains(document.activeElement) || $('#menu') || e.target.value || todoNewKind || todoNewMin || todoRepDays.size || todoRepOpen) return; row.classList.remove('act'); }, 250);
+  setTimeout(() => { if (!row?.isConnected || row.contains(document.activeElement) || $('#menu') || e.target.value || todoNewKind || todoNewOf || todoNewMin || todoRepDays.size || todoRepOpen) return; row.classList.remove('act'); }, 250);
 });
 /* ---------- to-do: drag a task up or down to put it where you want it.
    Mouse/Pencil: press and drag. Finger: touch and hold, then drag. ---------- */
@@ -13024,18 +13077,18 @@ function todoRefresh(focus){
 function todoAdd(){
   const inp = $('#tdoin'), t = (inp?.value || '').replace(/\s+/g, ' ').trim(); if (!t) return;
   if (todoNewKind === 'h'){ todoNewKind = ''; return todoAddMark('h', t.replace(/:\s*$/, '')); }
-  const est = todoNewMin; todoNewMin = 0;
+  const est = todoNewMin, of = todoNewOf; todoNewMin = 0; todoNewOf = 0;
   const page = $('#tdo')?.dataset.subj || null, nx = tdNextTc && todoCat(tdNextTc) ? 'tc:' + tdNextTc : null; tdNextTc = null;
   const fv = nx || todoEff(page) || page, cat = fv?.startsWith('tc:') ? todoCat(fv.slice(3)) : null;
   const subj = cat ? cat.parent || null : fv, tcx = cat ? { tc: cat.id } : {};
   if (todoRepDays.size){
-    const days = [...todoRepDays].sort(), r = { id: uid('r'), t: t.slice(0, 200), s: subj, ...tcx, days, at: Date.now(), ...(est ? { m: est } : {}) };
+    const days = [...todoRepDays].sort(), r = { id: uid('r'), t: t.slice(0, 200), s: subj, ...tcx, days, at: Date.now(), ...(est ? { m: est } : {}), ...(of ? { of } : {}) };
     undoTx = null; undoLabel = 'add repeating task'; undoRecordSettings();
     S.settings = { ...S.settings, todoRepeat: [...todoRules(), r] }; saveSettings();
     todoRepDays = new Set(); todoRepOpen = false; todoRefresh(true);
     return toast(`Repeats every ${repWords(days)}${days.includes(new Date().getDay()) ? ` · added to ${todoTabName('today')}` : ` · it will show up in ${todoTabName('today')}`}`, 2600);
   }
-  const x = { id: uid('t'), t: t.slice(0, 200), s: subj, ...tcx, done: 0, at: Date.now(), ...(est ? { m: est } : {}) }; if (todoTab !== 'all') x.l = todoTab;
+  const x = { id: uid('t'), t: t.slice(0, 200), s: subj, ...tcx, done: 0, at: Date.now(), ...(est ? { m: est } : {}), ...(of ? { n: 0, of } : {}) }; if (todoTab !== 'all') x.l = todoTab;
   todoSave([...todoAll(), x], 'add task'); todoRefresh(true);
   const row = document.querySelector(`.tdr[data-tid="${x.id}"]`); row?.classList.add('tdnew');
 }
@@ -13059,8 +13112,8 @@ function todoDone(id){
   const list = todoAll(), x = list.find(z => z.id === id); if (!x) return;
   undoTx = null; undoLabel = x.done ? 'untick task' : 'tick off task'; undoRecordSettings();
   const now = Date.now(), log = x.done ? todoDoneLog().filter(d => d.id !== id) : [...todoDoneLog(), { id, s: x.s || null, ...(x.tc ? { tc: x.tc } : {}), t: now, l: todoL(x), n: String(x.t || '').slice(0, 120) }].slice(-1000);
-  S.settings = { ...S.settings, todos: list.map(z => z.id === id ? (z.done ? (({ ppAuto, ...y }) => ({ ...y, done: 0 }))(z) : { ...z, done: now }) : z), todoDone: log }; saveSettings();
-  if (x.pp) ppTodoTicked(x, !x.done);
+  S.settings = { ...S.settings, todos: list.map(z => z.id === id ? (z.done ? (({ ppAuto, ...y }) => ({ ...y, done: 0, ...(y.of && y.n >= y.of ? { n: y.of - 1 } : {}) }))(z) : { ...z, done: now, ...(z.of && todoFull === id ? { n: z.of } : {}) }) : z), todoDone: log }; saveSettings();
+  todoFull = ''; if (x.pp) ppTodoTicked(x, !x.done);
 }
 function todoClearDone(subj){
   const ids = new Set(todoDoneList(subj).map(x => x.id)); if (!ids.size) return;
@@ -13098,7 +13151,7 @@ function todoMoveMenu(id, anchor){
   const del = `<hr><button class="danger" data-act="todo-del" data-id="${id}">${x.k === 'h' ? 'Delete heading' : x.k === 'gap' ? 'Remove blank space' : 'Delete task'}${todoAlso(x) ? ' from both lists' : ''}</button>`;
   if (x.k === 'gap'){ m.innerHTML = `<button data-act="todo-kind" data-id="${id}" data-k="h">Turn into a heading</button>` + del; }
   else {
-  const kinds = x.k === 'h' ? `<hr><button data-act="todo-kind" data-id="${id}" data-k="">Turn into a task</button>` : `<hr><button data-act="todo-time" data-id="${id}" aria-haspopup="true">${x.m ? `Time: about ${fmtMin(x.m)}` : 'Set a time…'}</button><div class="mlabel">Turn into</div><button data-act="todo-kind" data-id="${id}" data-k="h">A heading</button><button data-act="todo-kind" data-id="${id}" data-k="gap">A blank space</button>`;
+  const kinds = x.k === 'h' ? `<hr><button data-act="todo-kind" data-id="${id}" data-k="">Turn into a task</button>` : `<hr><button data-act="todo-time" data-id="${id}" aria-haspopup="true">${x.m ? `Time: about ${fmtMin(x.m)}` : 'Set a time…'}</button><button data-act="todo-of" data-id="${id}" aria-haspopup="true">${x.of ? `Counting up to ${x.of}` : 'Count up to a number…'}</button><div class="mlabel">Turn into</div><button data-act="todo-kind" data-id="${id}" data-k="h">A heading</button><button data-act="todo-kind" data-id="${id}" data-k="gap">A blank space</button>`;
   m.innerHTML = (x.k ? '' : `<button data-act="cal-edit" data-id="${id}">${x.day ? 'Change the day…' : 'Schedule for a day…'}</button><hr>`) + `<div class="mlabel">List</div>` + (todoHid().includes('today') || todoL(x) === 'today' ? '' : todoAlso(x) ? `<button data-act="todo-offtoday" data-id="${id}">Remove from ${esc(todoTabName('today'))}</button>` : `<button data-act="todo-addtoday" data-id="${id}">Add to ${esc(todoTabName('today'))}</button>`)
     + todoTabs().filter(([k]) => k !== todoL(x)).map(([k, l]) => `<button data-act="todo-moveto" data-id="${id}" data-l="${k}">${k === 'today' && todoAlso(x) ? `Keep only in ${esc(l)}` : `Move to ${esc(l)}`}</button>`).join('')
     + (x.k === 'h' ? kinds + del : kinds + `<hr><div class="mlabel">Subject</div>` + todoSubjOpts(x, `data-act="todo-subj" data-id="${id}"`)
@@ -13310,7 +13363,8 @@ function todoSpawn(){
   const next = rules.map(r => {
     if (!r.days?.includes(wd) || r.last === dk) return r;
     list = list.filter(x => !(x.r === r.id && x.done));
-    if (!list.some(x => x.r === r.id && !x.done)) list = [...list, { id: uid('t'), t: r.t, s: r.s || null, ...(r.tc ? { tc: r.tc } : {}), l: 'today', r: r.id, done: 0, at: Date.now(), ...(r.m ? { m: r.m } : {}) }];
+    if (r.of) list = list.map(x => x.r === r.id && x.n ? { ...x, n: 0 } : x);
+    if (!list.some(x => x.r === r.id && !x.done)) list = [...list, { id: uid('t'), t: r.t, s: r.s || null, ...(r.tc ? { tc: r.tc } : {}), l: 'today', r: r.id, done: 0, at: Date.now(), ...(r.m ? { m: r.m } : {}), ...(r.of ? { n: 0, of: r.of } : {}) }];
     changed = true; return { ...r, last: dk };
   });
   if (changed){ S.settings = { ...S.settings, todos: list, todoRepeat: next }; saveSettings(); }
@@ -24355,7 +24409,7 @@ function h7SideHtml(subj){
   } else {
     const notes = dnOn(dayKey()), tasks = h7PlanTasks(), rows = h7PlanRows(tasks), more = tasks.slice(rows.length).filter(x => !x.done).length;
     head = `<div class="h7sh"><h2>Today’s plan</h2><span class="grow"></span><button class="link" data-nav="todo">Open Plan</button>${arr}</div>`;
-    body = notes.map(n => `<p class="h7dn">${esc(n.t)}</p>`).join('') + rows.map(x => `<button type="button" class="h7pt${x.done ? ' h7ptd' : ''}" role="checkbox" aria-checked="${!!x.done}" data-act="h7-tick" data-tid="${esc(x.id)}"><span class="h7ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 6.4 5 8.7 9.4 3.6"/></svg></span><span class="h7ptt"><span>${esc(x.t)}</span></span></button>`).join('')
+    body = notes.map(n => `<p class="h7dn">${esc(n.t)}</p>`).join('') + rows.map(x => `<button type="button" class="h7pt${x.done ? ' h7ptd' : ''}" role="checkbox" aria-checked="${!!x.done}" data-act="h7-tick" data-tid="${esc(x.id)}"><span class="h7ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 6.4 5 8.7 9.4 3.6"/></svg></span><span class="h7ptt"><span>${esc(x.t)}</span>${x.of ? `<small class="tdnt">${x.n || 0} of ${x.of}</small>` : ''}</span></button>`).join('')
       + (more ? `<button class="link h7tdmore" data-nav="todo">${more} more in Plan</button>` : '')
       + (!notes.length && !tasks.length ? `<p class="h7none">Nothing planned for today. <button class="link" data-nav="todo">Add something to Plan</button></p>` : '');
   }
@@ -25327,11 +25381,11 @@ function plCalPage(){
   const cat = f?.startsWith('tc:') ? todoCat(f.slice(3)) : null, fn = !f ? 'All subjects' : cat ? cat.name : nodeOf(f)?.name || 'All subjects', room = plCalRoom(n / 7);
   const cell = (k, i) => { const now = k === tk, xs = (by[k] || []).filter(x => !now || x.k !== 'task').sort((a, b) => (b.k === 'exam') - (a.k === 'exam')), nt = dnOn(k), dd = +k.slice(8), out = plMon && +k.slice(5, 7) - 1 !== m;
     const rows = [...(now && open ? [`<span class="todo">${open} to do</span>`] : []), ...xs.map(x => `<span class="ev ${x.k}" style="--sc:${x.s && nodeOf(x.s) ? scol(x.s) : 'var(--fg-3)'}">${esc(x.t)}</span>`), ...nt.map(x => `<span class="nt">${esc(x.t)}</span>`)], over = rows.length > room, shown = rows.slice(0, over ? room - 1 : room);
-    return `<button type="button" class="${now ? 'now' : ''} ${xs[0]?.k === 'exam' ? 'exam' : ''} ${k < tk ? 'old' : ''} ${out ? 'out' : ''} ${i % 7 > 4 ? 'we' : ''} ${rows.length ? 'has' : ''}" data-act="pl-day" data-d="${k}" aria-label="${now ? 'Today, ' : ''}${esc(plSay(k, xs))}${nt.length ? ', ' + h7Plural(nt.length, 'note') : ''}"><b>${dd}${dd === 1 || !i ? ' ' + plDate(k, { month: 'short' }) : ''}</b>${shown.join('')}${over ? `<span class="more">${rows.length - shown.length} more</span>` : ''}</button>`; };
+    return `<button type="button" class="${now ? 'now' : ''} ${xs[0]?.k === 'exam' ? 'exam' : ''} ${k < tk ? 'old' : ''} ${out ? 'out' : ''} ${i % 7 > 4 ? 'we' : ''} ${rows.length ? 'has' : ''}" data-act="pl-day" data-d="${k}" aria-label="${now ? 'Today, ' : ''}${esc(plSay(k, xs))}${nt.length ? ', ' + h7Plural(nt.length, 'note') : ''}"><b>${dd}${dd === 1 || !i ? ' ' + plDate(k, { month: 'short' }) : ''}</b>${dmDot(k)}${shown.join('')}${over ? `<span class="more">${rows.length - shown.length} more</span>` : ''}</button>`; };
   const next = calItems().filter(x => x.d >= tk && x.k !== 'task' && (!f || x.s === f)).slice(0, 8);
   return `<div class="tdo calm tdpg pl plcalp ${plIcons() ? 'plico' : 'plcol'}" id="tdo" data-subj="" data-page="1"><div class="plpg">
     <header class="plch"><h1>${plMon ? esc(name) : plWk ? `${sd(d0)} to ${sd(end)}` : 'Next 7 weeks'}</h1><span class="plarr"><button type="button" class="calnavb" data-act="pl-wk" data-v="${plMon ? -1 : -4}" aria-label="${plMon ? 'Month before' : 'Four weeks earlier'}" title="Earlier">${PL_CAL}</button><button type="button" class="calnavb" data-act="pl-wk" data-v="${plMon ? 1 : 4}" aria-label="${plMon ? 'Month after' : 'Four weeks later'}" title="Later">${PL_NXT}</button></span>${plWk ? '<button type="button" class="cm-q" data-act="pl-wk" data-v="0">Back to today</button>' : ''}<span class="grow"></span>
-      <button type="button" class="cm-q" data-act="cm-subj" aria-haspopup="true" aria-label="Which subject to show: ${esc(fn)}">${esc(fn)}${CM_CHEV}</button><span class="seg" role="group" aria-label="How much to show">${[['1', 'Month'], ['0', '7 weeks']].map(([v, l]) => `<button type="button" data-act="pl-mon" data-v="${v}" aria-pressed="${plMon === (v === '1')}">${l}</button>`).join('')}</span><button type="button" class="btn sm primary" data-act="pl-day" data-d="${tk}">Add</button></header>
+      <button type="button" class="cm-q" data-act="cm-subj" aria-haspopup="true" aria-label="Which subject to show: ${esc(fn)}">${esc(fn)}${CM_CHEV}</button>${plSegHtml()}<button type="button" class="btn sm primary" data-act="pl-day" data-d="${tk}">Add</button></header>
     <section class="plcal" aria-label="${esc(name)}" data-room="${room}"><div class="plcw" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<span>${x}</span>`).join('')}</div><div class="plcg" style="--r:${n / 7}">${ks.map(cell).join('')}</div></section>
     <section class="plnext" aria-label="Coming up"><h2>Coming up</h2>${next.length ? `<div class="call">${next.map(calRow).join('')}</div>` : '<p class="g">No exams, due dates or events yet. Tap a day to add one.</p>'}</section></div></div>`;
 }
@@ -25347,12 +25401,12 @@ function plSubs(f){
   return `<div class="plsubs" role="group" aria-label="Which subject to show">${b('all', 'All subjects', '')}${kids(null).map(s => b(s.id, s.name, scol(s.id), subjIconKey(s)) + own(s.id)).join('')}${own(null)}<button type="button" class="plsadd" data-act="todo-catnew" aria-label="New subject for Plan" title="New subject for Plan, like 3U Maths"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>`;
 }
 function plHtml(){
-  todoSpawn(); calRoll(); todoRowSubj = null; if (view.name === 'cal') return plCalPage(); const lead = plLead(), f = todoEff(null), d = new Date(), keys = todoKeys(), main = lead;
+  todoSpawn(); calRoll(); todoRowSubj = null; if (view.name === 'cal') return dmYr() ? plYearPage() : plCalPage(); const lead = plLead(), f = todoEff(null), d = new Date(), keys = todoKeys(), main = lead;
   if (!keys.includes(todoTab)) todoTab = lead;
   const vis = new Set(keys.flatMap(k => plWith(k, () => todoShown(todoListShow(null)).map(x => x.id)))); for (const id of [...todoSel]) if (!vis.has(id)) todoSel.delete(id);
   const nSel = todoSel.size, selOn = todoSelMode || nSel > 0, open = plCand(), mins = todoMins(open), nr = todoRules().filter(r => todoMatch(r, f)).length, anyDone = plWith(lead, () => todoDoneList(null)).some(x => x.done >= today0()), nDone = todoTicked(lead).length;
   const say = open.length ? `${open.length} to do${mins ? ', about ' + plMin(mins) : ''}` : anyDone ? 'All done for today' : lead === 'today' ? 'Nothing for today yet' : 'Nothing here yet';
-  const act = todoNewKind || todoNewMin || todoRepDays.size || todoRepOpen, anName = todoFName(f), rows = plRows(main);
+  const act = todoNewKind || todoNewOf || todoNewMin || todoRepDays.size || todoRepOpen, anName = todoFName(f), rows = plRows(main);
   return `<div class="tdo calm tdpg pl pll ${plIcons() ? 'plico' : 'plcol'} ${selOn ? 'selmode' : ''}" id="tdo" data-subj="" data-page="1" style="--sc:${todoFCol(f)}"><div class="plpg">
     ${plBarOn() ? plBar() : ''}
     <header class="pltop">${plSubs(f)}<div class="placts"><button type="button" class="plq" data-act="todo-selmode" aria-pressed="${selOn}" title="Select several tasks to move, tick or delete together">${selOn ? 'Done' : 'Select'}</button><button type="button" class="plcb plmore" data-act="pl-more" aria-haspopup="true" aria-label="More for Plan" title="How Plan looks, and more">${TD_MORE_IC}</button></div></header>
@@ -25361,7 +25415,7 @@ function plHtml(){
       <h1>${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</h1>${todoTabRen === lead ? plListHead(lead) : ''}<p class="plsum">${lead === 'today' ? '' : esc(todoTabName(lead)) + ': '}${say}${nr ? `<button type="button" class="plq" data-act="todo-reps">${nr} repeating</button>` : ''}${nDone ? tdClr(nDone, lead, '', todoTabName(lead)) : ''}</p>
       ${dnCard()}
       <div class="plbx pltd"><div class="tdl" data-pl="${main}">${rows}</div></div>
-      <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : 'New task'}${anName && todoNewKind !== 'h' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
+      <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : 'New task'}${anName && todoNewKind !== 'h' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoNewOf ? 'on' : ''}" data-act="todo-of" data-id="__new" aria-haspopup="true" title="Count up to a number, like 10 questions">${TD_N_IC}<span>${todoNewOf ? 'Up to ' + todoNewOf : 'Count'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
       ${todoRepOpen && todoNewKind !== 'h' ? `<div class="tdrepdays" role="group" aria-label="Repeat on"><span>Every</span>${REP_DAYS.map(([d, l]) => `<button type="button" data-act="todo-repday" data-d="${d}" aria-pressed="${todoRepDays.has(d)}" title="${REP_NAMES[d]}">${l}</button>`).join('')}<span class="grow"></span><span class="tdrephint">${todoRepDays.size ? 'It shows up in Today on those days' : 'Pick the days it should show up'}</span></div>` : ''}
       ${plDoneHtml(f)}</section>
       ${plLists()}</div></div></div>`;
@@ -25449,7 +25503,7 @@ function plAction(act, a, e){
   const v = a.dataset.v, id = a.dataset.id, more = () => $('#root .plmore') || a;
   switch (act){
     case 'pl-wk': plWk = +v ? plWk + +v : 0; todoRefresh(); cmCalSlide(+v); return $(`#root .plch [data-v="${+v || (plMon ? 1 : 4)}"]`)?.focus({ preventScroll: true });
-    case 'pl-mon': plMon = v === '1'; ls.set('md-plmon', plMon); plWk = 0; todoRefresh(); return $(`#root [data-act="pl-mon"][data-v="${v}"]`)?.focus({ preventScroll: true });
+    case 'pl-mon': plYr = v === 'y'; ls.set('md-plyr', plYr); if (!plYr){ plMon = v === '1'; ls.set('md-plmon', plMon); } plWk = 0; todoRefresh(); return $(`#root [data-act="pl-mon"][data-v="${v}"]`)?.focus({ preventScroll: true });
     case 'pl-next': { const c = plCand(), i = c.findIndex(x => x.id === plFirst()?.id); plTop = { d: dayKey(), id: c[(i + 1) % c.length]?.id }; todoRefresh(); return $('#root .plfn')?.focus(); }
     case 'pl-first': { const b = document.querySelector(`#tdo .tdl .tdr[data-tid="${id}"] .tdck`); todoTab = plLead(); if (b) return b.click(); todoDone(id); return todoRefresh(); }
     case 'pl-sedit': return plSubjEdit(v);
@@ -25578,7 +25632,7 @@ function setBody(){
     + setRow('Exam dates', cdManual() ? 'Your countdown and its exams.' : 'Set a date, or let Recall take it from Plan.', `<button class="btn" data-act="cd-edit">Edit dates</button>`)
     + setRow('Decks from the syllabus', 'Tick your HSC subjects and get a deck for every topic.', `<button class="btn" data-act="sy-open">Set up decks</button>`)
     + (fTouchDev() ? setRow('Study timer', 'Check Recall can tell a locked screen from leaving the app.', '<button class="btn" data-act="ltest">Test it</button>') : ''))
-    + setCard('Start again', setRow('Reset all progress', 'Every card goes back to not done. Cards, pictures and notes stay.', '<button class="btn danger" data-act="reset-all">Reset</button>'));
+    + setCard('Plan', setSw('The year in the calendar', 'Adds Year beside Month and 7 weeks. Days fill in as they go, and you can mark each one from bad to great.', dmOn(), 'data-dm="on"')) + setCard('Start again', setRow('Reset all progress', 'Every card goes back to not done. Cards, pictures and notes stay.', '<button class="btn danger" data-act="reset-all">Reset</button>'));
   if (setTab === 'look'){
     return setTheme(ts) + setCard('Display',
         setRow('Font', 'IBM Plex is the one Recall used to have.', setSeg('Font', ts.font === 'plex' ? 'plex' : 'cm', [['cm', 'Computer Modern'], ['plex', 'IBM Plex']], v => `data-act="th-font" data-v="${v}"`))
@@ -26327,6 +26381,88 @@ addEventListener('keydown', e => {
 document.addEventListener('scroll', () => { if (!ppi.on || !wbS) return; cancelAnimationFrame(ppi.raf); ppi.raf = requestAnimationFrame(wbSelBar); }, { passive: true, capture: true });
 document.addEventListener('touchmove', e => { const L = inkHand.list(e); if (L.length !== 2 || !ppPinch) return; const m = ppTouchMid(L); if (!inkMid){ inkMid = m; return; } const sc = $(ppPinch.side === 's' ? '#ppsolscroll' : '#ppscroll'); if (sc){ sc.scrollLeft -= m.x - inkMid.x; if (ppmOwnScroll()) sc.scrollTop -= m.y - inkMid.y; else window.scrollBy(0, inkMid.y - m.y); } inkMid = m; }, { passive: true, capture: true });
 addEventListener('scroll', () => { if (ppi.on && !ppmOwnScroll()) ppiTop(); }, { passive: true }); addEventListener('resize', () => { if (ppi.on) requestAnimationFrame(ppiTop); });
+
+/* ===== Counting tasks (31 Dec 2026): a task can have a number to reach. x.of = how many, x.n = done so far =====
+   − and + change it where it stands; the last + ticks the task off like its box does. Ticking the box early leaves the number as it was. */
+let todoNewOf = 0; var todoFull = '';
+const tdSg = d => `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7h9${d > 0 ? 'M7 2.5v9' : ''}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+function tdCount(x){ const n = Math.min(x.n || 0, x.of), b = d => `<button type="button" data-act="todo-n" data-id="${x.id}" data-n="${d}" aria-label="${d > 0 ? 'One more' : 'One fewer'}: ${esc(x.t)}"${d < 0 && !n ? ' disabled' : ''}>${tdSg(d)}</button>`;
+  return `<span class="tdnc" role="group" aria-label="Count">${x.done ? '' : b(-1)}<span aria-live="polite">${n} of ${x.of}</span>${x.done ? '' : b(1)}</span>`; }
+function todoStep(id, d){
+  const x = todoAll().find(z => z.id === id); if (!x?.of || x.done || document.querySelector(`.tdr.ticking[data-tid="${id}"]`)) return; const n = Math.max(0, Math.min(x.of, (x.n || 0) + d)); if (n === (x.n || 0)) return;
+  /* changed in place, so the page isn't drawn again for every press */
+  document.querySelectorAll(`.tdr[data-tid="${id}"] .tdnc`).forEach(c => { c.querySelector('span').textContent = `${n} of ${x.of}`; c.querySelector('[data-n="-1"]').disabled = !n; });
+  if (n === x.of){ todoFull = id; return todoTick(id); }
+  todoSave(todoAll().map(z => z.id === id ? { ...z, n } : z), 'task count');
+}
+function todoCountMenu(id, anchor){
+  closeMenu(); const x = id === '__new' ? { of: todoNewOf } : todoAll().find(z => z.id === id); if (!x) return; const P = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20];
+  const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = `<div class="mlabel">Count up to</div><div class="tdtgrid">${P.map(n => `<button data-act="todo-ofset" data-id="${id}" data-n="${n}" role="menuitemradio" aria-checked="${x.of === n}">${n}</button>`).join('')}</div><label class="tdtother">Other <input type="number" min="2" max="9999" inputmode="numeric" placeholder="40" value="${x.of && !P.includes(x.of) ? x.of : ''}" aria-label="Count up to"></label>${x.of ? `<hr><button data-act="todo-ofset" data-id="${id}" data-n="0">Stop counting</button>` : ''}`;
+  document.body.appendChild(m); const r = anchor.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.right - m.offsetWidth)) + 'px'; m.style.top = (r.bottom + 6 + m.offsetHeight > innerHeight - 8 ? Math.max(8, r.top - m.offsetHeight - 6) : r.bottom + 6) + 'px';
+  (m.querySelector('[aria-checked="true"]') || m.querySelector('button')).focus(); m.querySelector('input').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); todoSetOf(id, +e.target.value || 0); } });
+}
+function todoSetOf(id, of){
+  closeMenu(); of = Math.max(0, Math.min(9999, Math.round(of))); if (of === 1) of = 0;
+  if (id === '__new'){ const v = $('#tdoin')?.value || ''; todoNewOf = of; todoRefresh(true); const i = $('#tdoin'); if (i){ i.value = v; i.setSelectionRange(v.length, v.length); } return; }
+  const x = todoAll().find(z => z.id === id); if (!x) return; const put = z => { const { n, of: _, ...y } = z; return of ? { ...y, of, n: Math.min(n || 0, of - 1) } : y; };
+  undoTx = null; undoLabel = of ? 'count up' : 'stop counting'; undoRecordSettings();
+  S.settings = { ...S.settings, todos: todoAll().map(z => z.id === id ? put(z) : z), ...(x.r ? { todoRepeat: todoRules().map(r => { if (r.id !== x.r) return r; const { of: _, ...y } = r; return of ? { ...y, of } : y; }) } : {}) }; saveSettings(); todoRefresh();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-act="todo-n"],[data-act="todo-of"],[data-act="todo-ofset"]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const { act, id, n } = b.dataset;
+  if (act === 'todo-n') return b.disabled ? null : todoStep(id, +n);
+  if (act === 'todo-ofset') return todoSetOf(id, +n);
+  if (b.closest('#menu')) return todoCountMenu(id, document.querySelector(`.tdr[data-tid="${id}"] .tdmore2`) || b);
+  return $('#menu') ? closeMenu() : todoCountMenu(id, b);
+}, true);
+
+/* ===== The year in the calendar (31 Dec 2026), off until someone turns it on (S.settings.dayMarks) =====
+   Year is a third view beside Month and 7 weeks: every day of the year, filled in as it goes, with how much of it is gone. Each day can be marked
+   bad to great, there, or from the box a day opens. Marks are kept a month at a time, S.settings['dm:2027-04'] = { 14: 4 }, so two devices only
+   clash over the same month. */
+var DM = ['', 'Bad', 'Meh', 'Decent', 'Good', 'Great'], dmSel = '', dmY = 0, plYr = !!ls.get('md-plyr', false);
+function dmOn(){ return !!S.settings?.dayMarks; }
+function dmYr(){ return plYr && dmOn(); }
+const dmGet = k => (S.settings['dm:' + k.slice(0, 7)] || {})[+k.slice(8)] || 0;
+function dmPut(k, v){ const mk = 'dm:' + k.slice(0, 7), m = { ...S.settings[mk] }, d = +k.slice(8); if (!v || m[d] === v) delete m[d]; else m[d] = v; undoTx = null; undoLabel = 'day mark'; undoRecordSettings(); const { [mk]: _, ...o } = S.settings; S.settings = Object.keys(m).length ? { ...o, [mk]: m } : o; saveSettings(); }
+const dmMax = () => Math.max(2027, new Date().getFullYear()), dmDay = (y, i) => new Date(y, 0, 1 + i, 12);
+/* whole days gone: 0% on 1 January, and 100% only once the year is over */
+function dmNow(y){ const n = Math.round((dmDay(y + 1, 0) - dmDay(y, 0)) / DAY), t = new Date(); t.setHours(12, 0, 0, 0); const i = Math.round((t - dmDay(y, 0)) / DAY); return { n, i, gone: Math.max(0, Math.min(n, i)) }; }
+const dmPick = k => { const v = dmGet(k); return `<div class="yrp" role="group" aria-label="How was ${esc(plDate(k, { weekday: 'long', day: 'numeric', month: 'long' }))}?">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-dm="mark" data-d="${k}" data-v="${i}" aria-pressed="${v === i}"${v === i ? ' title="Press again to take it off"' : ''}><i style="--c:var(--y${i})" aria-hidden="true"></i>${DM[i]}</button>`).join('')}</div>`; };
+const dmDot = k => { const v = dmOn() && dmGet(k); return v ? `<i class="dmk" style="--c:var(--y${v})" title="${DM[v]}"></i>` : ''; };
+const plSegHtml = () => `<span class="seg" role="group" aria-label="How much to show">${[['1', 'Month'], ['0', '7 weeks'], ...(dmOn() ? [['y', 'Year']] : [])].map(([v, l]) => `<button type="button" data-act="pl-mon" data-v="${v}" aria-pressed="${dmYr() ? v === 'y' : v !== 'y' && plMon === (v === '1')}">${l}</button>`).join('')}</span>`;
+function plYearPage(){
+  const mx = dmMax(); if (!dmY || dmY > mx) dmY = mx; const y = dmY, tk = dayKey(), { n, i, gone } = dmNow(y), by = {}; calItems().forEach(x => { if (x.k === 'exam') (by[x.d] = by[x.d] || []).push(x.t); });
+  if (dmSel.slice(0, 4) !== String(y)) dmSel = tk.slice(0, 4) === String(y) ? tk : y + '-01-01';
+  let g = ''; for (let d = 1; d <= 31; d++) g += `<small class="d" style="--d:${d}" aria-hidden="true">${d}</small>`;
+  const tally = [0, 0, 0, 0, 0, 0];
+  for (let m = 1, k = 0; m <= 12; m++){ const nm = new Date(y, m - 1, 1).toLocaleDateString('en-AU', { month: 'short' }).slice(0, 3); g += `<small class="m" style="--m:${m}" aria-hidden="true">${nm[0]}<span>${nm.slice(1)}</span></small>`;
+    for (let d = 1, len = new Date(y, m, 0).getDate(); d <= len; d++, k++){ const key = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, v = k <= i ? dmGet(key) : 0, ex = by[key], say = plDate(key, { weekday: 'short', day: 'numeric', month: 'long' }) + (v ? ', ' + DM[v] : '') + (ex ? ', ' + ex.join(', ') : ''); tally[v]++;
+      g += `<button type="button" class="yd${k < i ? ' p' : ''}${v ? ' m' + v : ''}${k === i ? ' t' : ''}${key === dmSel ? ' s' : ''}${ex ? ' x' : ''}" style="--m:${m};--d:${d}" data-dm="day" data-d="${key}" tabindex="${key === dmSel ? 0 : -1}" aria-label="${esc(say)}" title="${esc(say)}"></button>`; } }
+  const f = dmSel > tk, on = by[dmSel], isT = dmSel === tk, name = plDate(dmSel, { weekday: 'short', day: 'numeric', month: 'long' }), left = n - gone, t5 = [5, 4, 3, 2, 1].filter(v => tally[v]).map(v => `${tally[v]} ${DM[v].toLowerCase()}`).join(', ');
+  return `<div class="tdo calm tdpg pl plcalp plico" id="tdo" data-subj="" data-page="1"><div class="plpg">
+    <header class="plch"><h1>${y}</h1><span class="yrpc"><b>${Math.floor(gone / n * 100)}%</b>${i < 0 ? `${n} days, ${i === -1 ? 'starting tomorrow' : `starting in ${-i} days`}` : left ? `${gone} ${gone === 1 ? 'day' : 'days'} gone, ${left} to go` : 'All done'}</span>${mx > 2027 ? `<span class="plarr"><button type="button" class="calnavb" data-dm="yr" data-n="-1" aria-label="Year before"${y <= 2027 ? ' disabled' : ''}>${PL_CAL}</button><button type="button" class="calnavb" data-dm="yr" data-n="1" aria-label="Year after"${y >= mx ? ' disabled' : ''}>${PL_NXT}</button></span>` : ''}<span class="grow"></span>${plSegHtml()}<button type="button" class="btn sm primary" data-act="pl-day" data-d="${tk}">Add</button></header>
+    <div class="yrw"><div class="yrg" role="group" aria-label="Every day of ${y}">${g}</div>
+      <div class="yrm"><div class="yrq"><span>${f ? esc(name) + (on ? ': ' + esc(on.join(', ')) : '') : `How was ${isT ? 'today' : esc(name)}?`}</span><button type="button" class="yrar" data-dm="step" data-n="-1" aria-label="The day before"${dmSel === y + '-01-01' ? ' disabled' : ''}>${PL_CAL}</button><button type="button" class="yrar" data-dm="step" data-n="1" aria-label="The day after"${dmSel === y + '-12-31' ? ' disabled' : ''}>${PL_NXT}</button></div>${f ? '' : dmPick(dmSel)}<button type="button" class="cm-q" data-act="pl-day" data-d="${dmSel}">Open this day</button></div>
+      ${t5 || Object.keys(by).some(k => k.startsWith(y + '-')) ? `<p class="yrt${t5 ? '' : ' solo'}">${t5 ? 'So far: ' + t5 : ''}${Object.keys(by).some(k => k.startsWith(y + '-')) ? '<i aria-hidden="true"></i>Exam' : ''}</p>` : ''}</div></div></div>`;
+}
+/* the box a day opens asks too, once the day has come */
+{ const o = plDayOpen; plDayOpen = function(k){ const r = o.apply(this, arguments); if (dmOn() && k <= dayKey()) $('#layer .plday .body')?.insertAdjacentHTML('afterbegin', `<div class="dmd"><p>How was ${k === dayKey() ? 'today' : 'it'}?</p>${dmPick(k)}</div>`); return r; }; }
+const dmFocus = k => $(`#root .yd[data-d="${k}"]`)?.focus({ preventScroll: true });
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-dm]'); if (!b || b.disabled) return; e.preventDefault(); e.stopPropagation(); const a = b.dataset.dm;
+  if (a === 'on'){ undoTx = null; undoLabel = 'year in the calendar'; undoRecordSettings(); S.settings = { ...S.settings, dayMarks: dmOn() ? 0 : 1 }; saveSettings(); renderThemes(); return $('[data-dm="on"]')?.focus({ preventScroll: true }); }
+  if (a === 'yr'){ dmY += +b.dataset.n; return todoRefresh(); }
+  if (a === 'day'){ dmSel = b.dataset.d; todoRefresh(); return dmFocus(dmSel); }
+  if (a === 'step'){ const d = new Date(dmSel + 'T12:00'); d.setDate(d.getDate() + +b.dataset.n); dmSel = dayKey(d.getTime()); todoRefresh(); return $(`#root [data-dm="step"][data-n="${b.dataset.n}"]`)?.focus({ preventScroll: true }); }
+  if (a === 'mark'){ const { d, v } = b.dataset, dl = b.closest('.dmd'); dmPut(d, +v); if (plOn()) todoRefresh(); if (dl){ dl.querySelector('.yrp').outerHTML = dmPick(d); return dl.querySelector(`[data-v="${v}"]`).focus({ preventScroll: true }); } $(`#root .yrm [data-dm="mark"][data-v="${v}"]`)?.focus({ preventScroll: true }); cmPop($(`#root .yd[data-d="${d}"]`)); }
+}, true);
+document.addEventListener('keydown', e => { const c = e.target.closest?.('.yd'); if (!c || !/^Arrow/.test(e.key)) return; e.preventDefault(); e.stopPropagation();
+  const s = /Right|Down/.test(e.key) ? 1 : -1, up = innerWidth <= 700, byDay = up ? /Up|Down/.test(e.key) : /Left|Right/.test(e.key), d = new Date(c.dataset.d + 'T12:00'), day = d.getDate();
+  if (byDay) d.setDate(day + s); else { d.setDate(1); d.setMonth(d.getMonth() + s); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); } if (d.getFullYear() !== dmY) return; dmSel = dayKey(d.getTime()); todoRefresh(); dmFocus(dmSel); }, true);
+/* left open past midnight: move on, so a mark never lands on yesterday */
+{ let k = dayKey(); setInterval(() => { const n = dayKey(); if (n === k) return; k = n; if (dmYr() && view.name === 'cal' && !dialogOpen()){ dmSel = ''; todoRefresh(); } }, 20000); }
 
 initStore().finally(() => { lhMigrate(); designMigrate(); h7Migrate(); if (S.ready) settingsRepair(); cloudBoot(); qlCheck(); });
 render();
