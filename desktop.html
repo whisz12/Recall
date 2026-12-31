@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20270101001816 min-shell:1.27.0 -->
+<!-- recall-build:20270101002831 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7578,8 +7578,8 @@ html:is(.lh,#_#__) .nn :is(.nnhr,.nnhn){display:flex;align-items:center;gap:14px
    .tdnc: − 3 of 10 + on a task you count up. .yr*: the calendar's Year view and the day marks, only when they're switched on in Settings.
    Marks go from a soft red to a soft green (Jeremy: the normal red and green, not too vibrant), darker at both ends than in the middle, and the
    word is always in the day's label. Days are round-cornered bubbles, the one place in the app that isn't square: he asked for it. */
-:root{--y0:color-mix(in srgb,var(--fg) 20%,var(--bg));--yf:color-mix(in srgb,var(--fg) 6.5%,var(--bg));--y1:#a8544d;--y2:#bd8160;--y3:#b9a877;--y4:#8aa574;--y5:#54955c}
-html:not(.dk){--y0:color-mix(in srgb,var(--fg) 34%,var(--bg));--yf:color-mix(in srgb,var(--fg) 7%,var(--bg));--y1:#b9564e;--y2:#d3946c;--y3:#d6c48c;--y4:#97b67f;--y5:#4a8f54}
+:root{--y0:color-mix(in srgb,var(--fg) 20%,var(--bg));--yf:color-mix(in srgb,var(--fg) 6.5%,var(--bg));--y6:#9c4541;--y1:#bd6b57;--y2:#c69560;--y3:#bcb07f;--y4:#8aa574;--y5:#54955c}
+html:not(.dk){--y0:color-mix(in srgb,var(--fg) 34%,var(--bg));--yf:color-mix(in srgb,var(--fg) 7%,var(--bg));--y6:#a8433e;--y1:#cf7a66;--y2:#dba96c;--y3:#d9cc94;--y4:#97b67f;--y5:#4a8f54}
 /* a counted task */
 .tdnc{flex:none;display:inline-flex;align-items:center;font:400 13px var(--ui);color:var(--fg-3);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tdnc > span{min-width:56px;text-align:center}
@@ -7587,11 +7587,11 @@ html:is(.lh,#_#__) .tdnc button{width:30px;height:34px;min-height:0;min-width:0;
 html:is(.lh,#_#__) .tdnc button:hover:not(:disabled){color:var(--fg);background:var(--hover)}html:is(.lh,#_#__) .tdnc button:disabled{opacity:.3;cursor:default}.tdnc svg{width:14px;height:14px}
 .h7ptt small.tdnt{flex:none;font-size:13px;color:var(--fg-3);font-variant-numeric:tabular-nums}
 /* which of the five: the same row under the year and in a day's box */
-.yrp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line-2)}
+.yrp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line-2)}
 html:is(.lh,#_#__) .yrp button{display:flex;align-items:center;justify-content:center;gap:9px;height:42px;min-height:0;min-width:0;padding:0;margin:0;border:0;border-right:1px solid var(--line);border-radius:0;background:none;box-shadow:none;font:400 15px var(--ui);color:var(--fg-2);cursor:pointer;transition:background .14s,color .14s}
 html:is(.lh,#_#__) .yrp button:last-child{border-right:0}html:is(.lh,#_#__) .yrp button:hover{color:var(--fg);background:var(--hover)}html:is(.lh,#_#__) .yrp button[aria-pressed="true"]{background:var(--sel);color:var(--fg)}
 .yrp i{width:13px;height:13px;border-radius:50%;flex:none;background:var(--c)}
-.dmd{margin:0 0 20px}.dmd p{margin:0 0 8px;font:400 15px var(--ui);color:var(--fg)}
+html:is(.lh,#_#__) .dmd .yrp button{flex-direction:column;gap:6px;height:60px;font-size:13px}.dmd{margin:0 0 20px}.dmd p{margin:0 0 8px;font:400 15px var(--ui);color:var(--fg)}
 /* a marked day in Month and 7 weeks */
 html:is(.lh,#_#__) .plcalp .plcg button{position:relative}.plcg .dmk{position:absolute;top:14px;right:12px;width:12px;height:12px;border-radius:50%;background:var(--c)}
 /* the Year view: months down the side, days across. A day fills its whole step of the grid, so there are no gaps to miss */
@@ -7602,13 +7602,13 @@ html:is(.lh,#_#__) .plcalp .plcg button{position:relative}.plcg .dmk{position:ab
 .yrg small.m{grid-column:1;grid-row:calc(var(--m) + 1)}.yrg small.d{grid-row:1;grid-column:calc(var(--d) + 1);height:24px;justify-content:center;padding-bottom:6px;box-sizing:border-box}
 html:is(.lh,#_#__) .yrg .yd{--c:var(--yf);grid-row:calc(var(--m) + 1);grid-column:calc(var(--d) + 1);position:relative;display:block;aspect-ratio:1;width:auto;height:auto;min-width:0;min-height:0;margin:0;padding:2px;border:0;border-radius:40%;box-shadow:none;background:var(--c) content-box;cursor:pointer}
 html:is(.lh,#_#__) .yrg .yd.p{--c:var(--y0)}
-html:is(.lh,#_#__) .yrg .yd.m1{--c:var(--y1)}html:is(.lh,#_#__) .yrg .yd.m2{--c:var(--y2)}html:is(.lh,#_#__) .yrg .yd.m3{--c:var(--y3)}html:is(.lh,#_#__) .yrg .yd.m4{--c:var(--y4)}html:is(.lh,#_#__) .yrg .yd.m5{--c:var(--y5)}
+html:is(.lh,#_#__) .yrg .yd.m1{--c:var(--y1)}html:is(.lh,#_#__) .yrg .yd.m2{--c:var(--y2)}html:is(.lh,#_#__) .yrg .yd.m3{--c:var(--y3)}html:is(.lh,#_#__) .yrg .yd.m4{--c:var(--y4)}html:is(.lh,#_#__) .yrg .yd.m5{--c:var(--y5)}html:is(.lh,#_#__) .yrg .yd.m6{--c:var(--y6)}
 .yd::after{content:"";position:absolute;inset:-1px;border:2px solid transparent;border-radius:40%;pointer-events:none}.yd.t::after{border-color:var(--accent)}.yd.s:not(.t)::after,html .yd:focus-visible::after{border-color:var(--fg)}
 @media (hover:hover){.yd:not(.t,.s):hover::after{border-color:var(--fg-3)}}html:is(.lh,#_#__) .yrg .yd:focus-visible{outline:none}
 .yd.x::before{content:"";position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:var(--accent)}.yd.x.p::before{background:var(--bg)}
 .yrm{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}.yrq{display:flex;align-items:center;gap:4px;font:400 15px/1.35 var(--ui);color:var(--fg);min-width:240px}.yrq > span{margin-right:auto}
 html:is(.lh,#_#__) .yrm .yrar{width:34px;height:34px;min-height:0;min-width:0;padding:0;margin:0;border:0;background:none;box-shadow:none;display:grid;place-items:center;color:var(--fg-3);cursor:pointer}html:is(.lh,#_#__) .yrm .yrar:hover:not(:disabled){color:var(--fg)}html:is(.lh,#_#__) .yrm .yrar:disabled{opacity:.3;cursor:default}.yrar svg{width:16px;height:16px}
-.yrm .yrp{width:532px;max-width:100%}.yrt i{display:inline-block;width:8px;height:8px;margin:0 7px 0 20px;border-radius:50%;background:var(--accent)}.yrt.solo i{margin-left:0}.yrt{margin:0;font:400 13px/20px var(--ui);color:var(--fg-3)}.yrm .cm-q{margin-left:-8px}
+.yrm .yrp{width:660px;max-width:100%}.yrt i{display:inline-block;width:8px;height:8px;margin:0 7px 0 20px;border-radius:50%;background:var(--accent)}.yrt.solo i{margin-left:0}.yrt{margin:0;font:400 13px/20px var(--ui);color:var(--fg-3)}.yrm .cm-q{margin-left:0}
 html:is(.lh,#_#__) body.desktop .page.v-cal .yrw{padding-bottom:24px}
 @media (max-width:700px){
 /* a phone is tall, so the year stands up: months across, days down */
@@ -7616,7 +7616,7 @@ html:is(.lh,#_#__) body.desktop .page.v-cal .yrw{padding-bottom:24px}
 .yrg small.m{grid-row:1;grid-column:calc(var(--m) + 1);height:26px;justify-content:center;overflow:hidden}.yrg small.m span{display:none}.yrg small.d{grid-column:1;grid-row:calc(var(--d) + 1);height:0;padding:0;justify-content:flex-start}
 html:is(.lh,#_#__) .yrg .yd{grid-column:calc(var(--m) + 1);grid-row:calc(var(--d) + 1);aspect-ratio:1.35}
 .yrq{min-width:0;width:100%}html:is(.lh,#_#__) .yrm .yrar{width:44px;height:44px}.yrm .yrp{width:100%}
-html:is(.lh,#_#__) .yrp button{flex-direction:column;gap:6px;height:60px;font-size:13px}
+html:is(.lh,#_#__) :is(.yrm,.dmd) .yrp{grid-template-columns:repeat(3,minmax(0,1fr))}html:is(.lh,#_#__) :is(.yrm,.dmd) .yrp button{flex-direction:row;gap:9px;height:46px;font-size:15px}html:is(.lh,#_#__) .yrp button:nth-child(3){border-right:0}html:is(.lh,#_#__) .yrp button:nth-child(-n+3){border-bottom:1px solid var(--line)}
 html:is(.lh,#_#__) .plcalp .yrpc{order:3;width:100%}
 .plcg .dmk{top:auto;bottom:5px;left:50%;right:auto;margin-left:-4px;width:8px;height:8px}
 .yrm .cm-q{margin-left:0;height:44px}
@@ -25724,7 +25724,7 @@ function setBody(){
     + setRow('Exam dates', cdManual() ? 'Your countdown and its exams.' : 'Set a date, or let Recall take it from Plan.', `<button class="btn" data-act="cd-edit">Edit dates</button>`)
     + setRow('Decks from the syllabus', 'Tick your HSC subjects and get a deck for every topic.', `<button class="btn" data-act="sy-open">Set up decks</button>`)
     + (fTouchDev() ? setRow('Study timer', 'Check Recall can tell a locked screen from leaving the app.', '<button class="btn" data-act="ltest">Test it</button>') : ''))
-    + setCard('Plan', setSw('The year in the calendar', 'Adds Year beside Month and 7 weeks. Days fill in as they go, and you can mark each one from bad to great.', dmOn(), 'data-dm="on"')) + setCard('Start again', setRow('Reset all progress', 'Every card goes back to not done. Cards, pictures and notes stay.', '<button class="btn danger" data-act="reset-all">Reset</button>'));
+    + setCard('Plan', setSw('The year in the calendar', 'Adds Year beside Month and 7 weeks. Days fill in as they go, and you can mark each one from amazing to terrible.', dmOn(), 'data-dm="on"')) + setCard('Start again', setRow('Reset all progress', 'Every card goes back to not done. Cards, pictures and notes stay.', '<button class="btn danger" data-act="reset-all">Reset</button>'));
   if (setTab === 'look'){
     return setTheme(ts) + setCard('Display',
         setRow('Font', 'IBM Plex is the one Recall used to have.', setSeg('Font', ts.font === 'plex' ? 'plex' : 'cm', [['cm', 'Computer Modern'], ['plex', 'IBM Plex']], v => `data-act="th-font" data-v="${v}"`))
@@ -26516,9 +26516,10 @@ document.addEventListener('click', e => {
 
 /* ===== The year in the calendar (31 Dec 2026), off until someone turns it on (S.settings.dayMarks) =====
    Year is a third view beside Month and 7 weeks: every day of the year, filled in as it goes, with how much of it is gone. Each day can be marked
-   bad to great, there, or from the box a day opens. Marks are kept a month at a time, S.settings['dm:2027-04'] = { 14: 4 }, so two devices only
+   amazing to terrible, there, or from the box a day opens. Marks are kept a month at a time, S.settings['dm:2027-04'] = { 14: 4 }, so two devices only
    clash over the same month. */
-var DM = ['', 'Bad', 'Meh', 'Decent', 'Good', 'Great'], dmSel = '', dmY = 0, plYr = !!ls.get('md-plyr', false);
+/* the number is what's saved, so it never changes meaning; Terrible came last (1 Jan 2027), so it's 6. DM_ORD is the order they're shown in */
+var DM = ['', 'Bad', 'Meh', 'Okay', 'Good', 'Amazing', 'Terrible'], DM_ORD = [5, 4, 3, 2, 1, 6], dmSel = '', dmY = 0, plYr = !!ls.get('md-plyr', false);
 function dmOn(){ return !!S.settings?.dayMarks; }
 function dmYr(){ return plYr && dmOn(); }
 const dmGet = k => (S.settings['dm:' + k.slice(0, 7)] || {})[+k.slice(8)] || 0;
@@ -26526,18 +26527,18 @@ function dmPut(k, v){ const mk = 'dm:' + k.slice(0, 7), m = { ...S.settings[mk] 
 const dmMax = () => Math.max(2027, new Date().getFullYear()), dmDay = (y, i) => new Date(y, 0, 1 + i, 12);
 /* whole days gone: 0% on 1 January, and 100% only once the year is over */
 function dmNow(y){ const n = Math.round((dmDay(y + 1, 0) - dmDay(y, 0)) / DAY), t = new Date(); t.setHours(12, 0, 0, 0); const i = Math.round((t - dmDay(y, 0)) / DAY); return { n, i, gone: Math.max(0, Math.min(n, i)) }; }
-const dmPick = k => { const v = dmGet(k); return `<div class="yrp" role="group" aria-label="How was ${esc(plDate(k, { weekday: 'long', day: 'numeric', month: 'long' }))}?">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-dm="mark" data-d="${k}" data-v="${i}" aria-pressed="${v === i}"${v === i ? ' title="Press again to take it off"' : ''}><i style="--c:var(--y${i})" aria-hidden="true"></i>${DM[i]}</button>`).join('')}</div>`; };
+const dmPick = k => { const v = dmGet(k); return `<div class="yrp" role="group" aria-label="How was ${esc(plDate(k, { weekday: 'long', day: 'numeric', month: 'long' }))}?">${DM_ORD.map(i => `<button type="button" data-dm="mark" data-d="${k}" data-v="${i}" aria-pressed="${v === i}"${v === i ? ' title="Press again to take it off"' : ''}><i style="--c:var(--y${i})" aria-hidden="true"></i>${DM[i]}</button>`).join('')}</div>`; };
 const dmDot = k => { const v = dmOn() && dmGet(k); return v ? `<i class="dmk" style="--c:var(--y${v})" title="${DM[v]}"></i>` : ''; };
 const plSegHtml = () => `<span class="seg" role="group" aria-label="How much to show">${[['1', 'Month'], ['0', '7 weeks'], ...(dmOn() ? [['y', 'Year']] : [])].map(([v, l]) => `<button type="button" data-act="pl-mon" data-v="${v}" aria-pressed="${dmYr() ? v === 'y' : v !== 'y' && plMon === (v === '1')}">${l}</button>`).join('')}</span>`;
 function plYearPage(){
   const mx = dmMax(); if (!dmY || dmY > mx) dmY = mx; const y = dmY, tk = dayKey(), { n, i, gone } = dmNow(y), by = {}; calItems().forEach(x => { if (x.k === 'exam') (by[x.d] = by[x.d] || []).push(x.t); });
   if (dmSel.slice(0, 4) !== String(y)) dmSel = tk.slice(0, 4) === String(y) ? tk : y + '-01-01';
   let g = ''; for (let d = 1; d <= 31; d++) g += `<small class="d" style="--d:${d}" aria-hidden="true">${d}</small>`;
-  const tally = [0, 0, 0, 0, 0, 0];
+  const tally = DM.map(() => 0);
   for (let m = 1, k = 0; m <= 12; m++){ const nm = new Date(y, m - 1, 1).toLocaleDateString('en-AU', { month: 'short' }).slice(0, 3); g += `<small class="m" style="--m:${m}" aria-hidden="true">${nm[0]}<span>${nm.slice(1)}</span></small>`;
     for (let d = 1, len = new Date(y, m, 0).getDate(); d <= len; d++, k++){ const key = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, v = k <= i ? dmGet(key) : 0, ex = by[key], say = plDate(key, { weekday: 'short', day: 'numeric', month: 'long' }) + (v ? ', ' + DM[v] : '') + (ex ? ', ' + ex.join(', ') : ''); tally[v]++;
       g += `<button type="button" class="yd${k < i ? ' p' : ''}${v ? ' m' + v : ''}${k === i ? ' t' : ''}${key === dmSel ? ' s' : ''}${ex ? ' x' : ''}" style="--m:${m};--d:${d}" data-dm="day" data-d="${key}" tabindex="${key === dmSel ? 0 : -1}" aria-label="${esc(say)}" title="${esc(say)}"></button>`; } }
-  const f = dmSel > tk, on = by[dmSel], isT = dmSel === tk, name = plDate(dmSel, { weekday: 'short', day: 'numeric', month: 'long' }), left = n - gone, t5 = [5, 4, 3, 2, 1].filter(v => tally[v]).map(v => `${tally[v]} ${DM[v].toLowerCase()}`).join(', ');
+  const f = dmSel > tk, on = by[dmSel], isT = dmSel === tk, name = plDate(dmSel, { weekday: 'short', day: 'numeric', month: 'long' }), left = n - gone, t5 = DM_ORD.filter(v => tally[v]).map(v => `${tally[v]} ${DM[v].toLowerCase()}`).join(', ');
   return `<div class="tdo calm tdpg pl plcalp plico" id="tdo" data-subj="" data-page="1"><div class="plpg">
     <header class="plch"><h1>${y}</h1><span class="yrpc"><b>${Math.floor(gone / n * 100)}%</b>${i < 0 ? `${n} days, ${i === -1 ? 'starting tomorrow' : `starting in ${-i} days`}` : left ? `${gone} ${gone === 1 ? 'day' : 'days'} gone, ${left} to go` : 'All done'}</span>${mx > 2027 ? `<span class="plarr"><button type="button" class="calnavb" data-dm="yr" data-n="-1" aria-label="Year before"${y <= 2027 ? ' disabled' : ''}>${PL_CAL}</button><button type="button" class="calnavb" data-dm="yr" data-n="1" aria-label="Year after"${y >= mx ? ' disabled' : ''}>${PL_NXT}</button></span>` : ''}<span class="grow"></span>${plSegHtml()}<button type="button" class="btn sm primary" data-act="pl-day" data-d="${tk}">Add</button></header>
     <div class="yrw"><div class="yrg" role="group" aria-label="Every day of ${y}">${g}</div>

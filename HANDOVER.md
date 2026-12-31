@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 1 January 2027 (notes inside notes, the new-note box, to-do totals: last two sections) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 1 January 2027 (six day marks: last section) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -1488,3 +1488,9 @@ Jeremy: "Homework (4), cambridge (0 of 4) rather than Homework (1)".
 - − and + change the totals on the spot (`todoNums`) without drawing the page again.
 - **Tests:** the "worth" checks in `count_year_t.js`.
 - Two of his maths notes were corrected in his library when he said yes to it (the sign in the cis one; "two squares"). Backup: `~/Recall/backups/before-two-note-fixes-2027-01-01.json`.
+
+## Build 20270101002831: six day marks (1 Jan 2027)
+- Jeremy chose the words: **Amazing, Good, Okay, Meh, Bad, Terrible**, in that order, in place of Great, Good, Decent, Meh, Bad.
+- The saved number never changes meaning, so days already marked keep theirs: 5 Amazing (was Great), 4 Good, 3 Okay (was Decent), 2 Meh, 1 Bad, and Terrible is new, 6. `DM` has the words and `DM_ORD` the order they show in. Don't sort by the number. An older build shows a Terrible day as not marked until it updates.
+- On a phone the six are in two rows of three; in a day's box on a computer the dot is above the word.
+- **Tests:** `count_year_t.js` (six marks, the words fit, also at 360 px), `calm_t`, `contrast_t`, `phone_t`, `plan_tick_t`, `today_t`, `todo_clear_t` and `hfit_t` pass. "Kept after a reload" used to fail now and then: the test's own seeding ran again on the reload and wrote over what was saved. Fixed in the test; 144 reloads straight after a save lost nothing.
