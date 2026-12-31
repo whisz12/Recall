@@ -1441,3 +1441,4 @@ Jeremy asked for Notes to look like Notion, keep every feature, and have LaTeX w
 - Subject tabs: a deck with only the plain icon goes by the deck it's in (`nnSubjKey`), so Y12 Adv & Ext1 is an integral and Y12 Ext2 an Argand diagram.
 - An older build shows the page icon for a name it doesn't know.
 - **His library, changed at his request, not by the app:** the 29 Physics knowledge cards were copied into the Module 5 and Module 6 notes (question in bold, answer under it, under headings by topic). The cards weren't touched; the two copies aren't linked. Backup: `~/Recall/backups/before-physics-cards-in-notes-2026-12-31.json`.
+- Dot points and numbers in notes are the theme's accent (`--gold`), as on cards, since build 20261231230627. He asked for it, so it's the one exception to no colours in Notes.
