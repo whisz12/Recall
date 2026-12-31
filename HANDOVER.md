@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 26 December 2026 (calmer pages, Notes, faster: last section) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 31 December 2026 (the Workbook removed: last section) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -1304,6 +1304,8 @@ Jeremy wanted the scratchpad like Leibniz's: a square box, a cleaner bar, a foun
 - Phones: the zoom buttons are hidden, pinch instead. Patch: `tools/patch_ink.py`. Tests: `ink_t.js` with `ink_steps.js` and `ink_pen_steps.js`. The Pencil was only simulated. `eco_t.js` fails "essays set" on this and on the build before.
 
 ## 27 Dec 2026 (night): writing on papers, and the Workbook (page build 20261228010333)
+> **The Workbook (notebooks, folders, camera, PDFs in notebooks, zoom window, audio) was removed on 31 Dec 2026.** What this and the 28 Dec sections say about it is history. What they say about papers, scratchpads, pens and palms still holds.
+
 Jeremy asked to write straight onto past papers with the scratchpad's pen, saved and erasable, and for a workbook like Goodnotes with folders and coloured pens (mainly green, red and white, but any colour, fountain or ballpoint, any thickness), with Notability as inspiration. Code in `tools/write/`, put in by `tools/patch_write.py`.
 - **Papers** (`ink_paper.js`, `ppi*`): **Write** (P) in the paper's bar. Since 28 Dec they have the notebook's look and tools (lasso, pen, highlighter, rubber, tape, text, photo, neat shapes, the same keys) in a rounded bar on top of the paper (`#ppib`); the side panels step back. The writing is a clear canvas per page (`.ppink`), with photos and text under it and tape over it, all shown when the tools are away too, and tape still lifts then. The highlighter multiplies with the print (screen on a dark page), only on pages that have some (`.pphl`). Solutions pages have keys of their own (`s1`...). Dark page is grey (`#262628`), not black. Download still gives the clean PDF.
 - **Papers' own pens:** Jeremy asked for ballpoints there. `ink.sets` holds two sets of three pens, `n` (notebooks and scratchpads, fountain) and `p` (papers, ballpoint); `inkSet()` swaps `ink.q` when Write goes on and off, and a page closed mid-writing is put right when Recall opens.
@@ -1449,3 +1451,11 @@ Jeremy asked for Notes to look like Notion, keep every feature, and have LaTeX w
 - `nnJump` turns `content-visibility` off first (`.nndocs.all`): notes that haven't been on screen are only guessed at in height, so a jump would land short. The caret stays where you were writing.
 - A press in the first 0.3 s after the list opens under the mouse is ignored.
 - **Tests:** `nn_toc_t.js` (also `IPAD=1`, `MOBILE=1`).
+
+## Build 20261231232706: the Workbook is gone (31 Dec 2026)
+Jeremy: "completely remove the workbook tab". Don't bring it back or suggest it.
+- **Removed:** the tab (sidebar, More on a phone, the page search), the shelf of folders and notebooks, open notebooks and everything only they had: the camera, covers, PDFs to write on, Save as PDF, zoom window, audio, bookmarks, outline, search. About 880 lines and 150 KB of the page. Also its styles, tests, and the files in `tools/write/` that held only that. `tools/patch_write.py` is the record of how it was first put in and no longer runs.
+- **Kept, because papers and scratchpads use it:** `ink_store`, `palm`, `stroke`, `surface`, `page_tools`, `elements`, `kit` and `pads`. So writing on past papers, the scratchpads, the ruler, laser, diagrams (and saved ones), lasso and Make card are as they were. `wbC()` is now a paper or a scratchpad.
+- **Nobody's writing was deleted.** `S.settings['wb:<id>']` and `['ink:<id>']`, the pages in IndexedDB `recall-ink` and the files in the images bucket are all left, and `inkMetaJoin` still merges every field, so they keep syncing. Nothing in the app shows them. To get someone's notebooks out, use the build before (GitHub commit 0e1360d).
+- Writing settings lost "Darker lines", which was only for a notebook's ruling.
+- **Tests:** `no_workbook_t.js` (also `MOBILE=1`, `IPAD=1`): gone everywhere, and a library that had notebooks keeps them through a save, an undo, a sync merge and a reopening. `paper_t.js`, `pads_t.js`, `palm_paper_t.js` and `palm_pads_t.js` pass, and nine general tests give the same results as on the build before. Not tried on his iPad.
