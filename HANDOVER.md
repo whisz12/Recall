@@ -1435,3 +1435,9 @@ Jeremy asked for Notes to look like Notion, keep every feature, and have LaTeX w
 - Fixed: writing in a note with a two-line title joined the title's lines.
 - **His library, changed at his request, not by the app:** 22 Physics notes became three (Module 6 as he'd started it, Module 5, Working Scientifically), by editing `~/Recall/data.json`. Set `settings._t.mlog` to now when doing this, or another device's older copy can win. Backups in `~/Recall/backups/`: `before-physics-notes-2026-12-31.json`, `conical-pendulum-formula.webp`.
 - **Tests:** `nn_inline_t.js` (also `IPAD=1`, `MOBILE=1`), more in `webkit/notes.py`. Not tried on his iPad.
+
+## Build 20261231230152: icons for every subject and module (31 Dec 2026)
+- 83 solid icons in `NN_ICON`, all drawn for Recall. `NN_SETS` is the picker: a subject's modules and topics with the icons that suit each, for Physics, Maths, Economics, English and Chemistry; `NN_ANY` the general ones. The note's own subject comes first with its topics named, the rest are below. To add one: draw it (24 x 24, `F` fill, `L` line, `C` dot, `O` ring, `BG` to cut out), then list it in `NN_SETS` or it can't be picked (`nn_inline_t.js` checks).
+- Subject tabs: a deck with only the plain icon goes by the deck it's in (`nnSubjKey`), so Y12 Adv & Ext1 is an integral and Y12 Ext2 an Argand diagram.
+- An older build shows the page icon for a name it doesn't know.
+- **His library, changed at his request, not by the app:** the 29 Physics knowledge cards were copied into the Module 5 and Module 6 notes (question in bold, answer under it, under headings by topic). The cards weren't touched; the two copies aren't linked. Backup: `~/Recall/backups/before-physics-cards-in-notes-2026-12-31.json`.
