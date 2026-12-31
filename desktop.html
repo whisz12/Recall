@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20270101000009 min-shell:1.27.0 -->
+<!-- recall-build:20270101001816 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12801,6 +12801,9 @@ function todoTidy(l){
   return out;
 }
 const todoTasks = l => l.filter(x => !x.k && !x.done);
+/* how much is left, for every total: a task you count up is worth what's left of its number, so "0 of 4" is 4 and "1 of 4" is 3 (1 Jan 2027) */
+function todoWorth(x){ return x.k || x.done ? 0 : x.of ? Math.max(1, x.of - (x.n || 0)) : 1; }
+function todoNum(l){ return l.reduce((a, x) => a + todoWorth(x), 0); }
 /* what the list shows: open tasks, and ticked ones where they were until you clear them (29 Dec 2026: they used to go at midnight, and Jeremy asked why all
    his ticked things disappear). Ones ticked long before that stay hidden, or years of them would come back at once: a week's worth returned to the lists, a day's to Today */
 const TD_KEEP = [+new Date(2026, 11, 22), +new Date(2026, 11, 28)], todoKept = (x, tab) => x.done >= TD_KEEP[tab === 'today' ? 1 : 0];
@@ -12855,7 +12858,7 @@ function todoShown(open){
   let h = null; const out = [];
   for (const x of open){
     if (x.k === 'h'){ h = x; h._m = 0; h._n = 0; h._d = 0; out.push(x); continue; }
-    if (h && !x.k && !x.done){ h._m += x.m || 0; h._n++; }
+    if (h && !x.k && !x.done){ h._m += x.m || 0; h._n += todoWorth(x); }
     if (h && !x.k && x.done) h._d++;
     if (h?.c) continue;
     out.push(x);
@@ -12866,8 +12869,8 @@ function todoSection(subj, page){
   todoSpawn(); calRoll(); todoRowSubj = subj || null; if (!todoKeys().includes(todoTab)) todoTab = todoKeys()[0] || 'today';
   const f = todoEff(subj), addTo = f || subj, anName = todoFName(addTo);
   const nr = todoRules().filter(r => todoMatch(r, f)).length;
-  const open = todoList(subj), doneAll = todoDoneList(subj), t0 = today0(), done = doneAll.filter(x => !todoKept(x, todoTab)), today = doneAll.filter(x => x.done >= t0).length, nTask = todoTasks(open).length, shown = todoShown(todoListShow(subj));
-  const nOf = k => todoTasks(todoList(subj, k)).length, mins = todoMins(open), minsDone = todoMins(doneAll.filter(x => x.done >= t0));
+  const open = todoList(subj), doneAll = todoDoneList(subj), t0 = today0(), done = doneAll.filter(x => !todoKept(x, todoTab)), today = doneAll.filter(x => x.done >= t0).length, nTask = todoNum(open), shown = todoShown(todoListShow(subj));
+  const nOf = k => todoNum(todoList(subj, k)), mins = todoMins(open), minsDone = todoMins(doneAll.filter(x => x.done >= t0));
   const tm = mins ? ` · <span class="tdtot" title="Time estimated for the tasks left${minsDone ? ', ' + fmtMin(minsDone) + ' done' : ''}">${fmtMin(mins)}</span>` : '';
   const cap = todoTab === 'doing'
     ? `${nTask} in progress${f ? ` in ${esc(todoFName(f))}` : ''}${tm}${today ? ` · ${today} done today` : ''}`
@@ -12896,7 +12899,7 @@ function todoSection(subj, page){
 /* subject filter: one quiet button instead of a row of chips */
 function todoFMenu(anchor){
   closeMenu(); const page = $('#tdo')?.dataset.subj || null, f = todoEff(page), subs = kids(null);
-  const n = v => todoAll().filter(x => !x.done && !x.k && todoIn(x, todoTab) && todoMatch(x, v)).length;
+  const n = v => todoNum(todoAll().filter(x => todoIn(x, todoTab) && todoMatch(x, v)));
   const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu tdfmenu'; m.setAttribute('role', 'menu');
   const item = (v, name, col, sub) => `<button class="tdsubm ${sub ? 'tdcatm' : ''}" data-act="todo-f" data-v="${v}" role="menuitemradio" aria-checked="${f === v}"><span class="sdot2" style="--sc:${col}"></span>${esc(name)}<span class="grow"></span>${sub ? `<span class="tdcated" role="button" tabindex="0" data-act="todo-catedit" data-c="${v.slice(3)}" title="Edit ${esc(name)}">Edit</span>` : ''}<small>${n(v) || ''}</small>${f === v ? ' ✓' : ''}</button>`;
   const catsOf = pid => todoCats().filter(c => (c.parent || null) === pid).map(c => item('tc:' + c.id, c.name, c.color, true)).join('');
@@ -16315,7 +16318,7 @@ document.addEventListener('click', e => {
 function sideRing(id){ const cs = cardsIn(id), n = cs.length, k = h7Known(cs); return `<span class="sbarw" aria-hidden="true"><i style="width:${n ? k / n * 100 : 0}%"></i></span>`; }
 function h7NavCounts(){
   const put2 = (sel, v) => { const b = document.querySelector(sel); if (!b) return; let s = b.querySelector('.navn'); if (!s){ s = document.createElement('span'); s.className = 'navn'; b.appendChild(s); } s.textContent = v || ''; };
-  if (!S.ready) return; put2('nav [data-nav="decks"]', toStudy(counts(null))); try { put2('nav [data-nav="todo"]', todoTasks(todoList(null, 'today')).length); } catch {} try { put2('nav [data-nav="memo"]', mmDueAll()); } catch {} try { const k = mklFlagged().length; put2('nav [data-nav="mistakes"]', k); } catch {}
+  if (!S.ready) return; put2('nav [data-nav="decks"]', toStudy(counts(null))); try { put2('nav [data-nav="todo"]', todoNum(todoList(null, 'today'))); } catch {} try { put2('nav [data-nav="memo"]', mmDueAll()); } catch {} try { const k = mklFlagged().length; put2('nav [data-nav="mistakes"]', k); } catch {}
 }
 /* ---------- a topic or subject page ---------- */
 function renderOverview(){
@@ -25321,7 +25324,7 @@ function llSheet(rows, label){
   if ($('#menu')) return closeMenu(); closeMenu(); const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu ll-sheet'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', label); m.innerHTML = rows; document.body.appendChild(m);
 }
 function llMore(){
-  const ic = k => document.querySelector(`.toolbar nav [data-nav="${k}"] .ni`)?.outerHTML || '', plan = todoTasks(todoList(null, 'today')).length;
+  const ic = k => document.querySelector(`.toolbar nav [data-nav="${k}"] .ni`)?.outerHTML || '', plan = todoNum(todoList(null, 'today'));
   llSheet([['mistakes', 'Notes'], ['todo', 'Plan', plan ? plan + ' today' : ''], ['stats', 'Progress'], ['group', 'Group study'], ['exam', 'Exam timer'], ['themes', 'Settings']].map(([k, l, n]) => `<button role="menuitem" data-nav="${k}" ${view.name === k ? 'aria-current="true"' : ''}>${ic(k)}<span>${l}</span>${n ? `<small>${n}</small>` : ''}</button>`).join('') +
     (cloudConfigured() && !cloudOn() ? `<button role="menuitem" data-act="cloud"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 15.5a3.7 3.7 0 0 1-.3-7.4 4.6 4.6 0 0 1 8.9 1.1 3.2 3.2 0 0 1-.4 6.3z"/></svg><span>Sign in to back up your cards</span></button>` : ''), 'More');
 }
@@ -25431,7 +25434,7 @@ function plBar(){
 }
 /* your other lists: a heading each, in one box that scrolls */
 function plListHead(k){
-  const nm = todoTabName(k), n = plWith(k, () => todoTasks(todoList(null)).length), done = todoTicked(k).length;
+  const nm = todoTabName(k), n = plWith(k, () => todoNum(todoList(null))), done = todoTicked(k).length;
   if (todoTabRen === k) return `<div class="plh"><input class="tdtabin" data-ren="${k}" maxlength="40" value="${esc(nm)}" aria-label="Rename list" size="${Math.max(6, nm.length + 1)}"></div>`;
   return `<div class="plh"><h2><button type="button" data-act="pl-list" data-v="${k}" aria-haspopup="true" title="Rename, move or delete this list">${esc(nm)}</button></h2><small>${n || ''}</small><span class="grow"></span>${done ? tdClr(done, k, '', nm) : ''}<button type="button" class="plq" data-act="pl-add" data-v="${k}" aria-label="Add to ${esc(nm)}">Add</button></div>`;
 }
@@ -25458,7 +25461,7 @@ const plByDay = () => { const f = todoEff(null), by = {}; calItems().forEach(x =
 const plDate = (k, o) => new Date(k + 'T00:00').toLocaleDateString(undefined, o);
 const plSay = (k, xs) => `${plDate(k, { weekday: 'long', day: 'numeric', month: 'long' })}${xs.length ? ': ' + xs.map(x => x.t).join(', ') : ''}`;
 /* seven weeks from this one (‹ › moves four at a time), or one month */
-const plNum = f => { let n = 0; for (const x of todoAll()) if (!x.done && !x.k && todoMatch(x, f)) n++; return n; };
+const plNum = f => { let n = 0; for (const x of todoAll()) if (todoMatch(x, f)) n += todoWorth(x); return n; };
 function plCalFrom(){ const d = new Date(); d.setHours(0, 0, 0, 0); if (plMon){ d.setDate(1); d.setMonth(d.getMonth() + plWk); } const m = d.getMonth(), t = new Date(d); d.setDate(d.getDate() - (d.getDay() + 6) % 7 + (plMon ? 0 : plWk * 7)); return { d, m, name: t.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) }; }
 /* Calendar: a page of its own beside Plan (26 Dec 2026). One month, or seven weeks from this one; each day shows as much as fits.
    A press on a day opens it, to see and add things */
@@ -25466,7 +25469,7 @@ const plKn = k => k === 'exam' ? 'Exam' : k === 'due' ? 'Due' : '';
 function plCalPage(){
   const tk = dayKey(), by = plByDay(), f = todoEff(null), { d: d0, m, name } = plCalFrom(); let n = 49;
   if (plMon){ n = 42; for (const x of [28, 35]){ const z = new Date(d0); z.setDate(z.getDate() + x); if (z.getMonth() !== m){ n = x; break; } } }
-  const ks = [...Array(n)].map((_, i) => { const d = new Date(d0); d.setDate(d.getDate() + i); return dayKey(d.getTime() + 2 * HOUR); }), end = new Date(ks[n - 1] + 'T00:00'), sd = d => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }), open = plCand().length;
+  const ks = [...Array(n)].map((_, i) => { const d = new Date(d0); d.setDate(d.getDate() + i); return dayKey(d.getTime() + 2 * HOUR); }), end = new Date(ks[n - 1] + 'T00:00'), sd = d => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }), open = todoNum(plCand());
   const cat = f?.startsWith('tc:') ? todoCat(f.slice(3)) : null, fn = !f ? 'All subjects' : cat ? cat.name : nodeOf(f)?.name || 'All subjects', room = plCalRoom(n / 7);
   const cell = (k, i) => { const now = k === tk, xs = (by[k] || []).filter(x => !now || x.k !== 'task').sort((a, b) => (b.k === 'exam') - (a.k === 'exam')), nt = dnOn(k), dd = +k.slice(8), out = plMon && +k.slice(5, 7) - 1 !== m;
     const rows = [...(now && open ? [`<span class="todo">${open} to do</span>`] : []), ...xs.map(x => `<span class="ev ${x.k}" style="--sc:${x.s && nodeOf(x.s) ? scol(x.s) : 'var(--fg-3)'}">${esc(x.t)}</span>`), ...nt.map(x => `<span class="nt">${esc(x.t)}</span>`)], over = rows.length > room, shown = rows.slice(0, over ? room - 1 : room);
@@ -25494,7 +25497,7 @@ function plHtml(){
   if (!keys.includes(todoTab)) todoTab = lead;
   const vis = new Set(keys.flatMap(k => plWith(k, () => todoShown(todoListShow(null)).map(x => x.id)))); for (const id of [...todoSel]) if (!vis.has(id)) todoSel.delete(id);
   const nSel = todoSel.size, selOn = todoSelMode || nSel > 0, open = plCand(), mins = todoMins(open), nr = todoRules().filter(r => todoMatch(r, f)).length, anyDone = plWith(lead, () => todoDoneList(null)).some(x => x.done >= today0()), nDone = todoTicked(lead).length;
-  const say = open.length ? `${open.length} to do${mins ? ', about ' + plMin(mins) : ''}` : anyDone ? 'All done for today' : lead === 'today' ? 'Nothing for today yet' : 'Nothing here yet';
+  const say = open.length ? `${todoNum(open)} to do${mins ? ', about ' + plMin(mins) : ''}` : anyDone ? 'All done for today' : lead === 'today' ? 'Nothing for today yet' : 'Nothing here yet';
   const act = todoNewKind || todoNewOf || todoNewMin || todoRepDays.size || todoRepOpen, anName = todoFName(f), rows = plRows(main);
   return `<div class="tdo calm tdpg pl pll ${plIcons() ? 'plico' : 'plcol'} ${selOn ? 'selmode' : ''}" id="tdo" data-subj="" data-page="1" style="--sc:${todoFCol(f)}"><div class="plpg">
     ${plBarOn() ? plBar() : ''}
@@ -26482,7 +26485,12 @@ function todoStep(id, d){
   /* changed in place, so the page isn't drawn again for every press */
   document.querySelectorAll(`.tdr[data-tid="${id}"] .tdnc`).forEach(c => { c.querySelector('span').textContent = `${n} of ${x.of}`; c.querySelector('[data-n="-1"]').disabled = !n; });
   if (n === x.of){ todoFull = id; return todoTick(id); }
-  todoSave(todoAll().map(z => z.id === id ? { ...z, n } : z), 'task count');
+  todoSave(todoAll().map(z => z.id === id ? { ...z, n } : z), 'task count'); todoNums();
+}
+/* the totals on the page after a − or +, also in place: read off a copy of the page drawn with the new numbers */
+function todoNums(){
+  const el = $('#tdo'); if (!el) return; const t = document.createElement('div'), Q = '.plsum, .plh small, .plsubs small, .tdhn, .tdoc, .tdtabs b'; t.innerHTML = plOn() && el.matches('.pl') ? plHtml() : todoSection(el.dataset.subj || null, el.dataset.page === '1');
+  const a = [...el.querySelectorAll(Q)], b = [...t.querySelectorAll(Q)]; if (a.length === b.length) a.forEach((e, i) => { if (e.innerHTML !== b[i].innerHTML) e.innerHTML = b[i].innerHTML; }); try { h7NavCounts(); } catch {}
 }
 function todoCountMenu(id, anchor){
   closeMenu(); const x = id === '__new' ? { of: todoNewOf } : todoAll().find(z => z.id === id); if (!x) return; const P = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20];
@@ -26666,7 +26674,7 @@ renderTasksDone = function(){
   const mode = tsk.mode, at = tsk.at, mon = tskWeekOf(at), ks = [...Array(7)].map((_, i) => keyAdd(mon, i)), wk = ks.map(day), split = l => { const o = {}; l.forEach(x => o[x.s || ''] = (o[x.s || ''] || 0) + 1); return Object.entries(o).sort((a, b) => b[1] - a[1]); }, sp = l => pgSplit(split(l).map(([k, v]) => ({ n: tskSubjName(k), v, t: v, c: tskColor(k) })));
   const list = (l, h) => l.length ? `<section class="pgses"><h2>${h}</h2><ul>${l.map(x => `<li><i style="background:${tskColor(x.s)}"></i><b>${esc(x.n || 'A task you’ve since deleted')}</b><span>${x.s ? esc(tskSubjName(x.s)) : ''}</span><em>${hrsTime(x.t)}</em></li>`).join('')}</ul></section>` : ''; let head, body, next;
   if (mode === 'day'){
-    const l = day(at), prev = day(keyAdd(at, -1)).length, open = at === today ? todoAll().filter(x => !x.k && !x.done && todoIn(x, 'today')).length : null;
+    const l = day(at), prev = day(keyAdd(at, -1)).length, open = at === today ? todoNum(todoAll().filter(x => todoIn(x, 'today'))) : null;
     head = at === today ? 'Today' : at === keyAdd(today, -1) ? 'Yesterday' : hrsDate(at, { weekday: 'long', day: 'numeric', month: 'long' }); next = at < today;
     body = pgHead(tskN(l.length), tskDelta(l.length, prev, 'day'), [open !== null && ['Still to do', open], [ks.includes(today) ? 'This week' : 'That week', wk.flat().length], l.length && ['Last ticked off', hrsTime(l.at(-1).t)]]) + (list(l, 'Ticked off') || `<p class="hrsnone">Nothing ticked off ${at === today ? 'yet today' : 'on this day'}. <button type="button" class="link" data-act="tsk-plan">Open Plan</button></p>`) + sp(l);
   } else {
@@ -26783,7 +26791,7 @@ let cmQf = !!ls.get('md-qf', false);
 let cmOpen = ls.get('md-plopen', null), cmNote = false;
 function cmListHead(k, open){
   if (todoTabRen === k) return plListHead(k);
-  const nm = todoTabName(k), n = plWith(k, () => todoTasks(todoList(null)).length), done = todoTicked(k).length;
+  const nm = todoTabName(k), n = plWith(k, () => todoNum(todoList(null))), done = todoTicked(k).length;
   return `<div class="plh"><h2><button type="button" data-act="cm-fold" data-v="${k}" aria-expanded="${open}">${CM_CHEV}${esc(nm)}</button></h2><small>${n || ''}</small><span class="grow"></span>${open && done ? tdClr(done, k, '', nm) : ''}${open ? `<button type="button" class="cm-q" data-act="pl-add" data-v="${k}" aria-label="Add to ${esc(nm)}">Add</button><button type="button" class="abi cm-dots" data-act="pl-list" data-v="${k}" aria-haspopup="true" aria-label="Rename, move or delete ${esc(nm)}" title="Rename, move or delete this list">${MO_DOTS}</button>` : ''}</div>`;
 }
 function cmLists(f){

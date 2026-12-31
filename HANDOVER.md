@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 1 January 2027 (notes inside notes, the new-note box: last section) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 1 January 2027 (notes inside notes, the new-note box, to-do totals: last two sections) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -1480,3 +1480,11 @@ Jeremy: "make the new note thing more accessible its kinda hard to write in it r
 - **Fixed on the way:** pressing the icon of a note with only a title made it 36 px shorter, which could move the page and miss the press.
 - **His library, changed at his request, not by the app:** his maths notes were put under his own topic notes. Backup: `~/Recall/backups/before-maths-notes-2027-01-01.json`. No words were changed.
 - **Tests:** `nn_inside_t.js` (new; also `IPAD=1`, `MOBILE=1`, `LIGHT=1`). The other Notes tests, `calm_t`, `phone_t`, `count_year_t` and `no_workbook_t` pass. `look_t.js` stops part way on this build and the one before it (Progress, hours and tasks; seen on 31 Dec and 1 Jan, so probably the date). `webkit/notes.py` was updated but not run. Not tried on his iPad: dragging with a finger is the thing to check.
+
+## Build 20270101001816: totals count what's in a counted task (1 Jan 2027)
+Jeremy: "Homework (4), cambridge (0 of 4) rather than Homework (1)".
+- `todoWorth(x)` is what a task adds to a total: 1, or for a counted one what's left of its number (0 of 4 is 4, 1 of 4 is 3), or 0 once ticked. `todoNum(list)` adds them up. Every total of what's left goes through it: "N to do", list headings and tabs, headings inside a list, subject filters, the sidebar and More, the calendar's today, and Still to do in Progress. **Use `todoNum` for any new total, not `todoTasks(...).length`.**
+- Still in tasks, on purpose: "Clear N done", "N done today", the ticked-off history, "N selected", "N more in Plan", and how many a deleted list holds.
+- − and + change the totals on the spot (`todoNums`) without drawing the page again.
+- **Tests:** the "worth" checks in `count_year_t.js`.
+- Two of his maths notes were corrected in his library when he said yes to it (the sign in the cis one; "two squares"). Backup: `~/Recall/backups/before-two-note-fixes-2027-01-01.json`.
