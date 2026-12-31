@@ -1442,3 +1442,10 @@ Jeremy asked for Notes to look like Notion, keep every feature, and have LaTeX w
 - An older build shows the page icon for a name it doesn't know.
 - **His library, changed at his request, not by the app:** the 29 Physics knowledge cards were copied into the Module 5 and Module 6 notes (question in bold, answer under it, under headings by topic). The cards weren't touched; the two copies aren't linked. Backup: `~/Recall/backups/before-physics-cards-in-notes-2026-12-31.json`.
 - Dot points and numbers in notes are the theme's accent (`--gold`), as on cards, since build 20261231230627. He asked for it, so it's the one exception to no colours in Notes.
+
+## Build 20261231231518: jump to a heading in Notes (31 Dec 2026)
+- He asked for a way to jump to headings "like in google docs... but dont add a sidebar". Short lines at the right edge (`#nntoc`), a long one for a note's title and a short one for a heading, the one you're reading lit. Pointing at them (or a tap, or Enter) opens the list over the page; it takes no width. On a phone it's a button in the header (`.nntocb`).
+- `nnTocList` reads the headings off the page (titles too on a subject's page, only headings in an open note); shown from 3 lines on a subject's page, 2 in a note. `nnToc` redraws it after a render, a save or the quick line. Not on Flagged, Your rules or search.
+- `nnJump` turns `content-visibility` off first (`.nndocs.all`): notes that haven't been on screen are only guessed at in height, so a jump would land short. The caret stays where you were writing.
+- A press in the first 0.3 s after the list opens under the mouse is ignored.
+- **Tests:** `nn_toc_t.js` (also `IPAD=1`, `MOBILE=1`).

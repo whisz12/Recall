@@ -7706,6 +7706,12 @@ html:is(.lh,#_#__) .nn .nnlead{display:block;margin-top:14px;font-size:19px;line
 #nnbar{display:flex;gap:1px;padding:4px}html:is(.lh,#_#__) #nnbar button{min-width:32px;height:30px;padding:0 7px;display:grid;place-items:center}html:is(.lh,#_#__) #nnbar button:hover{background:var(--hover)}#nnbar svg{width:16px;height:16px}
 #nnpick{width:330px;max-width:calc(100vw - 16px);max-height:min(470px,calc(100vh - 80px));padding:8px 10px 10px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}#nnpick p{margin:14px 6px 4px;font-size:13px;line-height:20px;color:var(--fg-3)}.nnpr{display:flex;align-items:center;padding-left:6px}.nnpr > span{flex:1;min-width:0;padding:4px 8px 4px 0;font-size:14px;line-height:19px}.nnpr small{display:block;font-size:13px;line-height:17px;color:var(--fg-3)}.nnpg2{display:grid;grid-template-columns:repeat(7,1fr)}html:is(.lh,#_#__) #nnpick button{width:42px;height:42px;padding:0;display:grid;place-items:center;flex:none;color:var(--fg-2)}html:is(.lh,#_#__) #nnpick button:is(:hover,.on){background:var(--hover);color:var(--fg)}html:is(.lh,#_#__) #nnpick button.on{box-shadow:inset 0 0 0 1px var(--line-2)}#nnpick svg{width:22px;height:22px;--bg:var(--surface)}
 #nnkb{position:fixed;left:0;right:0;bottom:0;z-index:390;display:flex;height:52px;padding:0 max(6px,env(safe-area-inset-left,0px));border-top:1px solid var(--line-2);background:var(--surface);color:var(--fg-2)}html:is(.lh,#_#__) #nnkb button{flex:1;height:52px;display:grid;place-items:center;border:0;border-radius:0;background:none;color:inherit;font:400 17px var(--ui);padding:0;cursor:pointer}#nnkb svg{width:21px;height:21px}
+/* jump to a heading */
+.nndocs.all .nnd{content-visibility:visible}#nntoc{position:fixed;z-index:30;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);font:400 15px/22px var(--ui)}html:is(.lh,#_#__) #nntoc button{border:0;border-radius:0;background:none;box-shadow:none;margin:0;min-height:0;font:inherit;cursor:pointer}
+html:is(.lh,#_#__) #nntoc .nntk{display:flex;flex-direction:column;align-items:flex-end;padding:10px 4px 10px 16px}#nntoc i{display:block;width:16px;height:2px;background:var(--fg-3);opacity:.55;transition:background .12s,opacity .12s}#nntoc i.h{width:9px}#nntoc i.on{background:var(--fg);opacity:1}#nntoc.open .nntk{visibility:hidden}html:is(.lh,#_#__) #nntoc .nntk:focus-visible,html:is(.lh,#_#__) #nntoc .nnjl button:focus-visible{outline:2px solid var(--fg-3);outline-offset:-2px}
+.nnjl{position:absolute;right:0;top:50%;translate:0 -50%;width:290px;max-width:calc(100vw - 32px);max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:7px;background:var(--surface);border:1px solid var(--border-2);box-shadow:0 12px 32px rgba(0,0,0,.35)}.nnjl[hidden]{display:none}
+html:is(.lh,#_#__) #nntoc .nnjl button{display:block;width:100%;padding:6px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;color:var(--fg-3)}html:is(.lh,#_#__) #nntoc .nnjl button.t{color:var(--fg-2)}html:is(.lh,#_#__) #nntoc .nnjl button.h{padding-left:26px;font-size:14px}html:is(.lh,#_#__) #nntoc .nnjl button:is(:hover,.on){color:var(--fg)}html:is(.lh,#_#__) #nntoc .nnjl button:hover{background:var(--hover)}
+#nntoc.ph{top:calc(env(safe-area-inset-top,0px) + 64px);right:12px;transform:none}#nntoc.ph .nntk{display:none !important}#nntoc.ph .nnjl{top:0;translate:none}html:is(.lh,#_#__) .nn:not(.ph) .nntocb{display:none !important}.nntocb[hidden]{display:none !important}@media (pointer:coarse){html:is(.lh,#_#__) #nntoc .nnjl button{padding-top:11px;padding-bottom:11px}html:is(.lh,#_#__) #nntoc .nntk{padding:16px 4px 16px 26px}}
 /* phone, and touch */
 html:is(.lh,#_#__) #hubin:has(~ .nn.open){display:none}html:is(.lh,#_#__) .nn.ph{padding:0 0 120px}.nnhh{display:flex;align-items:center;margin:8px 0 12px}html:is(.lh,#_#__) .nnhh h1{flex:1;margin:0;font:400 24px/44px var(--ui);color:var(--fg)}.nnhq{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;margin-bottom:14px;background:var(--lift);color:var(--fg-3)}.nnhq svg{width:16px;height:16px}html:is(.lh,#_#__) .nnhq #nnq{flex:1;min-width:0;height:44px;padding:0;border:0;border-radius:0;background:none;outline:none;box-shadow:none;color:var(--fg);font:400 16px var(--ui)}
 html:is(.lh,#_#__) .nn :is(.nnhr,.nnhn){display:flex;align-items:center;gap:14px;width:100%;min-height:48px;font-size:17px;line-height:24px}.nnhr .nni{width:21px;height:21px;color:var(--fg-3)}.nnhr .nnw{flex:1}.nnhr small{font-size:14px;color:var(--fg-3)}html:is(.lh,#_#__) .nn .nnhn{padding:10px 0 10px 35px;color:var(--fg-2)}.nnhn .nnfl{margin:0}.nnhs .nnnone{padding:10px 0 10px 35px}.nnhg{height:16px}html:is(.lh,#_#__) .nn .nnhe{width:100%;margin-top:16px;padding:16px 0;border-top:1px solid var(--line)}.nnhe span{flex:1}
@@ -27747,7 +27753,7 @@ function nlFlush(){
   clearTimeout(nlT); const p = nlP; nlP = null; if (!p) return; const x = nnFind(p.id); if (!x) return;
   const t = (p.t == null ? x.t : p.t.replace(/\s*\n\s*/g, ' ').trim()) || x.t || nnK.plain((p.n ?? x.n ?? '').trim().split('\n')[0].replace(/^\s*([-•>]|#{1,3}|\d+[.)])\s+/, '')).slice(0, 80), n = p.n ?? x.n ?? '';
   if (t !== x.t || n !== (x.n || '')) mlogPut(x.s, mlogOf(x.s).map(y => { if (y.id !== p.id) return y; const { n: _, ...z } = y; return { ...z, t, ...(n.trim() ? { n } : {}) }; }), 'edit note');
-  nnSaved('Saved');
+  nnSaved('Saved'); nnToc();
 }
 function nnSaved(t){ nn.sv = t; const e = $('#root .nnsv'); if (e) e.textContent = t; clearTimeout(nn.svT); if (t === 'Saved') nn.svT = setTimeout(() => nnSaved(''), 1600); }
 function nnTyped(id, k, v){ if (nlP && nlP.id !== id) nlFlush(); nlP = { ...(nlP || { id }), [k]: v }; nnSaved('Saving…'); clearTimeout(nlT); nlT = setTimeout(nlFlush, 900); if (k === 't'){ const c = $('#root .nncur'); if (c) c.innerHTML = nnK.inline(v || 'Untitled'); } }
@@ -27829,7 +27835,8 @@ function nnHomeHtml(){
 }
 /* ---------- an open note ---------- */
 const nnBackName = () => nnPhone() ? 'Notes' : nn.q ? 'Search' : mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : nodeOf(mkl.tab)?.name || 'Notes';
-const nnHead = x => `<button type="button" class="nnbk" data-act="mkl-aback">${NN_BACK}${esc(nnBackName())}</button><span class="nncur"${nn.far ? '' : ' hidden'}>${nnK.inline(x.t || 'Untitled')}</span><span class="grow"></span><span class="nnsv" role="status">${nn.sv}</span><button type="button" class="nnib nnflag" data-act="mkl-flag" data-id="${esc(x.id)}" aria-pressed="${!!x.f}" aria-label="${x.f ? 'Remove flag' : 'Flag'}" title="${x.f ? 'Remove flag' : 'Flag'} (⌘⇧F)">${MKX_FLAG}</button><button type="button" class="nnib" data-act="mkl-aemenu" data-id="${esc(x.id)}" aria-label="More" title="More">${MKA_DOTS}</button>`;
+const NN_TOCB = '<button type="button" class="nnib nntocb" data-nnt="open" aria-label="Jump to a heading" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5h13M6.5 10h10M6.5 15h10"/></svg></button>';
+const nnHead = x => `<button type="button" class="nnbk" data-act="mkl-aback">${NN_BACK}${esc(nnBackName())}</button><span class="nncur"${nn.far ? '' : ' hidden'}>${nnK.inline(x.t || 'Untitled')}</span><span class="grow"></span><span class="nnsv" role="status">${nn.sv}</span>${NN_TOCB}<button type="button" class="nnib nnflag" data-act="mkl-flag" data-id="${esc(x.id)}" aria-pressed="${!!x.f}" aria-label="${x.f ? 'Remove flag' : 'Flag'}" title="${x.f ? 'Remove flag' : 'Flag'} (⌘⇧F)">${MKX_FLAG}</button><button type="button" class="nnib" data-act="mkl-aemenu" data-id="${esc(x.id)}" aria-label="More" title="More">${MKA_DOTS}</button>`;
 function nnMeta(x){
   const o = nn.more.has(x.id), h = x.h && mhab(x.h), c = x.c && S.cards[x.c], same = h ? mklEntries('all').filter(y => y.h === h.id) : [], cost = same.reduce((a, y) => a + (+y.m || 0), 0), paper = x.pp && ppPapers()[x.pp.p];
   const due = c ? (kind(c) === 'new' ? 'New card' : (c.srs?.due || 0) <= Date.now() ? 'Due now' : 'Due in ' + fmtIvl(c.srs.due - Date.now())) : '', b = (k, v, e) => `<button type="button" class="nnv${e ? ' e' : ''}" data-nn="${k}" data-id="${esc(x.id)}">${v}</button>`, row = (l, v) => `<div class="nnp"><span>${l}</span>${v}</div>`;
@@ -27854,13 +27861,13 @@ function renderMistakes(){
   const key = (ph ? 'p' : 'd') + (x ? 'n' + x.id : h ? 'h' + h.id : ph && nn.home ? 'home' : mkl.tab), was = nn.key, box = $('#root .nn'); nn.key = key;
   if (x && was === key && $('#root .nnt')?.dataset.id === x.id){ nnRefresh(x); return; }
   const a = document.activeElement, inl = was === key && a?.closest?.('.nnd .nned') ? { id: a.dataset.id, k: a.dataset.k, p: nnK.getPos(a) } : null, typing = a?.id === 'nnquick' && was === key ? { v: nnK.inMd(a), p: nnK.getPos(a) } : a?.id === 'nnq' ? { q: a.selectionEnd } : null;
-  root.innerHTML = `<div class="nn tex2jax_ignore${ph ? ' ph' : ''}${x || h ? ' open' : ''}">${x ? nnNote(x) : h ? nnHabit(h) : ph && nn.home ? nnHomeHtml() : `${ph ? `<header class="nnhd"><button type="button" class="nnbk" data-nn="home">${NN_BACK}Notes</button><span class="grow"></span><button type="button" class="nnib" data-act="mkl-amenu" aria-label="More">${MKA_DOTS}</button></header><h1 class="nnt">${mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : esc(nodeOf(mkl.tab)?.name || '')}</h1>` : `<h1 class="nnsr">Notes</h1>${nnTabsHtml()}`}${mkl.subj !== 'all' && !nn.q ? nnExamLine(mkl.subj) + nnQuickHtml() : ''}<div id="nnout">${nnOutHtml()}</div>`}</div>`;
+  root.innerHTML = `<div class="nn tex2jax_ignore${ph ? ' ph' : ''}${x || h ? ' open' : ''}">${x ? nnNote(x) : h ? nnHabit(h) : ph && nn.home ? nnHomeHtml() : `${ph ? `<header class="nnhd"><button type="button" class="nnbk" data-nn="home">${NN_BACK}Notes</button><span class="grow"></span>${NN_TOCB}<button type="button" class="nnib" data-act="mkl-amenu" aria-label="More">${MKA_DOTS}</button></header><h1 class="nnt">${mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : esc(nodeOf(mkl.tab)?.name || '')}</h1>` : `<h1 class="nnsr">Notes</h1>${nnTabsHtml()}`}${mkl.subj !== 'all' && !nn.q ? nnExamLine(mkl.subj) + nnQuickHtml() : ''}<div id="nnout">${nnOutHtml()}</div>`}</div>`;
   if (x) nnEditors(x); else { const q = $('#nnquick'); if (q){ nnK.attach(q, { single: true, value: typing?.v || '', change: () => {}, typed: nnQuickTyped, key: nnKey, eq: nnEq }); nnChips(); if (typing?.v != null){ q.focus({ preventScroll: true }); if (typing.p != null) nnK.setPos(q, typing.p); } } }
   if (typing?.q != null || (nn.find && !nn.q && !x)){ const i = $('#nnq'); if (i && (typing?.q != null || !box || was !== key || document.activeElement === document.body)){ i.focus({ preventScroll: true }); i.setSelectionRange(typing?.q ?? 99, typing?.q ?? 99); } }
   if (was !== key) cmFade($('#root .nn'), 6);
   if (inl) nnEdit($(`#root .nnd[data-id="${CSS.escape(inl.id)}"] .nnlt[data-k="${inl.k}"]`), inl.p ?? 1e9);
   { const n = $('#root .nntabs nav'), t = n?.querySelector('[aria-selected="true"]'); if (t && n.scrollWidth > n.clientWidth) n.scrollLeft = t.offsetLeft - n.offsetLeft - (n.clientWidth - t.offsetWidth) / 2; }
-  nnMathsOn(); try { renderAppbar(); } catch {}
+  nnMathsOn(); nnToc(); try { renderAppbar(); } catch {}
 }
 function nnEditors(x){
   for (const [sel, k, single] of [['.nnt', 't', true], ['.nnb', 'n', false]]){ const el = $(`#root .nn ${sel}`); if (!el) continue; el.spellcheck = true;
@@ -27871,7 +27878,7 @@ function nnRefresh(x){
   $('#root .nnhd').innerHTML = nnHead(x); $('#root .nnmt').innerHTML = nnMeta(x); $('#root .nnbig').innerHTML = nnIcon(x.ic);
   const f = $('#root .nnfigs'), k = (x.img || []).map(nlKey).join('|'); if (f.dataset.k !== k){ if (f.dataset.k != null || k !== [...f.querySelectorAll('.nlfig')].map((_, i) => nlKey(x.img?.[i])).join('|')) f.innerHTML = nnFigs(x); f.dataset.k = k; } $('#root .nnf').classList.toggle('two', !!x.img?.length);
   for (const [sel, k2] of [['.nnt', 't'], ['.nnb', 'n']]){ const el = $(`#root .nn ${sel}`), v = x[k2] || ''; if (el.__v.trim() !== v.trim() && !(k2 === 't' && document.activeElement === el && !el.__v.trim())){ const p = document.activeElement === el ? nnK.getPos(el) : null; el.__set(v); if (p != null) nnK.setPos(el, p); } }
-  nnMathsOn(); try { renderAppbar(); } catch {}
+  nnMathsOn(); nnToc(); try { renderAppbar(); } catch {}
 }
 /* KaTeX is fetched the first time it's needed; whatever is on screen by then is drawn again */
 function nnMathsOn(){
@@ -27901,7 +27908,7 @@ function mklQuick(){
   const e = { id: uid('m'), t, at: Date.now() }; if (h) e.h = h; if (q.m != null) e.m = q.m; if (q.f) e.f = Date.now();
   undoTx = null; undoBaseSettings = clone(S.settings);   /* each line is its own ⌘Z, even with no press between them */
   mklSet({ mlog: { ...mlogAll(), [s]: [e, ...mlogOf(s)] }, mhab: habs }, 'new note'); nn.quick = { f: false, m: null, h: null, newH: '' }; el.__set(''); nnChips();
-  const o = $('#nnout'); if (o){ o.innerHTML = nnOutHtml(); cmPop(o.querySelector('.nnd .nni')); nnMathsOn(); } el.focus({ preventScroll: true }); try { h7NavCounts(); } catch {}
+  const o = $('#nnout'); if (o){ o.innerHTML = nnOutHtml(); cmPop(o.querySelector('.nnd .nni')); nnMathsOn(); nnToc(); } el.focus({ preventScroll: true }); try { h7NavCounts(); } catch {}
   toast(['Added', e.f ? 'flagged' : '', e.m != null ? h7Plural(e.m, 'mark') + ' lost' : '', h ? mhab(h).n : ''].filter(Boolean).join(', '));
 }
 
@@ -27970,6 +27977,49 @@ function nnKeybar(on){
 function nnKbAt(){ const d = $('#nnkb'), v = window.visualViewport; if (d) d.style.transform = v ? `translateY(${Math.min(0, Math.round(v.offsetTop + v.height - innerHeight))}px)` : ''; }
 if (window.visualViewport) for (const t of ['resize', 'scroll']) visualViewport.addEventListener(t, nnKbAt);
 
+/* ---------- jumping to a heading: short lines at the right edge, one for each title and heading, that open into a list when you point at them ----------
+   Not a sidebar (Jeremy doesn't want a second one): it floats in the margin and takes no room. On a phone it's a button in the header. */
+let nnTc = { l: [], cur: -1, hold: 0, t: 0, raf: 0, at: 0 };   /* at: when it opened. A press just after is the one that opened it, not a choice */
+function nnTocList(){
+  if (view.name !== 'mistakes' || nn.q || !$('#root .nn')) return []; const hs = (b, id) => [...(b?.querySelectorAll('h3') || [])].map(e => ({ e, id, h: nnK.inMd(e).trim() })).filter(x => x.h);
+  if (mka.open){ const l = hs($('#root .nnb.nned')); return l.length > 1 ? l : []; }
+  const l = [...document.querySelectorAll('#root .nnd')].flatMap(d => { const x = nnFind(d.dataset.id); return x && !nlBlank(x) ? [{ e: d.querySelector('.nndh'), id: x.id, t: (nlP?.id === x.id && nlP.t) || x.t || 'Untitled' }, ...hs(d.querySelector('.nnb'), x.id)] : []; }); return l.length > 2 ? l : [];
+}
+const nnTocTop = () => ($('#appbar')?.offsetHeight ? $('#appbar').getBoundingClientRect().bottom : 0) + 22;
+function nnToc(){
+  const l = nnTocList(), ph = nnPhone(); nnTc.l = l; let d = $('#nntoc'); const b = $('#root .nnhd .nntocb'); if (b) b.hidden = !l.length; if (!l.length) return d?.remove();
+  if (!d){ d = document.createElement('div'); d.id = 'nntoc'; d.innerHTML = '<button type="button" class="nntk" data-nnt="open" aria-label="Jump to a heading" aria-expanded="false"></button><nav class="nnjl" aria-label="Headings" hidden></nav>'; document.body.appendChild(d); }
+  d.classList.toggle('ph', ph); const gap = Math.max(1, Math.min(8, innerHeight * .55 / l.length - 2)), k = l.map(x => (x.t != null ? 't' : 'h') + (x.t ?? x.h)).join('\n') + gap; if (d.dataset.k !== k){ d.dataset.k = k; const top = $('#nntoc .nnjl').scrollTop, f = document.activeElement?.closest?.('.nnjl') ? document.activeElement.dataset.i : null;
+    $('#nntoc .nntk').style.gap = gap + 'px'; $('#nntoc .nntk').innerHTML = l.map(x => `<i class="${x.t != null ? 't' : 'h'}"></i>`).join(''); $('#nntoc .nnjl').innerHTML = l.map((x, i) => `<button type="button" class="${x.t != null || mka.open ? 't' : 'h'}" data-nnt="go" data-i="${i}">${nnK.inline(x.t ?? x.h)}</button>`).join(''); $('#nntoc .nnjl').scrollTop = top; if (f != null) $(`#nntoc [data-i="${f}"]`)?.focus({ preventScroll: true }); nnTc.cur = -1; }
+  nnTocAt();
+}
+/* which one you're reading */
+function nnTocAt(){
+  /* a note's headings are drawn afresh when it becomes one you type in */
+  if (nnTc.l.some(x => !x.e.isConnected)){ const l = nnTocList(); if (l.length !== nnTc.l.length) return nnToc(); nnTc.l = l; }
+  const l = nnTc.l, d = $('#nntoc'); if (!d || !l.length) return; if (Date.now() < nnTc.hold) return; let c = 0; const y = nnTocTop() + 40; for (let i = 0; i < l.length; i++) if (l[i].e.isConnected && l[i].e.getBoundingClientRect().top <= y) c = i; else break;
+  if (scrollY > 40 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4 && nnTc.cur > c) c = nnTc.cur; nnTocOn(c);
+}
+function nnTocOn(c){ if (nnTc.cur === c) return; nnTc.cur = c; for (const q of ['.nntk i', '.nnjl button']) document.querySelectorAll('#nntoc ' + q).forEach((e, i) => { e.classList.toggle('on', i === c); if (e.tagName === 'BUTTON') i === c ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current'); }); }
+function nnTocOpen(on, focus){
+  const d = $('#nntoc'); clearTimeout(nnTc.t); if (!d) return; const n = d.querySelector('.nnjl'); if (n.hidden === !on) return; if (on){ nnToc(); nnTc.at = Date.now(); } n.hidden = !on; d.classList.toggle('open', on); d.querySelector('.nntk').setAttribute('aria-expanded', String(on));
+  if (on){ const c = n.querySelector('.on'); if (c) n.scrollTop = c.offsetTop - n.clientHeight / 2; if (!reducedMotion()) n.animate([{ opacity: 0, transform: 'translateX(6px)' }, { opacity: 1, transform: 'none' }], { duration: 140, easing: 'ease-out' }); if (focus) (c || n.querySelector('button'))?.focus({ preventScroll: true }); }
+}
+function nnJump(i){
+  const x = nnTc.l[i]; if (!x) return; let e = x.e; $('#root .nndocs')?.classList.add('all');   /* measured in full: far notes are only guessed at until they've been on screen */
+  if (!e.isConnected){ nnToc(); e = nnTc.l[i]?.e; if (!e) return; }
+  const y = Math.max(0, e.getBoundingClientRect().top + scrollY - nnTocTop()), still = reducedMotion(); nnTc.hold = Date.now() + (still ? 120 : 900); nnTocOn(i); scrollTo({ top: y, behavior: still ? 'instant' : 'smooth' });
+  if (!still) e.animate([{ backgroundColor: 'transparent' }, { backgroundColor: 'var(--hover)', offset: .35 }, { backgroundColor: 'transparent' }], { duration: 1500, easing: 'ease-out' });
+}
+document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; if (e.target.closest?.('#nntoc')) nnTocOpen(true); else if ($('#nntoc.open') && !$('#nntoc').contains(document.activeElement)){ clearTimeout(nnTc.t); nnTc.t = setTimeout(() => nnTocOpen(false), 220); } }, { passive: true });
+document.addEventListener('pointerdown', e => { if ($('#nntoc.open') && !e.target.closest?.('#nntoc, .nntocb')) nnTocOpen(false); }, true);
+document.addEventListener('mousedown', e => { if (e.target.closest?.('#nntoc')) e.preventDefault(); }, true);   /* the caret stays in what you were writing */
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-nnt]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const key = e.detail === 0; if (b.dataset.nnt === 'go'){ if (!key && Date.now() - nnTc.at < 300) return; nnJump(+b.dataset.i); if (e.pointerType === 'touch' || key || nnPhone()) nnTocOpen(false); return; } if (b.classList.contains('nntocb') && $('#nntoc.open')) return nnTocOpen(false); nnTocOpen(true, key); }, true);
+document.addEventListener('keydown', e => { if (!$('#nntoc.open')) return; if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); const f = $('#nntoc').contains(document.activeElement); nnTocOpen(false); if (f) $('#nntoc .nntk')?.focus(); return; }
+  const l = [...document.querySelectorAll('#nntoc .nnjl button')], i = l.indexOf(document.activeElement); if (i >= 0 && /^Arrow(Up|Down)$/.test(e.key)){ e.preventDefault(); e.stopImmediatePropagation(); l[Math.max(0, Math.min(l.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); } }, true);
+addEventListener('scroll', () => { if (view.name !== 'mistakes' || nnTc.raf || !$('#nntoc')) return; nnTc.raf = requestAnimationFrame(() => { nnTc.raf = 0; nnTocAt(); }); }, { passive: true });
+addEventListener('resize', () => { if (view.name === 'mistakes') nnToc(); });
+
 /* ---------- presses ---------- */
 const nnMenuAt = (a, html) => { const r = a.getBoundingClientRect(); menuAt(html, { x: r.left, y: r.bottom + 4 }); };
 document.addEventListener('mousedown', e => { if (e.target.closest?.('#nnmenu, #nnbar, #nnkb, .nntr [data-nn="find"]')) e.preventDefault(); else if (view.name === 'mistakes'){ if (!e.target.closest?.('#nnpick, .nnbig, .nnic')) nnShut('pick'); if (nnE && !e.target.closest?.('#nneq, .eq')) nnEqDone(false); } }, true);
@@ -27998,7 +28048,7 @@ document.addEventListener('click', e => {
   if (act === 'icon'){ if ($('#nnpick')) return nnShut('pick'); const d = nnPop('nnpick', nnPickHtml(x), a.getBoundingClientRect()); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Icons'); { const o = d.querySelector('.on'); o?.focus({ preventScroll: true }); if (o && o.offsetTop + 44 > d.clientHeight) d.scrollTop = o.offsetTop - d.clientHeight / 2; } return; }
   if (act === 'icon2'){ nnShut('pick'); return nnSet(id, { ic: a.dataset.v === 'Page' ? undefined : a.dataset.v }, 'change icon'); }
 }, true);
-document.addEventListener('input', e => { if (e.target.id !== 'nnq') return; nn.q = e.target.value; if (!nn.home || !nnPhone()){ if (mkl.tab === 'rules' || mkl.tab === 'flag' || !nn.q || $('#nnquick')){ nn.key = ''; return renderMistakes(); } } const o = $('#nnout'); if (nnPhone() && nn.home && !nn.q){ nn.key = ''; return renderMistakes(); } if (o){ o.innerHTML = nnOutHtml(); nnMathsOn(); } });
+document.addEventListener('input', e => { if (e.target.id !== 'nnq') return; nn.q = e.target.value; if (!nn.home || !nnPhone()){ if (mkl.tab === 'rules' || mkl.tab === 'flag' || !nn.q || $('#nnquick')){ nn.key = ''; return renderMistakes(); } } const o = $('#nnout'); if (nnPhone() && nn.home && !nn.q){ nn.key = ''; return renderMistakes(); } if (o){ o.innerHTML = nnOutHtml(); nnMathsOn(); nnToc(); } });
 document.addEventListener('focusout', e => { const t = e.target; if (t.id === 'nnq' && !nn.q && !nnPhone()) setTimeout(() => { if (nn.find && !nn.q && document.activeElement?.id !== 'nnq' && view.name === 'mistakes' && !mka.open){ nn.find = false; nn.key = ''; renderMistakes(); } }, 160); if (t.classList?.contains('nned')){ nlFlush(); if (t.dataset.k === 't' && t.__v != null && !t.__v.trim()){ const x = nnFind(t.dataset.id); if (x?.t && t.isConnected) t.__set(x.t); } setTimeout(() => { if (nn.ed && !nnAt() && !mka.open && !dialogOpen()){ const x = nnFind(nn.ed); nn.ed = null; if (x && nlBlank(x) && view.name === 'mistakes') renderMistakes(); } if (!document.activeElement?.closest?.('.nned, #nneq')){ nnKeybar(false); nnShut('menu'); nnShut('bar'); } }, 120); } });
 document.addEventListener('focusin', e => { const t = e.target; if (!t.classList) return; if (t.classList.contains('nnlt') && nnTap !== t){ const was = !!t.__sync; nnMount(t); if (!was && document.activeElement !== t) t.focus({ preventScroll: true }); nn.last = t; nn.ed = t.dataset.id; if (t.dataset.k === 't') nnMount(t.closest('.nnd').querySelector('.nnb.e')); } if (t.classList.contains('nnb') && t.classList.contains('nned')) nnKeybar(true); });
 /* the mouse only has to be over it, so the press that follows lands in the words like any other text */
@@ -28027,7 +28077,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && (mka.open || (nnPhone() && !nn.home))){ e.preventDefault(); e.stopImmediatePropagation(); return $('#root .nnbk')?.click(); }
   if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !mka.open){ const l = [...document.querySelectorAll('#root .nn :is([data-act="mkl-apick"],[data-act="mkl-ahpick"])')]; if (!l.length) return; const i = l.indexOf(t); e.preventDefault(); const n = l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
 }, true);
-{ const o = go; go = function(name){ nnShut(); nnKeybar(false); nlFlush(); if (view.name === 'mistakes' && name !== 'mistakes'){ nn.ed = null; nlSweep(true); nn.key = ''; } return o.apply(this, arguments); }; }
+{ const o = go; go = function(name){ nnShut(); if (name !== 'mistakes') $('#nntoc')?.remove(); nnKeybar(false); nlFlush(); if (view.name === 'mistakes' && name !== 'mistakes'){ nn.ed = null; nlSweep(true); nn.key = ''; } return o.apply(this, arguments); }; }
 document.addEventListener('click', e => { if (e.target.closest?.('[data-nav="mistakes"]')){ mka.open = false; nn.home = true; nn.top = 0; nn.q = ''; nn.find = false; nn.key = ''; } }, true);
 document.addEventListener('change', e => { if (e.target.classList?.contains('mklck') && view.name === 'mistakes') setTimeout(() => { try { h7NavCounts(); } catch {} }, 0); });
 
