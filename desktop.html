@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20261230170357 min-shell:1.27.0 -->
+<!-- recall-build:20261231223828 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6530,7 +6530,7 @@ html:is(.lh,#_#__) body.desktop .toolbar .tin{width:100%;min-height:0;height:100
 html:is(.lh,#_#__) body.desktop .toolbar :is(.brand,.sidetoggle){display:none}
 html:is(.lh,#_#__) body.desktop .toolbar nav{display:block;margin:0;padding:0;gap:0;width:100%}
 html:is(.lh,#_#__) body.desktop .toolbar :is(nav button,.sideadd,.sidesub,.sideset,[id="gbar"],[id="railpin"]){display:flex;align-items:center;gap:23px;width:100%;height:40px;box-sizing:border-box;margin:0;padding:0 20px 0 20px;border:0;border-left:0;background:none;color:var(--fg-3);font:400 15px var(--ui);text-align:left;box-shadow:none;cursor:pointer}
-html:is(.lh,#_#__) body.desktop .toolbar nav :is(.navspoke,[data-nav="browse"],[data-nav="papers"],[data-nav="questions"],[data-nav="resources"],[data-nav="mistakes"],[data-nav="memo"],[data-nav="themes"],[data-nav="group"],[data-nav="exam"],[data-nav="add"],.navmore){display:none !important}
+html:is(.lh,#_#__) body.desktop .toolbar nav :is(.navspoke,[data-nav="browse"],[data-nav="papers"],[data-nav="questions"],[data-nav="resources"],[data-nav="memo"],[data-nav="themes"],[data-nav="group"],[data-nav="exam"],[data-nav="add"],.navmore){display:none !important}
 html:is(.lh,#_#__) body.desktop .toolbar :is(nav button,.sideadd,.sidesub,.sideset,[id="gbar"],[id="railpin"]):hover{background:var(--hover);color:var(--fg)}
 html:is(.lh,#_#__) body.desktop .toolbar :is(nav button,.sideset)[aria-current="true"],html:is(.lh,#_#__) body.desktop .toolbar .sidesub[aria-current="true"]{background:var(--sel-2);color:var(--accent);font-weight:400;box-shadow:inset 2px 0 0 var(--accent)}
 html:is(.lh,#_#__) body.desktop .toolbar .sidesub[aria-current="true"]{box-shadow:none;background:none;color:var(--fg)}
@@ -7767,8 +7767,9 @@ html:is(.lh,#_#__) .nn .nnexam{display:flex;gap:14px;margin:26px 0 0;line-height
 .nnq2{color:var(--fg-2)}
 .nnf.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,32%);gap:72px;align-items:start}.nnpics:only-child{max-width:520px}html:is(.lh,#_#__) .nnpics.nlpv{display:grid;gap:14px;margin:6px 0 0;padding:0;border:0;background:none;justify-items:start}html:is(.lh,#_#__) .nnpics button{cursor:zoom-in;max-width:100%}.nnpics img{display:block;max-width:100%;max-height:420px;width:auto;height:auto}
 /* a subject's notes */
-.nndocs{display:grid;gap:52px}.nnd{content-visibility:auto;contain-intrinsic-size:auto 220px}.nnd h2{margin:0 0 10px;font-weight:400}html:is(.lh,#_#__) .nn .nnrow{display:flex;align-items:flex-start;gap:13px;max-width:100%}.nnrow .nni{color:var(--fg-3)}@media (hover:hover){.nnrow:hover .nnw,.nnrule:hover .nnw{text-decoration:underline;text-decoration-color:var(--line-2);text-decoration-thickness:1px;text-underline-offset:5px}}
-html:is(.lh,#_#__) .nn .nnd .nnrow{font-size:22px;line-height:32px}.nnd .nni{width:24px;height:24px;margin-top:4px;color:var(--fg-2)}.nnfl{flex:none;color:var(--fg-3);margin:0 0 0 -3px}.nnfl svg{display:block;width:14px;height:14px}.nnd .nnfl{margin-top:10px}.nnd .nnf{padding-left:37px}.nnd .nnb{cursor:text}.nnd .nnb h3{font-size:18px;line-height:28px;padding:18px 0 4px}
+.nndocs{display:grid;gap:52px}.nnd{content-visibility:auto;contain-intrinsic-size:auto 220px}.nnd:focus-within{content-visibility:visible}.nndh{cursor:text;display:flex;align-items:flex-start;gap:13px;margin:0 0 10px}html:is(.lh,#_#__) .nn .nndh h2{margin:0;padding:0;font:400 22px/32px var(--ui);letter-spacing:0;color:var(--fg);min-width:60px;overflow-wrap:anywhere;cursor:text}html:is(.lh,#_#__) .nn .nnic{flex:none;padding:4px;margin:0 -4px}html:is(.lh,#_#__) .nn .nnic:hover{background:var(--hover)}.nnic .nni{margin:0 !important}.nnlt{outline:none}
+html:is(.lh,#_#__) .nn .nnrow{display:flex;align-items:flex-start;gap:13px;max-width:100%}.nnrow .nni{color:var(--fg-3)}@media (hover:hover){.nnrow:hover .nnw,.nnrule:hover .nnw{text-decoration:underline;text-decoration-color:var(--line-2);text-decoration-thickness:1px;text-underline-offset:5px}}
+.nnd .nni{width:24px;height:24px;margin-top:4px;color:var(--fg-2)}.nnfl{flex:none;color:var(--fg-3);margin:0 0 0 -3px}.nndh .nnfl{margin-top:9px}.nnfl svg{display:block;width:14px;height:14px}.nnd .nnfl{margin-top:10px}.nnd .nnf{padding-left:37px;cursor:text}.nnd .nnb{cursor:text}html:is(.lh,#_#__) .nn .nnd .nnb.nned{min-height:0}html:is(.lh,#_#__) .nn .nnd .nnb.e{display:none}html:is(.lh,#_#__) .nn .nnd:focus-within .nnb.e{display:block}html:is(.lh,#_#__) .nn .nnd:focus-within .nnb.e:only-child{margin-bottom:-36px}.nnlt.mt::before{content:attr(data-ph);color:var(--fg-3);float:left;height:0;pointer-events:none}html:is(.lh,#_#__) .nn .nndm{height:32px;margin-left:-6px;opacity:0}.nnd:is(:hover,:focus-within) .nndm,.nndm:focus-visible{opacity:1 !important}@media (hover:none){html:is(.lh,#_#__) .nn .nndm{opacity:.7}}.nnd .nnb h3{font-size:18px;line-height:28px;padding:18px 0 4px}
 .nnul,.nnrules,.nnbf ul{margin:0;padding:0;list-style:none}.nnr{padding:7px 0}html:is(.lh,#_#__) .nn .nnr .nnrow{font-size:17px;line-height:27px}.nnr .nni{width:19px;height:19px;margin-top:4px}.nnr .nnfl{margin-top:7px}
 .nnh{margin:0 0 14px;font:400 20px/28px var(--ui);color:var(--fg)}.nnh small{margin-left:6px;font-size:15px;color:var(--fg-3)}.nncols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 72px;align-items:start}.nntabs + #nnout{margin-top:40px}#nnout > section + section,#nnout > .nnrules + .nnh{margin-top:52px}
 html:is(.lh,#_#__) .nnnone{margin:0;max-width:60ch;font-size:15px;line-height:1.65;color:var(--fg-3)}
@@ -7856,6 +7857,7 @@ run(el, false);
     <button data-nav="todo"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.2 4 7.2 7.6 3.2M2 13.2 4 15.2 7.6 11.2M10 5.6h8M10 13.6h8"/></svg><span>Plan</span></button>
     <button data-nav="group"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.4" cy="6.6" r="2.9"/><path d="M1.9 17c.4-3.2 2.6-5.2 5.5-5.2s5.1 2 5.5 5.2"/><path d="M12.9 3.9a2.9 2.9 0 0 1 0 5.4M14.6 12.1c2 .6 3.2 2.4 3.5 4.9"/></svg><span>Group</span></button>
     <button data-nav="add" class="navadd"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 6.8v6.4M6.8 10h6.4"/></svg><span>Add</span></button>
+    <button data-nav="mistakes"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10.4 3.4H3.6v13h13V9.8"/><path d="M8 12.2l.6-2.6 7-7 2 2-7 7z"/></svg><span>Notes</span></button>
     <button data-nav="library" class="navhub"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3.6" cy="5" r=".9" fill="currentColor"/><circle cx="3.6" cy="10" r=".9" fill="currentColor"/><circle cx="3.6" cy="15" r=".9" fill="currentColor"/></svg><span>Library</span></button>
     <button data-nav="practice" class="navhub"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2.8h6.6L15.5 6.7V17.2H5z"/><path d="M11.4 2.8v4h4M7.8 10.5h4.8M7.8 13.6h4.8"/></svg><span>Practice</span></button>
     <button data-nav="work"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 2.8h10.3v14.4H5.2z"/><path d="M8.2 2.8v14.4M3.4 6.2h3.2M3.4 10h3.2M3.4 13.8h3.2"/></svg><span>Workbook</span></button>
@@ -7863,7 +7865,6 @@ run(el, false);
     <button data-nav="papers" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2.8h6.6L15.5 6.7V17.2H5z"/><path d="M11.4 2.8v4h4M7.8 10.5h4.8M7.8 13.6h4.8"/></svg><span>Papers</span></button>
     <button data-nav="questions" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 3h11.6a1.2 1.2 0 0 1 1.2 1.2v11.6a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 15.8V4.2A1.2 1.2 0 0 1 4.2 3z"/><path d="M7.9 7.7a2.1 2.1 0 1 1 3 1.9c-.6.3-.9.8-.9 1.4v.3"/><circle cx="10" cy="13.9" r=".55" fill="currentColor" stroke="none"/></svg><span>Questions</span></button>
     <button data-nav="resources" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 5.4a1.6 1.6 0 0 1 1.6-1.6h3.4l1.8 2h6a1.6 1.6 0 0 1 1.6 1.6v7.2a1.6 1.6 0 0 1-1.6 1.6H4.4a1.6 1.6 0 0 1-1.6-1.6z"/></svg><span>Resources</span></button>
-    <button data-nav="mistakes" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 3.2h8.3l2.7 2.7v10.9H4.5z"/><path d="M7.6 8.4l4.8 4.8M12.4 8.4l-4.8 4.8"/></svg><span>Mistakes</span></button>
     <button data-nav="memo" class="navspoke"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h7.5"/><path d="M15 12.5l1.6 1.6L19 11.4"/></svg><span>Memorise</span></button>
     <button data-nav="exam"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="11" r="6.5"/><path d="M10 7.5V11l2.5 1.6M8 2.5h4M15.2 5.4l1.2-1.2"/></svg><span>Exam timer</span></button>
     <button data-nav="stats"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 16V10M8.7 16V5M13.3 16v-4M18 16V7.5M2.5 16.5h16"/></svg><span>Progress</span></button>
@@ -14210,7 +14211,7 @@ document.addEventListener('click', async e => {
     case 'why-on': { const w = $('#ewhy'); if (w){ w.classList.remove('whyoff'); $('#em')?.focus(); edPreviewSoon(); } return; }
     case 'card-flag': { const c = S.cards[id]; if (!c) return; const y = { ...c }; if (c.flag) delete y.flag; else y.flag = true; undoTx = null; undoLabel = c.flag ? 'unflag card' : 'flag card'; await put('cards', y); return render(); }
     case 'keys': closeMenu(); return keysDialog();
-    case 'nav-more': { e.stopPropagation(); if ($('#menu')) return closeMenu(); const r = a.getBoundingClientRect(); menuAt(`<button data-nav="browse">Cards</button><button data-nav="papers">Papers</button><button data-nav="questions">Questions</button><button data-nav="resources">Resources</button><button data-nav="work">Workbook</button><button data-nav="mistakes">Mistakes</button><button data-nav="memo">Memorise</button><button data-nav="stats">Progress</button><button data-nav="exam">Exam timer</button><button data-nav="themes">Settings</button>`, { x: r.right - 170, y: r.top - 264 }); return; }
+    case 'nav-more': { e.stopPropagation(); if ($('#menu')) return closeMenu(); const r = a.getBoundingClientRect(); menuAt(`<button data-nav="browse">Cards</button><button data-nav="papers">Papers</button><button data-nav="questions">Questions</button><button data-nav="resources">Resources</button><button data-nav="work">Workbook</button><button data-nav="mistakes">Notes</button><button data-nav="memo">Memorise</button><button data-nav="stats">Progress</button><button data-nav="exam">Exam timer</button><button data-nav="themes">Settings</button>`, { x: r.right - 170, y: r.top - 264 }); return; }
     case 'todo-tabshift': closeMenu(); return todoTabShift(a.dataset.v, +a.dataset.d);
     case 'study-del': return confirmCardDelete(id || study?.cur);
     case 'do-del-card': { $('#layer').innerHTML = ''; await del('cards', id);
@@ -16487,7 +16488,7 @@ document.addEventListener('click', e => {
 function sideRing(id){ const cs = cardsIn(id), n = cs.length, k = h7Known(cs); return `<span class="sbarw" aria-hidden="true"><i style="width:${n ? k / n * 100 : 0}%"></i></span>`; }
 function h7NavCounts(){
   const put2 = (sel, v) => { const b = document.querySelector(sel); if (!b) return; let s = b.querySelector('.navn'); if (!s){ s = document.createElement('span'); s.className = 'navn'; b.appendChild(s); } s.textContent = v || ''; };
-  if (!S.ready) return; put2('nav [data-nav="decks"]', toStudy(counts(null))); try { put2('nav [data-nav="todo"]', todoTasks(todoList(null, 'today')).length); } catch {} try { put2('nav [data-nav="memo"]', mmDueAll()); } catch {} try { const k = mklFlagged().length; put2('nav [data-nav="mistakes"]', k ? k + ' flagged' : ''); } catch {}
+  if (!S.ready) return; put2('nav [data-nav="decks"]', toStudy(counts(null))); try { put2('nav [data-nav="todo"]', todoTasks(todoList(null, 'today')).length); } catch {} try { put2('nav [data-nav="memo"]', mmDueAll()); } catch {} try { const k = mklFlagged().length; put2('nav [data-nav="mistakes"]', k); } catch {}
 }
 /* ---------- a topic or subject page ---------- */
 function renderOverview(){
@@ -18108,10 +18109,10 @@ function nlPicAct(v, id, i){
 /* right-click (or hold, on a touch screen) a note, or a picture in an open one */
 function nlMenu(id, at, pic){
   const x = nlFind(id); if (!x) return; const n = x.img?.length || 0, i = Math.min(pic ?? 0, n - 1), B = (act, l, more = '', cls = '') => `<button data-act="${act}" data-id="${esc(id)}"${more}${cls ? ` class="${cls}"` : ''}>${l}</button>`, P = (v, l) => B('nl-pic', l, ` data-v="${v}" data-i="${i}"`), nth = n > 1 && pic != null ? ` ${i + 1}` : '';
-  menuAt((mka.open ? '' : B('nl-edit', 'Edit') + B('mkl-flag', x.f ? 'Remove flag' : 'Flag') + '<hr>') + (n && pic != null ? P('crop', `Crop picture${nth}…`) + P('clean', `Clean picture${nth}…`) + P('rm', `Remove picture${nth}`) : '') + B('nl-pic', 'Add a picture…', ' data-v="add"') + '<hr>' + (x.c && S.cards[x.c] ? `<button data-act="edit" data-id="${esc(x.c)}">Open its card</button>` : B('mkl-mkcard', 'Make a card')) + '<hr>' + B('mkl-adel', 'Delete note', '', 'danger'), at);
+  menuAt((mka.open ? '' : B('nl-edit', 'Open as a page') + B('mkl-flag', x.f ? 'Remove flag' : 'Flag') + '<hr>') + (n && pic != null ? P('crop', `Crop picture${nth}…`) + P('clean', `Clean picture${nth}…`) + P('rm', `Remove picture${nth}`) : '') + B('nl-pic', 'Add a picture…', ' data-v="add"') + '<hr>' + (x.c && S.cards[x.c] ? `<button data-act="edit" data-id="${esc(x.c)}">Open its card</button>` : B('mkl-mkcard', 'Make a card')) + '<hr>' + B('mkl-adel', 'Delete note', '', 'danger'), at);
 }
 document.addEventListener('contextmenu', e => {
-  if (view.name !== 'mistakes' || dialogOpen()) return; const c = e.target.closest?.('#root .nlfig, #root .nnd[data-id], #root .nnr[data-id]'); if (!c || (e.target.closest('.nnb') && !getSelection().isCollapsed)) return;
+  if (view.name !== 'mistakes' || dialogOpen()) return; const c = e.target.closest?.('#root .nlfig, #root .nnd[data-id], #root .nnr[data-id]'); if (!c || (e.target.closest('.nnb') && !getSelection().isCollapsed) || (e.pointerType === 'touch' && nnAt()?.contains(e.target))) return;
   const p = e.target.closest('.nnpics img, .nlfig'), b = c.getBoundingClientRect(); e.preventDefault(); e.stopPropagation(); nlFlush(); nlMenu(c.dataset.id, e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : { x: b.left + 24, y: b.top + 24 }, p ? +p.dataset.i : null);
 }, true);
 function mklAction(act, a){
@@ -24612,14 +24613,14 @@ const hqPad = (() => {
    Questions, Mistakes and Memorise. The pages themselves are unchanged: a hub opens the one used last, and each page's
    toolbar (or, on iPad, the top of the page) shows the hub's tabs while you're at that page's top level. On phones the
    bottom bar still lists every page (the hubs are hidden there). ===== */
-const HUBS = { plan: [['todo', 'Plan'], ['cal', 'Calendar']], library: [['browse', 'Cards'], ['resources', 'Resources']], practice: [['papers', 'Papers'], ['questions', 'Questions'], ['mistakes', 'Notes'], ['memo', 'Memorise']], progress: [['stats', 'Cards'], ['hours', 'Study time'], ['tasks', 'Tasks'], ['ppres', 'Papers'], ['qres', 'Questions']] };
+const HUBS = { plan: [['todo', 'Plan'], ['cal', 'Calendar']], library: [['browse', 'Cards'], ['resources', 'Resources']], practice: [['papers', 'Papers'], ['questions', 'Questions'], ['memo', 'Memorise']], progress: [['stats', 'Cards'], ['hours', 'Study time'], ['tasks', 'Tasks'], ['ppres', 'Papers'], ['qres', 'Questions']] };
 const hubOf = v => Object.keys(HUBS).find(h => HUBS[h].some(x => x[0] === v)) || null;
 const hubOpen = h => { const v = ls.get('md-hub-' + h, HUBS[h][0][0]); return HUBS[h].some(x => x[0] === v) ? v : HUBS[h][0][0]; };
 function hubTop(){
   const v = view.name;
   if (v === 'resources') return !view.node;
   if (v === 'memo') return !(typeof mm !== 'undefined' && mm.run);
-  return ['todo', 'cal', 'browse', 'papers', 'questions', 'mistakes', 'stats', 'hours', 'tasks', 'ppres', 'qres'].includes(v);
+  return ['todo', 'cal', 'browse', 'papers', 'questions', 'stats', 'hours', 'tasks', 'ppres', 'qres'].includes(v);
 }
 function hubTabs(h){ return `<div class="hubtabs" role="tablist" aria-label="${{ library: 'Library', plan: 'Plan', progress: 'Progress' }[h] || 'Practice'}">${HUBS[h].map(([v, l]) => `<button type="button" role="tab" data-nav="${v}" aria-selected="${view.name === v}">${l}</button>`).join('')}</div>`; }
 function hubIn(){ $('#hubin')?.remove(); if (document.body.classList.contains('desktop')) return; const h = hubOf(view.name); if (!h || !hubTop() || !$('#root')) return; const d = document.createElement('div'); d.id = 'hubin'; d.innerHTML = hubTabs(h); $('#root').prepend(d); }
@@ -25492,7 +25493,7 @@ function llSheet(rows, label){
 }
 function llMore(){
   const ic = k => document.querySelector(`.toolbar nav [data-nav="${k}"] .ni`)?.outerHTML || '', plan = todoTasks(todoList(null, 'today')).length;
-  llSheet([['work', 'Workbook'], ['todo', 'Plan', plan ? plan + ' today' : ''], ['stats', 'Progress'], ['group', 'Group study'], ['exam', 'Exam timer'], ['themes', 'Settings']].map(([k, l, n]) => `<button role="menuitem" data-nav="${k}" ${view.name === k ? 'aria-current="true"' : ''}>${ic(k)}<span>${l}</span>${n ? `<small>${n}</small>` : ''}</button>`).join('') +
+  llSheet([['mistakes', 'Notes'], ['work', 'Workbook'], ['todo', 'Plan', plan ? plan + ' today' : ''], ['stats', 'Progress'], ['group', 'Group study'], ['exam', 'Exam timer'], ['themes', 'Settings']].map(([k, l, n]) => `<button role="menuitem" data-nav="${k}" ${view.name === k ? 'aria-current="true"' : ''}>${ic(k)}<span>${l}</span>${n ? `<small>${n}</small>` : ''}</button>`).join('') +
     (cloudConfigured() && !cloudOn() ? `<button role="menuitem" data-act="cloud"><svg class="ni" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 15.5a3.7 3.7 0 0 1-.3-7.4 4.6 4.6 0 0 1 8.9 1.1 3.2 3.2 0 0 1-.4 6.3z"/></svg><span>Sign in to back up your cards</span></button>` : ''), 'More');
 }
 /* photo capture: the photo, its topic, save. The full card builder is one tap away. */
@@ -25531,7 +25532,7 @@ async function llqSave(more){
 
 /* the Library and Practice tabs sit inside the page on phones and iPad, and a page that redrew itself (Papers, once its list arrived) lost them */
 const llTabs = f => function(){ const r = f.apply(this, arguments); if (hubOf(view.name) && !$('#hubin')) hubIn(); return r; };
-renderPapers = llTabs(renderPapers); renderMistakes = llTabs(renderMistakes); renderResources = llTabs(renderResources); renderMemo = llTabs(renderMemo); renderBrowse = llTabs(renderBrowse);
+renderPapers = llTabs(renderPapers); renderResources = llTabs(renderResources); renderMemo = llTabs(renderMemo); renderBrowse = llTabs(renderBrowse);
 
 /* ---------- taps ---------- */
 document.addEventListener('click', e => {
@@ -27611,7 +27612,7 @@ const nnK = (() => {
       if ((m = r.match(/^#{1,3}\s+(.*)$/))) o += `<h3>${inline(m[1], edit) || '<br>'}</h3>`;
       else if ((m = r.match(/^>\s?(.*)$/))) o += `<blockquote>${inline(m[1], edit) || '<br>'}</blockquote>`;
       else if ((m = r.match(/^\s*(?:\$\$([^$]+)\$\$|\\\[(.+)\\\])\s*$/))) o += `<p class="eqp">${edit ? ZW : ''}${eqHtml((m[1] || m[2]).trim(), true)}${edit ? ZW : ''}</p>`;
-      else if (edit || r.trim()) o += `<p>${inline(r, edit) || '<br>'}</p>`;
+      else o += `<p>${inline(r, edit) || '<br>'}</p>`;
     }
     close(0); return o;
   }
@@ -27708,7 +27709,9 @@ const nnK = (() => {
     });
     el.addEventListener('click', e => { const q = e.target.closest?.('.eq'); if (q && el.contains(q)){ e.preventDefault(); o.eq?.(q, el); } });
   }
-  return { tex, texErr, has, inline, blocks, plain, attach, insertEq, afterEq, setBlock, block, caret, toMd, inMd, getPos, setPos };
+  /* a note to read: line for line what it is once you're writing in it */
+  const view = md => blocks(tidy(String(md || '').trim()), false);
+  return { tex, texErr, has, inline, blocks, view, plain, attach, insertEq, afterEq, setBlock, block, caret, toMd, inMd, getPos, setPos };
 })();
 
 /* ---------- icons: solid, one colour, drawn for Recall. entry.ic is the name of a note's icon ---------- */
@@ -27751,7 +27754,10 @@ const nnPhone = () => !document.body.classList.contains('desktop') && ($('#root'
 const nnIc = k => `<span class="nni" aria-hidden="true">${nnIcon(k)}</span>`;
 const nnFind = id => mklEntries('all').find(y => y.id === id);
 const nlFind = nnFind, nlKey = o => String(o?.file || o?.id || (o?.url || o?.data || '').slice(-60) || '');
-const nlOpenId = () => view.name === 'mistakes' && mka.open && $('#root .nnt')?.dataset.id || null;
+/* the note you're writing in: the open one, or on a subject's page the one the caret is in */
+const nnAt = () => { const e = document.activeElement?.closest?.('#root .nnd .nned'); return e || (nn.last?.isConnected && document.activeElement?.closest?.('#nneq, #nnbar, #nnkb, #nnmenu') ? nn.last : null); };
+const nlOpenId = () => view.name !== 'mistakes' ? null : mka.open ? $('#root .nnt')?.dataset.id || null : nnAt()?.dataset.id || null;
+const nnBody = () => mka.open ? $('#root .nnb.nned') : (e => e?.classList.contains('nnb') ? e : null)(nnAt());
 const NN_BACK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg>', NN_FIND = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.2"/><path d="m12.8 12.8 3.7 3.7"/></svg>';
 /* the tab you're on: a subject, Flagged or Your rules. There is no page of everything (Jeremy: no one will use it); search covers that */
 function nnTab(){
@@ -27759,15 +27765,15 @@ function nnTab(){
   if (!MKX_TABS.includes(mkl.tab) && !subs.some(s => s.id === mkl.tab)){ const l = ls.get('md-mkl-subj', ''); mkl.tab = subs.some(s => s.id === l) ? l : (subs.find(s => mlogOf(s.id).length) || subs[0])?.id; }
   mkl.subj = MKX_TABS.includes(mkl.tab) ? 'all' : mkl.tab;
 }
-function nnGo(tab){ mkl.tab = tab; ls.set('md-mkl-tab', tab); if (!MKX_TABS.includes(tab)) ls.set('md-mkl-subj', tab); mka.open = false; nn.home = false; nn.q = ''; nn.find = false; nn.top = 0; renderMistakes(); scrollTo(0, 0); }
-function nnOpen(id){ const x = nnFind(id); if (!x) return; if (!mka.open) nn.top = scrollY; mka.sel = id; mka.open = true; if (mkl.tab === 'rules'){ mkl.tab = x.s; ls.set('md-mkl-tab', x.s); } renderMistakes(); scrollTo(0, 0); }
+function nnGo(tab){ nlFlush(); nn.ed = null; mkl.tab = tab; ls.set('md-mkl-tab', tab); if (!MKX_TABS.includes(tab)) ls.set('md-mkl-subj', tab); mka.open = false; nn.home = false; nn.q = ''; nn.find = false; nn.top = 0; renderMistakes(); scrollTo(0, 0); }
+function nnOpen(id){ nlFlush(); nn.ed = null; const x = nnFind(id); if (!x) return; if (!mka.open) nn.top = scrollY; mka.sel = id; mka.open = true; if (mkl.tab === 'rules'){ mkl.tab = x.s; ls.set('md-mkl-tab', x.s); } renderMistakes(); scrollTo(0, 0); }
 function nnClose(){ nlFlush(); mka.open = false; nn.far = false; if (nn.q && !nnPhone()) nn.find = true; renderMistakes(); scrollTo(0, nn.top || 0); $(`#root .nn [data-act="mkl-apick"][data-id="${CSS.escape(mka.sel || '')}"]`)?.focus({ preventScroll: true }); }
 
 /* ---------- saving what you type: 0.9 s after you stop, and before you go anywhere else ---------- */
 let nlP = null, nlT = 0;
 function nlFlush(){
   clearTimeout(nlT); const p = nlP; nlP = null; if (!p) return; const x = nnFind(p.id); if (!x) return;
-  const t = (p.t ?? x.t).replace(/\s*\n\s*/g, ' ').trim() || x.t || nnK.plain((p.n ?? x.n ?? '').trim().split('\n')[0].replace(/^\s*([-•>]|#{1,3}|\d+[.)])\s+/, '')).slice(0, 80), n = p.n ?? x.n ?? '';
+  const t = (p.t == null ? x.t : p.t.replace(/\s*\n\s*/g, ' ').trim()) || x.t || nnK.plain((p.n ?? x.n ?? '').trim().split('\n')[0].replace(/^\s*([-•>]|#{1,3}|\d+[.)])\s+/, '')).slice(0, 80), n = p.n ?? x.n ?? '';
   if (t !== x.t || n !== (x.n || '')) mlogPut(x.s, mlogOf(x.s).map(y => { if (y.id !== p.id) return y; const { n: _, ...z } = y; return { ...z, t, ...(n.trim() ? { n } : {}) }; }), 'edit note');
   nnSaved('Saved');
 }
@@ -27777,12 +27783,14 @@ for (const v of ['pagehide', 'beforeunload']) addEventListener(v, nlFlush); docu
 /* a note you've just started stays blank until you type; one left blank is thrown away */
 const nlBlank = x => !(x.t || '').trim() && !(x.n || '').trim() && !x.img?.length && !x.h && !x.c;
 function nlSweep(all){
-  const L = mlogAll(); let ch = false; const m = Object.fromEntries(Object.entries(L).map(([s, l]) => { const k = (l || []).filter(x => !nlBlank(x) || (!all && mka.open && x.id === mka.sel)); if (k.length !== (l || []).length) ch = true; return [s, k]; }));
+  const L = mlogAll(); let ch = false; const m = Object.fromEntries(Object.entries(L).map(([s, l]) => { const k = (l || []).filter(x => !nlBlank(x) || (!all && x.id === (mka.open ? mka.sel : nn.ed))); if (k.length !== (l || []).length) ch = true; return [s, k]; }));
   if (ch){ S.settings = { ...S.settings, mlog: m }; saveSettings(); }
 }
 function nlNew(sid){
   nnTab(); const s = sid || (mkl.subj !== 'all' ? mkl.subj : [ls.get('md-mkl-subj', '')].find(mklSubjOk) || mklSubjects()[0]?.id); if (!s) return mklDialog({}); nlFlush(); nlSweep(true);
-  const e = { id: uid('m'), t: '', at: Date.now() }; mlogPut(s, [e, ...mlogOf(s)], 'new note'); mkl.tab = s; ls.set('md-mkl-tab', s); ls.set('md-mkl-subj', s); mka.sel = e.id; mka.open = true; nn.home = false; nn.q = ''; renderMistakes(); scrollTo(0, 0); $('#root .nnt')?.focus();
+  const e = { id: uid('m'), t: '', at: Date.now() }; mlogPut(s, [e, ...mlogOf(s)], 'new note'); const here = !mka.open && !nnPhone(); mkl.tab = s; ls.set('md-mkl-tab', s); ls.set('md-mkl-subj', s); mka.sel = e.id; mka.open = !here; nn.ed = here ? e.id : null; nn.home = false; nn.q = ''; nn.find = false; renderMistakes(); scrollTo(0, 0);
+  /* on a subject's page it starts at the top of the list; on a phone, or from an open note, on a page of its own */
+  if (here) nnEdit($(`#root .nnd[data-id="${CSS.escape(e.id)}"] .nnlt`), 1e9); else $('#root .nnt')?.focus();
 }
 /* change some of a note's fields; undefined takes one away */
 function nnSet(id, p, label){ nlFlush(); const x = nnFind(id); if (!x) return; mlogPut(x.s, mlogOf(x.s).map(y => y.id === id ? Object.fromEntries(Object.entries({ ...y, ...p }).filter(([, v]) => v !== undefined)) : y), label || 'edit note'); renderMistakes(); try { h7NavCounts(); } catch {} }
@@ -27805,17 +27813,24 @@ const nnExamLine = sid => { const e = nnExam(sid); return e?.items.length ? `<bu
 function nnTabsHtml(){
   const t = (id, ic, name) => `<button type="button" class="nntab" role="tab" aria-selected="${mkl.tab === id}" data-act="mkl-tab" data-id="${esc(id)}"><span class="nni" aria-hidden="true">${ic}</span>${esc(name)}</button>`;
   return `<div class="nntabs"><nav role="tablist" aria-label="Notes">${mklSubjects().map(s => t(s.id, nnSubjIcon(s), s.name)).join('')}<i aria-hidden="true"></i>${t('flag', nnIcon('Flag'), 'Flagged')}${t('rules', nnIcon('List'), 'Your rules')}</nav>
-    <span class="nntr">${nn.find || nn.q ? `<input type="text" id="nnq" placeholder="Search notes" aria-label="Search notes" value="${esc(nn.q)}" autocomplete="off" spellcheck="false">` : ''}<button type="button" class="nnib" data-nn="find" aria-label="Search notes" title="Search notes">${NN_FIND}</button><button type="button" class="nnib" data-act="mkl-amenu" aria-label="More" title="More">${MKA_DOTS}</button></span></div>`;
+    <span class="nntr"><span class="nnsv" role="status">${nn.sv}</span>${nn.find || nn.q ? `<input type="text" id="nnq" placeholder="Search notes" aria-label="Search notes" value="${esc(nn.q)}" autocomplete="off" spellcheck="false">` : ''}<button type="button" class="nnib" data-nn="find" aria-label="Search notes" title="Search notes">${NN_FIND}</button><button type="button" class="nnib" data-act="mkl-amenu" aria-label="More" title="More">${MKA_DOTS}</button></span></div>`;
 }
 function nnQuickHtml(){
   return `<div class="nnql"><div id="nnquick" class="nned" role="textbox" aria-label="New note" data-ph="New note"></div><span id="nnchips"></span></div><p class="nnqh" aria-hidden="true"><span><b>!</b> flag</span><span><b>#</b> habit</span><span><b>−2</b> marks lost</span><span><b>$x^2$</b> maths</span></p>`;
 }
 const nnPicsHtml = (x, max = 99) => { const im = x.img || []; return `<div class="nnpics nlpv">${im.slice(0, max).map((o, i) => `<button type="button" data-act="mkl-img" data-id="${esc(x.id)}" data-i="${i}" aria-label="View picture${im.length > 1 ? ' ' + (i + 1) : ''}"><img src="${esc(imgSrc(o))}" alt="" loading="lazy" data-i="${i}"></button>`).join('')}${im.length > max ? `<small>${h7Plural(im.length - max, 'more picture')}</small>` : ''}</div>`; };
-/* a subject's notes, written out one under another */
+/* a subject's notes, written out one under another. Titles and writing are plain until the mouse, a tap or Tab gets to them (nnMount), so a long page stays quick */
 function nnDocs(xs){
-  return `<div class="nndocs">${xs.map(x => { const h = !x.n && x.h && mhab(x.h), body = x.n ? nnK.blocks(x.n) : h?.r ? `<p class="nnq2">Next time: ${nnK.inline(h.r)}</p>` : '', im = x.img?.length;
-    return `<section class="nnd" data-id="${esc(x.id)}"><h2>${nnTitleBtn(x)}</h2>${body || im ? `<div class="nnf${im && body ? ' two' : ''}">${body ? `<div class="nnb" data-nn="open" data-id="${esc(x.id)}">${body}</div>` : ''}${im ? nnPicsHtml(x, 4) : ''}</div>` : ''}</section>`; }).join('')}</div>`;
+  return `<div class="nndocs">${xs.map(x => { const h = !x.n && x.h && mhab(x.h), id = esc(x.id), im = x.img?.length, t = (x.t || '').trim();
+    return `<section class="nnd" data-id="${id}"><div class="nndh"><button type="button" class="nnic" data-nn="icon" data-id="${id}" aria-label="Change the icon" title="Change the icon">${nnIc(x.ic)}</button><h2 class="nnlt${t ? '' : ' mt'}" data-id="${id}" data-k="t" tabindex="0" role="textbox" aria-label="Title" data-ph="Untitled">${nnK.inline(t)}</h2>${nnFlagSpan(x)}<button type="button" class="nnib nndm" data-nn="dots" data-id="${id}" aria-label="More" title="More">${MKA_DOTS}</button></div>
+      <div class="nnf${im && x.n ? ' two' : ''}"><div class="nnb nnlt${x.n ? '' : ' e mt'}" data-id="${id}" data-k="n"${x.n ? ' tabindex="0"' : ''} role="textbox" aria-multiline="true" aria-label="Note" data-ph="Write, or press / for more">${x.n ? nnK.view(x.n) : ''}</div>${h?.r ? `<p class="nnq2">Next time: ${nnK.inline(h.r)}</p>` : ''}${im ? nnPicsHtml(x, 4) : ''}</div></section>`; }).join('')}</div>`;
 }
+/* make a title or its writing one you type in; it looks the same either way */
+function nnMount(el){
+  if (!el || el.__sync) return el; const x = nnFind(el.dataset.id), k = el.dataset.k; if (!x) return el; el.classList.add('nned'); el.removeAttribute('tabindex'); el.spellcheck = true;
+  nnK.attach(el, { single: k === 't', value: x[k] || '', change: v => { if (k === 'n') el.classList.toggle('e', !v.trim()); nnTyped(x.id, k, v); }, typed: k === 't' ? null : nnSlash, key: nnKey, eq: nnEq }); return el;
+}
+function nnEdit(el, pos){ if (!nnMount(el)) return; el.focus({ preventScroll: true }); if (pos != null) nnK.setPos(el, pos); }
 const nnHit = (x, q) => { const h = x.h && mhab(x.h); return [x.t, x.n, nnK.plain(x.t), nnK.plain(x.n), x.w, h?.n, h?.r].filter(Boolean).join(' ').toLowerCase().includes(q); };
 function nnOutHtml(){
   const q = nn.q.trim().toLowerCase();
@@ -27830,7 +27845,7 @@ function nnOutHtml(){
     return rs.length || fx.length ? `<ul class="nnrules">${rs.map(r => row(r, r.k ? h7Plural(r.k, 'time') : 'Not yet')).join('')}</ul>${fx.length ? `<h2 class="nnh">Fixed</h2><ul class="nnrules fx">${fx.map(h => row(h, '')).join('')}</ul>` : ''}`
       : '<p class="nnnone">No rules yet. When a mistake happens again, link it to a habit (type # in a quick note) and write what you’ll do next time.</p>';
   }
-  const xs = mklEntries(mkl.subj).filter(x => !nlBlank(x)); return xs.length ? nnDocs(xs) : '<p class="nnnone">Nothing here yet. Type a line above and press Enter, or start a full page with New note.</p>';
+  const xs = mklEntries(mkl.subj).filter(x => !nlBlank(x) || x.id === nn.ed); return xs.length ? nnDocs(xs) : '<p class="nnnone">Nothing here yet. Type a line above and press Enter, or start a full page with New note.</p>';
 }
 /* a phone's first screen: subjects that open in place, then Flagged and Your rules */
 function nnHomeHtml(){
@@ -27866,11 +27881,12 @@ function renderMistakes(){
   nnTab(); const ph = nnPhone(), h = mka.open && mkl.tab === 'rules' ? mhab(mka.hsel) : null, x = mka.open && !h ? nnFind(mka.sel) : null; if (!x && !h) mka.open = false;
   const key = (ph ? 'p' : 'd') + (x ? 'n' + x.id : h ? 'h' + h.id : ph && nn.home ? 'home' : mkl.tab), was = nn.key, box = $('#root .nn'); nn.key = key;
   if (x && was === key && $('#root .nnt')?.dataset.id === x.id){ nnRefresh(x); return; }
-  const a = document.activeElement, typing = a?.id === 'nnquick' && was === key ? { v: nnK.inMd(a), p: nnK.getPos(a) } : a?.id === 'nnq' ? { q: a.selectionEnd } : null;
+  const a = document.activeElement, inl = was === key && a?.closest?.('.nnd .nned') ? { id: a.dataset.id, k: a.dataset.k, p: nnK.getPos(a) } : null, typing = a?.id === 'nnquick' && was === key ? { v: nnK.inMd(a), p: nnK.getPos(a) } : a?.id === 'nnq' ? { q: a.selectionEnd } : null;
   root.innerHTML = `<div class="nn tex2jax_ignore${ph ? ' ph' : ''}${x || h ? ' open' : ''}">${x ? nnNote(x) : h ? nnHabit(h) : ph && nn.home ? nnHomeHtml() : `${ph ? `<header class="nnhd"><button type="button" class="nnbk" data-nn="home">${NN_BACK}Notes</button><span class="grow"></span><button type="button" class="nnib" data-act="mkl-amenu" aria-label="More">${MKA_DOTS}</button></header><h1 class="nnt">${mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : esc(nodeOf(mkl.tab)?.name || '')}</h1>` : `<h1 class="nnsr">Notes</h1>${nnTabsHtml()}`}${mkl.subj !== 'all' && !nn.q ? nnExamLine(mkl.subj) + nnQuickHtml() : ''}<div id="nnout">${nnOutHtml()}</div>`}</div>`;
   if (x) nnEditors(x); else { const q = $('#nnquick'); if (q){ nnK.attach(q, { single: true, value: typing?.v || '', change: () => {}, typed: nnQuickTyped, key: nnKey, eq: nnEq }); nnChips(); if (typing?.v != null){ q.focus({ preventScroll: true }); if (typing.p != null) nnK.setPos(q, typing.p); } } }
   if (typing?.q != null || (nn.find && !nn.q && !x)){ const i = $('#nnq'); if (i && (typing?.q != null || !box || was !== key || document.activeElement === document.body)){ i.focus({ preventScroll: true }); i.setSelectionRange(typing?.q ?? 99, typing?.q ?? 99); } }
   if (was !== key) cmFade($('#root .nn'), 6);
+  if (inl) nnEdit($(`#root .nnd[data-id="${CSS.escape(inl.id)}"] .nnlt[data-k="${inl.k}"]`), inl.p ?? 1e9);
   { const n = $('#root .nntabs nav'), t = n?.querySelector('[aria-selected="true"]'); if (t && n.scrollWidth > n.clientWidth) n.scrollLeft = t.offsetLeft - n.offsetLeft - (n.clientWidth - t.offsetWidth) / 2; }
   nnMathsOn(); try { renderAppbar(); } catch {}
 }
@@ -27938,8 +27954,18 @@ function nnKey(e, el){
   if (e.key === 'Enter' && el.id === 'nnquick'){ e.preventDefault(); mklQuick(); return true; }
   if (e.key === 'Backspace' && el.id === 'nnquick' && !nnQuickText()){ const q = nn.quick; if (q.h || q.newH){ q.h = null; q.newH = ''; } else if (q.m != null) q.m = null; else q.f = false; nnChips(); return false; }
   if (el.classList.contains('nnt') && (e.key === 'Enter' || (e.key === 'ArrowDown' && getSelection().isCollapsed && nnK.getPos(el) >= nnK.inMd(el).length))){ e.preventDefault(); const b = $('#root .nnb.nned'); b?.focus(); if (b) nnK.setPos(b, 0); return true; }
+  /* on a subject's page: Enter or Down goes from a title to its writing, Up and Down carry on into the note above or below */
+  if (el.dataset.k && !e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && nnStep(e, el)) return true;
   if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); nnShut(); el.blur(); return true; }
   return false;
+}
+function nnStep(e, el){
+  const t = el.dataset.k === 't', sec = el.closest('.nnd'), up = e.key === 'ArrowUp', dn = e.key === 'ArrowDown'; if (!t && !up && !dn) return false; if (!up && !dn && e.key !== 'Enter') return false;
+  const go = (to, end) => { if (!to) return false; e.preventDefault(); nnEdit(to, end ? 1e9 : 0); to.scrollIntoView({ block: 'nearest' }); return true; }, title = q => q?.querySelector('.nnlt[data-k="t"]'), body = q => q?.querySelector('.nnlt[data-k="n"]');
+  if (e.key === 'Enter') return go(body(sec)); const s = getSelection(); if (!s.isCollapsed) return false;
+  /* only from the first or last line of what you're in */
+  const c = nnCaretRect(el), b = el.getBoundingClientRect(), lh = parseFloat(getComputedStyle(el).lineHeight) || 28; if (up ? c.top - b.top > lh * .9 : b.bottom - c.bottom > lh * .9) return false;
+  if (dn) return t ? go(body(sec)) : go(title(sec.nextElementSibling)); if (!t) return go(title(sec), true); const p = sec.previousElementSibling; return go(p && (body(p).classList.contains('e') ? title(p) : body(p)), true);
 }
 /* maths: press it to change its LaTeX, or ⌘⇧E on picked words. It redraws as you type */
 let nnE = null;
@@ -27954,9 +27980,9 @@ function nnEq(q, el, disp){
 function nnEqDone(back){ const e = nnE; nnE = null; $('#nneq')?.remove(); if (!e || !e.q.isConnected) return; e.q.classList.remove('ed'); if (back) e.el.focus({ preventScroll: true }); if (back) nnK.afterEq(e.q); if (!e.q.dataset.tex) e.q.remove(); e.el.__sync(); }
 /* the bar over words you've picked */
 const NN_BAR = `<button type="button" data-nnb="bold" aria-label="Bold" title="Bold (⌘B)"><b>B</b></button><button type="button" data-nnb="italic" aria-label="Italic" title="Italic (⌘I)"><i>I</i></button><button type="button" data-nnb="underline" aria-label="Underline" title="Underline (⌘U)"><u>U</u></button><button type="button" data-nnb="mark" aria-label="Highlight" title="Highlight"><mark>H</mark></button><button type="button" data-nnb="eq" aria-label="Turn into maths" title="Turn into maths (⌘⇧E)">√x</button><button type="button" data-nnb="find" aria-label="Search cards for this" title="Search cards for this">${NN_FIND}</button>`;
-function nnBarShow(){ const s = getSelection(), el = $('#root .nnb.nned'); if (nnE || !el || !s.rangeCount || s.isCollapsed || !el.contains(s.anchorNode) || !el.contains(s.focusNode) || !String(s).trim() || dialogOpen()) return nnShut('bar'); if ($('#nnbar')) nnShut('bar'); const d = nnPop('nnbar', NN_BAR, s.getRangeAt(0).getBoundingClientRect(), true); d.setAttribute('role', 'toolbar'); d.setAttribute('aria-label', 'Formatting'); }
+function nnBarShow(){ const s = getSelection(), n0 = s.anchorNode, el = (n0?.nodeType === 1 ? n0 : n0?.parentElement)?.closest('#root .nnb.nned'); if (nnE || !el || !s.rangeCount || s.isCollapsed || !el.contains(s.anchorNode) || !el.contains(s.focusNode) || !String(s).trim() || dialogOpen()) return nnShut('bar'); if ($('#nnbar')) nnShut('bar'); nn.last = el; const d = nnPop('nnbar', NN_BAR, s.getRangeAt(0).getBoundingClientRect(), true); d.setAttribute('role', 'toolbar'); d.setAttribute('aria-label', 'Formatting'); }
 function nnFmt(c){
-  const el = $('#root .nnb.nned'); if (!el) return; const s = getSelection(); if (!el.contains(s.anchorNode)){ el.focus(); nnK.setPos(el, 1e9); }
+  const el = nnBody() || (nn.last?.isConnected ? nn.last : null); if (!el) return; const s = getSelection(); if (!el.contains(s.anchorNode)){ el.focus(); nnK.setPos(el, 1e9); }
   if (c === 'eq') return nnEq(null, el); if (c === 'pic'){ nlFlush(); return nlPicAct('add', el.dataset.id); }
   if (c === 'find'){ const t = String(s).replace(/\u200B/g, '').trim(); nnShut(); ckOpen(); return requestAnimationFrame(() => { const q = $('#ckq'); if (q){ q.value = t; q.dispatchEvent(new Event('input', { bubbles: true })); } }); }
   if (c === 'mark'){ if (s.isCollapsed) return; const n = s.anchorNode, m = (n.nodeType === 1 ? n : n.parentElement).closest('mark'); if (m && el.contains(m)){ while (m.firstChild) m.before(m.firstChild); m.remove(); } else { const r = s.getRangeAt(0); if (nnK.block(el, r.startContainer) !== nnK.block(el, r.endContainer)) return toast('Highlight one line at a time.'); const k = document.createElement('mark'); k.appendChild(r.extractContents()); r.insertNode(k); s.selectAllChildren(k); } }
@@ -27974,12 +28000,11 @@ if (window.visualViewport) for (const t of ['resize', 'scroll']) visualViewport.
 
 /* ---------- presses ---------- */
 const nnMenuAt = (a, html) => { const r = a.getBoundingClientRect(); menuAt(html, { x: r.left, y: r.bottom + 4 }); };
-document.addEventListener('mousedown', e => { if (e.target.closest?.('#nnmenu, #nnbar, #nnkb, .nntr [data-nn="find"]')) e.preventDefault(); else if (view.name === 'mistakes'){ if (!e.target.closest?.('#nnpick, .nnbig')) nnShut('pick'); if (nnE && !e.target.closest?.('#nneq, .eq')) nnEqDone(false); } }, true);
+document.addEventListener('mousedown', e => { if (e.target.closest?.('#nnmenu, #nnbar, #nnkb, .nntr [data-nn="find"]')) e.preventDefault(); else if (view.name === 'mistakes'){ if (!e.target.closest?.('#nnpick, .nnbig, .nnic')) nnShut('pick'); if (nnE && !e.target.closest?.('#nneq, .eq')) nnEqDone(false); } }, true);
 document.addEventListener('click', e => {
   const m = e.target.closest?.('[data-nni]'); if (m){ e.preventDefault(); e.stopPropagation(); return nnMenuRun(+m.dataset.nni); }
   const f = e.target.closest?.('[data-nnb]'); if (f){ e.preventDefault(); e.stopPropagation(); nnFmt(f.dataset.nnb); return; }
   const a = e.target.closest?.('[data-nn]'); if (!a) return; const act = a.dataset.nn, id = a.dataset.id || '', x = id && nnFind(id);
-  if (act === 'open'){ if (e.target.closest('a,button')) return; const s = getSelection(); if (s && !s.isCollapsed && a.contains(s.anchorNode)) return; e.stopPropagation(); return nnOpen(id); }
   e.preventDefault(); e.stopPropagation(); closeMenu();
   const item = (k, v, l, on) => `<button data-nn="${k}" data-id="${esc(id)}" data-v="${esc(v)}"${on ? ' aria-current="true"' : ''}>${l}</button>`;
   if (act === 'flag' || act === 'tab') return nnGo(act === 'flag' ? 'flag' : id);
@@ -27989,6 +28014,7 @@ document.addEventListener('click', e => {
   if (act === 'unq'){ const q = nn.quick, v = a.dataset.v; if (v === 'f') q.f = false; else if (v === 'm') q.m = null; else { q.h = null; q.newH = ''; } nnChips(); return $('#nnquick')?.focus(); }
   if (act === 'hmenu') return nnMenuAt(a, `<button data-act="mkl-habits" data-v="${esc(mhab(id)?.s || '')}">Edit…</button><button data-act="mkl-ahfix" data-id="${esc(id)}">${mhab(id)?.fx ? 'Not fixed after all' : 'Mark as fixed'}</button><hr><button class="danger" data-act="mkl-ahdel" data-id="${esc(id)}">Delete habit</button>`);
   if (!x) return;
+  if (act === 'dots'){ const r = a.getBoundingClientRect(); return nlMenu(id, { x: r.right - 200, y: r.bottom + 4 }, null); }
   if (act === 'more'){ nn.more.has(id) ? nn.more.delete(id) : nn.more.add(id); nlFlush(); return nnRefresh(nnFind(id)); }
   if (act === 'subj') return nnMenuAt(a, mklSubjects().map(s => item('subj2', s.id, esc(s.name), s.id === x.s)).join(''));
   if (act === 'subj2') return nnMove(id, a.dataset.v);
@@ -28001,22 +28027,35 @@ document.addEventListener('click', e => {
   if (act === 'icon2'){ nnShut('pick'); return nnSet(id, { ic: a.dataset.v === 'Page' ? undefined : a.dataset.v }, 'change icon'); }
 }, true);
 document.addEventListener('input', e => { if (e.target.id !== 'nnq') return; nn.q = e.target.value; if (!nn.home || !nnPhone()){ if (mkl.tab === 'rules' || mkl.tab === 'flag' || !nn.q || $('#nnquick')){ nn.key = ''; return renderMistakes(); } } const o = $('#nnout'); if (nnPhone() && nn.home && !nn.q){ nn.key = ''; return renderMistakes(); } if (o){ o.innerHTML = nnOutHtml(); nnMathsOn(); } });
-document.addEventListener('focusout', e => { const t = e.target; if (t.id === 'nnq' && !nn.q && !nnPhone()) setTimeout(() => { if (nn.find && !nn.q && document.activeElement?.id !== 'nnq' && view.name === 'mistakes' && !mka.open){ nn.find = false; nn.key = ''; renderMistakes(); } }, 160); if (t.classList?.contains('nned')){ nlFlush(); setTimeout(() => { if (!document.activeElement?.closest?.('.nned, #nneq')){ nnKeybar(false); nnShut('menu'); nnShut('bar'); } }, 120); } });
-document.addEventListener('focusin', e => { if (e.target.classList?.contains('nnb') && e.target.classList.contains('nned')) nnKeybar(true); });
+document.addEventListener('focusout', e => { const t = e.target; if (t.id === 'nnq' && !nn.q && !nnPhone()) setTimeout(() => { if (nn.find && !nn.q && document.activeElement?.id !== 'nnq' && view.name === 'mistakes' && !mka.open){ nn.find = false; nn.key = ''; renderMistakes(); } }, 160); if (t.classList?.contains('nned')){ nlFlush(); if (t.dataset.k === 't' && t.__v != null && !t.__v.trim()){ const x = nnFind(t.dataset.id); if (x?.t && t.isConnected) t.__set(x.t); } setTimeout(() => { if (nn.ed && !nnAt() && !mka.open && !dialogOpen()){ const x = nnFind(nn.ed); nn.ed = null; if (x && nlBlank(x) && view.name === 'mistakes') renderMistakes(); } if (!document.activeElement?.closest?.('.nned, #nneq')){ nnKeybar(false); nnShut('menu'); nnShut('bar'); } }, 120); } });
+document.addEventListener('focusin', e => { const t = e.target; if (!t.classList) return; if (t.classList.contains('nnlt') && nnTap !== t){ const was = !!t.__sync; nnMount(t); if (!was && document.activeElement !== t) t.focus({ preventScroll: true }); nn.last = t; nn.ed = t.dataset.id; if (t.dataset.k === 't') nnMount(t.closest('.nnd').querySelector('.nnb.e')); } if (t.classList.contains('nnb') && t.classList.contains('nned')) nnKeybar(true); });
+/* the mouse only has to be over it, so the press that follows lands in the words like any other text */
+document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const t = e.target.closest?.('#root .nnlt'); if (t && !t.__sync && getSelection().isCollapsed) nnMount(t); }, { passive: true });
+/* a tap: the caret goes to the letter you touched */
+let nnTap = null; document.addEventListener('pointerdown', e => { const t = e.target.closest?.('#root .nnlt'); nnTap = t && !t.__sync ? t : null; }, true);
+/* not focused until it can be typed in, or an iPad doesn't bring its keyboard up */
+document.addEventListener('mousedown', e => { if (nnTap && nnTap.contains(e.target)) e.preventDefault(); }, true);
+document.addEventListener('pointercancel', () => { nnTap = null; }, true); document.addEventListener('keydown', () => { nnTap = null; }, true);
+document.addEventListener('click', e => {
+  const t = e.target.closest?.('#root .nnlt'); if (!t || (t.__sync && nnTap !== t) || !getSelection().isCollapsed) return; nnTap = null; nnMount(t); t.focus({ preventScroll: true });
+  const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null; if (r && t.contains(r.startContainer) && !(r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement).closest('.eq')){ const s = getSelection(); s.removeAllRanges(); s.addRange(r); } else nnK.setPos(t, 1e9);
+});
+/* pressed beside a note's words, or in the space under them: the end of it */
+document.addEventListener('click', e => { const f = e.target.closest?.('#root .nnd .nnf'); const h = e.target.closest?.('#root .nndh'); if ((f && e.target === f || h && e.target === h) && getSelection().isCollapsed) nnEdit((f || h).querySelector('.nnlt'), 1e9); });
 let nnST = 0; document.addEventListener('selectionchange', () => { if (view.name !== 'mistakes') return; clearTimeout(nnST); nnST = setTimeout(nnBarShow, 140); });
 addEventListener('scroll', () => { if (view.name !== 'mistakes') return; nnShut('bar'); const far = scrollY > 130; if (mka.open && far !== nn.far){ nn.far = far; const c = $('#root .nncur'); if (c) c.hidden = !far; } if (nnE && $('#nneq')){ const r = nnE.q.getBoundingClientRect(); $('#nneq').style.top = r.bottom + 6 + 'px'; } }, true);
 addEventListener('resize', () => { clearTimeout(nnST); nnST = setTimeout(() => { if (view.name === 'mistakes' && $('#root .nn') && $('#root .nn').classList.contains('ph') !== nnPhone()) renderMistakes(); }, 140); });
 document.addEventListener('keydown', e => {
   if (view.name !== 'mistakes' || dialogOpen()) return; const t = document.activeElement;
-  if (e.key === 'Escape' && $('#nnpick')){ e.preventDefault(); e.stopImmediatePropagation(); nnShut('pick'); return $('#root .nnbig')?.focus(); }
+  if (e.key === 'Escape' && $('#nnpick')){ e.preventDefault(); e.stopImmediatePropagation(); nnShut('pick'); return $('#root .nnbig, #root .nnic')?.focus(); }
   if (t?.id === 'nnq' && e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); nn.q = ''; nn.find = false; nn.key = ''; return renderMistakes(); }
   if (t?.id === 'nnq' && (e.key === 'ArrowDown' || e.key === 'Enter')){ e.preventDefault(); return $('#nnout [data-act="mkl-apick"]')?.focus(); }
-  if ((e.metaKey || e.ctrlKey) && e.shiftKey && /^f$/i.test(e.key) && mka.open && nlOpenId()){ e.preventDefault(); e.stopPropagation(); return mklFlag(nlOpenId()); }
+  if ((e.metaKey || e.ctrlKey) && e.shiftKey && /^f$/i.test(e.key) && nlOpenId()){ e.preventDefault(); e.stopPropagation(); return mklFlag(nlOpenId()); }
   if ($('#menu') || isTyping(t) || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'Escape' && (mka.open || (nnPhone() && !nn.home))){ e.preventDefault(); e.stopImmediatePropagation(); return $('#root .nnbk')?.click(); }
   if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !mka.open){ const l = [...document.querySelectorAll('#root .nn :is([data-act="mkl-apick"],[data-act="mkl-ahpick"])')]; if (!l.length) return; const i = l.indexOf(t); e.preventDefault(); const n = l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
 }, true);
-{ const o = go; go = function(name){ nnShut(); nnKeybar(false); nlFlush(); if (view.name === 'mistakes' && name !== 'mistakes'){ nlSweep(true); nn.key = ''; } return o.apply(this, arguments); }; }
+{ const o = go; go = function(name){ nnShut(); nnKeybar(false); nlFlush(); if (view.name === 'mistakes' && name !== 'mistakes'){ nn.ed = null; nlSweep(true); nn.key = ''; } return o.apply(this, arguments); }; }
 document.addEventListener('click', e => { if (e.target.closest?.('[data-nav="mistakes"]')){ mka.open = false; nn.home = true; nn.top = 0; nn.q = ''; nn.find = false; nn.key = ''; } }, true);
 document.addEventListener('change', e => { if (e.target.classList?.contains('mklck') && view.name === 'mistakes') setTimeout(() => { try { h7NavCounts(); } catch {} }, 0); });
 

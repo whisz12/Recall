@@ -1,5 +1,5 @@
-// Recall offline cache (20261230170357): the app loads even without internet; cards sync when you're back online
-const C = 'recall-20261230170357', SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js', 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js',
+// Recall offline cache (20261231223828): the app loads even without internet; cards sync when you're back online
+const C = 'recall-20261231223828', SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js', 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js',
   // the maths in Notes and the question bank, so it shows with no internet too
   ...['katex.min.css', 'katex.min.js', 'contrib/auto-render.min.js', ...['Main-Regular', 'Main-Bold', 'Main-Italic', 'Math-Italic', 'AMS-Regular', 'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular'].map(f => 'fonts/KaTeX_' + f + '.woff2')].map(f => 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/' + f)];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {}))))); });
