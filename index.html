@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20261231233217";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20270101000009";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 /* side tabs on any screen with room: an iPad held upright too (from 28 Dec 2026), so turning it doesn't change the app. A phone on its side is wide but not tall, and keeps the phone's layout */
 if (innerWidth >= 900 || (innerWidth >= 700 && Math.min(screen.width, screen.height) >= 700)) document.documentElement.classList.add('desktop', 'hosted');
@@ -7453,10 +7453,11 @@ html:is(.lh,#_#__) .nn .nned,html:is(.lh,#_#__) .nn .nned:focus-visible{outline:
 html:is(.lh,#_#__) .nn .nntab{flex:none;height:48px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--fg-3);border-bottom:1px solid transparent;white-space:nowrap}.nntab .nni{width:17px;height:17px;opacity:.85}html:is(.lh,#_#__) .nn .nntab:hover{color:var(--fg)}html:is(.lh,#_#__) .nn .nntab[aria-selected="true"]{color:var(--fg);border-color:var(--fg)}
 .nntr{display:flex;align-items:center;gap:2px;margin-left:auto}html:is(.lh,#_#__) .nn .nnib{width:32px;height:32px;display:grid;place-items:center;color:var(--fg-3);flex:none}html:is(.lh,#_#__) .nn .nnib:hover{color:var(--fg);background:var(--hover)}.nnib svg,.nnbk svg,.nnhq svg,#nnkb svg,#nnbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.nnib svg circle[r="1.3"]{fill:currentColor;stroke:none}
 html:is(.lh,#_#__) .nntr #nnq{width:200px;height:32px;padding:0 4px;border:0;border-bottom:1px solid var(--line-2);border-radius:0;background:none;color:var(--fg);font:400 15px var(--ui);outline:none;box-shadow:none}.nntr #nnq:focus{border-color:var(--fg-3)}
-/* the exam line and the new-note line */
+/* the exam line, and the new note: a button, then a box */
 html:is(.lh,#_#__) .nn .nnexam{display:flex;gap:14px;margin:26px 0 0;line-height:24px;color:var(--fg-2)}.nnexam b{font-weight:400;color:var(--fg)}.nnexam:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.nnql{display:flex;align-items:center;gap:10px;margin-top:22px;padding:8px 0;border-bottom:1px solid var(--line)}.nnql:focus-within{border-color:var(--line-2)}#nnquick{flex:1;min-width:0;min-height:28px;font-size:17px;line-height:28px}#nnchips{display:flex;gap:8px;flex-wrap:wrap}html:is(.lh,#_#__) .nn .nnchip{height:26px;padding:0 9px;background:var(--hover);font-size:14px;line-height:26px;white-space:nowrap}
-.nnqh{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 26px;font-size:14px;line-height:20px;color:var(--fg-3);visibility:hidden}.nnql:focus-within + .nnqh{visibility:visible}.nnqh b{font-weight:400;color:var(--fg-2);margin-right:2px}
+html:is(.lh,#_#__) .nn .nnadd{display:flex;align-items:center;gap:13px;width:100%;height:56px;margin:26px 0 44px;padding:0 16px;border:1px solid var(--line-2);font-size:17px;color:var(--fg-2)}html:is(.lh,#_#__) .nn .nnadd:hover{color:var(--fg);background:var(--hover)}.nnadd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+html:is(.lh,#_#__) .nn .nnnew{margin:26px 0 44px;padding:18px 16px 0;border:1px solid var(--line-2);content-visibility:visible}html:is(.lh,#_#__) .nn .nnnew:focus-within{border-color:var(--fg-3)}html:is(.lh,#_#__) .nn .nnnew .nndh h2{flex:1;min-height:32px}html:is(.lh,#_#__) .nn .nnnew .nnb.nnlt,html:is(.lh,#_#__) .nn .nnd.nnnew .nnb.nned,html:is(.lh,#_#__) .nn .nnnew:focus-within .nnb.e,html:is(.lh,#_#__) .nn .nnnew .nnb.e:only-child{display:block;min-height:140px;margin:0}
+.nntl{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:14px -16px 0;padding:8px 10px;border-top:1px solid var(--line)}html:is(.lh,#_#__) .nn .nntl button{height:34px;padding:0 10px;font-size:15px;color:var(--fg-2)}html:is(.lh,#_#__) .nn .nntl button:hover{background:var(--hover);color:var(--fg)}html:is(.lh,#_#__) .nn .nntl button[aria-pressed="true"]{color:var(--fg);background:var(--hover)}html:is(.lh,#_#__) .nn .nntl .nndn{display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--accent-btn);color:var(--btn-fg)}html:is(.lh,#_#__) .nn .nntl .nndn:hover{background:var(--accent-btn);color:var(--btn-fg);opacity:.9}html:is(.lh,#_#__) .nn .nndn kbd{font:400 13px var(--ui);background:none;border:0;box-shadow:none;padding:0;color:var(--btn-fg);opacity:.75}
 /* writing */
 .nnb{min-width:0;font-size:17px;line-height:28px;overflow-wrap:anywhere}.nnb.nned{min-height:220px;white-space:pre-wrap}.nnb :is(p,div){margin:0;padding:4px 0;min-height:36px}.nnb h3{margin:0;padding:30px 0 6px;font:400 22px/30px var(--ui);color:var(--fg);letter-spacing:0}.nnb > h3:first-child{padding-top:2px}
 .nnb :is(ul,ol){margin:0;padding:0 0 0 26px}.nnb ul{list-style:disc}.nnb ul ul{list-style:circle}.nnb ol{list-style:decimal}.nnb li{margin:0;padding:4px 0}.nnb blockquote{margin:12px 0;padding:14px 16px;border:0;border-radius:0;background:var(--lift);color:var(--fg);font:inherit}.nn mark,#nnbar mark{background:var(--mk,rgba(214,190,133,.3));color:inherit;padding:0 2px}
@@ -7466,7 +7467,7 @@ html:is(.lh,#_#__) .nn .nnexam{display:flex;gap:14px;margin:26px 0 0;line-height
 /* a subject's notes */
 .nndocs{display:grid;gap:52px}.nnd{content-visibility:auto;contain-intrinsic-size:auto 220px}.nnd:focus-within{content-visibility:visible}.nndh{cursor:text;display:flex;align-items:flex-start;gap:13px;margin:0 0 10px}html:is(.lh,#_#__) .nn .nndh h2{margin:0;padding:0;font:400 22px/32px var(--ui);letter-spacing:0;color:var(--fg);min-width:60px;overflow-wrap:anywhere;cursor:text}html:is(.lh,#_#__) .nn .nnic{flex:none;padding:4px;margin:0 -4px}html:is(.lh,#_#__) .nn .nnic:hover{background:var(--hover)}.nnic .nni{margin:0 !important}.nnlt{outline:none}
 html:is(.lh,#_#__) .nn .nnrow{display:flex;align-items:flex-start;gap:13px;max-width:100%}.nnrow .nni{color:var(--fg-3)}@media (hover:hover){.nnrow:hover .nnw,.nnrule:hover .nnw{text-decoration:underline;text-decoration-color:var(--line-2);text-decoration-thickness:1px;text-underline-offset:5px}}
-.nnd .nni{width:24px;height:24px;margin-top:4px;color:var(--fg-2)}.nnfl{flex:none;color:var(--fg-3);margin:0 0 0 -3px}.nndh .nnfl{margin-top:9px}.nnfl svg{display:block;width:14px;height:14px}.nnd .nnfl{margin-top:10px}.nnd .nnf{padding-left:37px;cursor:text}.nnd .nnb{cursor:text}html:is(.lh,#_#__) .nn .nnd .nnb.nned{min-height:0}html:is(.lh,#_#__) .nn .nnd .nnb.e{display:none}html:is(.lh,#_#__) .nn .nnd:focus-within .nnb.e{display:block}html:is(.lh,#_#__) .nn .nnd:focus-within .nnb.e:only-child{margin-bottom:-36px}.nnlt.mt::before{content:attr(data-ph);color:var(--fg-3);float:left;height:0;pointer-events:none}html:is(.lh,#_#__) .nn .nndm{height:32px;margin-left:-6px;opacity:0}.nnd:is(:hover,:focus-within) .nndm,.nndm:focus-visible{opacity:1 !important}@media (hover:none){html:is(.lh,#_#__) .nn .nndm{opacity:.7}}.nnd .nnb h3{font-size:20px;line-height:30px;padding:26px 0 6px}.nnd .nnb > h3:first-child{padding-top:2px}
+.nnd .nni{width:24px;height:24px;margin-top:4px;color:var(--fg-2)}.nnfl{flex:none;color:var(--fg-3);margin:0 0 0 -3px}.nndh .nnfl{margin-top:9px}.nnfl svg{display:block;width:14px;height:14px}.nnd .nnfl{margin-top:10px}.nnd .nnf{padding-left:37px;cursor:text}.nnd .nnb{cursor:text}html:is(.lh,#_#__) .nn .nnd .nnb.nned{min-height:0}html:is(.lh,#_#__) .nn .nnd .nnb.e{display:none}html:is(.lh,#_#__) .nn .nnd:not(.nnnew):focus-within .nnb.e{display:block;min-height:36px}html:is(.lh,#_#__) .nn .nnd:focus-within .nnb.e:only-child{margin-bottom:-36px}.nnlt.mt::before{content:attr(data-ph);color:var(--fg-3);float:left;height:0;pointer-events:none}html:is(.lh,#_#__) .nn .nndm{height:32px;margin-left:-6px;opacity:0}.nnd:is(:hover,:focus-within) .nndm,.nndm:focus-visible{opacity:1 !important}@media (hover:none){html:is(.lh,#_#__) .nn .nndm{opacity:.7}}.nnd .nnb h3{font-size:20px;line-height:30px;padding:26px 0 6px}.nnd .nnb > h3:first-child{padding-top:2px}
 .nnul,.nnrules,.nnbf ul{margin:0;padding:0;list-style:none}.nnr{padding:7px 0}html:is(.lh,#_#__) .nn .nnr .nnrow{font-size:17px;line-height:27px}.nnr .nni{width:19px;height:19px;margin-top:4px}.nnr .nnfl{margin-top:7px}
 .nnh{margin:0 0 14px;font:400 20px/28px var(--ui);color:var(--fg)}.nnh small{margin-left:6px;font-size:15px;color:var(--fg-3)}.nncols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 72px;align-items:start}.nntabs + #nnout{margin-top:40px}#nnout > section + section,#nnout > .nnrules + .nnh{margin-top:52px}
 html:is(.lh,#_#__) .nnnone{margin:0;max-width:60ch;font-size:15px;line-height:1.65;color:var(--fg-3)}
@@ -7494,10 +7495,18 @@ html:is(.lh,#_#__) #nntoc .nntk{display:flex;flex-direction:column;align-items:f
 .nnjl{position:absolute;right:0;top:50%;translate:0 -50%;width:290px;max-width:calc(100vw - 32px);max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:7px;background:var(--surface);border:1px solid var(--border-2);box-shadow:0 12px 32px rgba(0,0,0,.35)}.nnjl[hidden]{display:none}
 html:is(.lh,#_#__) #nntoc .nnjl button{display:block;width:100%;padding:6px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;color:var(--fg-3)}html:is(.lh,#_#__) #nntoc .nnjl button.t{color:var(--fg-2)}html:is(.lh,#_#__) #nntoc .nnjl button.h{padding-left:26px;font-size:14px}html:is(.lh,#_#__) #nntoc .nnjl button:is(:hover,.on){color:var(--fg)}html:is(.lh,#_#__) #nntoc .nnjl button:hover{background:var(--hover)}
 #nntoc.ph{top:calc(env(safe-area-inset-top,0px) + 64px);right:12px;transform:none}#nntoc.ph .nntk{display:none !important}#nntoc.ph .nnjl{top:0;translate:none}html:is(.lh,#_#__) .nn:not(.ph) .nntocb{display:none !important}.nntocb[hidden]{display:none !important}@media (pointer:coarse){html:is(.lh,#_#__) #nntoc .nnjl button{padding-top:11px;padding-bottom:11px}html:is(.lh,#_#__) #nntoc .nntk{padding:16px 4px 16px 26px}}
+/* notes inside notes, and dragging */
+html:is(.lh,#_#__) .nn:not(.ph) .nndocs .nnd{margin-left:-28px;padding-left:28px;position:relative}.nngr{position:absolute;left:4px;top:3px;width:20px;height:28px;display:grid;place-items:center;color:var(--fg-3);opacity:0;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.nngr svg{width:10px;height:16px;fill:currentColor}.nndocs .nnic{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.nnd:hover .nngr{opacity:1}.nn.ph .nngr{display:none}@media (hover:none){.nngr{opacity:.7}}
+.nnkids{display:grid;gap:6px;margin-top:12px;padding-left:37px}.ph .nnkids{padding-left:0}.nnd.kid{contain-intrinsic-size:auto 36px}.kid .nndh{gap:9px;margin:0}html:is(.lh,#_#__) .nn .kid .nndh h2{font-size:17px;line-height:28px;padding:2px 0}.kid .nngr{top:2px}html:is(.lh,#_#__) .nn .kid .nnic{padding:2px 4px}.kid .nni{width:20px;height:20px;margin-top:4px}.nndot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}.kid .nnf{padding-left:29px !important}.kid .nnfl{margin-top:9px !important}.kid .nndm{height:28px !important}
+html:is(.lh,#_#__) .nn .nnd.kid:focus-within .nnb.e{display:none}html:is(.lh,#_#__) .nn .nnd.kid.w:focus-within .nnb.e,html:is(.lh,#_#__) .nn .nnd.kid.w:focus-within .nnb.e:only-child{display:block;margin-bottom:0}.kid .nnpics img{max-height:300px}html:is(.lh,#_#__) .kid .nnpics.nlpv{margin:4px 0 14px}
+body.nndrag,body.nndrag *{cursor:grabbing !important;-webkit-user-select:none !important;user-select:none !important}body.nndrag .nngr{opacity:0 !important}.nng{position:relative}.nndocs .mv{opacity:.35}.nng.to::after{content:"";position:absolute;inset:-8px -10px -8px -12px;background:rgba(var(--ovr),.05);border:1px solid var(--fg-3);pointer-events:none}
+#nnln{position:fixed;z-index:395;height:2px;margin-top:-1px;background:var(--fg);pointer-events:none}#nnln[hidden]{display:none}#nngh{left:0;top:0;z-index:410;display:flex;align-items:center;gap:10px;max-width:360px;padding:8px 14px 8px 10px;pointer-events:none}#nngh > span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#nngh .nni,.nninl .nni{color:var(--fg-3)}
+.nninl{max-height:min(340px,60vh);max-width:360px;overflow:auto;overscroll-behavior:contain}html:is(.lh,#_#__) .menu .nninl button{display:flex;align-items:center;gap:10px;width:100%}.nninl button > span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.nnf:has(+ .nnin:not(:empty)) .nnb.nned{min-height:64px}.nnin:not(:empty){margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}.nnhn small{margin-left:auto;font-size:14px;color:var(--fg-3)}
+@media (pointer:coarse){html:is(.lh,#_#__) .nn .nntl button{height:44px}.nntl .fm,.nndn kbd{display:none !important}.nngr{height:44px;width:28px;left:0;top:-6px}.kid .nngr{top:-6px}}
 /* phone, and touch */
 html:is(.lh,#_#__) #hubin:has(~ .nn.open){display:none}html:is(.lh,#_#__) .nn.ph{padding:0 0 120px}.nnhh{display:flex;align-items:center;margin:8px 0 12px}html:is(.lh,#_#__) .nnhh h1{flex:1;margin:0;font:400 24px/44px var(--ui);color:var(--fg)}.nnhq{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;margin-bottom:14px;background:var(--lift);color:var(--fg-3)}.nnhq svg{width:16px;height:16px}html:is(.lh,#_#__) .nnhq #nnq{flex:1;min-width:0;height:44px;padding:0;border:0;border-radius:0;background:none;outline:none;box-shadow:none;color:var(--fg);font:400 16px var(--ui)}
 html:is(.lh,#_#__) .nn :is(.nnhr,.nnhn){display:flex;align-items:center;gap:14px;width:100%;min-height:48px;font-size:17px;line-height:24px}.nnhr .nni{width:21px;height:21px;color:var(--fg-3)}.nnhr .nnw{flex:1}.nnhr small{font-size:14px;color:var(--fg-3)}html:is(.lh,#_#__) .nn .nnhn{padding:10px 0 10px 35px;color:var(--fg-2)}.nnhn .nnfl{margin:0}.nnhs .nnnone{padding:10px 0 10px 35px}.nnhg{height:16px}html:is(.lh,#_#__) .nn .nnhe{width:100%;margin-top:16px;padding:16px 0;border-top:1px solid var(--line)}.nnhe span{flex:1}
-.ph .nnf.two{display:block}.ph .nnf.two .nnfigs,html:is(.lh,#_#__) .ph .nnf.two .nnpics{margin-top:22px}html:is(.lh,#_#__) .nn.ph .nnt{font-size:28px}.ph .nnd .nnf{padding-left:0}.ph .nndocs{gap:40px}.ph .nnhd{margin:-4px 0 14px}.ph .nnt + .nnql,.ph .nnt + #nnout{margin-top:20px}.ph .nncols{gap:32px}.ph .nnp{grid-template-columns:104px minmax(0,1fr)}
+.ph .nnf.two{display:block}.ph .nnf.two .nnfigs,html:is(.lh,#_#__) .ph .nnf.two .nnpics{margin-top:22px}html:is(.lh,#_#__) .nn.ph .nnt{font-size:28px}.ph .nnd .nnf{padding-left:0}.ph .nndocs{gap:40px}.ph .nnhd{margin:-4px 0 14px}.ph .nnt + :is(.nnadd,.nnnew),.ph .nnt + #nnout{margin-top:20px}.ph .nncols{gap:32px}.ph .nnp{grid-template-columns:104px minmax(0,1fr)}
 @media (max-width:1000px){.nntabs nav{gap:18px}.nnf.two{grid-template-columns:minmax(0,1fr);gap:22px}}
 @media (pointer:coarse){html:is(.lh,#_#__) .nn :is(.nnib){width:44px;height:44px}html:is(.lh,#_#__) .nn :is(.nnbk,.nntab,.nnmeta button){min-height:44px}html:is(.lh,#_#__) .nn .nnv{padding:11px 8px}.nnp > span{padding:11px 0}html:is(.lh,#_#__) .nn .nlfig figcaption button{height:44px;padding:0 13px}html:is(.lh,#_#__) :is(#nnmenu button,#nnbar button,#nneq button){min-height:44px}html:is(.lh,#_#__) #nneq textarea{height:44px;font-size:16px;padding-top:11px}.nnr{padding:9px 0}.nlfig,.nnpics,.nnrow{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
 /* end of Notes */
@@ -11791,7 +11800,7 @@ function keysDialog(){
   openDialog(`<div class="dialog keysdlg" role="dialog" aria-modal="true" aria-labelledby="kyh" style="max-width:720px"><header><h2 id="kyh">Keyboard shortcuts</h2></header>
     <div class="body"><div class="kygrid"><div>${sec('Studying', [['Show the answer', 'Space'], ['Rate Again, Hard, Good, Easy', '1 2 3 4'], ['Rate Good', 'Space'], ['Back one step', 'Z or ⌫'], ['Edit this card', 'E'], ['Hint', 'H'], ['Flag this card', 'F'], ['Skip until tomorrow', 'S'], ['Delete this card', 'X'], ['Scratchpad', 'P'], ['Pause the timer', 'T'], ['Leave', 'Esc']])}</div>
       <div>${sec('Anywhere', [['Add a card', 'A'], ['Decks', 'D'], ['Browse', 'B'], ['To-do', 'T'], ['Calendar', 'C'], ['Go to or do anything', '⌘K'], ['Search', '⌘F'], ['Undo', '⌘Z'], ['Redo', '⇧⌘Z'], ['Back to the last page', 'Esc'], ['Back, forward', '⌘← ⌘→'], ['Also back, forward', '⌥← ⌥→  ⌘[ ⌘]'], ['Show or hide the sidebar', '⌘S'], ['This list', '?']])}
-      ${sec('Notes', [['New note', 'L'], ['Flag the one you’re on', '⇧⌘F'], ['While writing: flag it, pick a habit', '! #']])}${sec('On a deck', [['Study it', 'S'], ['See its cards in Browse', 'B']])}
+      ${sec('Notes', [['New note', 'L'], ['Flag the one you’re on', '⇧⌘F'], ['Finish a new note', '⌘↵']])}${sec('On a deck', [['Study it', 'S'], ['See its cards in Browse', 'B']])}
       ${sec('Browse', [['Move up and down', '↑ ↓'], ['Show the answer', 'Space'], ['Edit', 'Enter'], ['Select all', '⌘A']])}</div></div></div>
     <footer><span class="grow"></span><button class="btn primary" data-act="close">Done</button></footer></div>`, d => d.querySelector('.btn.primary').focus());
 }
@@ -17589,7 +17598,7 @@ function tskPlanLine(){
 
 /* ---------- Mistakes (20 Nov 2026): write down mistakes per subject, link repeats into habits, and keep a "next time I will…" rule
    for each habit. Rules show beside the list, on Today just before an exam, and before you start the Exam timer.
-   S.settings.mlog = { [subject id]: [{ id, t, at, h?, w?, m?, pp?: { p, q }, c? }] }  (h = habit id, w = where, m = marks lost,
+   S.settings.mlog = { [subject id]: [{ id, t, at, h?, w?, m?, pp?: { p, q }, c?, up?, o? }] }  (h = habit id, w = where,
                                                                                          pp = the paper question it came from, c = a card)
    S.settings.mhab = [{ id, s, n, r, at, fx? }]  (s = subject, n = the habit in your words, r = your rule, fx = when you marked it fixed)
    Both sync like the to-do lists (settings, merged per key) and ⌘Z undoes changes. */
@@ -17610,12 +17619,12 @@ function mklEntries(sid = mkl.subj, since = 0){
   for (const s of mklSubjects()) if (sid === 'all' || s.id === sid) for (const x of mlogOf(s.id)) if (x.at >= since) out.push({ ...x, s: s.id });
   return out.sort((a, b) => b.at - a.at);
 }
-function mklStats(list){ // per habit: count, marks, papers, last
+function mklStats(list){ // per habit: count, papers, last
   const by = {};
-  for (const x of list){ if (!x.h || !mhab(x.h)) continue; const b = by[x.h] ||= { k: 0, m: 0, papers: new Set(), last: 0 }; b.k++; b.m += +x.m || 0; if (x.w || x.pp) b.papers.add(x.pp?.p || x.w); b.last = Math.max(b.last, x.at); }
+  for (const x of list){ if (!x.h || !mhab(x.h)) continue; const b = by[x.h] ||= { k: 0, papers: new Set(), last: 0 }; b.k++; if (x.w || x.pp) b.papers.add(x.pp?.p || x.w); b.last = Math.max(b.last, x.at); }
   return by;
 }
-const mklByCost = (a, b) => (b.m - a.m) || (b.k - a.k) || (b.last - a.last);
+const mklByTimes = (a, b) => (b.k - a.k) || (b.last - a.last);
 /* the exams coming up, from the countdown, the calendar and any deck with an exam date */
 function mklExams(){
   const out = [], seen = new Set(), add = (name, date, s) => { if (!date) return; const ts = new Date(date + 'T09:00').getTime(); if (ts < Date.now() - DAY / 2) return; const k = name + date; if (seen.has(k)) return; seen.add(k); out.push({ name, date, ts, s: s && S.nodes[s] ? mklSubjFor(s) : null }); };
@@ -17624,18 +17633,18 @@ function mklExams(){
   return out.sort((a, b) => a.ts - b.ts);
 }
 const mklDays = ts => Math.max(0, Math.round((new Date(ts).setHours(0, 0, 0, 0) - today0()) / DAY));
-/* rules for a subject (or every subject), most costly first; fixed habits are left out */
+/* rules for a subject (or every subject), most often first; fixed habits are left out */
 function mklRules(sid){
   const st = mklStats(mklEntries('all'));
   const mine = new Set(mklSubjects().map(s => s.id));
   return mhabAll().filter(h => !h.fx && (!sid || sid === 'all' || h.s === sid) && S.nodes[h.s] && mine.has(h.s))
-    .map(h => ({ ...h, ...(st[h.id] || { k: 0, m: 0, papers: new Set(), last: 0 }) })).sort(mklByCost);
+    .map(h => ({ ...h, ...(st[h.id] || { k: 0, papers: new Set(), last: 0 }) })).sort(mklByTimes);
 }
 const mklDate = t => { const d = new Date(t); return d.toLocaleDateString(undefined, d.getFullYear() === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }); };
 /* ---------- Mistakes as a doc (5 Dec 2026): document tabs on the left (All mistakes, Flagged, Your rules, one per subject), one column
    that reads like a doc, a toolbar for the line you're writing, and flags. A flag is entry.f = when you flagged it: "I can't afford to do
    this again". Flagged mistakes are highlighted, grouped by the next exam on the Flagged tab, and come first in "Before you go in"
-   (here, on Today and in the exam timer). Quick line: type, then ! flags it, −2 records marks lost, # picks a habit. */
+   (here, on Today and in the exam timer). */
 mkl.tab = ls.get('md-mkl-tab', '');
 const MKX_TABS = ['flag', 'rules'];
 const MKX_FLAG = '<svg class="mkxfi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h12l-2.5 4.5L17 13H5"/></svg>';
@@ -17647,7 +17656,7 @@ function mklFlag(id, on){
   if (view.name === 'mistakes') renderMistakes(); try { h7NavCounts(); } catch {}
   toast(v ? 'Flagged. You’ll see it before your next exam' : 'Flag removed · ⌘Z to undo');
 }
-/* what to read before an exam: flagged mistakes first (their rule, or the mistake itself), then your other rules, most costly first */
+/* what to read before an exam: flagged mistakes first (their rule, or the mistake itself), then your other rules, most often first */
 function mklCheck(sid, n = 5){
   const out = [], seen = new Set(), all = !sid || sid === 'all';
   for (const x of mklFlagged(all ? 'all' : sid)){
@@ -17676,7 +17685,8 @@ function mklImgsDraw(){
 async function mklAddPics(files){
   files = (files || []).filter(f => f && (f.type?.startsWith('image/') || isHeic(f))); if (!files.length) return;
   if (!$('.mkldlg') && nlOpenId()) return nlAddPics(nlOpenId(), files);
-  if (!$('.mkldlg') || !mkd){ const t = nnQuickText(); $('#nnquick')?.__set(''); mklDialog({ t }); }
+  if (!$('.mkldlg') && view.name === 'mistakes' && !nnPhone() && mkl.subj !== 'all' && !nn.q && !mka.open){ nlNew(); nn.hold = nn.fresh; return nlAddPics(nn.fresh, files); }
+  if (!$('.mkldlg') || !mkd) mklDialog({});
   const d = mkd; if (!d) return;
   d.pend += files.length; mklImgsDraw();
   for (const f of files){
@@ -17706,19 +17716,18 @@ function mklSuggest(sid, text, cur){
   }).sort((a, b) => (b.h.id === cur) - (a.h.id === cur) || b.sim - a.sim || b.n - a.n).slice(0, 5);
 }
 function mklDialog(o = {}){
-  // o: { id, s, t, w, m, pp, c, h }
+  // o: { id, s, t, w, pp, c, h }
   const ex = o.id ? mklEntries('all').find(x => x.id === o.id) : null, subs = mklSubjects();
   const okS = id => id && subs.some(s => s.id === id), sid = [ex?.s, o.s, mkl.subj !== 'all' ? mkl.subj : null, mklSubjFor(curSubj()?.id)].find(okS) || ex?.s || subs[0]?.id;
   mkd = { id: ex?.id || null, s: sid, f: ex?.f || (o.f ? Date.now() : 0), h: ex?.h ?? o.h ?? null, newH: false, pp: ex?.pp || o.pp || null, c: ex?.c || o.c || null, at: ex?.at || Date.now(), img: [...(ex?.img || o.img || [])], pend: 0 };
-  const t = ex?.t ?? o.t ?? '', w = ex?.w ?? o.w ?? '', m = ex?.m ?? o.m ?? '';
+  const t = ex?.t ?? o.t ?? '', w = ex?.w ?? o.w ?? '';
   openDialog(`<div class="dialog mkldlg" role="dialog" aria-modal="true" aria-labelledby="mklh" style="max-width:600px"><header><h2 id="mklh">${ex ? 'Note details' : 'New note'}</h2></header>
     <div class="body">
       <div class="field"><label for="mkdt">What happened</label><textarea class="in" id="mkdt" rows="2" placeholder="e.g. Solved z² = −4 as z = 2i and forgot −2i">${esc(t)}</textarea></div>
       <div class="field"><span class="lbl">Pictures</span><div class="mklpics" id="mkdimg"></div><input type="file" id="mkdfile" accept="image/*" multiple hidden></div>
       <div class="field"><label for="mkds">Subject</label><select class="in" id="mkds">${(ex && !subs.some(s => s.id === ex.s) && S.nodes[ex.s] ? [S.nodes[ex.s], ...subs] : subs).map(s => `<option value="${s.id}" ${s.id === sid ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>
       <div class="field"><span class="lbl">Same as a mistake you’ve made before?</span><div class="mklchips" id="mkdh"></div><input class="in" id="mkdhn" maxlength="60" placeholder="Name the habit, e.g. Dropped the ±" hidden></div>
-      <div class="mklrow2"><div class="field"><label for="mkdw">Where</label><input class="in" id="mkdw" maxlength="80" value="${esc(w)}" placeholder="e.g. 2023 Ext 2 trial, Q12(a)"></div>
-        <div class="field mklmf"><label for="mkdm">Marks lost</label><input class="in" id="mkdm" type="number" inputmode="numeric" min="0" max="40" value="${esc(String(m))}" placeholder="–"></div></div>
+      <div class="mklrow2"><div class="field"><label for="mkdw">Where</label><input class="in" id="mkdw" maxlength="80" value="${esc(w)}" placeholder="e.g. 2023 Ext 2 trial, Q12(a)"></div></div>
       <div class="field"><label for="mkdr">Next time I will…</label><input class="in" id="mkdr" maxlength="120" placeholder="e.g. Square-root both sides, write ± straight away"><span class="hint" id="mkdrh"></span></div>
     </div>
     <footer>${ex ? `<button class="btn danger" data-act="mkl-del">Delete</button>` : ''}<button type="button" class="btn mkxdflag" data-act="mkl-dflag" aria-pressed="${!!mkd.f}">${MKX_FLAG}<span>${mkd.f ? 'Flagged' : 'Flag'}</span></button>${!mkd.c ? `<button class="link" data-act="mkl-card">Also make a card from this</button>` : `<button class="link" data-act="edit" data-id="${esc(mkd.c)}">Open its card</button>`}<span class="grow"></span><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="mkl-save">Save<kbd>⌘↵</kbd></button></footer></div>`,
@@ -17737,13 +17746,14 @@ function mklChips(){
 async function mklSave(andCard){
   const t = ($('#mkdt')?.value || '').trim(); if (!t){ $('#mkdt')?.focus(); return; }
   if (mkd?.pend) return toast('Still adding the picture…', 1600);
-  const s = $('#mkds').value, w = $('#mkdw').value.trim(), mv = $('#mkdm').value.trim(), m = mv === '' ? undefined : Math.max(0, Math.min(40, Math.round(+mv) || 0)), r = $('#mkdr').value.trim();
+  const s = $('#mkds').value, w = $('#mkdw').value.trim(), r = $('#mkdr').value.trim();
   let habs = mhabAll(), h = mkd.newH ? null : mkd.h;
   if (mkd.newH || (!h && r)){ const n = ($('#mkdhn')?.value || '').trim() || t.slice(0, 60); h = uid('h'); habs = [...habs, { id: h, s, n, r, at: Date.now() }]; }
   else if (h){ habs = habs.map(x => x.id === h ? { ...x, s: x.s || s, r } : x); }
-  const e = { id: mkd.id || uid('m'), t, at: mkd.at }; if (h) e.h = h; if (w) e.w = w; if (m !== undefined) e.m = m; if (mkd.pp) e.pp = mkd.pp; if (mkd.c) e.c = mkd.c; if (mkd.img?.length) e.img = mkd.img; if (mkd.f) e.f = mkd.f; { const was = mkd.id && nnFind(mkd.id); if (was?.n) e.n = was.n; if (was?.ic) e.ic = was.ic; }
-  const log = { ...mlogAll() }; for (const k of Object.keys(log)) log[k] = log[k].filter(x => x.id !== e.id);
-  log[s] = [e, ...(log[s] || [])].sort((a, b) => b.at - a.at);
+  const e = { id: mkd.id || uid('m'), t, at: mkd.at }; if (h) e.h = h; if (w) e.w = w; if (mkd.pp) e.pp = mkd.pp; if (mkd.c) e.c = mkd.c; if (mkd.img?.length) e.img = mkd.img; if (mkd.f) e.f = mkd.f; const was = mkd.id && nnFind(mkd.id), took = was && was.s !== s ? nnKids(was.id).map(({ s: _, h: _h, ...y }) => y) : [];   /* the notes inside it go to the new subject with it */
+  if (was) for (const k of ['n', 'ic', 'm', ...(was.s === s ? ['up', 'o'] : [])]) if (was[k] != null) e[k] = was[k];
+  const gone = new Set([e.id, ...took.map(y => y.id)]), log = { ...mlogAll() }; for (const k of Object.keys(log)) log[k] = log[k].filter(x => !gone.has(x.id));
+  log[s] = [e, ...took, ...(log[s] || [])].sort((a, b) => b.at - a.at);
   mklSet({ mlog: log, mhab: habs }, mkd.id ? 'edit mistake' : 'log mistake');
   const sid = s; closeDialog(); if (view.name === 'mistakes') renderMistakes(); else if (view.name === 'ppmark') try { ppmSide(); } catch {} try { h7NavCounts(); } catch {}
   toast(mkd.id ? 'Saved' : `Added to Notes${h ? ': ' + (mhab(h)?.n || '') : ''}`);
@@ -17752,8 +17762,8 @@ async function mklSave(andCard){
 }
 function mklDelete(id, s){
   const ent = mklEntries('all').find(x => x.id === id); if (!ent) return;
-  mlogPut(ent.s, mlogOf(ent.s).filter(x => x.id !== id), 'delete note');
-  closeDialog(); closeMenu(); if (view.name === 'mistakes') renderMistakes(); toast('Deleted · ⌘Z to undo');
+  const inn = nnKids(id).length; mlogPut(ent.s, mlogOf(ent.s).filter(x => x.id !== id), 'delete note');
+  closeDialog(); closeMenu(); if (view.name === 'mistakes') renderMistakes(); toast(inn ? `Deleted. The ${inn === 1 ? 'note' : inn + ' notes'} in it ${inn === 1 ? 'is' : 'are'} back on the page · ⌘Z to undo` : 'Deleted · ⌘Z to undo');
 }
 /* ---------- Edit subjects (22 Nov 2026): pick which decks are subjects here, e.g. Extension 2 inside Maths.
    Saved in S.settings.mklSubs (syncs). Unticking a subject hides its mistakes, it never deletes them. */
@@ -17789,7 +17799,7 @@ function mklHabitsDialog(sid){
   const subs = mklSubjects(), st = mklStats(mklEntries('all')), hs = mhabAll().filter(h => S.nodes[h.s] && (!sid || sid === 'all' || h.s === sid));
   openDialog(`<div class="dialog mkldlg" role="dialog" aria-modal="true" aria-labelledby="mkhh" style="max-width:640px"><header><h2 id="mkhh">Habits and rules${sid && sid !== 'all' ? ' · ' + esc(nodeOf(sid)?.name || '') : ''}</h2></header>
     <div class="body">${hs.length ? `<p class="hint" style="margin:0 0 4px">A habit is a mistake that keeps happening, in your words. The rule is what you’ll do next time. Mark one fixed when it stops happening; it leaves your rules but keeps its history.</p>
-      <div class="mklhab">${hs.map(h => { const v = st[h.id] || { k: 0, m: 0 }; return `<div class="mklhr" data-hid="${h.id}"><div class="mklhr1"><input class="in" data-hn value="${esc(h.n)}" aria-label="Habit" maxlength="60">${sid === 'all' || !sid ? `<span class="mklhs"><span class="dot" style="background:${scol(h.s)}"></span>${esc(nodeOf(h.s)?.name || '')}</span>` : ''}<span class="mklhc">${h7Plural(v.k, 'time')}${v.m ? `, ${h7Plural(v.m, 'mark')}` : ''}</span></div>
+      <div class="mklhab">${hs.map(h => { const v = st[h.id] || { k: 0 }; return `<div class="mklhr" data-hid="${h.id}"><div class="mklhr1"><input class="in" data-hn value="${esc(h.n)}" aria-label="Habit" maxlength="60">${sid === 'all' || !sid ? `<span class="mklhs"><span class="dot" style="background:${scol(h.s)}"></span>${esc(nodeOf(h.s)?.name || '')}</span>` : ''}<span class="mklhc">${h7Plural(v.k, 'time')}</span></div>
         <input class="in" data-hr value="${esc(h.r || '')}" placeholder="Next time I will…" aria-label="Rule for ${esc(h.n)}" maxlength="120">
         <div class="mklhr2"><label class="check"><input type="checkbox" data-hf ${h.fx ? 'checked' : ''}> Fixed</label><span class="grow"></span><button class="link danger" data-act="mkl-hdel" data-id="${h.id}">Delete habit</button></div></div>`; }).join('')}</div>`
       : '<p class="mklnone" style="margin:0">No habits yet. When you log a mistake, pick “+ New habit” or write a rule, and it shows up here.</p>'}</div>
@@ -17823,8 +17833,8 @@ async function mklExport(){
   for (const s of mklSubjects()){
     const es = mklEntries(s.id), rs = mklRules(s.id); if (!es.length && !rs.length) continue;
     lines.push(`# ${s.name}`, '');
-    if (rs.length){ lines.push('Rules:'); rs.forEach(r => lines.push(`- ${r.r || '(no rule yet)'}  [${r.n}: ${h7Plural(r.k, 'time')}${r.m ? ', ' + h7Plural(r.m, 'mark') : ''}]`)); lines.push(''); }
-    es.forEach(x => lines.push(`- ${mklDate(x.at)}: ${x.t.replace(/\n/g, ' ')}${x.w ? ` (${x.w})` : ''}${+x.m ? ` −${x.m}` : ''}${x.h && mhab(x.h) ? ` [${mhab(x.h).n}]` : ''}`));
+    if (rs.length){ lines.push('Rules:'); rs.forEach(r => lines.push(`- ${r.r || '(no rule yet)'}  [${r.n}: ${h7Plural(r.k, 'time')}]`)); lines.push(''); }
+    es.forEach(x => lines.push(`- ${mklDate(x.at)}: ${x.t.replace(/\n/g, ' ')}${x.w ? ` (${x.w})` : ''}${x.h && mhab(x.h) ? ` [${mhab(x.h).n}]` : ''}`));
     lines.push('');
   }
   const r = await saveBytes('Recall mistakes.txt', new TextEncoder().encode(lines.join('\n')), 'text/plain'); if (r === 'saved') toast('Exported Recall mistakes.txt');
@@ -17834,11 +17844,12 @@ function nlPics(id, fn, label){ nlFlush(); const x = nlFind(id); if (!x) return 
 async function nlAddPics(id, files){
   const got = []; toast(files.length > 1 ? 'Adding pictures…' : 'Adding the picture…', 8000);
   for (const f of files){ try { got.push(await storeImage(await normaliseFile(f))); } catch (err){ toast(String(err?.message) === 'heic' ? 'HEIC photos can only be added in the Mac app. Export the photo as JPEG and try again.' : 'That file could not be read as an image.', 4000); } }
+  if (nn.hold === id) nn.hold = null;
   if (got.length && nlPics(id, l => [...l, ...got], 'add picture')) toast(`${got.length > 1 ? got.length + ' pictures' : 'Picture'} added · ⌘Z to undo`);
 }
 function nlPicAct(v, id, i){
   closeMenu();
-  if (v === 'add'){ const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.multiple = true; f.onchange = () => { const fs = [...f.files].filter(x => x.type.startsWith('image/') || isHeic(x)); if (fs.length) nlAddPics(id, fs); }; return f.click(); }
+  if (v === 'add'){ const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.multiple = true; f.onchange = () => { const fs = [...f.files].filter(x => x.type.startsWith('image/') || isHeic(x)); if (fs.length) nlAddPics(id, fs); }; nn.hold = id; f.oncancel = () => { nn.hold = null; }; return f.click(); }
   const d = id ? null : mkd, im = (id ? nlFind(id)?.img : d?.img)?.[i]; if (!im) return;
   const swap = (l, n) => l.map(o => o === im || nlKey(o) && nlKey(o) === nlKey(im) ? n : o).filter(Boolean);
   if (v === 'rm'){ nlPics(id, l => l.filter((_, k) => k !== i), 'remove picture'); return toast('Picture removed · ⌘Z to undo'); }
@@ -17849,10 +17860,10 @@ function nlPicAct(v, id, i){
 /* right-click (or hold, on a touch screen) a note, or a picture in an open one */
 function nlMenu(id, at, pic){
   const x = nlFind(id); if (!x) return; const n = x.img?.length || 0, i = Math.min(pic ?? 0, n - 1), B = (act, l, more = '', cls = '') => `<button data-act="${act}" data-id="${esc(id)}"${more}${cls ? ` class="${cls}"` : ''}>${l}</button>`, P = (v, l) => B('nl-pic', l, ` data-v="${v}" data-i="${i}"`), nth = n > 1 && pic != null ? ` ${i + 1}` : '';
-  menuAt((mka.open ? '' : B('nl-edit', 'Open as a page') + B('mkl-flag', x.f ? 'Remove flag' : 'Flag') + '<hr>') + (n && pic != null ? P('crop', `Crop picture${nth}…`) + P('clean', `Clean picture${nth}…`) + P('rm', `Remove picture${nth}`) : '') + B('nl-pic', 'Add a picture…', ' data-v="add"') + '<hr>' + (x.c && S.cards[x.c] ? `<button data-act="edit" data-id="${esc(x.c)}">Open its card</button>` : B('mkl-mkcard', 'Make a card')) + '<hr>' + B('mkl-adel', 'Delete note', '', 'danger'), at);
+  menuAt((mka.open ? '' : B('nl-edit', 'Open as a page') + B('mkl-flag', x.f ? 'Remove flag' : 'Flag') + '<hr>') + (n && pic != null ? P('crop', `Crop picture${nth}…`) + P('clean', `Clean picture${nth}…`) + P('rm', `Remove picture${nth}`) : '') + B('nl-pic', 'Add a picture…', ' data-v="add"') + '<hr>' + nnMoveItems(x) + (x.c && S.cards[x.c] ? `<button data-act="edit" data-id="${esc(x.c)}">Open its card</button>` : B('mkl-mkcard', 'Make a card')) + '<hr>' + B('mkl-adel', 'Delete note', '', 'danger'), at);
 }
 document.addEventListener('contextmenu', e => {
-  if (view.name !== 'mistakes' || dialogOpen()) return; const c = e.target.closest?.('#root .nlfig, #root .nnd[data-id], #root .nnr[data-id]'); if (!c || (e.target.closest('.nnb') && !getSelection().isCollapsed) || (e.pointerType === 'touch' && nnAt()?.contains(e.target))) return;
+  if (view.name !== 'mistakes' || dialogOpen()) return; if (nnD?.on) return e.preventDefault(); nnD = null; const c = e.target.closest?.('#root .nlfig, #root .nnd[data-id], #root .nnr[data-id]'); if (!c || (e.target.closest('.nnb') && !getSelection().isCollapsed) || (e.pointerType === 'touch' && nnAt()?.contains(e.target))) return;
   const p = e.target.closest('.nnpics img, .nlfig'), b = c.getBoundingClientRect(); e.preventDefault(); e.stopPropagation(); nlFlush(); nlMenu(c.dataset.id, e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : { x: b.left + 24, y: b.top + 24 }, p ? +p.dataset.i : null);
 }, true);
 function mklAction(act, a){
@@ -17860,7 +17871,7 @@ function mklAction(act, a){
     case 'nl-pic': return nlPicAct(a.dataset.v, a.dataset.id || '', +a.dataset.i || 0);
     case 'nl-edit': { closeMenu(); nnOpen(a.dataset.id); const t = $('#root .nnt.nned'); if (t){ t.focus({ preventScroll: true }); nnK.setPos(t, 1e9); } return; }
     case 'mkl-tab': return nnGo(a.dataset.id);
-    case 'mkl-apick': return nnOpen(a.dataset.id);
+    case 'mkl-apick': return nnOpen(a.dataset.id, mka.open ? mka.sel : null);
     case 'mkl-ahpick': { nn.top = scrollY; mka.hsel = a.dataset.id; mka.open = true; renderMistakes(); return scrollTo(0, 0); }
     case 'mkl-aback': return nnClose();
     case 'mkl-agoto': { const x = nnFind(a.dataset.id); if (!x) return; mkl.tab = x.s; ls.set('md-mkl-tab', x.s); nn.home = false; mka.open = false; return nnOpen(x.id); }
@@ -17868,7 +17879,7 @@ function mklAction(act, a){
     case 'mkl-ahfix': { const h = mhab(a.dataset.id); if (!h) return; mklSet({ mhab: mhabAll().map(x => x.id !== h.id ? x : h.fx ? (({ fx, ...y }) => y)(x) : { ...x, fx: Date.now() }) }, h.fx ? 'unfix habit' : 'fix habit'); renderMistakes(); return toast(h.fx ? 'Back in your rules' : 'Marked as fixed. It leaves your rules and keeps its history · ⌘Z to undo'); }
     case 'mkl-ahdel': { if (a.dataset.confirm !== '1'){ a.dataset.confirm = '1'; a.textContent = 'Delete it?'; return; } closeMenu(); mklHabitDelete(a.dataset.id); mka.hsel = null; mka.open = false; return renderMistakes(); }
     case 'mkl-amenu': { const r = a.getBoundingClientRect(), cs = mkl.tab === 'flag' && !(nnPhone() && nn.home) && mklFlagged().map(x => x.c).filter(c => c && S.cards[c]).length; return menuAt(`${cs ? `<button data-act="mkl-pracall">Practise ${cs > 1 ? `their ${cs} cards` : 'its card'}</button><hr>` : ''}<button data-act="mkl-new" data-s="${esc(mkl.subj !== 'all' ? mkl.subj : mklSubjects()[0]?.id || '')}">New note with details…</button><hr><button data-act="mkl-subs">Edit subjects…</button><button data-act="mkl-habits" data-v="all">Edit rules…</button><button data-act="mkl-print" data-v="all">Print your rules</button><button data-act="mkl-export">Export as text…</button>`, { x: r.right - 200, y: r.bottom + 4 }); }
-    case 'mkl-aemenu': { nlFlush(); const id = a.dataset.id, x = nnFind(id); if (!x) return; const r = a.getBoundingClientRect(), p = x.pp && ppPapers()[x.pp.p]; return menuAt(`<button data-act="nl-pic" data-v="add" data-id="${esc(id)}">Add a picture…</button><button data-act="mkl-open" data-id="${esc(id)}" data-f="h">Link a habit…</button>${x.c && S.cards[x.c] ? `<button data-act="edit" data-id="${esc(x.c)}">Open its card</button>` : `<button data-act="mkl-mkcard" data-id="${esc(id)}">Make a card</button>`}${p ? `<button data-act="pp-go" data-id="${esc(p.id)}">Open the paper</button>` : ''}<button data-act="mkl-open" data-id="${esc(id)}">Edit all details…</button><hr><button class="danger" data-act="mkl-adel" data-id="${esc(id)}">Delete note</button>`, { x: r.right - 200, y: r.bottom + 4 }); }
+    case 'mkl-aemenu': { nlFlush(); const id = a.dataset.id, x = nnFind(id); if (!x) return; const r = a.getBoundingClientRect(), p = x.pp && ppPapers()[x.pp.p]; return menuAt(`<button data-act="nl-pic" data-v="add" data-id="${esc(id)}">Add a picture…</button>${nnMoveItems(x)}<button data-act="mkl-open" data-id="${esc(id)}" data-f="h">Link a habit…</button>${x.c && S.cards[x.c] ? `<button data-act="edit" data-id="${esc(x.c)}">Open its card</button>` : `<button data-act="mkl-mkcard" data-id="${esc(id)}">Make a card</button>`}${p ? `<button data-act="pp-go" data-id="${esc(p.id)}">Open the paper</button>` : ''}<button data-act="mkl-open" data-id="${esc(id)}">Edit all details…</button><hr><button class="danger" data-act="mkl-adel" data-id="${esc(id)}">Delete note</button>`, { x: r.right - 200, y: r.bottom + 4 }); }
     case 'mkl-flag': return mklFlag(a.dataset.id);
     case 'mkl-dflag': { if (!mkd) return; mkd.f = mkd.f ? 0 : Date.now(); a.setAttribute('aria-pressed', String(!!mkd.f)); a.querySelector('span').textContent = mkd.f ? 'Flagged' : 'Flag'; return; }
     case 'mkl-mkcard': return mklMakeCard(a.dataset.id);
@@ -17928,17 +17939,17 @@ function mklPPChips(p, it, got, of){
     const ent = mklEntries('all').find(x => x.pp?.p === p.id && x.pp?.q === it.key);
     const hs = mklSuggest(sid, $('#ppwhy')?.value || ppm.why || '', ent?.h).slice(0, 3);
     return `<div class="mklpp"><span class="pprl">Was it one of your habits?</span><div class="mklchips">${hs.map(({ h }) => `<button type="button" class="mklchip" data-act="mkl-pp" data-v="${h.id}" aria-pressed="${ent?.h === h.id}">${esc(h.n)}</button>`).join('')}<button type="button" class="mklchip" data-act="mkl-pp" data-v="new">${hs.length ? 'Something new…' : 'Log it as a mistake…'}</button></div>
-      ${ent ? `<p class="hint mklppok">Logged to Mistakes${ent.h && mhab(ent.h) ? ': ' + esc(mhab(ent.h).n) : ''}${+ent.m ? ` · −${ent.m}` : ''}. <button class="link sm" data-act="mkl-open" data-id="${ent.id}">Edit</button></p>` : ''}</div>`;
+      ${ent ? `<p class="hint mklppok">Logged to Mistakes${ent.h && mhab(ent.h) ? ': ' + esc(mhab(ent.h).n) : ''}. <button class="link sm" data-act="mkl-open" data-id="${ent.id}">Edit</button></p>` : ''}</div>`;
   } catch { return ''; }
 }
 function mklFromPaper(v){
   const p = ppmP(), it = ppm?.items?.[ppm.sel]; if (!p || !it) return;
   const q = p.q?.[it.key] || {}, r = ppm.res ?? q.r ?? '', of = ppm.of ?? q.of ?? (it.marks || 1), got = ppm.got ?? q.got ?? (r === 'bad' ? 0 : Math.floor(of / 2));
-  const sid = mklPaperSubj(p), why = ($('#ppwhy')?.value ?? ppm.why ?? '').trim(), where = `${ppTitle(p)} · ${ppm.label ?? it.label}`.slice(0, 80), lost = Math.max(0, of - got);
+  const sid = mklPaperSubj(p), why = ($('#ppwhy')?.value ?? ppm.why ?? '').trim(), where = `${ppTitle(p)} · ${ppm.label ?? it.label}`.slice(0, 80);
   const ent = mklEntries('all').find(x => x.pp?.p === p.id && x.pp?.q === it.key);
-  if (v === 'new') return mklDialog(ent ? { id: ent.id } : { s: sid, t: why, w: where, m: lost, pp: { p: p.id, q: it.key }, c: q.card || null });
+  if (v === 'new') return mklDialog(ent ? { id: ent.id } : { s: sid, t: why, w: where, pp: { p: p.id, q: it.key }, c: q.card || null });
   if (ent && ent.h === v){ mlogPut(ent.s, mlogOf(ent.s).filter(x => x.id !== ent.id), 'unlog mistake'); toast('Taken out of Notes'); return ppmSide(); }
-  const h = mhab(v), e = { ...(ent ? (({ s: _, ...y }) => y)(ent) : {}), id: ent?.id || uid('m'), t: why || h?.n || 'Mistake', at: ent?.at || Date.now(), h: v, w: where, m: lost, pp: { p: p.id, q: it.key } }; if (q.card) e.c = q.card; if (ent?.f) e.f = ent.f;
+  const h = mhab(v), e = { ...(ent ? (({ s: _, ...y }) => y)(ent) : {}), id: ent?.id || uid('m'), t: why || h?.n || 'Mistake', at: ent?.at || Date.now(), h: v, w: where, pp: { p: p.id, q: it.key } }; if (q.card) e.c = q.card; if (ent?.f) e.f = ent.f;
   const log = { ...mlogAll() }; for (const k of Object.keys(log)) log[k] = log[k].filter(x => x.id !== e.id);
   log[sid] = [e, ...(log[sid] || [])]; mklSet({ mlog: log }, 'log mistake'); toast(`Logged to Notes: ${h?.n || ''}`); ppmSide();
 }
@@ -27010,7 +27021,7 @@ function nnPickHtml(x){
 
 /* ---------- state ---------- */
 const mka = { sel: null, hsel: null, open: false };
-const nn = { q: '', find: false, home: true, key: '', far: false, sv: '', svT: 0, more: new Set(), top: 0, ps: ls.get('md-nn-fold', null), quick: { f: false, m: null, h: null, newH: '' } };
+const nn = { q: '', find: false, home: true, key: '', far: false, sv: '', svT: 0, more: new Set(), top: 0, ps: ls.get('md-nn-fold', null), fresh: null, hold: null, par: null };   /* fresh: the new note in the box; hold: a note waiting for its picture; par: the note you opened this one from */
 const nnPhone = () => !document.body.classList.contains('desktop') && ($('#root')?.clientWidth || innerWidth) < 700;
 const nnIc = k => `<span class="nni" aria-hidden="true">${nnIcon(k)}</span>`;
 const nnFind = id => mklEntries('all').find(y => y.id === id);
@@ -27026,9 +27037,9 @@ function nnTab(){
   if (!MKX_TABS.includes(mkl.tab) && !subs.some(s => s.id === mkl.tab)){ const l = ls.get('md-mkl-subj', ''); mkl.tab = subs.some(s => s.id === l) ? l : (subs.find(s => mlogOf(s.id).length) || subs[0])?.id; }
   mkl.subj = MKX_TABS.includes(mkl.tab) ? 'all' : mkl.tab;
 }
-function nnGo(tab){ nlFlush(); nn.ed = null; mkl.tab = tab; ls.set('md-mkl-tab', tab); if (!MKX_TABS.includes(tab)) ls.set('md-mkl-subj', tab); mka.open = false; nn.home = false; nn.q = ''; nn.find = false; nn.top = 0; renderMistakes(); scrollTo(0, 0); }
-function nnOpen(id){ nlFlush(); nn.ed = null; const x = nnFind(id); if (!x) return; if (!mka.open) nn.top = scrollY; mka.sel = id; mka.open = true; if (mkl.tab === 'rules'){ mkl.tab = x.s; ls.set('md-mkl-tab', x.s); } renderMistakes(); scrollTo(0, 0); }
-function nnClose(){ nlFlush(); mka.open = false; nn.far = false; if (nn.q && !nnPhone()) nn.find = true; renderMistakes(); scrollTo(0, nn.top || 0); $(`#root .nn [data-act="mkl-apick"][data-id="${CSS.escape(mka.sel || '')}"]`)?.focus({ preventScroll: true }); }
+function nnGo(tab){ nlFlush(); nn.ed = null; nn.fresh = null; nn.par = null; mkl.tab = tab; ls.set('md-mkl-tab', tab); if (!MKX_TABS.includes(tab)) ls.set('md-mkl-subj', tab); mka.open = false; nn.home = false; nn.q = ''; nn.find = false; nn.top = 0; renderMistakes(); scrollTo(0, 0); }
+function nnOpen(id, par){ nlFlush(); nn.ed = null; nn.fresh = null; nn.par = par || null; const x = nnFind(id); if (!x) return; if (!mka.open) nn.top = scrollY; mka.sel = id; mka.open = true; if (mkl.tab === 'rules'){ mkl.tab = x.s; ls.set('md-mkl-tab', x.s); } renderMistakes(); scrollTo(0, 0); }
+function nnClose(){ nlFlush(); if (nn.par && nnFind(nn.par)) return nnOpen(nn.par); mka.open = false; nn.far = false; if (nn.q && !nnPhone()) nn.find = true; renderMistakes(); scrollTo(0, nn.top || 0); $(`#root .nn [data-act="mkl-apick"][data-id="${CSS.escape(mka.sel || '')}"]`)?.focus({ preventScroll: true }); }
 
 /* ---------- saving what you type: 0.9 s after you stop, and before you go anywhere else ---------- */
 let nlP = null, nlT = 0;
@@ -27044,20 +27055,20 @@ for (const v of ['pagehide', 'beforeunload']) addEventListener(v, nlFlush); docu
 /* a note you've just started stays blank until you type; one left blank is thrown away */
 const nlBlank = x => !(x.t || '').trim() && !(x.n || '').trim() && !x.img?.length && !x.h && !x.c;
 function nlSweep(all){
-  const L = mlogAll(); let ch = false; const m = Object.fromEntries(Object.entries(L).map(([s, l]) => { const k = (l || []).filter(x => !nlBlank(x) || (!all && x.id === (mka.open ? mka.sel : nn.ed))); if (k.length !== (l || []).length) ch = true; return [s, k]; }));
+  const L = mlogAll(); let ch = false; const m = Object.fromEntries(Object.entries(L).map(([s, l]) => { const k = (l || []).filter(x => !nlBlank(x) || x.id === nn.hold || (!all && x.id === (mka.open ? mka.sel : nn.ed))); if (k.length !== (l || []).length) ch = true; return [s, k]; }));
   if (ch){ S.settings = { ...S.settings, mlog: m }; saveSettings(); }
 }
 function nlNew(sid){
   nnTab(); const s = sid || (mkl.subj !== 'all' ? mkl.subj : [ls.get('md-mkl-subj', '')].find(mklSubjOk) || mklSubjects()[0]?.id); if (!s) return mklDialog({}); nlFlush(); nlSweep(true);
-  const e = { id: uid('m'), t: '', at: Date.now() }; mlogPut(s, [e, ...mlogOf(s)], 'new note'); const here = !mka.open && !nnPhone(); mkl.tab = s; ls.set('md-mkl-tab', s); ls.set('md-mkl-subj', s); mka.sel = e.id; mka.open = !here; nn.ed = here ? e.id : null; nn.home = false; nn.q = ''; nn.find = false; renderMistakes(); scrollTo(0, 0);
-  /* on a subject's page it starts at the top of the list; on a phone, or from an open note, on a page of its own */
+  const e = { id: uid('m'), t: '', at: Date.now() }; mlogPut(s, [e, ...mlogOf(s)], 'new note'); const here = !mka.open && !nnPhone(); mkl.tab = s; ls.set('md-mkl-tab', s); ls.set('md-mkl-subj', s); mka.sel = e.id; mka.open = !here; nn.ed = here ? e.id : null; nn.fresh = here ? e.id : null; nn.par = null; nn.home = false; nn.q = ''; nn.find = false; renderMistakes(); scrollTo(0, 0);
+  /* on a subject's page it's the box at the top; on a phone, or from an open note, on a page of its own */
   if (here) nnEdit($(`#root .nnd[data-id="${CSS.escape(e.id)}"] .nnlt`), 1e9); else $('#root .nnt')?.focus();
 }
 /* change some of a note's fields; undefined takes one away */
 function nnSet(id, p, label){ nlFlush(); const x = nnFind(id); if (!x) return; mlogPut(x.s, mlogOf(x.s).map(y => y.id === id ? Object.fromEntries(Object.entries({ ...y, ...p }).filter(([, v]) => v !== undefined)) : y), label || 'edit note'); renderMistakes(); try { h7NavCounts(); } catch {} }
 function nnMove(id, to){
-  nlFlush(); const x = nnFind(id); if (!x || x.s === to || !S.nodes[to]) return; const { s: from, h, ...y } = x;
-  mklSet({ mlog: { ...mlogAll(), [from]: mlogOf(from).filter(z => z.id !== id), [to]: [y, ...mlogOf(to)].sort((a, b) => b.at - a.at) } }, 'move note');
+  nlFlush(); const x = nnFind(id); if (!x || x.s === to || !S.nodes[to]) return; const { s: from, h, up: _u, o: _o, ...y } = x, took = nnKids(id).map(({ s: _s, h: _h, ...z }) => z), gone = new Set([id, ...took.map(z => z.id)]);
+  mklSet({ mlog: { ...mlogAll(), [from]: mlogOf(from).filter(z => !gone.has(z.id)), [to]: [y, ...took, ...mlogOf(to)].sort((a, b) => b.at - a.at) } }, 'move note');
   if (!MKX_TABS.includes(mkl.tab)){ mkl.tab = to; ls.set('md-mkl-tab', to); ls.set('md-mkl-subj', to); } renderMistakes(); toast(`Moved to ${nodeOf(to)?.name || ''}${h ? '. Its habit stayed behind' : ''} · ⌘Z to undo`);
 }
 
@@ -27076,16 +27087,58 @@ function nnTabsHtml(){
   return `<div class="nntabs"><nav role="tablist" aria-label="Notes">${mklSubjects().map(s => t(s.id, nnSubjIcon(s), s.name)).join('')}<i aria-hidden="true"></i>${t('flag', nnIcon('Flag'), 'Flagged')}${t('rules', nnIcon('List'), 'Your rules')}</nav>
     <span class="nntr"><span class="nnsv" role="status">${nn.sv}</span>${nn.find || nn.q ? `<input type="text" id="nnq" placeholder="Search notes" aria-label="Search notes" value="${esc(nn.q)}" autocomplete="off" spellcheck="false">` : ''}<button type="button" class="nnib" data-nn="find" aria-label="Search notes" title="Search notes">${NN_FIND}</button><button type="button" class="nnib" data-act="mkl-amenu" aria-label="More" title="More">${MKA_DOTS}</button></span></div>`;
 }
-function nnQuickHtml(){
-  return `<div class="nnql"><div id="nnquick" class="nned" role="textbox" aria-label="New note" data-ph="New note"></div><span id="nnchips"></span></div><p class="nnqh" aria-hidden="true"><span><b>!</b> flag</span><span><b>#</b> habit</span><span><b>−2</b> marks lost</span><span><b>$x^2$</b> maths</span></p>`;
+/* a new note: a button, then a box in the same place with a title, room to write and what you can add. It's a real note from the start, so it saves
+   itself; Done (or ⌘↵) puts it in the list */
+const NN_PLUS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>';
+function nnNewHtml(){
+  const x = nn.fresh && nnFind(nn.fresh); if (!x || x.s !== mkl.subj){ nn.fresh = null; return `<button type="button" class="nnadd" data-nn="new">${NN_PLUS}<span>New note</span></button>`; }
+  const tl = (v, l, k = '') => `<button type="button" data-nn="tool" data-v="${v}"${k}>${l}</button>`;
+  return nnSec(x, 'nnnew', `<div class="nntl" role="toolbar" aria-label="Add to this note">${tl('ul', 'Bullets', ' class="fm"')}${tl('h', 'Heading', ' class="fm"')}${tl('eq', 'Maths')}${tl('pic', 'Picture')}${tl('flag', x.f ? 'Flagged' : 'Flag', ` aria-pressed="${!!x.f}"`)}<span class="grow"></span><button type="button" class="nndn" data-nn="done">Done<kbd>⌘↵</kbd></button></div>`);
 }
+function nnDone(){ const id = nn.fresh; nlFlush(); nn.fresh = null; nn.ed = null; document.activeElement?.blur?.(); nn.key = ''; renderMistakes(); nnGlow(id); }
+/* the box's buttons. Maths can go in the title; the rest is for the writing */
+function nnTool(v){
+  const id = nn.fresh, box = $('#root .nnnew'); if (!id || !box) return; if (v === 'flag') return mklFlag(id); if (v === 'pic'){ nlFlush(); return nlPicAct('add', id); }
+  const a = nnAt(), t = a?.dataset.k === 't' && box.contains(a), b = box.querySelector('.nnb'); if (v === 'eq' && t) return nnEq(null, a); if (a !== b) nnEdit(b, 1e9); nn.last = b; nnFmt(v);
+}
+const nnGlow = id => { const e = id && $(`#root .nnd[data-id="${CSS.escape(id)}"]`); if (e && !reducedMotion()) e.animate([{ backgroundColor: 'var(--hover)' }, { backgroundColor: 'transparent' }], { duration: 1100, easing: 'ease-out' }); return e; };
+
+/* ---------- notes inside notes (31 Dec 2026): x.up is the note it's in, one level deep. x.o is its place in the list, highest first; until it's
+   been moved that's its date, so a new note is on top. A note whose parent is gone, or in another subject, is just on the page ---------- */
+const nnOrd = x => x.o ?? x.at, nnByOrd = (a, b) => nnOrd(b) - nnOrd(a);
+function nnTree(sid){
+  const xs = mklEntries(sid).sort(nnByOrd), by = new Map(xs.map(x => [x.id, x])), out = [], kids = new Map(), up = x => { const p = x.up && x.up !== x.id && by.get(x.up); return p && !(p.up && by.has(p.up)) ? p : null; };
+  for (const x of xs){ const p = up(x); if (!p) out.push(x); else kids.set(p.id, [...(kids.get(p.id) || []), x]); }
+  return out.map(x => ({ x, kids: kids.get(x.id) || [] }));
+}
+const nnGroup = id => { const x = nnFind(id); return x && nnTree(x.s).find(g => g.x.id === id) || null; }, nnKids = id => nnGroup(id)?.kids || [];
+const nnParent = id => { const x = nnFind(id); return x && nnTree(x.s).find(g => g.kids.some(k => k.id === id))?.x || null; };
+/* put a note in another (up), or on the page (up null), above the one called before, or last */
+function nnPut(id, up, before){
+  nlFlush(); const x = nnFind(id), was = nnParent(id); if (!x || up === id || (up && nnFind(up)?.s !== x.s)) return false;
+  const T = nnTree(x.s), mv = [x, ...(up ? nnKids(id) : [])], sib = (up ? T.find(g => g.x.id === up)?.kids : T.map(g => g.x))?.filter(y => !mv.some(m => m.id === y.id)); if (!sib) return false;
+  let i = before ? sib.findIndex(y => y.id === before) : sib.length; if (i < 0) i = sib.length; const n = mv.length, a = sib[i - 1], b = sib[i], set = new Map();
+  if (a && b && (nnOrd(a) - nnOrd(b)) / (n + 1) < .01){ const l = [...sib.slice(0, i), ...mv, ...sib.slice(i)], top = nnOrd(sib[0]); l.forEach((y, k) => set.set(y.id, top - k * 1000)); }   /* no room left between the two: space them all out again */
+  else mv.forEach((y, k) => set.set(y.id, a && b ? nnOrd(a) - (nnOrd(a) - nnOrd(b)) * (k + 1) / (n + 1) : a ? nnOrd(a) - k - 1 : b ? nnOrd(b) + n - k : nnOrd(y)));
+  const ids = new Set(mv.map(y => y.id)); mlogPut(x.s, mlogOf(x.s).map(y => { if (!set.has(y.id)) return y; const { up: _, ...z } = y; return { ...z, o: set.get(y.id), ...(ids.has(y.id) ? (up ? { up } : {}) : _ ? { up: _ } : {}) }; }), 'move note');
+  const nm = y => { const t = nnK.plain(y.t) || 'Untitled'; return t.length > 40 ? t.slice(0, 38) + '…' : t; }; nn.key = ''; renderMistakes(); try { h7NavCounts(); } catch {}
+  if (up && was?.id !== up) toast(`Moved into ${nm(nnFind(up))} · ⌘Z to undo`); else if (!up && was) toast(`Taken out of ${nm(was)} · ⌘Z to undo`); return true;
+}
+/* the same from a menu, for a phone or the keyboard */
+function nnIntoMenu(id, at){
+  const x = nnFind(id), p = nnParent(id); if (!x) return; const l = nnTree(x.s).map(g => g.x).filter(y => y.id !== id && y.id !== p?.id && !nlBlank(y));
+  menuAt(`<div class="nninl">${l.map(y => `<button data-nn="into2" data-id="${esc(id)}" data-v="${esc(y.id)}">${nnIc(y.ic)}<span>${nnK.inline(y.t || 'Untitled')}</span></button>`).join('')}</div>`, at); nnMathsOn();
+}
+const nnMoveItems = x => { const p = nnParent(x.id), n = nnTree(x.s).filter(g => g.x.id !== x.id && g.x.id !== p?.id).length; return (n ? `<button data-nn="into" data-id="${esc(x.id)}">Move into a note…</button>` : '') + (p ? `<button data-nn="out" data-id="${esc(x.id)}">Take out of ${esc((nnK.plain(p.t) || 'Untitled').slice(0, 24))}</button>` : ''); };
 const nnPicsHtml = (x, max = 99) => { const im = x.img || []; return `<div class="nnpics nlpv">${im.slice(0, max).map((o, i) => `<button type="button" data-act="mkl-img" data-id="${esc(x.id)}" data-i="${i}" aria-label="View picture${im.length > 1 ? ' ' + (i + 1) : ''}"><img src="${esc(imgSrc(o))}" alt="" loading="lazy" data-i="${i}"></button>`).join('')}${im.length > max ? `<small>${h7Plural(im.length - max, 'more picture')}</small>` : ''}</div>`; };
 /* a subject's notes, written out one under another. Titles and writing are plain until the mouse, a tap or Tab gets to them (nnMount), so a long page stays quick */
-function nnDocs(xs){
-  return `<div class="nndocs">${xs.map(x => { const h = !x.n && x.h && mhab(x.h), id = esc(x.id), im = x.img?.length, t = (x.t || '').trim();
-    return `<section class="nnd" data-id="${id}"><div class="nndh"><button type="button" class="nnic" data-nn="icon" data-id="${id}" aria-label="Change the icon" title="Change the icon">${nnIc(x.ic)}</button><h2 class="nnlt${t ? '' : ' mt'}" data-id="${id}" data-k="t" tabindex="0" role="textbox" aria-label="Title" data-ph="Untitled">${nnK.inline(t)}</h2>${nnFlagSpan(x)}<button type="button" class="nnib nndm" data-nn="dots" data-id="${id}" aria-label="More" title="More">${MKA_DOTS}</button></div>
-      <div class="nnf${im && x.n ? ' two' : ''}"><div class="nnb nnlt${x.n ? '' : ' e mt'}" data-id="${id}" data-k="n"${x.n ? ' tabindex="0"' : ''} role="textbox" aria-multiline="true" aria-label="Note" data-ph="Write, or press / for more">${x.n ? nnK.view(x.n) : ''}</div>${h?.r ? `<p class="nnq2">Next time: ${nnK.inline(h.r)}</p>` : ''}${im ? nnPicsHtml(x, 4) : ''}</div></section>`; }).join('')}</div>`;
+const NN_GRIP = '<svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.500" cy="3" r="1.3"/><circle cx="7.500" cy="3" r="1.3"/><circle cx="2.500" cy="8" r="1.3"/><circle cx="7.500" cy="8" r="1.3"/><circle cx="2.500" cy="13" r="1.3"/><circle cx="7.500" cy="13" r="1.3"/></svg>'.replace(/500/g, '5');
+function nnSec(x, cls, foot = ''){
+  const h = !x.n && x.h && mhab(x.h), id = esc(x.id), im = x.img?.length, t = (x.t || '').trim(), neu = cls === 'nnnew', kid = cls === 'kid';
+  return `<section class="nnd${cls ? ' ' + cls : ''}" data-id="${id}"><div class="nndh">${neu ? '' : `<span class="nngr" title="Drag to move it, or into another note">${NN_GRIP}</span>`}<button type="button" class="nnic" data-nn="icon" data-id="${id}" aria-label="Change the icon" title="${neu ? 'Change the icon' : 'Drag to move, press to change the icon'}">${kid && !x.ic ? '<span class="nni nndot" aria-hidden="true"></span>' : nnIc(x.ic)}</button><h2 class="nnlt${t ? '' : ' mt'}" data-id="${id}" data-k="t" tabindex="0" role="textbox" aria-label="Title" data-ph="${neu ? 'Title' : 'Untitled'}">${nnK.inline(t)}</h2>${neu ? '' : nnFlagSpan(x)}<button type="button" class="nnib nndm" data-nn="dots" data-id="${id}" aria-label="More" title="More">${MKA_DOTS}</button></div>
+      <div class="nnf${im && x.n ? ' two' : ''}"><div class="nnb nnlt${x.n ? '' : ' e mt'}" data-id="${id}" data-k="n"${x.n || neu ? ' tabindex="0"' : ''} role="textbox" aria-multiline="true" aria-label="Note" data-ph="${neu ? 'Write here' : 'Write, or press / for more'}">${x.n ? nnK.view(x.n) : ''}</div>${h?.r ? `<p class="nnq2">Next time: ${nnK.inline(h.r)}</p>` : ''}${im ? nnPicsHtml(x, 4) : ''}</div>${foot}</section>`;
 }
+const nnDocs = gs => `<div class="nndocs">${gs.map(({ x, kids }) => `<div class="nng" data-id="${esc(x.id)}">${nnSec(x, '')}${kids.length ? `<div class="nnkids">${kids.map(k => nnSec(k, 'kid')).join('')}</div>` : ''}</div>`).join('')}</div>`;
 /* make a title or its writing one you type in; it looks the same either way */
 function nnMount(el){
   if (!el || el.__sync) return el; const x = nnFind(el.dataset.id), k = el.dataset.k; if (!x) return el; el.classList.add('nned'); el.removeAttribute('tabindex'); el.spellcheck = true;
@@ -27099,14 +27152,14 @@ function nnOutHtml(){
   if (mkl.tab === 'flag'){
     const e = nnExam('all'), fl = mklFlagged('all');
     return `${e?.items.length ? `<section class="nnbf"><h2 class="nnh">Before ${esc(e.ex.name)} <small>${esc(mklWhen(e.ex.ts))}</small></h2><ul>${e.items.map(c => `<li><label><input type="checkbox" class="mklck" data-tk="${esc(e.tk)}" data-id="${esc(c.id)}"${e.on.has(c.id) ? ' checked' : ''}><span class="nnw">${nnK.inline(c.t)}</span></label></li>`).join('')}</ul></section>` : ''}
-      ${fl.length ? `<section><h2 class="nnh">Flagged notes</h2>${nnRows(fl)}</section>` : '<p class="nnnone">Nothing flagged. Flag a note from its page, or end a quick one with !, and it comes first before your next exam.</p>'}`;
+      ${fl.length ? `<section><h2 class="nnh">Flagged notes</h2>${nnRows(fl)}</section>` : '<p class="nnnone">Nothing flagged. Flag a note from its ⋯, and it comes first before your next exam.</p>'}`;
   }
   if (mkl.tab === 'rules'){
     const rs = mklRules('all'), fx = mhabAll().filter(h => h.fx && S.nodes[h.s]), row = (r, k) => `<li><button type="button" class="nnrule" data-act="mkl-ahpick" data-id="${esc(r.id)}"><span class="nnw">${r.r ? nnK.inline(r.r) : `<em>No rule yet for “${esc(r.n)}”</em>`}</span><small>${k}</small></button></li>`;
     return rs.length || fx.length ? `<ul class="nnrules">${rs.map(r => row(r, r.k ? h7Plural(r.k, 'time') : 'Not yet')).join('')}</ul>${fx.length ? `<h2 class="nnh">Fixed</h2><ul class="nnrules fx">${fx.map(h => row(h, '')).join('')}</ul>` : ''}`
-      : '<p class="nnnone">No rules yet. When a mistake happens again, link it to a habit (type # in a quick note) and write what you’ll do next time.</p>';
+      : '<p class="nnnone">No rules yet. When a mistake happens again, link it to a habit (in the note’s Details) and write what you’ll do next time.</p>';
   }
-  const xs = mklEntries(mkl.subj).filter(x => !nlBlank(x) || x.id === nn.ed); return xs.length ? nnDocs(xs) : '<p class="nnnone">Nothing here yet. Type a line above and press Enter, or start a full page with New note.</p>';
+  const gs = nnTree(mkl.subj).filter(g => g.x.id !== nn.fresh && (!nlBlank(g.x) || g.x.id === nn.ed || g.kids.length)); return gs.length ? nnDocs(gs) : nn.fresh ? '' : '<p class="nnnone">Nothing here yet. Press New note to write the first one.</p>';
 }
 /* a phone's first screen: subjects that open in place, then Flagged and Your rules */
 function nnHomeHtml(){
@@ -27114,26 +27167,28 @@ function nnHomeHtml(){
   const row = (id, ic, name, n, open) => `<button type="button" class="nnhr" data-nn="${open == null ? 'tab' : 'fold'}" data-id="${esc(id)}"${open == null ? '' : ` aria-expanded="${open}"`}><span class="nni" aria-hidden="true">${ic}</span><span class="nnw">${esc(name)}</span>${n && !open ? `<small>${n}</small>` : ''}</button>`;
   const e = nnExam('all');
   return `<div class="nnhh"><h1>Notes</h1><button type="button" class="nnib" data-act="mkl-amenu" aria-label="More">${MKA_DOTS}</button></div><label class="nnhq">${NN_FIND}<input type="text" id="nnq" placeholder="Search" aria-label="Search notes" value="${esc(nn.q)}" autocomplete="off"></label>
-    <div id="nnout">${q ? nnOutHtml() : `${subs.map(s => { const l = mklEntries(s.id).filter(x => !nlBlank(x)), o = nn.ps === s.id; return row(s.id, nnSubjIcon(s), s.name, l.length, o) + (o ? `<div class="nnhs">${l.length ? l.map(x => `<button type="button" class="nnhn nnr" data-act="mkl-apick" data-id="${esc(x.id)}"><span class="nnw">${nnK.inline(x.t || 'Untitled')}</span>${nnFlagSpan(x)}</button>`).join('') : '<p class="nnnone">No notes yet.</p>'}</div>` : ''); }).join('')}<div class="nnhg"></div>${row('flag', nnIcon('Flag'), 'Flagged', mklFlagged().length)}${row('rules', nnIcon('List'), 'Your rules', 0)}${e?.items.length ? `<button type="button" class="nnexam nnhe" data-nn="tab" data-id="flag"><span>${esc(e.ex.name)} ${esc(mklWhen(e.ex.ts))}</span><b>${e.left ? e.left + ' to read' : 'All read'}</b></button>` : ''}`}</div>`;
+    <div id="nnout">${q ? nnOutHtml() : `${subs.map(s => { const l = nnTree(s.id).filter(g => !nlBlank(g.x) || g.kids.length), o = nn.ps === s.id; return row(s.id, nnSubjIcon(s), s.name, l.reduce((a, g) => a + 1 + g.kids.length, 0), o) + (o ? `<div class="nnhs">${l.length ? l.map(({ x, kids }) => `<button type="button" class="nnhn nnr" data-act="mkl-apick" data-id="${esc(x.id)}"><span class="nnw">${nnK.inline(x.t || 'Untitled')}</span>${nnFlagSpan(x)}${kids.length ? `<small aria-label="${h7Plural(kids.length, 'note')} in it">${kids.length}</small>` : ''}</button>`).join('') : '<p class="nnnone">No notes yet.</p>'}</div>` : ''); }).join('')}<div class="nnhg"></div>${row('flag', nnIcon('Flag'), 'Flagged', mklFlagged().length)}${row('rules', nnIcon('List'), 'Your rules', 0)}${e?.items.length ? `<button type="button" class="nnexam nnhe" data-nn="tab" data-id="flag"><span>${esc(e.ex.name)} ${esc(mklWhen(e.ex.ts))}</span><b>${e.left ? e.left + ' to read' : 'All read'}</b></button>` : ''}`}</div>`;
 }
 /* ---------- an open note ---------- */
-const nnBackName = () => nnPhone() ? 'Notes' : nn.q ? 'Search' : mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : nodeOf(mkl.tab)?.name || 'Notes';
+const nnBackName = () => nn.par && nnFind(nn.par) ? (t => t.length > 28 ? t.slice(0, 26) + '…' : t)(nnK.plain(nnFind(nn.par).t) || 'Untitled') : nnPhone() ? 'Notes' : nn.q ? 'Search' : mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : nodeOf(mkl.tab)?.name || 'Notes';
 const NN_TOCB = '<button type="button" class="nnib nntocb" data-nnt="open" aria-label="Jump to a heading" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5h13M6.5 10h10M6.5 15h10"/></svg></button>';
 const nnHead = x => `<button type="button" class="nnbk" data-act="mkl-aback">${NN_BACK}${esc(nnBackName())}</button><span class="nncur"${nn.far ? '' : ' hidden'}>${nnK.inline(x.t || 'Untitled')}</span><span class="grow"></span><span class="nnsv" role="status">${nn.sv}</span>${NN_TOCB}<button type="button" class="nnib nnflag" data-act="mkl-flag" data-id="${esc(x.id)}" aria-pressed="${!!x.f}" aria-label="${x.f ? 'Remove flag' : 'Flag'}" title="${x.f ? 'Remove flag' : 'Flag'} (⌘⇧F)">${MKX_FLAG}</button><button type="button" class="nnib" data-act="mkl-aemenu" data-id="${esc(x.id)}" aria-label="More" title="More">${MKA_DOTS}</button>`;
 function nnMeta(x){
-  const o = nn.more.has(x.id), h = x.h && mhab(x.h), c = x.c && S.cards[x.c], same = h ? mklEntries('all').filter(y => y.h === h.id) : [], cost = same.reduce((a, y) => a + (+y.m || 0), 0), paper = x.pp && ppPapers()[x.pp.p];
+  const o = nn.more.has(x.id), h = x.h && mhab(x.h), c = x.c && S.cards[x.c], same = h ? mklEntries('all').filter(y => y.h === h.id) : [], paper = x.pp && ppPapers()[x.pp.p];
   const due = c ? (kind(c) === 'new' ? 'New card' : (c.srs?.due || 0) <= Date.now() ? 'Due now' : 'Due in ' + fmtIvl(c.srs.due - Date.now())) : '', b = (k, v, e) => `<button type="button" class="nnv${e ? ' e' : ''}" data-nn="${k}" data-id="${esc(x.id)}">${v}</button>`, row = (l, v) => `<div class="nnp"><span>${l}</span>${v}</div>`;
-  return `<div class="nnmeta"><button type="button" data-nn="subj" data-id="${esc(x.id)}" title="Move to another subject">${esc(nodeOf(x.s)?.name || '')}</button><span>${esc(mklDate(x.at))}</span><button type="button" data-nn="more" data-id="${esc(x.id)}" aria-expanded="${o}">${o ? 'Hide details' : +x.m || h || c || x.w ? 'Details' : 'Add details'}</button></div>
-    ${o ? `<div class="nnprops">${row('Marks lost', b('marks', +x.m ? h7Plural(+x.m, 'mark') : 'None', !+x.m))}${row('Habit', b('habit', h ? `${esc(h.n)}${same.length > 1 ? `<small>${h7Plural(same.length, 'time')}${cost ? `, ${h7Plural(cost, 'mark')} so far` : ''}</small>` : ''}` : 'None', !h))}${h ? row('Next time', h.r ? b('rule', nnK.inline(h.r)) : `<button type="button" class="nnv e" data-act="mkl-open" data-id="${esc(x.id)}" data-f="r">Write what you’ll do next time</button>`) : ''}${x.w || paper ? row('From', paper ? `<button type="button" class="nnv" data-act="pp-go" data-id="${esc(paper.id)}">${esc(x.w || 'Open the paper')}</button>` : `<button type="button" class="nnv" data-act="mkl-open" data-id="${esc(x.id)}">${esc(x.w)}</button>`) : ''}${row('Card', c ? `<button type="button" class="nnv" data-act="mkl-prac" data-id="${esc(x.id)}">${esc(due)}, practise it</button>` : `<button type="button" class="nnv e" data-act="mkl-mkcard" data-id="${esc(x.id)}">Make a card</button>`)}</div>` : ''}`;
+  return `<div class="nnmeta"><button type="button" data-nn="subj" data-id="${esc(x.id)}" title="Move to another subject">${esc(nodeOf(x.s)?.name || '')}</button><span>${esc(mklDate(x.at))}</span><button type="button" data-nn="more" data-id="${esc(x.id)}" aria-expanded="${o}">${o ? 'Hide details' : h || c || x.w ? 'Details' : 'Add details'}</button></div>
+    ${o ? `<div class="nnprops">${row('Habit', b('habit', h ? `${esc(h.n)}${same.length > 1 ? `<small>${h7Plural(same.length, 'time')}</small>` : ''}` : 'None', !h))}${h ? row('Next time', h.r ? b('rule', nnK.inline(h.r)) : `<button type="button" class="nnv e" data-act="mkl-open" data-id="${esc(x.id)}" data-f="r">Write what you’ll do next time</button>`) : ''}${x.w || paper ? row('From', paper ? `<button type="button" class="nnv" data-act="pp-go" data-id="${esc(paper.id)}">${esc(x.w || 'Open the paper')}</button>` : `<button type="button" class="nnv" data-act="mkl-open" data-id="${esc(x.id)}">${esc(x.w)}</button>`) : ''}${row('Card', c ? `<button type="button" class="nnv" data-act="mkl-prac" data-id="${esc(x.id)}">${esc(due)}, practise it</button>` : `<button type="button" class="nnv e" data-act="mkl-mkcard" data-id="${esc(x.id)}">Make a card</button>`)}</div>` : ''}`;
 }
 const nnFigs = x => (x.img || []).map((o, k, a) => `<figure class="nlfig" data-id="${esc(x.id)}" data-i="${k}"><button type="button" class="nnpic nlpv" data-act="mkl-img" data-id="${esc(x.id)}" data-i="${k}" aria-label="View picture${a.length > 1 ? ' ' + (k + 1) : ''}"><img src="${esc(imgSrc(o))}" alt="Picture ${k + 1}${a.length > 1 ? ' of ' + a.length : ''}"></button><figcaption>${[['crop', 'Crop'], ['clean', 'Clean'], ['rm', 'Remove']].map(([v, l]) => `<button type="button" data-act="nl-pic" data-v="${v}" data-id="${esc(x.id)}" data-i="${k}" aria-label="${l} picture ${k + 1}">${l}</button>`).join('')}</figcaption></figure>`).join('');
 const nnNote = x => `<article class="nnpg"><header class="nnhd">${nnHead(x)}</header><button type="button" class="nnbig" data-nn="icon" data-id="${esc(x.id)}" aria-label="Change the icon" title="Change the icon">${nnIcon(x.ic)}</button>
-  <h1 class="nnt nned" data-id="${esc(x.id)}" role="textbox" aria-label="Title" data-ph="Untitled"></h1><div class="nnmt">${nnMeta(x)}</div><div class="nnf${x.img?.length ? ' two' : ''}"><div class="nnb nned" data-id="${esc(x.id)}" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Write, or press / for more"></div><div class="nnfigs">${nnFigs(x)}</div></div></article>`;
+  <h1 class="nnt nned" data-id="${esc(x.id)}" role="textbox" aria-label="Title" data-ph="Untitled"></h1><div class="nnmt">${nnMeta(x)}</div><div class="nnf${x.img?.length ? ' two' : ''}"><div class="nnb nned" data-id="${esc(x.id)}" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Write, or press / for more"></div><div class="nnfigs">${nnFigs(x)}</div></div><div class="nnin">${nnInside(x)}</div></article>`;
+/* an open note's own notes, to press */
+function nnInside(x){ const l = nnKids(x.id); return l.length ? nnRows(l) : ''; }
 function nnHabit(h){
-  const es = mklEntries('all').filter(x => x.h === h.id), m = es.reduce((a, x) => a + (+x.m || 0), 0);
+  const es = mklEntries('all').filter(x => x.h === h.id);
   return `<article class="nnpg"><header class="nnhd"><button type="button" class="nnbk" data-act="mkl-aback">${NN_BACK}Your rules</button><span class="grow"></span><button type="button" class="nnib" data-nn="hmenu" data-id="${esc(h.id)}" aria-label="More" title="More">${MKA_DOTS}</button></header>
-    <h1 class="nnt">${esc(h.n)}</h1><button type="button" class="nnlead${h.r ? '' : ' e'}" data-act="mkl-habits" data-v="${esc(h.s)}">${h.r ? nnK.inline(h.r) : 'Write what you’ll do next time'}</button><div class="nnmeta"><span>${esc(nodeOf(h.s)?.name || '')}</span><span>${h7Plural(es.length, 'time')}</span>${m ? `<span>${h7Plural(m, 'mark')} lost</span>` : ''}${h.fx ? '<span>Fixed</span>' : ''}</div>
-    ${es.length ? `<section class="nnwh"><h2>When it happened</h2><ul class="nnrules">${es.map(y => `<li><button type="button" class="nnrule" data-act="mkl-agoto" data-id="${esc(y.id)}"><span class="nnw">${nnK.inline(y.t)}</span><small>${esc(mklDate(y.at))}${+y.m ? ` · −${y.m}` : ''}</small></button></li>`).join('')}</ul></section>` : ''}</article>`;
+    <h1 class="nnt">${esc(h.n)}</h1><button type="button" class="nnlead${h.r ? '' : ' e'}" data-act="mkl-habits" data-v="${esc(h.s)}">${h.r ? nnK.inline(h.r) : 'Write what you’ll do next time'}</button><div class="nnmeta"><span>${esc(nodeOf(h.s)?.name || '')}</span><span>${h7Plural(es.length, 'time')}</span>${h.fx ? '<span>Fixed</span>' : ''}</div>
+    ${es.length ? `<section class="nnwh"><h2>When it happened</h2><ul class="nnrules">${es.map(y => `<li><button type="button" class="nnrule" data-act="mkl-agoto" data-id="${esc(y.id)}"><span class="nnw">${nnK.inline(y.t)}</span><small>${esc(mklDate(y.at))}</small></button></li>`).join('')}</ul></section>` : ''}</article>`;
 }
 
 /* ---------- drawing the page ---------- */
@@ -27143,9 +27198,9 @@ function renderMistakes(){
   nnTab(); const ph = nnPhone(), h = mka.open && mkl.tab === 'rules' ? mhab(mka.hsel) : null, x = mka.open && !h ? nnFind(mka.sel) : null; if (!x && !h) mka.open = false;
   const key = (ph ? 'p' : 'd') + (x ? 'n' + x.id : h ? 'h' + h.id : ph && nn.home ? 'home' : mkl.tab), was = nn.key, box = $('#root .nn'); nn.key = key;
   if (x && was === key && $('#root .nnt')?.dataset.id === x.id){ nnRefresh(x); return; }
-  const a = document.activeElement, inl = was === key && a?.closest?.('.nnd .nned') ? { id: a.dataset.id, k: a.dataset.k, p: nnK.getPos(a) } : null, typing = a?.id === 'nnquick' && was === key ? { v: nnK.inMd(a), p: nnK.getPos(a) } : a?.id === 'nnq' ? { q: a.selectionEnd } : null;
-  root.innerHTML = `<div class="nn tex2jax_ignore${ph ? ' ph' : ''}${x || h ? ' open' : ''}">${x ? nnNote(x) : h ? nnHabit(h) : ph && nn.home ? nnHomeHtml() : `${ph ? `<header class="nnhd"><button type="button" class="nnbk" data-nn="home">${NN_BACK}Notes</button><span class="grow"></span>${NN_TOCB}<button type="button" class="nnib" data-act="mkl-amenu" aria-label="More">${MKA_DOTS}</button></header><h1 class="nnt">${mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : esc(nodeOf(mkl.tab)?.name || '')}</h1>` : `<h1 class="nnsr">Notes</h1>${nnTabsHtml()}`}${mkl.subj !== 'all' && !nn.q ? nnExamLine(mkl.subj) + nnQuickHtml() : ''}<div id="nnout">${nnOutHtml()}</div>`}</div>`;
-  if (x) nnEditors(x); else { const q = $('#nnquick'); if (q){ nnK.attach(q, { single: true, value: typing?.v || '', change: () => {}, typed: nnQuickTyped, key: nnKey, eq: nnEq }); nnChips(); if (typing?.v != null){ q.focus({ preventScroll: true }); if (typing.p != null) nnK.setPos(q, typing.p); } } }
+  const a = document.activeElement, inl = was === key && a?.closest?.('.nnd .nned') ? { id: a.dataset.id, k: a.dataset.k, p: nnK.getPos(a) } : null, typing = a?.id === 'nnq' ? { q: a.selectionEnd } : null;
+  root.innerHTML = `<div class="nn tex2jax_ignore${ph ? ' ph' : ''}${x || h ? ' open' : ''}">${x ? nnNote(x) : h ? nnHabit(h) : ph && nn.home ? nnHomeHtml() : `${ph ? `<header class="nnhd"><button type="button" class="nnbk" data-nn="home">${NN_BACK}Notes</button><span class="grow"></span>${NN_TOCB}<button type="button" class="nnib" data-act="mkl-amenu" aria-label="More">${MKA_DOTS}</button></header><h1 class="nnt">${mkl.tab === 'flag' ? 'Flagged' : mkl.tab === 'rules' ? 'Your rules' : esc(nodeOf(mkl.tab)?.name || '')}</h1>` : `<h1 class="nnsr">Notes</h1>${nnTabsHtml()}`}${mkl.subj !== 'all' && !nn.q ? nnExamLine(mkl.subj) + nnNewHtml() : ''}<div id="nnout">${nnOutHtml()}</div>`}</div>`;
+  if (x) nnEditors(x);
   if (typing?.q != null || (nn.find && !nn.q && !x)){ const i = $('#nnq'); if (i && (typing?.q != null || !box || was !== key || document.activeElement === document.body)){ i.focus({ preventScroll: true }); i.setSelectionRange(typing?.q ?? 99, typing?.q ?? 99); } }
   if (was !== key) cmFade($('#root .nn'), 6);
   if (inl) nnEdit($(`#root .nnd[data-id="${CSS.escape(inl.id)}"] .nnlt[data-k="${inl.k}"]`), inl.p ?? 1e9);
@@ -27158,7 +27213,7 @@ function nnEditors(x){
 }
 /* the same note drawn again (a flag, a picture, a sync): only what's round the writing changes, so the caret stays where it is */
 function nnRefresh(x){
-  $('#root .nnhd').innerHTML = nnHead(x); $('#root .nnmt').innerHTML = nnMeta(x); $('#root .nnbig').innerHTML = nnIcon(x.ic);
+  { const i = $('#root .nnin'), v = nnInside(x); if (i && i.__v !== v){ i.innerHTML = v; i.__v = v; } } $('#root .nnhd').innerHTML = nnHead(x); $('#root .nnmt').innerHTML = nnMeta(x); $('#root .nnbig').innerHTML = nnIcon(x.ic);
   const f = $('#root .nnfigs'), k = (x.img || []).map(nlKey).join('|'); if (f.dataset.k !== k){ if (f.dataset.k != null || k !== [...f.querySelectorAll('.nlfig')].map((_, i) => nlKey(x.img?.[i])).join('|')) f.innerHTML = nnFigs(x); f.dataset.k = k; } $('#root .nnf').classList.toggle('two', !!x.img?.length);
   for (const [sel, k2] of [['.nnt', 't'], ['.nnb', 'n']]){ const el = $(`#root .nn ${sel}`), v = x[k2] || ''; if (el.__v.trim() !== v.trim() && !(k2 === 't' && document.activeElement === el && !el.__v.trim())){ const p = document.activeElement === el ? nnK.getPos(el) : null; el.__set(v); if (p != null) nnK.setPos(el, p); } }
   nnMathsOn(); nnToc(); try { renderAppbar(); } catch {}
@@ -27169,32 +27224,8 @@ function nnMathsOn(){
   hqKatex().then(() => document.querySelectorAll('.eq[data-tex]').forEach(e => { if (e.querySelector('.eqw')) e.innerHTML = nnK.tex(e.dataset.tex, e.classList.contains('eqd')); })).catch(() => {});
 }
 
-/* ---------- the new-note line: ! flags it, −2 is marks lost, # picks a habit ---------- */
-const nnQuickText = () => { const q = $('#nnquick'); return q ? nnK.inMd(q).trim() : ''; };
-function nnChips(){ const b = $('#nnchips'); if (!b) return; const q = nn.quick, h = q.h && mhab(q.h), c = (k, l, t) => `<button type="button" class="nnchip" data-nn="unq" data-v="${k}" title="${t}">${l}</button>`; b.innerHTML = (q.f ? c('f', 'Flagged', 'Take the flag off') : '') + (q.m != null ? c('m', '−' + h7Plural(q.m, 'mark'), 'Remove') : '') + (h || q.newH ? c('h', esc(h ? h.n : q.newH + ' (new)'), 'Remove') : ''); }
 const nnBefore = el => { const s = getSelection(), n = s.anchorNode; return s.isCollapsed && n?.nodeType === 3 && el.contains(n) ? { n, o: s.anchorOffset, t: n.nodeValue.slice(0, s.anchorOffset).replace(/\u200B/g, ' ').replace(/\u00a0/g, ' ') } : null; };
 function nnCut(b, len){ const r = document.createRange(); r.setStart(b.n, b.o - len); r.setEnd(b.n, b.o); r.deleteContents(); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-function nnQuickTyped(el){
-  const b = nnBefore(el); let m; if (!b) return nnShut('menu');
-  if ((m = b.t.match(/(^|\s)!$/))){ nnCut(b, 1); nn.quick.f = true; el.__sync(); return nnChips(); }
-  if ((m = b.t.match(/(?:^|\s)([−–](\d{1,2})\s)$/))){ nnCut(b, m[1].length); nn.quick.m = Math.min(40, +m[2]); el.__sync(); return nnChips(); }
-  if ((m = b.t.match(/(?:^|\s)#([^#$]{0,40})$/))){ const q = m[1].trim(), hs = mhabAll().filter(h => h.s === mkl.subj && !h.fx && (!q || h.n.toLowerCase().includes(q.toLowerCase()))).slice(0, 6), len = m[1].length + 1, go = f => () => { const c = nnBefore(el); if (c) nnCut(c, len); f(); el.__sync(); nnChips(); };
-    const items = [...hs.map(h => ({ l: esc(h.n), run: go(() => { nn.quick.h = h.id; nn.quick.newH = ''; }) })), ...(q && !hs.some(h => h.n.toLowerCase() === q.toLowerCase()) ? [{ l: `New habit “${esc(q)}”`, run: go(() => { nn.quick.h = null; nn.quick.newH = q.slice(0, 60); }) }] : [])];
-    return items.length ? nnMenu('Habit', items, el) : nnShut('menu'); }
-  nnShut('menu');
-}
-function mklQuick(){
-  const el = $('#nnquick'), q = nn.quick, s = mkl.subj; let t = nnQuickText(); if (!t || !el || s === 'all') return;
-  /* the last word can be the marks too: "Forgot the constant -2" */
-  const m = t.match(/^([\s\S]*(?:[A-Za-z]{2}|[.)$]))\s+[−–-](\d{1,2})$/); if (m && q.m == null){ t = m[1].trim(); q.m = Math.min(40, +m[2]); }
-  let habs = mhabAll(), h = q.h && mhab(q.h) ? q.h : null; if (!h && q.newH){ h = uid('h'); habs = [...habs, { id: h, s, n: q.newH, r: '', at: Date.now() }]; }
-  const e = { id: uid('m'), t, at: Date.now() }; if (h) e.h = h; if (q.m != null) e.m = q.m; if (q.f) e.f = Date.now();
-  undoTx = null; undoBaseSettings = clone(S.settings);   /* each line is its own ⌘Z, even with no press between them */
-  mklSet({ mlog: { ...mlogAll(), [s]: [e, ...mlogOf(s)] }, mhab: habs }, 'new note'); nn.quick = { f: false, m: null, h: null, newH: '' }; el.__set(''); nnChips();
-  const o = $('#nnout'); if (o){ o.innerHTML = nnOutHtml(); cmPop(o.querySelector('.nnd .nni')); nnMathsOn(); nnToc(); } el.focus({ preventScroll: true }); try { h7NavCounts(); } catch {}
-  toast(['Added', e.f ? 'flagged' : '', e.m != null ? h7Plural(e.m, 'mark') + ' lost' : '', h ? mhab(h).n : ''].filter(Boolean).join(', '));
-}
-
 /* ---------- things that open over the page: the / menu, the maths box, the bar over picked words, the icons ---------- */
 function nnShut(k){ for (const [n, id] of [['menu', 'nnmenu'], ['bar', 'nnbar'], ['pick', 'nnpick']]) if (!k || k === n) document.getElementById(id)?.remove(); if (!k || k === 'eq') nnEqDone(false); }
 function nnPop(id, html, r, above){
@@ -27213,8 +27244,7 @@ function nnSlash(el){
 }
 function nnKey(e, el){
   if ($('#nnmenu') && nnMn){ const n = nnMn.items.length; if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); nnMn.i = (nnMn.i + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; $('#nnmenu').querySelectorAll('[data-nni]').forEach((b, i) => { b.classList.toggle('on', i === nnMn.i); if (i === nnMn.i) b.scrollIntoView({ block: 'nearest' }); }); return true; } if ((e.key === 'Enter' || e.key === 'Tab') && !e.shiftKey){ e.preventDefault(); e.stopPropagation(); nnMenuRun(nnMn.i); return true; } if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); nnShut('menu'); return true; } }
-  if (e.key === 'Enter' && el.id === 'nnquick'){ e.preventDefault(); mklQuick(); return true; }
-  if (e.key === 'Backspace' && el.id === 'nnquick' && !nnQuickText()){ const q = nn.quick; if (q.h || q.newH){ q.h = null; q.newH = ''; } else if (q.m != null) q.m = null; else q.f = false; nnChips(); return false; }
+  if (el.closest('.nnnew') && ((e.key === 'Enter' && (e.metaKey || e.ctrlKey)) || e.key === 'Escape')){ e.preventDefault(); e.stopPropagation(); nnDone(); return true; }
   if (el.classList.contains('nnt') && (e.key === 'Enter' || (e.key === 'ArrowDown' && getSelection().isCollapsed && nnK.getPos(el) >= nnK.inMd(el).length))){ e.preventDefault(); const b = $('#root .nnb.nned'); b?.focus(); if (b) nnK.setPos(b, 0); return true; }
   /* on a subject's page: Enter or Down goes from a title to its writing, Up and Down carry on into the note above or below */
   if (el.dataset.k && !e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && nnStep(e, el)) return true;
@@ -27224,10 +27254,11 @@ function nnKey(e, el){
 function nnStep(e, el){
   const t = el.dataset.k === 't', sec = el.closest('.nnd'), up = e.key === 'ArrowUp', dn = e.key === 'ArrowDown'; if (!t && !up && !dn) return false; if (!up && !dn && e.key !== 'Enter') return false;
   const go = (to, end) => { if (!to) return false; e.preventDefault(); nnEdit(to, end ? 1e9 : 0); to.scrollIntoView({ block: 'nearest' }); return true; }, title = q => q?.querySelector('.nnlt[data-k="t"]'), body = q => q?.querySelector('.nnlt[data-k="n"]');
-  if (e.key === 'Enter') return go(body(sec)); const s = getSelection(); if (!s.isCollapsed) return false;
+  if (e.key === 'Enter'){ sec.classList.add('w'); return go(body(sec)); } const s = getSelection(); if (!s.isCollapsed) return false;
   /* only from the first or last line of what you're in */
   const c = nnCaretRect(el), b = el.getBoundingClientRect(), lh = parseFloat(getComputedStyle(el).lineHeight) || 28; if (up ? c.top - b.top > lh * .9 : b.bottom - c.bottom > lh * .9) return false;
-  if (dn) return t ? go(body(sec)) : go(title(sec.nextElementSibling)); if (!t) return go(title(sec), true); const p = sec.previousElementSibling; return go(p && (body(p).classList.contains('e') ? title(p) : body(p)), true);
+  const L = [...document.querySelectorAll('#root .nnd')], i = L.indexOf(sec), bare = body(sec).classList.contains('e') && !sec.matches('.nnnew');
+  if (dn) return t && !(bare && sec.matches('.kid')) ? go(body(sec)) : go(title(L[i + 1])); if (!t) return go(title(sec), true); const p = L[i - 1]; return go(p && (body(p).classList.contains('e') ? title(p) : body(p)), true);
 }
 /* maths: press it to change its LaTeX, or ⌘⇧E on picked words. It redraws as you type */
 let nnE = null;
@@ -27266,7 +27297,7 @@ let nnTc = { l: [], cur: -1, hold: 0, t: 0, raf: 0, at: 0 };   /* at: when it op
 function nnTocList(){
   if (view.name !== 'mistakes' || nn.q || !$('#root .nn')) return []; const hs = (b, id) => [...(b?.querySelectorAll('h3') || [])].map(e => ({ e, id, h: nnK.inMd(e).trim() })).filter(x => x.h);
   if (mka.open){ const l = hs($('#root .nnb.nned')); return l.length > 1 ? l : []; }
-  const l = [...document.querySelectorAll('#root .nnd')].flatMap(d => { const x = nnFind(d.dataset.id); return x && !nlBlank(x) ? [{ e: d.querySelector('.nndh'), id: x.id, t: (nlP?.id === x.id && nlP.t) || x.t || 'Untitled' }, ...hs(d.querySelector('.nnb'), x.id)] : []; }); return l.length > 2 ? l : [];
+  const l = [...document.querySelectorAll('#root .nnd:not(.kid)')].flatMap(d => { const x = nnFind(d.dataset.id); return x && !nlBlank(x) ? [{ e: d.querySelector('.nndh'), id: x.id, t: (nlP?.id === x.id && nlP.t) || x.t || 'Untitled' }, ...hs(d.querySelector('.nnb'), x.id)] : []; }); return l.length > 2 ? l : [];
 }
 const nnTocTop = () => ($('#appbar')?.offsetHeight ? $('#appbar').getBoundingClientRect().bottom : 0) + 22;
 function nnToc(){
@@ -27303,36 +27334,73 @@ document.addEventListener('keydown', e => { if (!$('#nntoc.open')) return; if (e
 addEventListener('scroll', () => { if (view.name !== 'mistakes' || nnTc.raf || !$('#nntoc')) return; nnTc.raf = requestAnimationFrame(() => { nnTc.raf = 0; nnTocAt(); }); }, { passive: true });
 addEventListener('resize', () => { if (view.name === 'mistakes') nnToc(); });
 
+/* ---------- dragging a note, by the dots beside it or its icon: onto another note puts it in there, between two moves it, out of one takes it out ---------- */
+let nnD = null, nnDx = false;
+function nnDropAt(y){
+  const id = nnD.id, G = [...document.querySelectorAll('#root .nndocs > .nng')], R = e => e.getBoundingClientRect(), own = document.querySelector(`#root .nnd[data-id="${CSS.escape(id)}"]`), me = own && R(own.matches('.kid') ? own : own.parentElement); if (me && y >= me.top && y <= me.bottom) return null;
+  const L = G.filter(g => g.dataset.id !== id); for (const g of L){ const r = R(g);
+    if (y < r.top - 12) return { up: null, before: g.dataset.id, line: [g, r.top - 26] };
+    if (y > r.bottom + 12) continue;
+    const ks = [...g.querySelectorAll('.nnkids > .nnd')].filter(k => k.dataset.id !== id); if (!ks.length || y < R(ks[0]).top - 4) return { up: g.dataset.id, g };
+    for (const k of ks){ const q = R(k); if (y < q.top + q.height / 2) return { up: g.dataset.id, before: k.dataset.id, g, line: [k, q.top - 2] }; } const z = ks[ks.length - 1]; return { up: g.dataset.id, g, line: [z, R(z).bottom + 2] }; }
+  const z = L[L.length - 1]; return z ? { up: null, line: [z, R(z).bottom + 26] } : null;
+}
+function nnDragDraw(){
+  const d = nnD; if (!d?.on) return; d.raf = 0; const top = nnTocTop() + 30, end = innerHeight - 70, v = d.y < top ? d.y - top : d.y > end ? d.y - end : 0; if (v){ const y0 = scrollY; scrollBy(0, Math.max(-22, Math.min(22, v / 4))); if (scrollY !== y0) d.raf = requestAnimationFrame(nnDragDraw); }
+  const t = d.to = nnDropAt(d.y); d.gh.style.transform = `translate(${Math.min(d.x + 14, innerWidth - d.gh.offsetWidth - 8)}px,${d.y + 12}px)`;
+  document.querySelectorAll('#root .nng.to').forEach(e => { if (e !== t?.g) e.classList.remove('to'); }); t?.g?.classList.add('to'); document.querySelectorAll(`#root .nnd[data-id="${CSS.escape(d.id)}"]`).forEach(e => (e.matches('.kid') ? e : e.parentElement).classList.add('mv'));
+  d.ln.hidden = !t?.line; if (t?.line){ const r = t.line[0].getBoundingClientRect(); d.ln.style.cssText = `left:${r.left + (t.line[0].matches('.nng') ? 0 : 28)}px;width:${r.width - (t.line[0].matches('.nng') ? 0 : 28)}px;top:${t.line[1]}px`; }
+}
+function nnDragStart(){
+  const d = nnD, x = nnFind(d.id); if (!x) return nnD = null; d.on = true; nnShut(); closeMenu(); document.activeElement?.blur?.(); getSelection().removeAllRanges(); nlFlush();
+  d.gh = document.createElement('div'); d.gh.id = 'nngh'; d.gh.className = 'nnpop'; d.gh.innerHTML = nnIc(x.ic) + `<span>${nnK.inline(x.t || 'Untitled')}</span>`; d.ln = document.createElement('div'); d.ln.id = 'nnln'; d.ln.hidden = true; document.body.append(d.gh, d.ln); document.body.classList.add('nndrag');
+}
+function nnDragEnd(drop){
+  const d = nnD; nnD = null; if (!d?.on) return; cancelAnimationFrame(d.raf); d.gh.remove(); d.ln.remove(); document.body.classList.remove('nndrag'); document.querySelectorAll('#root :is(.to,.mv)').forEach(e => e.classList.remove('to', 'mv')); nnDx = true; setTimeout(() => { nnDx = false; }, 60);
+  if (!drop || !d.to) return; const { up, before } = d.to, at = e => e?.getBoundingClientRect().top, ref = up || before || document.querySelector('#root .nndocs > .nng:last-child')?.dataset.id, q = () => $(`#root .nng[data-id="${CSS.escape(ref || '')}"]`), y0 = at(q());
+  if (!nnPut(d.id, up, before)) return; $('#root .nndocs')?.classList.add('all'); const y1 = at(q()); if (y0 != null && y1 != null) scrollBy(0, y1 - y0); nnGlow(d.id);   /* what you dropped it on stays where it was on the screen */
+}
+document.addEventListener('pointerdown', e => { const g = e.button || nnD || view.name !== 'mistakes' ? null : e.target.closest?.('#root .nndocs :is(.nngr, .nnic)'); if (!g) return; if (g.matches('.nngr') && e.pointerType !== 'touch') e.preventDefault(); nnD = { id: g.closest('.nnd').dataset.id, p: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false, raf: 0 }; try { g.releasePointerCapture(e.pointerId); } catch {} }, true);
+addEventListener('pointermove', e => { const d = nnD; if (!d || e.pointerId !== d.p) return; d.x = e.clientX; d.y = e.clientY; if (!d.on){ if (Math.hypot(d.x - d.x0, d.y - d.y0) < 6) return; nnDragStart(); } if (nnD?.on && !nnD.raf) nnD.raf = requestAnimationFrame(nnDragDraw); }, true);
+addEventListener('pointerup', e => { if (nnD && e.pointerId === nnD.p){ if (nnD.on) nnDragDraw(); nnDragEnd(true); } }, true); addEventListener('pointercancel', e => { if (nnD && e.pointerId === nnD.p) nnDragEnd(false); }, true); addEventListener('blur', () => nnDragEnd(false));
+addEventListener('click', e => { if (nnDx){ nnDx = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);   /* letting go isn't a press on the icon */
+addEventListener('keydown', e => { if (nnD?.on && e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); nnDragEnd(false); } }, true);
+
 /* ---------- presses ---------- */
 const nnMenuAt = (a, html) => { const r = a.getBoundingClientRect(); menuAt(html, { x: r.left, y: r.bottom + 4 }); };
-document.addEventListener('mousedown', e => { if (e.target.closest?.('#nnmenu, #nnbar, #nnkb, .nntr [data-nn="find"]')) e.preventDefault(); else if (view.name === 'mistakes'){ if (!e.target.closest?.('#nnpick, .nnbig, .nnic')) nnShut('pick'); if (nnE && !e.target.closest?.('#nneq, .eq')) nnEqDone(false); } }, true);
+document.addEventListener('mousedown', e => { if (e.target.closest?.('#nnmenu, #nnbar, #nnkb, .nntl, .nntr [data-nn="find"]')) e.preventDefault(); else if (view.name === 'mistakes'){ if (!e.target.closest?.('#nnpick, .nnbig, .nnic')) nnShut('pick'); if (nnE && !e.target.closest?.('#nneq, .eq')) nnEqDone(false); } }, true);
 document.addEventListener('click', e => {
   const m = e.target.closest?.('[data-nni]'); if (m){ e.preventDefault(); e.stopPropagation(); return nnMenuRun(+m.dataset.nni); }
   const f = e.target.closest?.('[data-nnb]'); if (f){ e.preventDefault(); e.stopPropagation(); nnFmt(f.dataset.nnb); return; }
   const a = e.target.closest?.('[data-nn]'); if (!a) return; const act = a.dataset.nn, id = a.dataset.id || '', x = id && nnFind(id);
-  e.preventDefault(); e.stopPropagation(); closeMenu();
+  e.preventDefault(); e.stopPropagation(); const r0 = a.getBoundingClientRect(); closeMenu();
   const item = (k, v, l, on) => `<button data-nn="${k}" data-id="${esc(id)}" data-v="${esc(v)}"${on ? ' aria-current="true"' : ''}>${l}</button>`;
   if (act === 'flag' || act === 'tab') return nnGo(act === 'flag' ? 'flag' : id);
   if (act === 'home'){ nn.home = true; nn.top = 0; renderMistakes(); return scrollTo(0, 0); }
   if (act === 'fold'){ nn.ps = nn.ps === id ? '' : id; ls.set('md-nn-fold', nn.ps); if (nn.ps){ mkl.tab = id; ls.set('md-mkl-tab', id); ls.set('md-mkl-subj', id); } nn.key = ''; const y = scrollY; renderMistakes(); return scrollTo(0, y); }
   if (act === 'find'){ if (nn.find && nn.q){ nn.q = ''; } nn.find = !nn.find || !$('#nnq'); nn.key = ''; return renderMistakes(); }
-  if (act === 'unq'){ const q = nn.quick, v = a.dataset.v; if (v === 'f') q.f = false; else if (v === 'm') q.m = null; else { q.h = null; q.newH = ''; } nnChips(); return $('#nnquick')?.focus(); }
+  if (act === 'new') return nlNew();
+  if (act === 'done') return nnDone();
+  if (act === 'tool') return nnTool(a.dataset.v);
   if (act === 'hmenu') return nnMenuAt(a, `<button data-act="mkl-habits" data-v="${esc(mhab(id)?.s || '')}">Edit…</button><button data-act="mkl-ahfix" data-id="${esc(id)}">${mhab(id)?.fx ? 'Not fixed after all' : 'Mark as fixed'}</button><hr><button class="danger" data-act="mkl-ahdel" data-id="${esc(id)}">Delete habit</button>`);
   if (!x) return;
+  if (act === 'into'){ nlFlush(); return nnIntoMenu(id, { x: r0.left, y: r0.top }); }
+  if (act === 'into2') return void nnPut(id, a.dataset.v);
+  if (act === 'out'){ const p = nnParent(id); if (!p) return; const l = nnTree(p.s).map(g => g.x.id); return void nnPut(id, null, l[l.indexOf(p.id) + 1]); }
   if (act === 'dots'){ const r = a.getBoundingClientRect(); return nlMenu(id, { x: r.right - 200, y: r.bottom + 4 }, null); }
   if (act === 'more'){ nn.more.has(id) ? nn.more.delete(id) : nn.more.add(id); nlFlush(); return nnRefresh(nnFind(id)); }
   if (act === 'subj') return nnMenuAt(a, mklSubjects().map(s => item('subj2', s.id, esc(s.name), s.id === x.s)).join(''));
   if (act === 'subj2') return nnMove(id, a.dataset.v);
-  if (act === 'marks') return nnMenuAt(a, [0, 1, 2, 3, 4, 5].map(n => item('marks2', n, n ? h7Plural(n, 'mark') : 'None', n === (+x.m || 0))).join('') + `<hr><button data-act="mkl-open" data-id="${esc(id)}">More…</button>`);
-  if (act === 'marks2') return nnSet(id, { m: +a.dataset.v || undefined }, 'marks lost');
   if (act === 'habit') return nnMenuAt(a, item('habit2', '', 'None', !x.h) + mhabAll().filter(h => h.s === x.s && (!h.fx || h.id === x.h)).map(h => item('habit2', h.id, esc(h.n), h.id === x.h)).join('') + `<hr><button data-act="mkl-open" data-id="${esc(id)}" data-f="h">New habit…</button>`);
   if (act === 'habit2') return nnSet(id, { h: a.dataset.v || undefined }, 'link habit');
   if (act === 'rule'){ nlFlush(); mkl.tab = 'rules'; ls.set('md-mkl-tab', 'rules'); mka.hsel = x.h; mka.open = true; nn.home = false; nn.top = 0; renderMistakes(); return scrollTo(0, 0); }
   if (act === 'icon'){ if ($('#nnpick')) return nnShut('pick'); const d = nnPop('nnpick', nnPickHtml(x), a.getBoundingClientRect()); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Icons'); { const o = d.querySelector('.on'); o?.focus({ preventScroll: true }); if (o && o.offsetTop + 44 > d.clientHeight) d.scrollTop = o.offsetTop - d.clientHeight / 2; } return; }
   if (act === 'icon2'){ nnShut('pick'); return nnSet(id, { ic: a.dataset.v === 'Page' ? undefined : a.dataset.v }, 'change icon'); }
 }, true);
-document.addEventListener('input', e => { if (e.target.id !== 'nnq') return; nn.q = e.target.value; if (!nn.home || !nnPhone()){ if (mkl.tab === 'rules' || mkl.tab === 'flag' || !nn.q || $('#nnquick')){ nn.key = ''; return renderMistakes(); } } const o = $('#nnout'); if (nnPhone() && nn.home && !nn.q){ nn.key = ''; return renderMistakes(); } if (o){ o.innerHTML = nnOutHtml(); nnMathsOn(); nnToc(); } });
-document.addEventListener('focusout', e => { const t = e.target; if (t.id === 'nnq' && !nn.q && !nnPhone()) setTimeout(() => { if (nn.find && !nn.q && document.activeElement?.id !== 'nnq' && view.name === 'mistakes' && !mka.open){ nn.find = false; nn.key = ''; renderMistakes(); } }, 160); if (t.classList?.contains('nned')){ nlFlush(); if (t.dataset.k === 't' && t.__v != null && !t.__v.trim()){ const x = nnFind(t.dataset.id); if (x?.t && t.isConnected) t.__set(x.t); } setTimeout(() => { if (nn.ed && !nnAt() && !mka.open && !dialogOpen()){ const x = nnFind(nn.ed); nn.ed = null; if (x && nlBlank(x) && view.name === 'mistakes') renderMistakes(); } if (!document.activeElement?.closest?.('.nned, #nneq')){ nnKeybar(false); nnShut('menu'); nnShut('bar'); } }, 120); } });
+document.addEventListener('input', e => { if (e.target.id !== 'nnq') return; nn.q = e.target.value; if (!nn.home || !nnPhone()){ if (mkl.tab === 'rules' || mkl.tab === 'flag' || !nn.q || $('.nnadd, .nnnew')){ nn.key = ''; return renderMistakes(); } } const o = $('#nnout'); if (nnPhone() && nn.home && !nn.q){ nn.key = ''; return renderMistakes(); } if (o){ o.innerHTML = nnOutHtml(); nnMathsOn(); nnToc(); } });
+document.addEventListener('focusout', e => { const t = e.target; if (t.id === 'nnq' && !nn.q && !nnPhone()) setTimeout(() => { if (nn.find && !nn.q && document.activeElement?.id !== 'nnq' && view.name === 'mistakes' && !mka.open){ nn.find = false; nn.key = ''; renderMistakes(); } }, 160); if (t.classList?.contains('nned')){ nlFlush(); if (t.dataset.k === 't' && t.__v != null && !t.__v.trim()){ const x = nnFind(t.dataset.id); if (x?.t && t.isConnected) t.__set(x.t); } setTimeout(() => { if (nn.ed && !nnAt() && !mka.open && !dialogOpen()){ const x = nnFind(nn.ed); nn.ed = null; if (x && nlBlank(x) && nn.hold !== x.id && view.name === 'mistakes') renderMistakes(); } nnBare(); if (!document.activeElement?.closest?.('.nned, #nneq')){ nnKeybar(false); nnShut('menu'); nnShut('bar'); } }, 120); } });
+/* a new note left blank for another one: the box shuts, and what you pressed stays under your finger */
+function nnBare(){ const f = nn.fresh && nnFind(nn.fresh), a = document.activeElement; if (!f || !nlBlank(f) || nn.hold === f.id || nlP?.id === f.id || view.name !== 'mistakes' || a?.closest?.('.nnnew, #nneq, .dialog') || $('#nnpick, #menu') || nnD) return; const s = a?.closest?.('.nnd')?.dataset.id, q = () => $(`#root .nnd[data-id="${CSS.escape(s || '')}"]`)?.getBoundingClientRect().top, y = q(); nn.fresh = null; renderMistakes(); const z = q(); if (y != null && z != null) scrollBy(0, z - y); }
 document.addEventListener('focusin', e => { const t = e.target; if (!t.classList) return; if (t.classList.contains('nnlt') && nnTap !== t){ const was = !!t.__sync; nnMount(t); if (!was && document.activeElement !== t) t.focus({ preventScroll: true }); nn.last = t; nn.ed = t.dataset.id; if (t.dataset.k === 't') nnMount(t.closest('.nnd').querySelector('.nnb.e')); } if (t.classList.contains('nnb') && t.classList.contains('nned')) nnKeybar(true); });
 /* the mouse only has to be over it, so the press that follows lands in the words like any other text */
 document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const t = e.target.closest?.('#root .nnlt'); if (t && !t.__sync && getSelection().isCollapsed) nnMount(t); }, { passive: true });
@@ -27360,7 +27428,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && (mka.open || (nnPhone() && !nn.home))){ e.preventDefault(); e.stopImmediatePropagation(); return $('#root .nnbk')?.click(); }
   if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !mka.open){ const l = [...document.querySelectorAll('#root .nn :is([data-act="mkl-apick"],[data-act="mkl-ahpick"])')]; if (!l.length) return; const i = l.indexOf(t); e.preventDefault(); const n = l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
 }, true);
-{ const o = go; go = function(name){ nnShut(); if (name !== 'mistakes') $('#nntoc')?.remove(); nnKeybar(false); nlFlush(); if (view.name === 'mistakes' && name !== 'mistakes'){ nn.ed = null; nlSweep(true); nn.key = ''; } return o.apply(this, arguments); }; }
+{ const o = go; go = function(name){ nnShut(); if (name !== 'mistakes') $('#nntoc')?.remove(); nnKeybar(false); nlFlush(); if (view.name === 'mistakes' && name !== 'mistakes'){ nn.ed = null; nn.fresh = null; nlSweep(true); nn.key = ''; } return o.apply(this, arguments); }; }
 document.addEventListener('click', e => { if (e.target.closest?.('[data-nav="mistakes"]')){ mka.open = false; nn.home = true; nn.top = 0; nn.q = ''; nn.find = false; nn.key = ''; } }, true);
 document.addEventListener('change', e => { if (e.target.classList?.contains('mklck') && view.name === 'mistakes') setTimeout(() => { try { h7NavCounts(); } catch {} }, 0); });
 
