@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- recall-build:20270102004644 min-shell:1.27.0 -->
+<!-- recall-build:20270102005021 min-shell:1.27.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7540,6 +7540,7 @@ html:is(.lh,#_#__) .nnnone{margin:0;max-width:60ch;font-size:15px;line-height:1.
 /* a task in a narrow list: its name keeps the first line, with the subject and time beside it; In Today, the day, − 2 of 7 + go on a line under it.
    What shows when you point at it lies over the end of the line, so the name never moves (Jeremy, 1 Jan 2027: one letter a line) */
 @container (max-width:460px){html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh{gap:8px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh > .tdt{flex:0 1 auto;min-width:0;overflow-wrap:break-word}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh > :is(.tdhn,.tdclr,.tdhm,.plhadd){flex:none;white-space:nowrap}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh > .tdclr{margin-left:4px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh > .tdhm{padding:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh > .plhadd{padding:0 4px}.tdh .tdcd{display:none}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh .tdtx{overflow-wrap:break-word;word-break:normal}}
+html:is(.lh,#_#__) .tdo.pl .plx.apart{margin-top:40px}
 .tdo .tdl{container-type:inline-size}@container (max-width:600px){html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd{flex-wrap:wrap;row-gap:0;padding-left:38px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdck{margin-left:-38px}html:is(.lh,#_#__) .tdo .tdl > .tdr:not(.tdh):not(.tdgap) > .tdt{flex:1 1 0;min-width:0;order:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdmeta{order:2;flex:none;padding:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdmore2{order:1;margin-left:auto}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd::after{content:"";order:3;flex:0 0 100%;height:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > :is(.tdpp,.tdrep,.tdalso,.tdodue,.tdday,.tdnc){order:4;flex:none;margin:0 0 7px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdnc{margin:-7px 0 1px -8px}}@media (max-width:700px){html:is(.lh,#_#__) body:not(.desktop) .tdo .tdl > .tdr.tdd{padding-left:33px}html:is(.lh,#_#__) body:not(.desktop) .tdo .tdl > .tdr.tdd > .tdck{margin-left:-33px}}@container (max-width:600px){@media (pointer:coarse){html:is(.lh,#_#__) .tdo.pl .tdl > .tdr.tdd > .tdck{margin-left:-50px}html:is(.lh,#_#__) body:not(.desktop) .tdo.pl .tdl > .tdr.tdd > .tdck{margin-left:-45px}}}
 @media (hover:hover){html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) > .tdmore2{position:absolute;right:24px;top:9px;margin:0;width:30px;height:30px;background:var(--bg)}html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) .tdtime:not(.set){display:none}html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) > .tdt{padding-right:16px}}
 /* sublists */
@@ -25553,8 +25554,10 @@ function plListHead(k){
 }
 const plAddBox = k => (plAddTo === k && !plAddH ? plInput(k) : '') + (plAddTo === k && plNewH ? '' : `<button type="button" class="plsub" data-act="pl-sub" data-v="${k}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>New sublist</button>`);
 const plNewList = () => todoTabNew ? `<div class="plh"><input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="16"></div>` : `<button type="button" class="plq plnew" data-act="pl-newlist">New list</button>`;
+/* Other sits apart from the lists above it while it's the last one (Jeremy, 2 Jan 2027) */
+const plApart = k => { const ks = todoKeys(); return k === 'other' && ks.length > 2 && ks[ks.length - 1] === k ? ' apart' : ''; };
 function plLists(){
-  return `<section class="plr plls"><div class="plbx" tabindex="0" role="region" aria-label="Your other lists">${todoKeys().filter(k => k !== plLead()).map(k => `<div class="plx" data-pl="${k}" data-v="${k}">${plListHead(k)}<div class="tdl" data-pl="${k}">${plRows(k)}</div>${plAddBox(k)}</div>`).join('')}${plNewList()}</div></section>`;
+  return `<section class="plr plls"><div class="plbx" tabindex="0" role="region" aria-label="Your other lists">${todoKeys().filter(k => k !== plLead()).map(k => `<div class="plx${plApart(k)}" data-pl="${k}" data-v="${k}">${plListHead(k)}<div class="tdl" data-pl="${k}">${plRows(k)}</div>${plAddBox(k)}</div>`).join('')}${plNewList()}</div></section>`;
 }
 /* ticked off in the last 7 days: the latest three, each with its subject's colour. One that's still in its list can be put back */
 function plDoneHtml(f){
@@ -26992,7 +26995,7 @@ function cmListHead(k, open){
 function cmLists(f){
   const ks = todoKeys().filter(k => k !== plLead()), has = k => plWith(k, () => todoTasks(todoList(null)).length);
   if (plAddTo && ks.includes(plAddTo)) cmOpen = plAddTo; if (cmOpen == null || (cmOpen && !ks.includes(cmOpen))) cmOpen = ks.find(has) || '';
-  return `<section class="plr plls"><div class="plbx" tabindex="0" role="region" aria-label="Your other lists">${ks.map(k => { const open = cmOpen === k; return `<div class="plx${open ? ' open' : ''}" data-pl="${k}" data-v="${k}">${cmListHead(k, open)}${open ? `<div class="cm-in"><div class="tdl" data-pl="${k}">${plRows(k) || '<p class="g">Nothing here.</p>'}</div>${plAddBox(k)}</div>` : ''}</div>`; }).join('')}
+  return `<section class="plr plls"><div class="plbx" tabindex="0" role="region" aria-label="Your other lists">${ks.map(k => { const open = cmOpen === k; return `<div class="plx${open ? ' open' : ''}${plApart(k)}" data-pl="${k}" data-v="${k}">${cmListHead(k, open)}${open ? `<div class="cm-in"><div class="tdl" data-pl="${k}">${plRows(k) || '<p class="g">Nothing here.</p>'}</div>${plAddBox(k)}</div>` : ''}</div>`; }).join('')}
     ${todoTabNew ? plNewList() : ''}</div></section>`;
 }
 /* a long list with headings starts with only its first one open. Done once, a little after opening so a newer copy from another device wins */

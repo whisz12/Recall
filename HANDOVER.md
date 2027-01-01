@@ -10,9 +10,9 @@ Read this first in any new chat about Recall. It explains what the app is, where
 
 ---
 
-## Other, folding, and squeezed sublist names (build 20270102004644, 2 Jan 2027)
+## Other, folding, and squeezed sublist names (build 20270102005021, 2 Jan 2027)
 
-- **Other** is the sixth built-in list (`TODO_TABS0`, key `other`), for anything that isn't for a subject. It's last, under his own lists, until it's moved (`todoTabs`), and a new list goes above it while it's last. It isn't shown if someone already has a list of their own called Other, unless a task is in it. A build older than this shows its tasks under Revision.
+- **Other** is the sixth built-in list (`TODO_TABS0`, key `other`), for anything that isn't for a subject. It's last, under his own lists, until it's moved (`todoTabs`), and a new list goes above it while it's last. While it's last there's a 40px gap above it (`plApart`, `.plx.apart`), at Jeremy's request. It isn't shown if someone already has a list of their own called Other, unless a task is in it. A build older than this shows its tasks under Revision.
 - **Folding** lists and sublists in Plan is animated both ways. The page is redrawn at once; what's closing is a picture of it (`.mighost`) that shrinks: `cmFoldLists` for lists and Done this week, `cmFoldSub` for sublists (the picture grows when opening too, then the real rows take its place). Only the part on screen is animated for a list longer than the screen. Nothing moves with reduced motion or low graphics.
 - **A sublist's name** keeps its room in a narrow list (container up to 460px): smaller gaps, and "Clear 2 done" says "Clear 2" there.
 - Tests: `plan_fold_t.js`, more in `plan_lists_drag_t.js` and `webkit/plan.py`. Reloading a `file://` page sometimes comes back with the test browser's storage empty (0 of 15 over http): read localStorage in a test instead of reloading.
