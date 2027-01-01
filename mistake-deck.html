@@ -7454,6 +7454,7 @@ html:is(.lh,#_#__) .nnnone{margin:0;max-width:60ch;font-size:15px;line-height:1.
 .nnrules li{border-bottom:1px solid var(--line)}html:is(.lh,#_#__) .nn .nnrule{display:flex;align-items:baseline;gap:24px;width:100%;padding:16px 0;font-size:17px;line-height:27px}.nnrule .nnw{flex:1}.nnrule small{flex:none;font-size:14px;color:var(--fg-3);font-variant-numeric:tabular-nums}.nnrule em{font-style:normal;color:var(--fg-3)}.nnrules.fx .nnw{color:var(--fg-3)}
 /* a task in a narrow list: its name keeps the first line, with the subject and time beside it; In Today, the day, − 2 of 7 + go on a line under it.
    What shows when you point at it lies over the end of the line, so the name never moves (Jeremy, 1 Jan 2027: one letter a line) */
+@container (max-width:460px){html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh{gap:8px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh > .tdt{flex:0 1 auto;min-width:0;overflow-wrap:break-word}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh > :is(.tdhn,.tdclr,.tdhm,.plhadd){flex:none;white-space:nowrap}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh > .tdclr{margin-left:4px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh > .tdhm{padding:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh > .plhadd{padding:0 4px}.tdh .tdcd{display:none}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdh .tdtx{overflow-wrap:break-word;word-break:normal}}
 .tdo .tdl{container-type:inline-size}@container (max-width:600px){html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd{flex-wrap:wrap;row-gap:0;padding-left:38px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdck{margin-left:-38px}html:is(.lh,#_#__) .tdo .tdl > .tdr:not(.tdh):not(.tdgap) > .tdt{flex:1 1 0;min-width:0;order:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdmeta{order:2;flex:none;padding:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdmore2{order:1;margin-left:auto}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd::after{content:"";order:3;flex:0 0 100%;height:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > :is(.tdpp,.tdrep,.tdalso,.tdodue,.tdday,.tdnc){order:4;flex:none;margin:0 0 7px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdnc{margin:-7px 0 1px -8px}}@media (max-width:700px){html:is(.lh,#_#__) body:not(.desktop) .tdo .tdl > .tdr.tdd{padding-left:33px}html:is(.lh,#_#__) body:not(.desktop) .tdo .tdl > .tdr.tdd > .tdck{margin-left:-33px}}@container (max-width:600px){@media (pointer:coarse){html:is(.lh,#_#__) .tdo.pl .tdl > .tdr.tdd > .tdck{margin-left:-50px}html:is(.lh,#_#__) body:not(.desktop) .tdo.pl .tdl > .tdr.tdd > .tdck{margin-left:-45px}}}
 @media (hover:hover){html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) > .tdmore2{position:absolute;right:24px;top:9px;margin:0;width:30px;height:30px;background:var(--bg)}html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) .tdtime:not(.set){display:none}html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) > .tdt{padding-right:16px}}
 /* sublists */
@@ -12651,16 +12652,17 @@ document.addEventListener('keydown', e => {
 
 /* ---------- to-do: tasks for each subject, ticked off with a small moment; kept in settings so they sync ---------- */
 const todoAll = () => Array.isArray(S.settings?.todos) ? S.settings.todos : [];
-const TODO_TABS0 = [['today', 'Today'], ['doing', 'In progress'], ['hw', 'Homework'], ['all', 'Revision'], ['later', 'Later']];
+const TODO_TABS0 = [['today', 'Today'], ['doing', 'In progress'], ['hw', 'Homework'], ['all', 'Revision'], ['later', 'Later'], ['other', 'Other']];   /* Other: anything that isn't for a subject. It's the last list, under your own ones, until it's moved (2 Jan 2027) */
 /* your own lists (Assignments, Holidays…): S.settings.todoLists [{ id, name }], synced; a task in one has l = its id */
 const todoULists = () => Array.isArray(S.settings?.todoLists) ? S.settings.todoLists.filter(x => x && x.id && x.name) : [];
-/* the five built-in lists can be renamed too: S.settings.todoNames { today: 'Tonight', … } (synced); their ids never change */
+/* the six built-in lists can be renamed too: S.settings.todoNames { today: 'Tonight', … } (synced); their ids never change */
 const todoNames = () => S.settings?.todoNames && typeof S.settings.todoNames === 'object' ? S.settings.todoNames : {};
 /* drag a tab sideways to reorder: S.settings.todoOrder [keys] (synced); lists not in it yet go at the end */
 /* built-in lists you deleted: S.settings.todoHide [keys] (synced). A task still pointing at one (a repeat, the Today plan) shows in your first list */
 const todoHid = () => Array.isArray(S.settings?.todoHide) ? S.settings.todoHide.filter(k => TODO_TABS0.some(t => t[0] === k)) : [];
-const todoTabs = () => { const hid = todoHid(), L = [...TODO_TABS0.filter(([k]) => !hid.includes(k)).map(([k, l]) => [k, String(todoNames()[k] || '').trim() || l]), ...todoULists().map(x => [x.id, x.name])], o = Array.isArray(S.settings?.todoOrder) ? S.settings.todoOrder : null;
-  if (!o) return L; const at = k => { const i = o.indexOf(k); return i < 0 ? 1e6 : i; }; return L.map((t, i) => [t, i]).sort((a, b) => at(a[0][0]) - at(b[0][0]) || a[1] - b[1]).map(x => x[0]); }, todoKeys = () => todoTabs().map(t => t[0]);
+const todoTabs = () => { const hid = [...todoHid(), ...(todoULists().some(x => /^other$/i.test(x.name.trim())) && !todoAll().some(x => x.l === 'other') ? ['other'] : [])], L = [...TODO_TABS0.filter(([k]) => !hid.includes(k)).map(([k, l]) => [k, String(todoNames()[k] || '').trim() || l]), ...todoULists().map(x => [x.id, x.name])], o = Array.isArray(S.settings?.todoOrder) ? S.settings.todoOrder : [];
+  const end = o[o.length - 1] === 'other' ? o.length - 1.5 : 1e6, at = k => { const i = o.indexOf(k); return i >= 0 ? i : k === 'other' ? 2e6 : end; };   /* a new list goes above Other while that's last */
+  return L.map((t, i) => [t, i]).sort((a, b) => at(a[0][0]) - at(b[0][0]) || a[1] - b[1]).map(x => x[0]); }, todoKeys = () => todoTabs().map(t => t[0]);
 const todoTabName = l => todoTabs().find(t => t[0] === l)?.[1] || 'Revision';
 let todoShowDone = false, todoTab = ls.get('md-todo-tab', 'today') || 'today', todoTabNew = false, todoTabRen = null;
 /* which subject's tasks the list shows: this page's subject unless you pick another (or All) in the panel */
@@ -12674,7 +12676,7 @@ const todoMatch = (x, f) => !f ? true : f.startsWith('tc:') ? x.tc === f.slice(3
 const todoFCol = f => !f ? 'var(--accent)' : f.startsWith('tc:') ? (todoCat(f.slice(3))?.color || 'var(--fg-3)') : scol(f);
 const todoFName = f => !f ? '' : f.startsWith('tc:') ? (todoCat(f.slice(3))?.name || 'Subtopic') : (nodeOf(f)?.name || 'Subject');
 const todoXCol = x => (x.tc && todoCat(x.tc)?.color) || (x.s ? scol(x.s) : plOn() ? 'color-mix(in srgb,var(--fg) 48%,var(--bg))' : 'var(--accent)');
-const todoL0 = x => x.l === 'today' || x.l === 'hw' || x.l === 'doing' || x.l === 'later' || (x.l && todoULists().some(u => u.id === x.l)) ? x.l : 'all';
+const todoL0 = x => x.l === 'today' || x.l === 'hw' || x.l === 'doing' || x.l === 'later' || x.l === 'other' || (x.l && todoULists().some(u => u.id === x.l)) ? x.l : 'all';
 const todoL = x => { const l = todoL0(x); return todoHid().includes(l) ? (todoKeys()[0] || 'all') : l; };
 /* in progress: how many things you're actively working on, across every subject, against a limit you set */
 /* a task can also show in Today while it stays in its own list: td: 1, with to = its place in Today. It is one task in two lists,
@@ -12790,7 +12792,7 @@ function todoRow(x, i){
 }
 let todoRowSubj = null;
 /* Clear, for one heading's ticked tasks or one list's (28 Dec 2026). What's cleared is what you can see ticked there, nothing else */
-const tdClr = (n, tab, h, nm) => `<button type="button" class="tdclr" data-act="todo-clrin" data-v="${tab}"${h ? ` data-h="${h}"` : ''} title="${tab === 'today' ? `Take the ticked tasks off ${esc(todoTabName('today'))}. Ones from another list stay there, ticked` : `Clear the ticked tasks ${h ? 'under ' : 'in '}${esc(nm)}`}" aria-label="Clear ${n} done ${h ? 'under' : 'from'} ${esc(nm)}">Clear ${n} done</button>`;
+const tdClr = (n, tab, h, nm) => `<button type="button" class="tdclr" data-act="todo-clrin" data-v="${tab}"${h ? ` data-h="${h}"` : ''} title="${tab === 'today' ? `Take the ticked tasks off ${esc(todoTabName('today'))}. Ones from another list stay there, ticked` : `Clear the ticked tasks ${h ? 'under ' : 'in '}${esc(nm)}`}" aria-label="Clear ${n} done ${h ? 'under' : 'from'} ${esc(nm)}">Clear ${n}${h ? '<span class="tdcd"> done</span>' : ' done'}</button>`;
 const todoTicked = (tab, h) => { const t = todoTab; todoTab = tab; try { let l = todoListShow(view.name === 'todo' ? null : todoRowSubj); if (h){ const i = l.findIndex(x => x.id === h), j = l.findIndex((x, k) => k > i && x.k === 'h'); l = i < 0 ? [] : l.slice(i + 1, j < 0 ? undefined : j); } return l.filter(x => x.done && !x.k); } finally { todoTab = t; } };
 function todoClearIn(tab, h){
   const xs = todoTicked(tab, h), ids = new Set(xs.map(x => x.id)), kept = xs.filter(todoAlso); if (!ids.size) return;
@@ -12821,7 +12823,7 @@ function todoSection(subj, page){
   const tm = mins ? ` · <span class="tdtot" title="Time estimated for the tasks left${minsDone ? ', ' + fmtMin(minsDone) + ' done' : ''}">${fmtMin(mins)}</span>` : '';
   const cap = todoTab === 'doing'
     ? `${nTask} in progress${f ? ` in ${esc(todoFName(f))}` : ''}${tm}${today ? ` · ${today} done today` : ''}`
-    : `${nTask ? `${nTask} left` : today ? 'All done for today' : todoTab === 'today' ? 'Nothing for today yet' : todoTab === 'hw' ? 'No homework to hand in' : todoTab === 'later' ? 'Nothing waiting' : todoTab === 'all' ? 'Nothing to revise yet' : 'Nothing here'}${tm}${today && nTask ? ` · ${today} done today` : ''}${nr ? ` · <button class="tdrepl" data-act="todo-reps">${nr} repeating</button>` : ''}`;
+    : `${nTask ? `${nTask} left` : today ? 'All done for today' : todoTab === 'today' ? 'Nothing for today yet' : todoTab === 'hw' ? 'No homework to hand in' : todoTab === 'later' ? 'Nothing waiting' : todoTab === 'other' ? 'Nothing here' : todoTab === 'all' ? 'Nothing to revise yet' : 'Nothing here'}${tm}${today && nTask ? ` · ${today} done today` : ''}${nr ? ` · <button class="tdrepl" data-act="todo-reps">${nr} repeating</button>` : ''}`;
   const subs = kids(null), fl = f ? esc(todoFName(f)) : 'All subjects';
   const act = todoNewKind || todoNewOf || todoNewMin || todoRepDays.size || todoRepOpen;
   /* selection: only rows you can see stay selected */
@@ -13889,7 +13891,7 @@ document.addEventListener('click', async e => {
     case 'todo-selclear': return todoSelClear();
     case 'todo-bmove': case 'todo-bsubj': e.stopPropagation(); return todoBatchAct(act, a);
     case 'todo-baddtoday': case 'todo-bmoveto': case 'todo-bsubjto': case 'todo-btick': case 'todo-bdel': return todoBatchAct(act, a);
-    case 'todo-fold': { const x = todoAll().find(z => z.id === id); if (!x) return; todoSave(todoAll().map(z => z.id === id ? (z.c ? (({ c, ...y }) => y)(z) : { ...z, c: 1 }) : z), x.c ? 'expand' : 'collapse'); return todoRefresh(); }
+    case 'todo-fold': { const x = todoAll().find(z => z.id === id); if (!x) return; todoSave(todoAll().map(z => z.id === id ? (z.c ? (({ c, ...y }) => y)(z) : { ...z, c: 1 }) : z), x.c ? 'expand' : 'collapse'); return plOn() ? cmFoldSub(id, a.closest('[data-pl]')?.dataset.pl, () => todoRefresh()) : todoRefresh(); }
     case 'todo-del': { closeMenu(); const k = todoAll().find(z => z.id === id)?.k; todoSave(todoAll().filter(z => z.id !== id), k === 'h' ? 'delete heading' : k === 'gap' ? 'remove blank space' : 'delete task'); todoRefresh(); return toast(`${k === 'h' ? 'Sublist deleted, its tasks are still here' : k === 'gap' ? 'Blank space removed' : 'Task deleted'} · ⌘Z to undo`, 1800); }
     case 'todo-hmode': { const v = $('#tdoin')?.value || ''; todoNewKind = todoNewKind === 'h' ? '' : 'h'; todoRefresh(true); const i = $('#tdoin'); if (i){ i.value = v; i.setSelectionRange(v.length, v.length); } return; }
     case 'todo-gap': return todoAddMark('gap');
@@ -26778,6 +26780,43 @@ const cmPress = el => [el.textContent.replace(/\s+/g, ' ').trim(), () => el.clic
 /* ---- motion: the line under a tab slides to the one you pick, things that open unfold, and what you pick fades in. Off with Reduce Motion or Low ---- */
 const CM_EASE = 'cubic-bezier(.2,.7,.2,1)';
 function cmUnfold(el){ if (!el || reducedMotion()) return; const h = el.offsetHeight; if (!h) return; el.style.overflow = 'hidden'; el.animate([{ height: 0, opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 220, easing: CM_EASE }).onfinish = () => { el.style.overflow = ''; }; }
+/* folding in Plan, both ways (2 Jan 2027). The page is redrawn at once, so what you press next always works; what's closing is a picture of it
+   (.mighost: the next redraw throws it away) that shrinks where it was. Press again part way and it carries on from the height it had reached */
+const CM_FOLD = { duration: 230, easing: CM_EASE };
+function cmPic(els, cls){
+  const w = document.createElement('div'); w.className = 'mighost' + (cls ? ' ' + cls : ''); w.setAttribute('aria-hidden', 'true'); w.inert = true; w.style.cssText = 'overflow:hidden;overflow-x:visible;overflow-y:clip;flex:none;min-height:0;padding:0;border:0;pointer-events:none';
+  w.append(document.createElement('i'), ...els.map(e => e.cloneNode(true))); w.firstChild.style.display = 'none';   /* so the first row in it isn't styled as a list's first row */
+  w.querySelectorAll('*').forEach(e => { ['id', 'data-tid', 'data-pl', 'data-v', 'data-id', 'data-act', 'name'].forEach(k => e.removeAttribute(k)); if (e.matches('.tdr')) e.style.animation = 'none'; }); return w;
+}
+function cmGrow(w, from, to, op, done){
+  const a = w.animate([{ height: from + 'px', opacity: op[0] }, { height: to + 'px', opacity: op[1] }], CM_FOLD); let over = false; const end = () => { if (!over){ over = true; done(); } }; a.onfinish = end; a.oncancel = end; setTimeout(end, CM_FOLD.duration + 250); return a;
+}
+const cmSpan = els => els.length ? els[els.length - 1].getBoundingClientRect().bottom - els[0].getBoundingClientRect().top : 0;
+/* the heading you pressed never leaves the top of the screen because what was above it closed */
+function cmHold(find){
+  const t0 = performance.now(), step = () => { const e = find(); if (!e) return; const bx = e.closest('.plbx'), own = bx && bx.scrollHeight > bx.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(bx).overflowY), top = own ? Math.max(0, bx.getBoundingClientRect().top) : 0, d = e.getBoundingClientRect().top - top; if (d < 0) own ? bx.scrollTop += d : scrollBy(0, d); if (performance.now() - t0 < CM_FOLD.duration + 40) requestAnimationFrame(step); }; step();
+}
+/* a list: fold() redraws; any list that was open and now isn't shrinks away, and the one that's now open grows */
+function cmFoldLists(fold, find){
+  if (reducedMotion()) return fold(); const at = el => { const x = el.closest('.plx, .cm-done'); return x.dataset.v || 'done'; }, box = v => v === 'done' ? $('#tdo .cm-done') : $(`#tdo .plls .plx[data-v="${CSS.escape(v)}"]`), now = el => { const r = el.getBoundingClientRect(), o = +getComputedStyle(el).opacity; return { h: r.height, o }; };
+  const was = new Map(), part = new Map(); document.querySelectorAll('#tdo :is(.plx, .cm-done) > .cm-in').forEach(el => was.set(at(el), { ...now(el), pic: cmPic([el]) })); document.querySelectorAll('#tdo :is(.plx, .cm-done) > .mighost').forEach(el => part.set(at(el), now(el)));
+  const bx = $('#tdo .plls .plbx'), s = [bx?.scrollTop || 0, scrollY]; fold(); const gone = [];
+  for (const [v, x] of was){ const b = box(v); if (!b || b.querySelector(':scope > .cm-in')) continue; x.pic.style.height = x.h + 'px'; b.append(x.pic); gone.push(x); }
+  /* back to where you were scrolled before measuring: the redraw may have made the page too short for it */
+  const b2 = $('#tdo .plls .plbx'); if (b2) b2.scrollTop = s[0]; if (scrollY !== s[1]) scrollTo(0, s[1]);
+  for (const x of gone){ const y = x.pic.getBoundingClientRect().top; cmGrow(x.pic, y >= 0 ? Math.min(x.h, Math.max(0, innerHeight - y)) : x.h, 0, [x.o, 0], () => x.pic.remove()); }
+  document.querySelectorAll('#tdo :is(.plx, .cm-done) > .cm-in').forEach(el => { const v = at(el); if (was.has(v)) return; const p = part.get(v), h = Math.min(el.offsetHeight, innerHeight), c = getComputedStyle(el), full = { height: h + 'px', opacity: 1, paddingBottom: c.paddingBottom }; el.style.overflow = 'hidden'; el.animate([{ height: (p?.h || 0) + 'px', opacity: p?.o || 0, paddingBottom: p ? c.paddingBottom : 0 }, full], CM_FOLD).onfinish = () => { el.style.overflow = ''; }; });
+  if (find) cmHold(find);
+}
+/* a sublist: its rows sit beside everyone else's, so opening shows a picture growing too, and the real rows take its place at the end */
+function cmFoldSub(id, pl, fold){
+  const head = () => [...document.querySelectorAll(`#tdo.pl .tdr.tdh[data-tid="${CSS.escape(id)}"]`)].find(r => r.closest('[data-pl]')?.dataset.pl === pl), rows = h => { const L = []; for (let e = h?.nextElementSibling; e && !e.matches('.tdh'); e = e.nextElementSibling) if (!e.matches('.mighost')) L.push(e); return L; };
+  const h0 = head(); if (!h0 || reducedMotion()) return fold(); const open = !h0.classList.contains('folded'), g = h0.nextElementSibling?.matches('.mighost.sub') ? h0.nextElementSibling : null, half = g && { h: g.getBoundingClientRect().height, o: +getComputedStyle(g).opacity };
+  const L = open ? rows(h0) : [], pic = L.length && cmPic(L, 'tdl sub'), from = half || { h: cmSpan(L), o: 1 }, bx = $('#tdo .plls .plbx'), s = [bx?.scrollTop || 0, scrollY]; fold(); const h1 = head(); if (!h1) return;
+  if (open && h1.classList.contains('folded')){ if (pic){ h1.after(pic); cmGrow(pic, from.h, 0, [from.o, 0], () => pic.remove()); } }
+  else if (!open){ const N = rows(h1); if (N.length){ const H = cmSpan(N), p = cmPic(N, 'tdl sub'); N.forEach(e => { e.style.display = 'none'; }); h1.after(p); cmGrow(p, half?.h || 0, H, [half?.o || 0, 1], () => { p.remove(); N.forEach(e => { e.style.display = ''; }); }); } }
+  const b2 = $('#tdo .plls .plbx'); if (b2) b2.scrollTop = s[0]; if (scrollY !== s[1]) scrollTo(0, s[1]);
+}
 function cmFade(el, y = 6){ if (!el || reducedMotion()) return; el.animate([{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'none' }], { duration: 180, easing: CM_EASE }); }
 function cmPop(el){ if (!el || reducedMotion()) return; el.animate([{ transform: 'scale(.8)' }, { transform: 'scale(1.12)', offset: .5 }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }); }
 const CM_TABS = ['.hubtabs', '.h7tabs .tabl', '.mkatl', '.hqb-t .hq-subj', '.hqb-yr', '.h7ppshow', '.h7ppsubj', '.h7pptabs', '.hrsswitch', '.rschips', '.pltabs > span'], CM_ON = '[aria-selected="true"],[aria-pressed="true"],[aria-checked="true"]';
@@ -26885,8 +26924,8 @@ document.addEventListener('click', e => {
   if (act === 'cm-qf'){ cmQf = !cmQf; ls.set('md-qf', cmQf); hqRedraw(); if (cmQf) cmUnfold($('#hqbpanel .hqb-opts')); return $('#hqbpanel .cm-qf')?.focus({ preventScroll: true }); }
   if (act === 'cm-paper') return cmMenu(a, [...document.querySelectorAll('#hqbpanel .hqb-foot .hq-lk')].map(cmPress));
   if (act === 'cm-papers') return cmMenu(a, [...document.querySelectorAll('#abr > .btn[hidden]')].map(cmPress));
-  if (act === 'cm-fold' && a.dataset.v === 'done'){ cmDn = !cmDn; ls.set('md-pldone', cmDn); todoRefresh(); if (cmDn) cmUnfold($('#tdo .cm-done .cm-in')); return $('#tdo .cm-done h2 button')?.focus({ preventScroll: true }); }
-  if (act === 'cm-fold'){ const v = a.dataset.v; cmOpen = cmOpen === v ? '' : v; plAddTo = ''; plAddStop(); ls.set('md-plopen', cmOpen); if (cmOpen) todoTab = cmOpen; todoRefresh(); if (cmOpen) cmUnfold($('#tdo .plls .cm-in')); return $(`#tdo [data-act="cm-fold"][data-v="${v}"]`)?.focus({ preventScroll: true }); }
+  if (act === 'cm-fold' && a.dataset.v === 'done'){ cmDn = !cmDn; ls.set('md-pldone', cmDn); cmFoldLists(() => todoRefresh()); return $('#tdo .cm-done h2 button')?.focus({ preventScroll: true }); }
+  if (act === 'cm-fold'){ const v = a.dataset.v; cmOpen = cmOpen === v ? '' : v; plAddTo = ''; plAddStop(); ls.set('md-plopen', cmOpen); if (cmOpen) todoTab = cmOpen; cmFoldLists(() => todoRefresh(), () => $(`#tdo .plls .plx[data-v="${CSS.escape(v)}"] .plh`)); return $(`#tdo [data-act="cm-fold"][data-v="${v}"]`)?.focus({ preventScroll: true }); }
   if (act === 'cm-note'){ cmNote = true; todoRefresh(); cmUnfold($('#tdo .plnote')); return $('#dnin')?.focus(); }
   if (act === 'cm-subj') return cmSubjMenu(a);
 }, true);
