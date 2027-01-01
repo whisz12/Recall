@@ -10,6 +10,16 @@ Read this first in any new chat about Recall. It explains what the app is, where
 
 ---
 
+## Every subject has a list, and its tasks get that subject (build 20270102023537, 2 Jan 2027)
+
+- **A list for each subject, for everyone** (`todoSubjLists`, run when Plan is drawn): made once for each subject (`S.settings.plMade`), so one that's deleted stays deleted. A list they already have with the subject's name is used. It waits for the account's first sync (`plSeedOk`), and the id is `Ls-` plus the subject's id, so two devices make the same one. `todoLists` entries now also hold `s` (the subject) and `sn` (its name then): rename the subject and the list follows; call the list something without the subject's name in it and it lets go. An empty one goes when its subject is deleted. New ones go beside the subject lists already there, or first.
+- **Icons** (`todoListIcon`) on the left of every list and by an open list's name: the subject's in its colour, grey for the rest.
+- A task added to or moved into a list with a subject's name (Physics, or one made on Plan like 3U Maths; capitals don't matter) takes that subject: `todoListSubj`, `todoSubjIn`, used by `plQuick`, `todoAdd` and `todoPlace`. Adding under a sublist named after a subject uses that one. Other lists leave the subject alone, and so does Today. A 3U Maths task moved into Maths stays 3U Maths. It can still be changed by hand afterwards.
+- `todoSubjOnce` (flag `S.settings.plSubjs`): once for each person, tasks with no subject already in such lists got theirs. One with a subject is never changed.
+- **Move to… and Subject… on the select bar** opened underneath the bar (Jeremy's screenshot). `todoBMenu` opens them above it and they scroll if they're tall.
+- **Selecting:** a sublist's box sat on top of its name; it's to the left of it now.
+- Code: `tools/plan_b/subj.py`, then `lists.py` (both applied). Tests that make their own lists set `plMade` first. `plan_slists_t.js` is new. Tests: `plan_subj_t.js` (`MOBILE=1`), menus in `plan_sub_t.js`.
+
 ## Plan is design B, and Today takes part of a counted task (build 20270102020207, 2 Jan 2027)
 
 Jeremy found Plan cramped and convoluted. Of three drafts (https://claude.ai/artifact/QmWyu4FXJat5zevoykbHiy) he picked B. Code: `tools/plan_b/` (`plan.js`, `part.js`, `plan.css`, put in by `edit.py`, already applied to `src`). **It wins over anything older about Plan's layout.**

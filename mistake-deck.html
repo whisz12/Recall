@@ -7643,10 +7643,10 @@ html:is(.lh,#_#__) .tdnc button.tdpt{display:inline-flex;align-items:center;widt
 html:is(.lh,#_#__) .tdo.pl.cm.plb .pllt{margin:0 0 20px;font:400 24px/1.25 var(--ui);color:var(--fg)}
 html:is(.lh,#_#__) .tdo.pl.cm.plb .plls .plx{border:0}
 html:is(.lh,#_#__) .tdo.pl.cm.plb .plls .plx:not(.open) .plh{height:52px}html:is(.lh,#_#__) .tdo.pl.cm.plb .plls .plx:not(.open) .plh h2{flex:1;min-width:0}
-html:is(.lh,#_#__) .tdo.pl.cm.plb .plls .plx:not(.open) .plh h2 button{width:100%;height:52px;justify-content:space-between;gap:16px;font-size:18px;color:var(--fg);cursor:pointer}
-html:is(.lh,#_#__) .tdo.pl.cm.plb .plls .plx:not(.open) .plh h2 button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:transform .18s var(--ease)}
-@media (hover:hover){html:is(.lh,#_#__) .tdo.pl.cm.plb .plls .plx:not(.open) .plh h2 button:hover span{transform:translateX(4px)}}
-html:is(.lh,#_#__) .tdo.pl.cm.plb .pllnew .plnew{height:48px;font-size:15px;text-decoration:none}html:is(.lh,#_#__) .tdo.pl.cm.plb .pllnew .plh{height:52px}
+html:is(.lh,#_#__) .tdo.pl.cm.plb .plls .plx:not(.open) .plh h2 button{width:100%;height:52px;justify-content:flex-start;gap:16px;font-size:18px;color:var(--fg);cursor:pointer}
+html:is(.lh,#_#__) .tdo.pl.cm.plb .plls .plx:not(.open) .plh h2 button .plln{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:transform .18s var(--ease)}
+@media (hover:hover){html:is(.lh,#_#__) .tdo.pl.cm.plb .plls .plx:not(.open) .plh h2 button:hover .plln{transform:translateX(4px)}}
+html:is(.lh,#_#__) .tdo.pl.cm.plb .pllnew .plnew{display:flex;align-items:center;gap:17px;height:52px;padding:0 0 0 1px;font-size:15px;text-decoration:none}.pllnew .plnew svg{width:18px;height:18px}.pllic{flex:none}.pllic svg{display:block;width:20px;height:20px}html:is(.lh,#_#__) .tdo.pl.cm.plb .plx.open > .plh{gap:14px}.plx.open > .plh > .pllic svg{width:22px;height:22px}html:is(.lh,#_#__) .tdo.pl.cm.plb .pllnew .plh{height:52px}
 /* one list */
 html:is(.lh,#_#__) .tdo.pl.cm.plb .pllback{height:34px;margin:-4px 0 8px;gap:8px}.pllback svg{width:11px;height:11px}
 html:is(.lh,#_#__) .tdo.pl.cm.plb .plx.open > .plh{height:auto;min-height:34px;cursor:default}html:is(.lh,#_#__) .tdo.pl.cm.plb .plx.open > .plh h2{min-width:0;font:400 24px/1.25 var(--ui);overflow-wrap:break-word}
@@ -7680,6 +7680,8 @@ html:is(.lh,#_#__) .tdo.pl.cm.plb .pltop{flex-wrap:nowrap;gap:8px}html:is(.lh,#_
 html:is(.lh,#_#__) .tdo.pl.cm.plb .pll1 > .plbx.pltd{margin-left:0;margin-right:0;padding:0}
 }
 @media (pointer:coarse){html:is(.lh,#_#__) .tdo.pl.cm.plb .pllback{height:44px}html:is(.lh,#_#__) .tdo.pl.cm.plb .tdl > .tdr:not(.tdh):not(.tdgap){min-height:54px}}
+/* picking a whole sublist: its box sits to the left of its name, not on it */
+html:is(.lh,#_#__) .tdo.pl.cm.plb.selmode .plls .tdl > .tdr.tdh > .tdselb:not(.ghost){left:-27px;width:18px;height:18px;margin-top:-9px}@media (max-width:1199px){html:is(.lh,#_#__) .tdo.pl.cm.plb.selmode .plls .tdl > .tdr.tdh > .tdselb:not(.ghost){left:-23px}}@media (max-width:700px){html:is(.lh,#_#__) .tdo.pl.cm.plb.selmode .plls .tdl > .tdr.tdh > .tdselb:not(.ghost){left:-19px;width:16px;height:16px;margin-top:-8px}}
 /* end of Plan, design B */
 </style>
 
@@ -12799,8 +12801,46 @@ function todoShareMenu(id, anchor){
 function todoShareSet(id, q){ closeMenu(); todoSave(todoAll().map(z => { const s = z.id === id && todoShare(z)._s; return s ? todoPut({ ...z, tq: Math.max(1, Math.min(z.of - s.b, q)), tb: s.b }, z.n || 0) : z; }), 'how many today'); todoRefresh(); }
 /* taken out of its own list: it lives in Today only */
 const todoOnlyToday = x => { const y = { ...todoNoTd(x), l: 'today' }; if (x.to != null) y.o = x.to; return y; };
+/* a list (or a sublist) with the same name as a subject gives a task you put in it that subject: Physics, or one made on Plan like 3U Maths. Any other list
+   leaves it alone. A task that's already under a subject of Plan's inside it (3U Maths, in Maths) keeps that */
+const todoNm = t => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase();
+function todoNameSubj(nm){ const t = todoNm(nm); if (!t) return null; const n = kids(null).find(s => todoNm(s.name) === t); if (n) return { s: n.id }; const c = todoCats().find(c => todoNm(c.name) === t); return c ? { s: c.parent && nodeOf(c.parent) ? c.parent : null, tc: c.id } : null; }
+const todoListSubj = l => { const u = todoULists().find(x => x.id === l); return u?.s && nodeOf(u.s) ? { s: u.s } : todoNameSubj(todoTabName(l)); };
+/* after an account's first sync, or a little after opening without one: a newer copy from another device wins */
+const plSeedOk = () => S.ready && Date.now() - cmT0 > 6000 && (!cloudOn() || !!cloud.lastSync);
+/* every subject has a list (2 Jan 2027). One you already have with its name is used. Made once for each subject (plMade), so one you delete stays deleted.
+   The list knows its subject (s) and what it was called (sn): rename the subject and the list follows; call the list something else and it lets go.
+   Its id comes from the subject, so two devices make the same list, not two */
+function todoSubjLists(){
+  if (!plSeedOk()) return; const made = { ...(S.settings.plMade || {}) }, L = todoULists().map(x => ({ ...x })), add = [], had = todoNm, names = new Set(todoTabs().map(t => had(t[1]))); let ch = false;
+  L.forEach(u => { if (u.s && nodeOf(u.s) && !had(u.name).includes(had(u.sn))){ delete u.s; delete u.sn; ch = true; } });
+  kids(null).filter(n => !n.virtual).forEach(n => {
+    let u = L.find(x => x.s === n.id); if (!u && (u = L.find(x => !x.s && had(x.name) === had(n.name)))){ u.s = n.id; u.sn = n.name; ch = true; }
+    if (u){ if (u.sn !== n.name){ if (had(u.name) === had(u.sn)) u.name = n.name; u.sn = n.name; ch = true; } } else if (!made[n.id] && !names.has(had(n.name))){ L.push({ id: 'Ls-' + n.id, name: n.name, s: n.id, sn: n.name }); add.push('Ls-' + n.id); }
+    if (!made[n.id]){ made[n.id] = 1; ch = true; } });
+  /* the subject was deleted: its list goes too if there's nothing in it */
+  const keep = L.filter(x => { const gone = x.s && x.id === 'Ls-' + x.s && !nodeOf(x.s) && !todoAll().some(t => t.l === x.id); if (gone){ delete made[x.s]; ch = true; } return !gone; }); if (!ch) return;
+  S.settings = { ...S.settings, todoLists: keep, plMade: made };
+  if (add.length){ const own = new Set(keep.filter(x => x.s && !add.includes(x.id)).map(x => x.id)), ks = todoKeys().filter(k => !add.includes(k)), was = Array.isArray(S.settings.todoOrder) ? S.settings.todoOrder : []; let at = ks.indexOf(plLead()); ks.forEach((k, i) => { if (own.has(k)) at = i; }); ks.splice(at + 1, 0, ...add);
+    was.forEach((k, i) => { if (ks.includes(k)) return; let j = -1; for (let p = i - 1; p >= 0 && j < 0; p--) j = ks.indexOf(was[p]); ks.splice(j + 1, 0, k); }); S.settings.todoOrder = ks; }
+  saveSettings();
+}
+/* a list's icon: its subject's, in its colour; grey for the rest */
+function todoListIcon(k){
+  const g = todoListSubj(k), c = g?.tc && todoCat(g.tc), n = g?.s && nodeOf(g.s), a = subjAutoIcon(todoTabName(k));
+  return `<span class="pllic" style="color:${c ? c.color : n ? scol(n.id) : 'var(--fg-3)'}" aria-hidden="true">${subjIconSvg(c ? todoCatIcon(c) : n ? subjIconKey(n) : { doing: 'target', hw: 'pencil', all: 'bookopen', later: 'clock', other: 'stack' }[k] || (a === 'stack' ? 'folder' : a))}</span>`;
+}
+{ const t = setInterval(() => { if (!plSeedOk()) return; clearInterval(t); if (view.name === 'todo' && !document.activeElement?.closest?.('#tdo input') && !tdDrag && !plLd && !$('#menu')) todoRefresh(); }, 1500); }
+function todoSubjIn(x, g){ if (!g || x.k || (x.s === g.s && (!g.tc || x.tc === g.tc))) return x; const { tc, ...y } = x; return { ...y, ...g }; }
+/* once: tasks with no subject that are already in a list like that. A little after opening, so a newer copy from another device wins */
+function todoSubjOnce(){
+  if (S.settings.plSubjs || !plSeedOk()) return; const at = new Map();
+  for (const k of todoKeys()){ const g = todoListSubj(k); let h = null; todoAll().filter(x => todoL(x) === k).sort((a, b) => todoOrd(a, k) - todoOrd(b, k)).forEach(x => { if (x.k === 'h'){ h = todoNameSubj(x.t); return; } const q = h || g; if (q && !x.k && !x.s && !x.tc) at.set(x.id, q); }); }
+  S.settings = { ...S.settings, plSubjs: 1, ...(at.size ? { todos: todoAll().map(x => at.has(x.id) ? todoSubjIn(x, at.get(x.id)) : x) } : {}) }; saveSettings();
+}
 /* a real move to list l. Moved while looking at Today, it leaves Today; moved from its own list, it keeps its place in Today */
-function todoPlace(x, l, from = todoTab){
+function todoPlace(x0, l, from = todoTab){
+  const x = todoSubjIn(x0, todoListSubj(l));
   if (l === 'today') return todoAlso(x) ? todoOnlyToday(x) : { ...todoNoTd(x), l };
   const y = todoAlso(x) && from !== 'today' ? { ...x } : todoNoTd(x); if (l === 'all') delete y.l; else y.l = l; return y;
 }
@@ -13104,7 +13144,9 @@ function todoBMenu(kind, anchor){
   m.innerHTML = kind === 'move' ? (todoTab !== 'today' && !todoHid().includes('today') ? `<button data-act="todo-baddtoday">Add to ${esc(todoTabName('today'))}</button><hr>` : '') + `<div class="mlabel">Move ${todoSel.size} to</div>` + todoTabs().filter(([k]) => k !== todoTab).map(([k, l]) => `<button data-act="todo-bmoveto" data-l="${k}">${esc(l)}</button>`).join('')
     : `<div class="mlabel">Subject for ${todoSel.size}</div>` + todoSubjOpts(null, 'data-act="todo-bsubjto"') + `<button class="tdsubm" data-act="todo-bsubjto" data-s=""><span class="sdot2" style="--sc:var(--fg-3)"></span>No subject</button>`;
   document.body.appendChild(m); const r = anchor.getBoundingClientRect();
-  m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left)) + 'px'; m.style.top = Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6) + 'px'; m.querySelector('button')?.focus();
+  /* the bar floats at the bottom of the page: its menu opens above it, and scrolls if there isn't room for all of it */
+  m.style.zIndex = 130; const q = anchor.closest('.tdselbar')?.getBoundingClientRect(), up = q && q.top > innerHeight / 2; if (up){ m.style.maxHeight = q.top - 24 + 'px'; m.style.overflowY = 'auto'; }
+  m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left)) + 'px'; m.style.top = (up ? Math.max(8, q.top - m.offsetHeight - 8) : Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6)) + 'px'; m.querySelector('button')?.focus();
 }
 function todoBatchAct(act, a){
   const ids = new Set(todoSel), n = ids.size; if (!n) return;
@@ -13244,7 +13286,7 @@ function todoAdd(){
   const est = todoNewMin, of = todoNewOf; todoNewMin = 0; todoNewOf = 0;
   const page = $('#tdo')?.dataset.subj || null, nx = tdNextTc && todoCat(tdNextTc) ? 'tc:' + tdNextTc : null; tdNextTc = null;
   const fv = nx || todoEff(page) || page, cat = fv?.startsWith('tc:') ? todoCat(fv.slice(3)) : null;
-  const subj = cat ? cat.parent || null : fv, tcx = cat ? { tc: cat.id } : {};
+  const own = fv ? null : todoListSubj(todoTab), subj = own ? own.s : cat ? cat.parent || null : fv, tcx = own ? (own.tc ? { tc: own.tc } : {}) : cat ? { tc: cat.id } : {};
   if (todoRepDays.size){
     const days = [...todoRepDays].sort(), r = { id: uid('r'), t: t.slice(0, 200), s: subj, ...tcx, days, at: Date.now(), ...(est ? { m: est } : {}), ...(of ? { of } : {}) };
     undoTx = null; undoLabel = 'add repeating task'; undoRecordSettings();
@@ -25737,9 +25779,9 @@ function plDayOpen(k){
 function plQuick(l, t, hid){
   if (plNewH){ const id = plNewSub(l, t); const i = $('#root .plin'); if (i) i.value = ''; return plAddStart(l, id); }   /* named: now its first task */
   const f = todoEff(null), cat = f?.startsWith('tc:') ? todoCat(f.slice(3)) : null;
-  const x = { id: uid('t'), t: t.slice(0, 200), s: cat ? cat.parent || null : f, ...(cat ? { tc: cat.id } : {}), done: 0, at: Date.now() }; if (l !== 'all') x.l = l;
-  let all = todoAll(); if (hid && all.some(z => z.id === hid)){ const q = plSlot(all, l, hid), last = plSection(all, l, hid).filter(z => !z.k && (z.s || z.tc)).pop(); all = q.all; x.o = q.o; if (!x.s && !x.tc && last){ x.s = last.s || null; if (last.tc) x.tc = last.tc; } }   /* the same subject as the rest of the sublist */
-  todoSave([...all, x], 'add task'); todoTab = l; const i = $('#root .plin'); if (i) i.value = ''; todoRefresh(); document.querySelector(`.tdr[data-tid="${x.id}"]`)?.classList.add('tdnew');
+  const g = (hid && todoNameSubj(todoAll().find(z => z.id === hid)?.t)) || todoListSubj(l), x = todoSubjIn({ id: uid('t'), t: t.slice(0, 200), s: cat ? cat.parent || null : f, ...(cat ? { tc: cat.id } : {}), done: 0, at: Date.now() }, g); if (l !== 'all') x.l = l;
+  let all = todoAll(); if (hid && all.some(z => z.id === hid)){ const q = plSlot(all, l, hid), last = plSection(all, l, hid).filter(z => !z.k && (z.s || z.tc)).pop(); all = q.all; x.o = q.o; if (last && !x.tc && (!x.s || x.s === last.s)){ x.s = last.s || null; if (last.tc) x.tc = last.tc; } }   /* the same subject as the rest of the sublist */
+  todoSave([...all, x], 'add task'); todoTab = l; const i = $('#root .plin'); if (i) i.value = ''; todoRefresh(); if (f && !todoMatch(x, f)) toast(`Added under ${todoFName(x.tc ? 'tc:' + x.tc : x.s)} · you’re only seeing ${todoFName(f)}`, 2600); document.querySelector(`.tdr[data-tid="${x.id}"]`)?.classList.add('tdnew');
 }
 document.addEventListener('keydown', e => { const i = e.target; if (!i?.classList?.contains('plin')) return;
   if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); e.stopPropagation(); const v = i.value.replace(/\s+/g, ' ').trim(); if (v) plQuick(i.dataset.l, v, i.dataset.h); else { plAddStop(); todoRefresh(); } }
@@ -27065,17 +27107,17 @@ function pllRows(k){
 }
 function pllOpen(k){
   const nm = todoTabName(k), all = plWith(k, () => todoList(null)), n = todoNum(all), done = todoTicked(k).length, subs = all.some(x => x.k === 'h'), one = new Set(plWith(k, () => todoListShow(null)).filter(x => !x.k).map(x => plTag(x)?.n).filter(Boolean)).size < 2, rows = pllRows(k);
-  const head = todoTabRen === k ? plListHead(k) : `<div class="plh"><h2>${esc(nm)}</h2><span class="grow"></span>${done ? tdClr(done, k, '', nm) : ''}<button type="button" class="abi cm-dots" data-act="pl-list" data-v="${k}" aria-haspopup="true" aria-label="Rename, move or delete ${esc(nm)}" title="Rename, move or delete this list">${MO_DOTS}</button></div>`;
+  const head = todoTabRen === k ? plListHead(k) : `<div class="plh">${todoListIcon(k)}<h2>${esc(nm)}</h2><span class="grow"></span>${done ? tdClr(done, k, '', nm) : ''}<button type="button" class="abi cm-dots" data-act="pl-list" data-v="${k}" aria-haspopup="true" aria-label="Rename, move or delete ${esc(nm)}" title="Rename, move or delete this list">${MO_DOTS}</button></div>`;
   return `<div class="plx open" data-pl="${k}" data-v="${k}"><button type="button" class="cm-q pllback" data-act="cm-fold" data-v="${k}">${PLL_BACK}All lists</button>${head}<p class="plsum">${n ? n + ' to do' : done ? 'All done' : 'Nothing here yet'}</p>
     <div class="cm-in"><div class="tdl${one ? ' one' : ''}" data-pl="${k}">${rows}</div>${plAddTo === k && !plAddH ? `<div class="plsin">${plInput(k)}</div>` : ''}${subs || (plAddTo === k && !plAddH && !plNewH) ? '' : `<button type="button" class="plnt" data-act="pl-add" data-v="${k}" aria-label="New task in ${esc(nm)}">${PL_PLUS}New task</button>`}${plAddTo === k && plNewH ? '' : `<button type="button" class="plsub" data-act="pl-sub" data-v="${k}">${PL_PLUS}New sublist</button>`}</div></div>`;
 }
 function cmLists(){
   const ks = todoKeys().filter(k => k !== plLead()); if (plAddTo && ks.includes(plAddTo)) cmOpen = plAddTo; if (!ks.includes(cmOpen)) cmOpen = '';
-  const row = k => todoTabRen === k ? `<div class="plx${plApart(k)}" data-pl="${k}" data-v="${k}">${plListHead(k)}</div>` : `<div class="plx${plApart(k)}" data-pl="${k}" data-v="${k}"><div class="plh"><h2><button type="button" data-act="cm-fold" data-v="${k}"><span>${esc(todoTabName(k))}</span><small>${plWith(k, () => todoNum(todoList(null))) || ''}</small></button></h2></div></div>`;
+  const row = k => todoTabRen === k ? `<div class="plx${plApart(k)}" data-pl="${k}" data-v="${k}">${plListHead(k)}</div>` : `<div class="plx${plApart(k)}" data-pl="${k}" data-v="${k}"><div class="plh"><h2><button type="button" data-act="cm-fold" data-v="${k}">${todoListIcon(k)}<span class="plln">${esc(todoTabName(k))}</span><small>${plWith(k, () => todoNum(todoList(null))) || ''}</small></button></h2></div></div>`;
   const a = ks.filter(k => !plApart(k)), z = ks.filter(k => plApart(k));
   /* while a task is being dragged and a list fills the panel, the others are names along the top to let go on */
   const drops = cmOpen ? `<div class="pltabs pldrops" aria-hidden="true">${[plLead(), ...ks.filter(k => k !== cmOpen)].map((k, i) => `<span data-v="${k}"${i ? '' : ' class="pld0"'}>${esc(todoTabName(k))}</span>`).join('')}</div>` : '';
-  return `<section class="plr plls${cmOpen ? ' on' : ''}"><div class="plbx" tabindex="0" role="region" aria-label="Your lists">${cmOpen ? pllOpen(cmOpen) : `<h2 class="pllt">Lists</h2>${a.map(row).join('')}<div class="pllnew">${plNewList()}</div>${z.map(row).join('')}`}</div>${drops}</section>`;
+  return `<section class="plr plls${cmOpen ? ' on' : ''}"><div class="plbx" tabindex="0" role="region" aria-label="Your lists">${cmOpen ? pllOpen(cmOpen) : `<h2 class="pllt">Lists</h2>${a.map(row).join('')}<div class="pllnew">${plNewList().replace('>New list<', `>${PL_PLUS}New list<`)}</div>${z.map(row).join('')}`}</div>${drops}</section>`;
 }
 /* into a list and back: it comes in from the side it's on, and the names are where you left them */
 function pllGo(v, quiet){
@@ -27098,7 +27140,7 @@ function cmFoldOnce(){
 }
 { const o = plHtml; plHtml = function(){
   if (view.name === 'cal') return o.apply(this, arguments);
-  cmFoldOnce(); const h = o.apply(this, arguments), t = document.createElement('div'); t.innerHTML = h; const el = t.firstChild, f = todoEff(null), top = el.querySelector('.pltop'), main = el.querySelector('.pll1'), acts = top.querySelector('.placts');
+  cmFoldOnce(); todoSubjLists(); todoSubjOnce(); const h = o.apply(this, arguments), t = document.createElement('div'); t.innerHTML = h; const el = t.firstChild, f = todoEff(null), top = el.querySelector('.pltop'), main = el.querySelector('.pll1'), acts = top.querySelector('.placts');
   el.classList.add('cm', 'plb'); const cat = f?.startsWith('tc:') ? todoCat(f.slice(3)) : null, nm = !f ? 'All subjects' : cat ? cat.name : nodeOf(f)?.name || 'All subjects', selOn = todoSelMode || todoSel.size > 0;
   /* the date, how much there is, and three quiet buttons on one line */
   const hd = document.createElement('div'); hd.className = 'cm-pd'; const h1 = main.querySelector('h1'), sum = main.querySelector('.plsum'), nt = main.querySelector('.plnote'); hd.append(h1, sum); top.querySelector('.plsubs').replaceWith(hd);
