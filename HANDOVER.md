@@ -10,6 +10,13 @@ Read this first in any new chat about Recall. It explains what the app is, where
 
 ---
 
+## The filters on Past papers (build 20270102014804, 2 Jan 2027)
+
+- Three equal boxes (`.ppfbx` around each `.h7ppf`) across the width of the search; one that's set is bright (`.set`, kept right in `phPapers`), one on "Any" is grey. In a narrow column (under 345px, an iPad) the section has its own line.
+- Has solutions and Not done yet are tick boxes (`PP_TICK`). Import is beside Filters (`.phimp`, on a computer too now), Clear at the right of the tick boxes.
+- An empty list (`.ppnone`) says what's missing and offers the ones that match in All papers with the same filters (`pp-look`).
+- Everything in that column starts at the search box's edge. Jeremy saw a picture and approved it. Test: `papers_filters_t.js`.
+
 ## Other, folding, and squeezed sublist names (build 20270102005021, 2 Jan 2027)
 
 - **Other** is the sixth built-in list (`TODO_TABS0`, key `other`), for anything that isn't for a subject. It's last, under his own lists, until it's moved (`todoTabs`), and a new list goes above it while it's last. While it's last there's a 40px gap above it (`plApart`, `.plx.apart`), at Jeremy's request. It isn't shown if someone already has a list of their own called Other, unless a task is in it. A build older than this shows its tasks under Revision.

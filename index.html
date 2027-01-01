@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20270102005021";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20270102014804";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 /* side tabs on any screen with room: an iPad held upright too (from 28 Dec 2026), so turning it doesn't change the app. A phone on its side is wide but not tall, and keeps the phone's layout */
 if (innerWidth >= 900 || (innerWidth >= 700 && Math.min(screen.width, screen.height) >= 700)) document.documentElement.classList.add('desktop', 'hosted');
@@ -6995,6 +6995,17 @@ html:is(.lh,#_#__) body.desktop .h7ppr{padding:16px 28px 16px 48px}html:is(.lh,#
 html:is(.lh,#_#__) body.desktop :is(.h7ppgh,.h7ppfh){padding-left:48px;padding-right:28px;font-size:13px}
 html:is(.lh,#_#__) body.desktop .h7ppr1{padding:52px 64px}
 html:is(.lh,#_#__) .h7ppv h1,html:is(.lh,#_#__) .h7ppv h2{font-size:24px}
+
+/* the filters line up with the search box, and everything in the column starts at the same edge (2 Jan 2027) */
+html:is(.lh,#_#__) .ppfbx{position:relative;flex:1 1 0;min-width:0;display:block}html:is(.lh,#_#__) .ppfbx::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--fg-3);border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
+html:is(.lh,#_#__) .ppfbx > .h7ppf{appearance:none;-webkit-appearance:none;width:100%;max-width:none;height:40px;padding:0 26px 0 12px;background:none;color:var(--fg-3);text-overflow:ellipsis;cursor:pointer}html:is(.lh,#_#__) .ppfbx > .h7ppf:is(:hover,.set){color:var(--fg)}html:is(.lh,#_#__) .ppfbx option{background:var(--surface);color:var(--fg)}
+html:is(.lh,#_#__) .h7ppfs{flex-wrap:nowrap}html:is(.lh,#_#__) .ppticks{gap:24px;min-height:28px}html:is(.lh,#_#__) .ppticks .grow{flex:1}
+html:is(.lh,#_#__) .ppticks .pptog{display:flex;align-items:center;gap:10px;height:28px;padding:0;border:0;background:none;color:var(--fg-3);font-weight:400;white-space:nowrap}html:is(.lh,#_#__) .ppticks .pptog:is(:hover,[aria-pressed="true"]){background:none;color:var(--fg)}
+.pptog > i{display:block;width:16px;height:16px;box-sizing:border-box;border:1px solid var(--fg-3);color:transparent;flex:none}.pptog > i svg{display:block;width:14px;height:14px}.pptog[aria-pressed="true"] > i{background:var(--accent-btn);border-color:var(--accent-btn);color:var(--btn-fg)}
+html:is(.lh,#_#__) body.desktop .phfr{justify-content:space-between}html:is(.lh,#_#__) body.desktop .phfr .phimp{display:block}html:is(.lh,#_#__) body.desktop .phfr button b{margin-left:8px;font-weight:400}html:is(.lh,#_#__) body.desktop .phfr button b:empty{display:none}
+.ppnone{padding:28px 0;color:var(--fg-2);font-size:15px;line-height:1.5}.ppnone p{margin:0 0 12px}.ppnone > div{display:flex;flex-wrap:wrap;gap:8px 24px}html:is(.lh,#_#__) .ppnone .link{padding:0;font-size:13px}
+html:is(.lh,#_#__) body.desktop .h7pplist > :is(.ppnone,.h7none,.h7ppby,.ppcredit,.h7ppsum){margin-left:0;margin-right:0;padding-left:48px;padding-right:28px}
+html:is(.lh,#_#__) .ppfbx:first-child{flex-grow:1.3}html:is(.lh,#_#__) #ppclear{padding:0;white-space:nowrap}.h7pph{container-type:inline-size}@container (max-width:345px){html:is(.lh,#_#__) .h7ppfs:not(.ppticks){flex-wrap:wrap}html:is(.lh,#_#__) .ppfbx:first-child{flex:1 1 100%}html:is(.lh,#_#__) .ppticks{gap:14px}}.h7pp.phopen .ppnone [data-act="pp-clear"]{display:none}@media (max-width:700px){html:is(.lh,#_#__) .ppfbx > .h7ppf{height:44px;padding:0 20px 0 10px}html:is(.lh,#_#__) .ppfbx::after{right:10px}}
 
 /* ---- Notes ---- */html:is(.lh,#_#__) .mkxchip{font-size:13px}
 .nl{display:flex;flex-direction:column;gap:0;max-width:680px}
@@ -16064,6 +16075,7 @@ async function ppAction(act, a, e){
     case 'pp-copydiag': return ppDiagText().then(s => navigator.clipboard.writeText(s)).then(() => toast('Copied. Paste it to Jeremy.'), () => toast('Couldn’t copy. Select the text and copy it.'));
     case 'pp-grp': { ppOpen.has(v) ? ppOpen.delete(v) : ppOpen.add(v); ls.set('md-pp-open', [...ppOpen].slice(-60)); return h7ppRefresh(); }
     case 'pp-by': ppBy = v; ls.set('md-pp-by', v); return h7ppRefresh();
+    case 'pp-look': pp.show = ''; pp.todo = false; ppSave(); return renderPapers();
     case 'pp-show': pp.show = v === 'all' ? '' : v; ppQ = ''; ppSave(); return renderPapers();
     case 'pp-mall': pp.mall = true; ppSave(); return renderPapers();
     case 'pp-h7menu': { const r = a.getBoundingClientRect(); return ppMenu(a.dataset.k, { x: r.left, y: r.bottom + 4 }); }
@@ -16414,6 +16426,7 @@ function ppPreview(it){
     </div>
   </div>`;
 }
+const PP_TICK = '<i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.3 6.8 11 12 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
 function renderPapers(partial){
   if (!ppIdxP) ppLoad();
   const keepTop = $('#h7pplist')?.scrollTop || 0;
@@ -16434,13 +16447,15 @@ function renderPapers(partial){
     : [['Carry on', 'carry', carry], ...PP_SECS.map(([k, name]) => [name, k, list.filter(i => i.sec === k).sort(byY)])]).filter(g => g[2].length);
   const doneSum = show === 'done' && list.length ? (() => { const sc = list.map(i => ppScore(i.paper)).filter(x => x.of), av = sc.length ? Math.round(sc.reduce((a, x) => a + x.got / x.of * 100, 0) / sc.length) : null;
     return `<div class="h7ppsum"><span><b>${list.length}</b> done${av !== null ? ` · average <b>${av}%</b>` : ''}</span><button class="link" data-act="prs-open" data-s="${s.k}" data-c="${wide ? '' : c}">Results over time</button></div>`; })() : '';
-  const empty = show === 'mine' ? `<p class="h7none">${q || pp.school || pp.y || pp.sec || pp.sol ? 'None of your papers match.' : `You haven’t added any ${esc(wide ? s.name : PP_COURSE[c].name)} papers yet. Open one from All papers, or import your own.`} <button class="link" data-act="pp-show" data-v="all">All papers</button></p>`
-    : show === 'done' ? `<p class="h7none">${q || pp.school || pp.y || pp.sec || pp.sol ? 'None of your finished papers match.' : `No ${esc(wide ? s.name : PP_COURSE[c].name)} papers done yet. When you finish marking one, it shows up here with your mark.`}</p>` : '';
+  const filt = pp.school || pp.y || pp.sec || pp.sol, name = esc(wide ? s.name : PP_COURSE[c].name);
+  const what = () => [pp.y, pp.school, pp.sec ? ppSecName(pp.sec).replace(/^(Trial|Half|Other)/, x => x.toLowerCase()) : 'papers', pp.sol ? 'with solutions' : ''].filter(Boolean).join(' ');
+  const nAll = show !== 'all' && (filt || q) ? (q ? ppFilter(ppSearch(q).filter(i => cs.includes(i.c))) : ppFilter(cs.flatMap(ppItems))).length : 0;
+  const empty = show === 'all' ? '' : `<div class="ppnone"><p>${q ? `${show === 'mine' ? 'None of your papers' : 'No finished papers'} match “${esc(q)}”.` : filt ? `${show === 'mine' ? 'You have no' : 'You haven’t finished any'} ${esc(what())}.` : show === 'mine' ? `You haven’t added any ${name} papers yet. Open one from All papers, or import your own.` : `No ${name} papers done yet. When you finish marking one, it shows up here with your mark.`}</p><div>${nAll ? `<button class="link" data-act="pp-look">See ${nAll} in All papers</button>` : !filt && !q ? '<button class="link" data-act="pp-show" data-v="all">All papers</button>' : ''}${filt ? '<button class="link" data-act="pp-clear">Clear filters</button>' : ''}</div></div>`;
   if (!pp.sel || !list.some(i => i.key === pp.sel)) pp.sel = (carry[0] || groups[0]?.[2][0])?.key || '';
   const sel = pp.sel ? ppItemOf(pp.sel) : null;
   const schools = [...new Set(all.filter(i => i.sec !== 'hsc').map(i => i.school))].sort((a, b) => a.localeCompare(b)), years = [...new Set(all.map(i => i.year))].sort((a, b) => b - a);
   if (pp.school && !schools.includes(pp.school)) pp.school = ''; if (pp.sec && !all.some(i => i.sec === pp.sec)) pp.sec = '';
-  const selF = (id, label, cur, opts) => `<select id="${id}" class="h7ppf" aria-label="${label}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(cur) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const selF = (id, label, cur, opts) => `<span class="ppfbx"><select id="${id}" class="h7ppf" aria-label="${label}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(cur) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></span>`;
   const status = !ppLoaded(c) && ppIdxP ? '<p class="h7none">Getting the list of papers from THSC…</p>' : !ppLoaded(c) ? `<p class="h7none">${ppIdxErr === 'offline' ? 'You’re offline, so the THSC list can’t load yet.' : 'Couldn’t reach THSC for the list of papers.'} You can still upload papers. <button class="link" data-act="pp-reload">Try again</button></p>` : '';
   const row = (i, only) => { const p = i.paper, sc = p?.st === 'done' ? ppScore(p) : null, mk = p && p.st !== 'done' && p.qs?.length ? ppScore(p) : null;
     if (show !== 'all') return ppMineRow(i, sc, mk, wide);
@@ -16457,7 +16472,7 @@ function renderPapers(partial){
         ${courseTabs}
         <input id="ppq" class="in" type="search" placeholder="Search, e.g. ruse 2023 trial" value="${esc(ppQ)}" autocomplete="off" spellcheck="false" aria-label="Search past papers">
         <div class="h7ppfs">${selF('ppsecf', 'Section', pp.sec || '', [['', 'Any section'], ...PP_SECS.filter(([k]) => all.some(i => i.sec === k)).map(([k, l]) => [k, l.replace(/ assessments$/, '')])])}${selF('ppyear', 'Year', pp.y, [['', 'Any year'], ...years.map(y => [y, String(y)])])}${selF('ppschool', 'School', pp.school, [['', 'Any school'], ...schools.map(x => [x, x])])}</div>
-        <div class="h7ppfs"><button class="pptog" data-act="pp-tog" data-v="sol" aria-pressed="${!!pp.sol}">Has solutions</button>${show === 'all' ? `<button class="pptog" data-act="pp-tog" data-v="todo" aria-pressed="${!!pp.todo}">Not done yet</button>` : ''}<button class="link" id="ppclear" data-act="pp-clear" ${pp.school || pp.y || pp.sec || pp.sol || pp.todo ? '' : 'hidden'}>Clear</button><span class="grow"></span><button class="link" data-act="pp-ipick">Import</button></div>
+        <div class="h7ppfs ppticks"><button class="pptog" data-act="pp-tog" data-v="sol" aria-pressed="${!!pp.sol}">${PP_TICK}Has solutions</button>${show === 'all' ? `<button class="pptog" data-act="pp-tog" data-v="todo" aria-pressed="${!!pp.todo}">${PP_TICK}Not done yet</button>` : ''}<span class="grow"></span><button class="link" id="ppclear" data-act="pp-clear" ${pp.school || pp.y || pp.sec || pp.sol || pp.todo ? '' : 'hidden'}>Clear</button></div>
       </div>
       <div class="h7pplist" id="h7pplist">${show === 'all' ? status : ''}${doneSum}${q || show !== 'all' ? '' : `<div class="h7ppby" role="group" aria-label="Group papers"><span>Group by</span><button type="button" data-act="pp-by" data-v="school" aria-pressed="${ppBy === 'school'}">School</button><button type="button" data-act="pp-by" data-v="year" aria-pressed="${ppBy === 'year'}">Year</button><button type="button" data-act="pp-by" data-v="none" aria-pressed="${ppBy === 'none'}">Nothing</button></div>`}${groups.map(([name, k, xs]) => h7ppGroup(name, k, xs, q, row)).join('') || (show !== 'all' ? empty : ppLoaded(c) ? `<p class="h7none">No papers match. <button class="link" data-act="pp-clear">Clear the filters</button></p>` : '')}
         ${show !== 'all' ? '' : `<p class="ppcredit">Trial papers and assessment tasks are listed from <a href="https://thsconline.github.io/s/" target="_blank" rel="noopener">THSC Online</a>; HSC papers link to NESA. Recall keeps the list on this device and never re-hosts the papers.</p>`}</div>
@@ -25725,7 +25740,7 @@ function phPapers(){
   if (phPaper && !was && llPhone()){ scrollTo(0, 0); pv?.querySelector('.phback')?.focus({ preventScroll: true }); }
   const box = $('#root .h7pp'), q = $('#ppq'); if (!box || !q) return; box.classList.toggle('phopen', phFilt);
   if (!box.querySelector('.phfr')) q.insertAdjacentHTML('afterend', '<div class="phfr"><button type="button" data-act="ph-filt">Filters<b></b></button><button type="button" class="phimp" data-act="pp-ipick">Import</button></div>');
-  const b = box.querySelector('[data-act="ph-filt"]'), n = phCount(); b.setAttribute('aria-expanded', String(phFilt)); b.querySelector('b').textContent = n || ''; b.setAttribute('aria-label', n ? `Filters, ${n} on` : 'Filters');
+  const b = box.querySelector('[data-act="ph-filt"]'), n = phCount(); b.setAttribute('aria-expanded', String(phFilt)); b.querySelector('b').textContent = n || ''; b.setAttribute('aria-label', n ? `Filters, ${n} on` : 'Filters'); box.querySelectorAll('.h7ppf').forEach(s => s.classList.toggle('set', !!s.value));
 }
 { const o = brMetaHtml; brMetaHtml = function(n){ const h = o.apply(this, arguments); return llPhone() && n && !brMulti.size ? `<span>${n} card${n === 1 ? '' : 's'}</span>${ocrStatus()}<span class="grow"></span><button class="link sm acc" data-act="practise-list">Practise ${n}</button><button type="button" class="phmeta" data-act="ph-cards" aria-label="More for these cards" aria-haspopup="true">${MO_DOTS}</button>` : h; }; }
 function phAction(act, a){
