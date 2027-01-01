@@ -1518,3 +1518,14 @@ Jeremy asked for, over one evening: all of Google Docs' picture features in note
 - **Tasks in a list under 600 px wide** (container query on `.tdl`): name on the first line, details under it, hover buttons over the end of the line. The "Drag to reorder" tip is gone: it covered the count. Test: `todo_narrow_t.js`.
 - **setPos** used to put the caret inside a `<br>` on a blank line, where anything inserted was lost.
 - **Not tried on his iPad:** dragging and sizing pictures with a finger, and the bars over the keyboard. `plan_t`, `mkl_t` and `mkl_img_t` fail the same way on the build before.
+
+## Build 20270101220443: Plan stops glitching, and sublists (1 Jan 2027, night)
+Jeremy: "why does it kinda glitch out", "how do i even add sublists its so buggy and annoying to use", "let me be able to drag these" (the lists), and Done this week "at the bottom of the page under the today tasks".
+- **The glitch:** the slide animation (`MI_LISTS`) knew a task only by its id, but one in Today and in its own list is two rows, so Today's rows flew in from the other column on a delete or an undo. The key is now list + id. A deleted row's ghost fades in a list of its own (`.mighost`).
+- **Redraws:** `mfHtml`/`mfMorph` changes only what's different instead of rebuilding the page, so hover, scrolling, what you're typing and running animations are kept. Rows go by `data-tid`, lists by `data-pl`. It takes a function, not a string: a name being edited is saved first, then the page is worked out. If it ever fails it falls back to the old way.
+- **Selecting moves nothing:** the tick box becomes the select box (`.tdck.pick`) and the bar floats at the bottom. Before: every row moved 32 px, Today dropped by a bar, and two-line rows had their boxes on top of each other.
+- **Sublists** are headings (`k: 'h'`), called sublists everywhere he can see. New sublist is under each open list and in its ⋯; Add is on every sublist (`plAddStart`, `plSlot`), and a new task takes the subject of the others there. Dragging one folds them all up and takes its tasks (`plSubOrder`), and moving one to another list does too. Deleting one keeps its tasks.
+- **Lists** are dragged by their headings (`plLd*`), held first on a touch screen, ⌥↑ and ⌥↓ from the keyboard. Hidden lists keep their place in `todoOrder`.
+- **Done this week** is `cmDone`, under Today, folded on its own (`md-pldone`).
+- **Side lists:** pointing at a row no longer shifts anything. The clock there is gone; the time is in the ⋯ menu.
+- **Tests:** `plan_sub_t.js`, `plan_lists_drag_t.js` (both also `IPAD=1`, `MOBILE=1`), `webkit/plan.py`. Not tried on his iPad. `mi_t`, `mi2_t`, `mi3_t`, `mo_t` and `plan_t` fail the same way on the build before.

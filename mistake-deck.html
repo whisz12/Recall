@@ -6989,7 +6989,7 @@ html:is(.lh,#_#__) body.desktop .hqb-exp{position:absolute;left:-30px;top:0;widt
 html:is(.lh,#_#__) body.desktop .hqb-row.sub{padding-right:0}html:is(.lh,#_#__) body.desktop .hqb-row.sub.on{padding-right:14px}
 html:is(.lh,#_#__) .h7ppv .ppsit1 :is(h2,h3,b){font-size:15px}
 html:is(.lh,#_#__) .h7topics > .h7t:first-child{border-top:0}html:is(.lh,#_#__) .h7topics > .h7t:first-child .h7tr{border-top:0}
-html:is(.lh,#_#__) .pl.cm .plls .tdr:not(:hover):not(:focus-within) .tdtime:not(.set){display:none}html:is(.lh,#_#__) .pl.cm .plls .tdr:not(:hover):not(:focus-within) .tdmore2{display:none}
+html:is(.lh,#_#__) .pl.cm .plls .tdr:not(:hover):not(:focus-within) .tdtime:not(.set){display:none}html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(:hover):not(:focus-within) .tdmore2{display:none}
 html:is(.lh,#_#__) .pl.cm .tdadd > svg{margin-right:16px;margin-left:2px;width:18px;height:18px}html:is(.lh,#_#__) .pl.cm .tdadd{gap:0}
 html:is(.lh,#_#__) body.desktop .phfr [data-act="ph-filt"]::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 9px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
 html:is(.lh,#_#__) body.desktop .phfr [data-act="ph-filt"][aria-expanded="true"]::after{transform:rotate(225deg);margin-bottom:-1px}
@@ -7454,8 +7454,16 @@ html:is(.lh,#_#__) .nnnone{margin:0;max-width:60ch;font-size:15px;line-height:1.
 .nnrules li{border-bottom:1px solid var(--line)}html:is(.lh,#_#__) .nn .nnrule{display:flex;align-items:baseline;gap:24px;width:100%;padding:16px 0;font-size:17px;line-height:27px}.nnrule .nnw{flex:1}.nnrule small{flex:none;font-size:14px;color:var(--fg-3);font-variant-numeric:tabular-nums}.nnrule em{font-style:normal;color:var(--fg-3)}.nnrules.fx .nnw{color:var(--fg-3)}
 /* a task in a narrow list: its name keeps the first line, with the subject and time beside it; In Today, the day, − 2 of 7 + go on a line under it.
    What shows when you point at it lies over the end of the line, so the name never moves (Jeremy, 1 Jan 2027: one letter a line) */
-.tdo .tdl{container-type:inline-size}@container (max-width:600px){html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd{flex-wrap:wrap;row-gap:0;padding-left:38px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdck{margin-left:-38px}html:is(.lh,#_#__) .tdo .tdl > .tdr:not(.tdh):not(.tdgap) > .tdt{flex:1 1 0;min-width:0;order:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdmeta{order:1;flex:none;padding:0;margin-left:auto}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdmore2{order:2}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd::after{content:"";order:3;flex:0 0 100%;height:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > :is(.tdpp,.tdrep,.tdalso,.tdodue,.tdday,.tdnc){order:4;flex:none;margin:0 0 7px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdnc{margin:-7px 0 1px -8px}}@media (max-width:700px){html:is(.lh,#_#__) body:not(.desktop) .tdo .tdl > .tdr.tdd{padding-left:45px}html:is(.lh,#_#__) body:not(.desktop) .tdo .tdl > .tdr.tdd > .tdck{margin-left:-45px}}
-@media (hover:hover){html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) > .tdmore2{position:absolute;right:24px;top:9px;margin:0;width:30px;height:30px;background:var(--bg)}html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) .tdtime:not(.set){position:absolute;right:54px;top:9px;width:30px;height:30px;min-width:0;padding:0;margin:0;justify-content:center;background:var(--bg)}}
+.tdo .tdl{container-type:inline-size}@container (max-width:600px){html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd{flex-wrap:wrap;row-gap:0;padding-left:38px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdck{margin-left:-38px}html:is(.lh,#_#__) .tdo .tdl > .tdr:not(.tdh):not(.tdgap) > .tdt{flex:1 1 0;min-width:0;order:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdmeta{order:2;flex:none;padding:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdmore2{order:1;margin-left:auto}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd::after{content:"";order:3;flex:0 0 100%;height:0}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > :is(.tdpp,.tdrep,.tdalso,.tdodue,.tdday,.tdnc){order:4;flex:none;margin:0 0 7px}html:is(.lh,#_#__) .tdo .tdl > .tdr.tdd > .tdnc{margin:-7px 0 1px -8px}}@media (max-width:700px){html:is(.lh,#_#__) body:not(.desktop) .tdo .tdl > .tdr.tdd{padding-left:33px}html:is(.lh,#_#__) body:not(.desktop) .tdo .tdl > .tdr.tdd > .tdck{margin-left:-33px}}@container (max-width:600px){@media (pointer:coarse){html:is(.lh,#_#__) .tdo.pl .tdl > .tdr.tdd > .tdck{margin-left:-50px}html:is(.lh,#_#__) body:not(.desktop) .tdo.pl .tdl > .tdr.tdd > .tdck{margin-left:-45px}}}
+@media (hover:hover){html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) > .tdmore2{position:absolute;right:24px;top:9px;margin:0;width:30px;height:30px;background:var(--bg)}html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) .tdtime:not(.set){display:none}html:is(.lh,#_#__) .pl.cm .plls .tdr:not(.tdh):not(.tdgap) > .tdt{padding-right:16px}}
+/* sublists */
+.tdl.tdhdrag > .tdhfold{display:none !important}.plsin{padding:4px 0 10px 38px}html:is(.lh,#_#__) .tdo.pl .plin{width:100%;box-sizing:border-box;margin:0}html:is(.lh,#_#__) .tdo.pl .plhadd,html:is(.lh,#_#__) .tdo.pl .plsub{border:0;border-radius:0;background:none;box-shadow:none;min-height:0;padding:0 8px;height:30px;font:400 13px var(--ui);color:var(--fg-3);cursor:pointer}html:is(.lh,#_#__) .tdo.pl :is(.plhadd,.plsub):hover{color:var(--fg)}html:is(.lh,#_#__) .tdo.pl .plsub{font-size:15px;display:flex;align-items:center;gap:20px;height:44px;padding:0 0 0 3px}.plsub svg{width:16px;height:16px}@media (pointer:coarse){html:is(.lh,#_#__) .tdo.pl .plhadd{height:44px}}.tdo.selmode :is(.plhadd,.plsub){visibility:hidden}.tdh[data-tid] .tdhm + .plhadd{margin-left:0}
+/* selecting: the select box takes the tick box's place (and a heading's arrow), and the bar floats at the bottom, so nothing on the page moves */
+html:is(.lh,#_#__) .tdo.pl.selmode .tdl > .tdr:not(.tdh):not(.tdgap) > .tdselb{position:absolute;left:-26px;top:0;bottom:0;width:28px;height:auto;margin:0;opacity:0}html:is(.lh,#_#__) .tdo.pl.selmode .tdl > .tdr:is(.tdh,.tdgap) > .tdselb:not(.ghost){display:grid;position:absolute;left:1px;top:50%;width:20px;height:20px;margin:-10px 0 0;padding:0}.tdo.pl.selmode .tdl > .tdr > .tdfold{visibility:hidden}html:is(.lh,#_#__) .tdo.pl .tdck.pick .tdcq{stroke:var(--fg-3);fill:none}html:is(.lh,#_#__) .tdo.pl .tdsel > .tdck.pick .tdcq{fill:var(--accent-btn);stroke:var(--accent-btn)}html:is(.lh,#_#__) .tdo.pl .tdsel > .tdck.pick .tdcv{stroke:var(--btn-fg);stroke-dashoffset:0}
+html:is(.lh,#_#__) .tdo.pl .tdselbar{position:fixed;left:50%;right:auto;top:auto;bottom:24px;translate:-50% 0;z-index:90;margin:0;width:max-content;max-width:calc(100vw - 16px)}@media (max-width:700px){html:is(.lh,#_#__) body:not(.desktop) .tdo.pl .tdselbar{bottom:calc(env(safe-area-inset-bottom,0px) + 72px);flex-wrap:nowrap;overflow-x:auto;gap:0;padding:6px}html:is(.lh,#_#__) body:not(.desktop) .tdo.pl .tdselbar button{height:44px;padding:0 5px}html:is(.lh,#_#__) body:not(.desktop) .tdo.pl .tdselbar b{margin:0 2px 0 6px}html:is(.lh,#_#__) body:not(.desktop) .tdo.pl .tdselbar .grow{display:none}}
+html:is(.lh,#_#__) .pl.cm .pll1 > .cm-done{margin-top:34px;border-top:1px solid var(--line)}
+/* a list being dragged by its heading: they all shut while it moves */
+.plls .plh{cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pllda,.pllda *{cursor:grabbing !important}.plbx.pllding > * > :not(.plh){display:none !important}.plbx.pllding > .plld{position:relative;z-index:6;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.28)}
 /* folded away */
 .nnd.cl > :is(.nnqs,.nnf),.nng.cl > .nnkids{display:none}.nnd.cl .nndh{margin-bottom:0}.nnd.cl{contain-intrinsic-size:auto 36px}.nndocs:has(.nng.cl) .nng.cl + .nng.cl{margin-top:-28px}html:is(.lh,#_#__) .nn .nncv{margin:2px 0 0 -6px}.nncv svg{transition:transform .14s}.nncv[aria-expanded="false"] svg{transform:rotate(-90deg)}html:is(.lh,#_#__) .nn .nncv + .nndm{margin-left:-10px}@media (prefers-reduced-motion:reduce){.nncv svg{transition:none}}
 /* the question a note is about */
@@ -12764,14 +12772,15 @@ function todoRow(x, i){
   if (x.k === 'h') return `<div class="tdr tdh ${x.c ? 'folded' : ''} ${sel}" data-tid="${x.id}" style="--i:${Math.min(i || 0, 12)}">
     <button class="tdselb" data-act="todo-sel" data-id="${x.id}" role="checkbox" aria-checked="${todoSel.has(x.id)}" aria-label="Select ${esc(x.t || 'blank space')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.3 6.8 11 12 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="tdfold" data-act="todo-fold" data-id="${x.id}" aria-expanded="${!x.c}" aria-label="${x.c ? 'Show' : 'Hide'} the tasks under ${esc(x.t)}">${TD_FOLD_IC}</button>
     <span class="tdt" data-tedit="${x.id}" title="Click to rename"><span class="tdtx">${esc(x.t)}</span></span>
-    ${x._n ? `<span class="tdhn">${x._n}</span>` : ''}${x._d ? tdClr(x._d, todoTab, x.id, x.t) : ''}<span class="grow"></span>${x._m ? `<span class="tdhm" title="Time estimated for the tasks under this heading">${fmtMin(x._m)}</span>` : ''}
+    ${x._n ? `<span class="tdhn">${x._n}</span>` : ''}${x._d ? tdClr(x._d, todoTab, x.id, x.t) : ''}<span class="grow"></span>${x._m ? `<span class="tdhm" title="Time estimated for the tasks under this heading">${fmtMin(x._m)}</span>` : ''}${plOn() ? `<button type="button" class="plhadd" data-act="pl-addin" data-id="${x.id}" aria-label="Add a task to ${esc(x.t)}">Add</button>` : ''}
     ${tdMoreBtn(x, x.t)}
   </div>`;
   const sn = x.s && nodeOf(x.s), late = todoLate(x), fNow = todoEff($('#tdo')?.dataset.subj || todoRowSubj || null), cat = x.tc && todoCat(x.tc);
   const pt = plOn() && plTag(x), tag = plOn() ? pt && { c: todoXCol(x), n: pt.n } : cat && fNow !== 'tc:' + cat.id ? { c: cat.color, n: cat.name } : !fNow && sn ? { c: scol(x.s), n: sn.name } : null;
+  const pick = !x.done && plOn() && (todoSelMode || todoSel.size > 0);   /* while you're selecting, the tick box is the select box */
   const dot = t => pt ? plIc(pt) : `<span class="sdot2" style="--sc:${t.c}"></span>`;
   return `<div class="tdr ${x.done ? 'tdon' : ''} ${x.of ? 'tdcnt' : ''} ${x.of || x.pp || x.r || late || (x.day && !x.done) || todoAlso(x) ? 'tdd' : ''} ${sel}" data-tid="${x.id}" style="--sc:${todoXCol(x)};--i:${Math.min(i || 0, 12)}">
-    ${x.done ? '<span class="tdselb ghost" aria-hidden="true"></span>' : `<button class="tdselb" data-act="todo-sel" data-id="${x.id}" role="checkbox" aria-checked="${todoSel.has(x.id)}" aria-label="Select ${esc(x.t || 'blank space')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.3 6.8 11 12 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}<button class="tdck" data-act="todo-tick" data-id="${x.id}" role="checkbox" aria-checked="${!!x.done}" aria-label="${x.done ? 'Untick' : 'Tick off'}: ${esc(x.t)}${pt ? ', ' + esc(pt.n) : ''}" ${pt ? `title="${esc(pt.n)}"` : ''}><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="tdcr" cx="11" cy="11" r="9"/><rect class="tdcr tdcq" x="2" y="2" width="18" height="18" rx="5"/><path class="tdcv" d="M6.6 11.4 9.6 14.3 15.6 8"/></svg><span class="tdburst" aria-hidden="true"></span></button>
+    ${x.done ? '<span class="tdselb ghost" aria-hidden="true"></span>' : `<button class="tdselb" data-act="todo-sel" data-id="${x.id}" role="checkbox" aria-checked="${todoSel.has(x.id)}" aria-label="Select ${esc(x.t || 'blank space')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.3 6.8 11 12 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}<button class="tdck${pick ? ' pick' : ''}" data-act="${pick ? 'todo-sel' : 'todo-tick'}" data-id="${x.id}" role="checkbox" aria-checked="${pick ? todoSel.has(x.id) : !!x.done}" aria-label="${pick ? 'Select' : x.done ? 'Untick' : 'Tick off'}: ${esc(x.t)}${pt ? ', ' + esc(pt.n) : ''}" ${pt ? `title="${esc(pt.n)}"` : ''}><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="tdcr" cx="11" cy="11" r="9"/><rect class="tdcr tdcq" x="2" y="2" width="18" height="18" rx="5"/><path class="tdcv" d="M6.6 11.4 9.6 14.3 15.6 8"/></svg><span class="tdburst" aria-hidden="true"></span></button>
     <span class="tdt" data-tedit="${x.id}" title="Click to edit"><span class="tdtx">${esc(x.t)}</span></span>${x.pp ? `<button class="tdpp" data-act="pp-open" data-k="${esc(x.pp)}" title="Open the paper" aria-label="Open the paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.2L12 5.3v8.2H4z M9.2 2.5v2.8H12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button>` : ''}
     ${x.r && todoRule(x.r) ? `<span class="tdrep" title="Repeats every ${esc(repWords(todoRule(x.r).days))}">${REP_IC}${esc(repShort(todoRule(x.r).days))}</span>` : ''}
     ${todoAlso(x) ? `<span class="tdalso" title="${todoTab === 'today' ? 'Also in ' + esc(todoTabName(todoL(x))) + '. Ticking it here ticks it there' : 'Also in ' + esc(todoTabName('today'))}">${todoTab === 'today' ? esc(todoTabName(todoL(x))) : 'In ' + esc(todoTabName('today'))}</span>` : ''}${late ? `<span class="tdodue late">From ${todoDay(x.due).toLowerCase()}</span>` : ''}${x.day && !x.done ? `<button class="tdday ${x.day < dayKey() ? 'late' : ''}" data-act="cal-edit" data-id="${x.id}" title="On the calendar · click to change the day">${x.day < dayKey() ? 'From ' : ''}${esc(todoDay(x.day))}</button>` : ''}
@@ -12828,7 +12837,7 @@ function todoSection(subj, page){
         return `<button type="button" role="tab" data-act="todo-tab" data-v="${k}" aria-selected="${todoTab === k}" data-own="1" aria-haspopup="true" title="${todoTab === k ? 'Rename, move or delete this list' : esc(l)}">${esc(l)}${n ? `<b>${n}</b>` : ''}${todoTab === k ? '<svg class="tdtabm" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</button>`; }).join('')}</span>${todoTabNew ? `<input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="12">` : `<button type="button" class="tdtabadd" data-act="todo-tabnew" title="New list, like Assignments" aria-label="New list">${'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}</button>`}</div>
       ${nSel ? `<div class="tdselbar" role="toolbar" aria-label="Selected tasks"><b>${nSel} selected</b><button type="button" data-act="todo-bmove" aria-haspopup="true">Move to…</button><button type="button" data-act="todo-bsubj" aria-haspopup="true">Subject…</button><button type="button" data-act="todo-btick">Tick off</button><button type="button" class="danger" data-act="todo-bdel">Delete</button><span class="grow"></span><span class="tdselhint">Drag any of them to bring them all</span><button type="button" data-act="todo-selclear" aria-label="Clear the selection">${I.x}</button></div>` : ''}
       ${shown.length + done.length ? `<div class="tdl">${shown.map(todoRow).join('')}${done.length ? todoDoneHead(done.length) + done.map((x, i) => todoRow(x, shown.length + 1 + i)).join('') : ''}</div>` : ''}
-      <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : todoTab === 'doing' ? 'Something you’re working on now' : todoTab === 'hw' ? 'New homework' : 'New task'}${anName && todoNewKind !== 'h' && todoTab !== 'doing' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoNewOf ? 'on' : ''}" data-act="todo-of" data-id="__new" aria-haspopup="true" title="Count up to a number, like 10 questions">${TD_N_IC}<span>${todoNewOf ? 'Up to ' + todoNewOf : 'Count'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
+      <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'Name the sublist, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : todoTab === 'doing' ? 'Something you’re working on now' : todoTab === 'hw' ? 'New homework' : 'New task'}${anName && todoNewKind !== 'h' && todoTab !== 'doing' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New sublist' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoNewOf ? 'on' : ''}" data-act="todo-of" data-id="__new" aria-haspopup="true" title="Count up to a number, like 10 questions">${TD_N_IC}<span>${todoNewOf ? 'Up to ' + todoNewOf : 'Count'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a sublist, like At school'}">${TD_H_IC}<span>Sublist</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
       ${todoRepOpen && todoNewKind !== 'h' ? `<div class="tdrepdays" role="group" aria-label="Repeat on"><span>Every</span>${REP_DAYS.map(([d, l]) => `<button type="button" data-act="todo-repday" data-d="${d}" aria-pressed="${todoRepDays.has(d)}" title="${REP_NAMES[d]}">${l}</button>`).join('')}<span class="grow"></span><span class="tdrephint">${todoRepDays.size ? 'It shows up in Today on those days' : 'Pick the days it should show up'}</span></div>` : ''}
       ${doneAll.length ? `<button class="tdclear" data-act="todo-clear" title="${today && done.length ? 'Removes today’s ticked tasks too' : ''}">Clear ${doneAll.length} done</button>` : ''}
     </div>
@@ -13016,6 +13025,8 @@ function tdDragBegin(row, y){
   const l = row.parentElement; if (!l) return;
   clearTimeout(lpress?.t); lpress = null;
   tdDrag = { row, l, y0: y, on: true, flip: !reducedMotion() };
+  /* a sublist: they all fold up while it moves, and its tasks go with it */
+  if (plOn() && row.classList.contains('tdh') && !(todoSel.has(row.dataset.tid) && todoSel.size > 1)){ const t0 = row.getBoundingClientRect().top; l.style.boxSizing = 'border-box'; l.style.minHeight = l.offsetHeight + 'px'; l.classList.add('tdhdrag'); let past = false; for (const r of l.children){ if (r.classList.contains('tdh')) past = true; else if (past) r.classList.add('tdhfold'); } tdDrag.hd = true; l.style.paddingTop = Math.max(0, t0 - row.getBoundingClientRect().top) + 'px'; }   /* the room above keeps it under your finger, or it would look dropped on whatever slid up there */
   /* dragging one of several selected rows takes them all: the others fold into it until you let go */
   if (todoSel.has(row.dataset.tid) && todoSel.size > 1){
     const all = tdOpenRows(l).filter(r => todoSel.has(r.dataset.tid));
@@ -13032,7 +13043,7 @@ function tdDragMove(y, x){
   if (x != null){ const tb = tdDropAt(x, y);
     document.querySelectorAll('#tdo .tddrop').forEach(b => b !== tb && b.classList.remove('tddrop')); tb?.classList.add('tddrop'); d.row.classList.toggle('tdtotab', !!tb); }
   let dy = y - d.y0; d.row.style.transform = tdShift(d, x, dy); if (plOn() && d.row.classList.contains('tdtotab')) return;
-  const rows = tdOpenRows(d.l).filter(r => !r.classList.contains('tdcarry')), others = rows.filter(r => r !== d.row);
+  const rows = tdOpenRows(d.l).filter(r => !r.classList.contains('tdcarry') && (!d.hd || r.classList.contains('tdh'))), others = rows.filter(r => r !== d.row);
   const r0 = d.row.getBoundingClientRect(), mid = r0.top + r0.height / 2;
   let idx = others.findIndex(o => { const b = o.getBoundingClientRect(); return mid < b.top + b.height / 2; }); if (idx < 0) idx = others.length;
   if (rows.indexOf(d.row) === idx) return;
@@ -13048,6 +13059,12 @@ function tdDragEnd(){
   if (!d.on) return;
   const carried = d.carry && d.carry.length > 1;
   tdDragEndAt = Date.now();
+  if (d.hd){
+    const k = d.l.dataset.pl, id = d.row.dataset.tid, ids = [...d.l.querySelectorAll(':scope > .tdh[data-tid]')].map(r => r.dataset.tid); d.l.classList.remove('tdhdrag'); d.l.style.paddingTop = d.l.style.minHeight = d.l.style.boxSizing = ''; d.l.querySelectorAll('.tdhfold').forEach(r => r.classList.remove('tdhfold')); const sec = plSection(todoAll(), k, id);
+    if (tab?.dataset.v === 'today') return todoAddToday(sec.filter(x => !x.k && !x.done).map(x => x.id));
+    if (tab && !tab.classList.contains('plbox')){ const l = tab.dataset.v, set = new Set(sec.map(x => x.id)), t0 = Date.now(), at = new Map(sec.map((x, i) => [x.id, t0 + i])); todoSave(todoAll().map(z => set.has(z.id) ? { ...todoPlace(z, l), o: at.get(z.id) } : z), 'move sublist'); todoRefresh(); return toast(`Moved to ${todoTabName(l)} · ⌘Z to undo`, 1600); }
+    plSubOrder(k, ids); return todoRefresh();
+  }
   if (tab?.classList.contains('plbox')) return plSetFirst(d.row.dataset.tid);
   if (tab){ const l = tab.dataset.v, ids = new Set(carried ? d.carry : [d.row.dataset.tid]);
     if (l === 'today') return todoAddToday([...ids]);
@@ -13134,7 +13151,7 @@ function todoAddMark(k, t){
 function todoSetKind(id, k){
   closeMenu(); const x = todoAll().find(z => z.id === id); if (!x) return;
   todoSave(todoAll().map(z => { if (z.id !== id) return z; const { k: _k, m, r, pp, ...y } = z; if (k === 'h') return { ...y, k, t: (z.t || 'Heading').replace(/:\s*$/, ''), s: null }; if (k === 'gap') return { ...y, k, t: '', s: null }; return { ...y, t: z.t || 'New task', ...(m ? { m } : {}) }; }), k === 'h' ? 'make heading' : k === 'gap' ? 'make blank space' : 'make task');
-  todoRefresh(); toast(k === 'h' ? 'Now a heading' : k === 'gap' ? 'Now a blank space' : 'Now a task', 1400);
+  todoRefresh(); toast(k === 'h' ? 'Now a sublist. What’s under it belongs to it' : k === 'gap' ? 'Now a blank space' : 'Now a task', 1400);
 }
 function todoDone(id){
   const list = todoAll(), x = list.find(z => z.id === id); if (!x) return;
@@ -13176,10 +13193,10 @@ function todoMoveMenu(id, anchor){
   closeMenu(); const x = todoAll().find(z => z.id === id); if (!x) return;
   const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
   const subs = kids(null);
-  const del = `<hr><button class="danger" data-act="todo-del" data-id="${id}">${x.k === 'h' ? 'Delete heading' : x.k === 'gap' ? 'Remove blank space' : 'Delete task'}${todoAlso(x) ? ' from both lists' : ''}</button>`;
-  if (x.k === 'gap'){ m.innerHTML = `<button data-act="todo-kind" data-id="${id}" data-k="h">Turn into a heading</button>` + del; }
+  const del = `<hr><button class="danger" data-act="todo-del" data-id="${id}">${x.k === 'h' ? 'Delete sublist, keep its tasks' : x.k === 'gap' ? 'Remove blank space' : 'Delete task'}${todoAlso(x) ? ' from both lists' : ''}</button>`;
+  if (x.k === 'gap'){ m.innerHTML = `<button data-act="todo-kind" data-id="${id}" data-k="h">Turn into a sublist</button>` + del; }
   else {
-  const kinds = x.k === 'h' ? `<hr><button data-act="todo-kind" data-id="${id}" data-k="">Turn into a task</button>` : `<hr><button data-act="todo-time" data-id="${id}" aria-haspopup="true">${x.m ? `Time: about ${fmtMin(x.m)}` : 'Set a time…'}</button><button data-act="todo-of" data-id="${id}" aria-haspopup="true">${x.of ? `Counting up to ${x.of}` : 'Count up to a number…'}</button><div class="mlabel">Turn into</div><button data-act="todo-kind" data-id="${id}" data-k="h">A heading</button><button data-act="todo-kind" data-id="${id}" data-k="gap">A blank space</button>`;
+  const kinds = x.k === 'h' ? `<hr><button data-act="todo-kind" data-id="${id}" data-k="">Turn into a task</button>` : `<hr><button data-act="todo-time" data-id="${id}" aria-haspopup="true">${x.m ? `Time: about ${fmtMin(x.m)}` : 'Set a time…'}</button><button data-act="todo-of" data-id="${id}" aria-haspopup="true">${x.of ? `Counting up to ${x.of}` : 'Count up to a number…'}</button><div class="mlabel">Turn into</div><button data-act="todo-kind" data-id="${id}" data-k="h">A sublist</button><button data-act="todo-kind" data-id="${id}" data-k="gap">A blank space</button>`;
   m.innerHTML = (x.k ? '' : `<button data-act="cal-edit" data-id="${id}">${x.day ? 'Change the day…' : 'Schedule for a day…'}</button><hr>`) + `<div class="mlabel">List</div>` + (todoHid().includes('today') || todoL(x) === 'today' ? '' : todoAlso(x) ? `<button data-act="todo-offtoday" data-id="${id}">Remove from ${esc(todoTabName('today'))}</button>` : `<button data-act="todo-addtoday" data-id="${id}">Add to ${esc(todoTabName('today'))}</button>`)
     + todoTabs().filter(([k]) => k !== todoL(x)).map(([k, l]) => `<button data-act="todo-moveto" data-id="${id}" data-l="${k}">${k === 'today' && todoAlso(x) ? `Keep only in ${esc(l)}` : `Move to ${esc(l)}`}</button>`).join('')
     + (x.k === 'h' ? kinds + del : kinds + `<hr><div class="mlabel">Subject</div>` + todoSubjOpts(x, `data-act="todo-subj" data-id="${id}"`)
@@ -13275,7 +13292,7 @@ function todoTabMenu(id, anchor){
   const m = document.createElement('div'); m.id = 'menu'; m.className = 'menu'; m.setAttribute('role', 'menu');
   const built = TODO_TABS0.find(t => t[0] === id), renamed = built && todoTabName(id) !== built[1];
   const ks = todoKeys(), at = ks.indexOf(id);
-  m.innerHTML = `<button data-act="todo-tabren" data-v="${id}">Rename</button>${at > 0 ? `<button data-act="todo-tabshift" data-v="${id}" data-d="-1">${plOn() ? 'Move up' : 'Move left'}</button>` : ''}${at < ks.length - 1 ? `<button data-act="todo-tabshift" data-v="${id}" data-d="1">${plOn() ? 'Move down' : 'Move right'}</button>` : ''}` + (built && renamed ? `<button data-act="todo-tabreset" data-v="${id}">Call it ${esc(built[1])} again</button>` : '') +
+  m.innerHTML = `${plOn() && id !== plLead() ? `<button data-act="pl-sub" data-v="${id}">New sublist</button><hr>` : ''}<button data-act="todo-tabren" data-v="${id}">Rename</button>${at > 0 ? `<button data-act="todo-tabshift" data-v="${id}" data-d="-1">${plOn() ? 'Move up' : 'Move left'}</button>` : ''}${at < ks.length - 1 ? `<button data-act="todo-tabshift" data-v="${id}" data-d="1">${plOn() ? 'Move down' : 'Move right'}</button>` : ''}` + (built && renamed ? `<button data-act="todo-tabreset" data-v="${id}">Call it ${esc(built[1])} again</button>` : '') +
     todoHid().map(k => `<button data-act="todo-tabback" data-v="${k}">Bring back ${esc(TODO_TABS0.find(t => t[0] === k)[1])}</button>`).join('') +
     (ks.length > 1 ? `<hr><button class="danger" data-act="todo-tabdel" data-v="${id}">${n ? `Delete list and its ${n} task${n > 1 ? 's' : ''}` : 'Delete list'}</button>` : '');
   document.body.appendChild(m); const r = anchor.getBoundingClientRect();
@@ -13297,10 +13314,34 @@ function todoTabSave(inp){
   todoRefresh();
 }
 function todoTabOrder(keys){
-  if (keys.join() === todoKeys().join()) return false;
+  /* what isn't in the new order (a hidden list) stays after the one it was after */
+  const was = Array.isArray(S.settings?.todoOrder) ? S.settings.todoOrder : []; keys = [...keys]; was.forEach((k, i) => { if (keys.includes(k)) return; let j = -1; for (let p = i - 1; p >= 0 && j < 0; p--) j = keys.indexOf(was[p]); keys.splice(j + 1, 0, k); });
+  if (keys.join() === (was.length ? was : todoKeys()).join()) return false;
   undoTx = null; undoLabel = 'reorder lists'; undoRecordSettings(); S.settings = { ...S.settings, todoOrder: keys }; saveSettings(); return true;
 }
 function todoTabShift(id, d){ const ks = todoKeys(), i = ks.indexOf(id), j = i + d; if (i < 0 || j < 0 || j >= ks.length) return; [ks[i], ks[j]] = [ks[j], ks[i]]; todoTabOrder(ks); todoRefresh(); }
+/* Plan: drag a list by its heading, up or down (1 Jan 2027). On a touch screen hold it first, so a swipe still scrolls. ⌥↑ and ⌥↓ do it from the keyboard */
+let plLd = null, plLdEat = 0;
+const plLdAll = () => [...document.querySelectorAll('#tdo .plls .plbx > .plx[data-v]')];
+function plLdSave(ks){ const lead = plLead(), did = todoTabOrder([lead, ...ks.filter(k => k !== lead)]); todoRefresh(); return did; }
+function plLdOn(){ const d = plLd; d.on = true; clearTimeout(d.t); closeMenu(); getSelection().removeAllRanges(); d.bx = d.el.closest('.plbx'); d.bx.classList.add('pllding'); d.el.classList.add('plld'); document.body.classList.add('pllda'); if (d.touch) navigator.vibrate?.(8); plLdDraw(); }
+function plLdDraw(){
+  const d = plLd; if (!d?.on) return; d.raf = 0; if (!d.el.isConnected) return plLdEnd(false); const r0 = d.bx.getBoundingClientRect(), lo = Math.max(70, r0.top), hi = Math.min(innerHeight - 20, r0.bottom), v = d.y < lo + 24 ? d.y - lo - 24 : d.y > hi - 24 ? d.y - hi + 24 : 0;
+  if (v){ const s = Math.max(-12, Math.min(12, v / 3)), a = d.bx.scrollTop, b = scrollY; d.bx.scrollTop += s; if (d.bx.scrollTop === a) scrollBy(0, s); if (d.bx.scrollTop !== a || scrollY !== b) d.raf = requestAnimationFrame(plLdDraw); }
+  const want = d.y - d.grab, mid = want + d.el.offsetHeight / 2, L = plLdAll().filter(x => x !== d.el), before = L.find(x => { const r = x.getBoundingClientRect(), t = new DOMMatrix(getComputedStyle(x).transform).f; return mid < r.top - t + r.height / 2; }) || null, next = before || L[L.length - 1]?.nextElementSibling || null;
+  if (next !== d.el && d.el.nextElementSibling !== next){ const was = new Map(L.map(x => [x, x.getBoundingClientRect().top])); d.bx.insertBefore(d.el, next); if (!reducedMotion()) L.forEach(x => { x.getAnimations().forEach(q => q.cancel()); const y = was.get(x) - x.getBoundingClientRect().top; if (Math.abs(y) > 1) x.animate([{ transform: `translateY(${y}px)` }, { transform: 'none' }], { duration: 170, easing: 'ease-out' }); }); }
+  d.el.style.transform = 'none'; const y = d.el.getBoundingClientRect().top; d.el.style.transform = `translateY(${want - y}px)`;
+}
+function plLdEnd(keep){ const d = plLd; plLd = null; if (!d) return; clearTimeout(d.t); cancelAnimationFrame(d.raf); if (!d.on) return; plLdEat = Date.now() + 350; d.bx.classList.remove('pllding'); d.el.classList.remove('plld'); d.el.style.transform = ''; document.body.classList.remove('pllda'); if (keep && d.el.isConnected) plLdSave(plLdAll().map(x => x.dataset.v)); else todoRefresh(); }
+document.addEventListener('pointerdown', e => {
+  plLdEat = 0; const h = e.button || !plOn() ? null : e.target.closest?.('#tdo .plls .plbx > .plx[data-v] > .plh'); if (!h || e.target.closest('input,[data-act="pl-add"],[data-act="tsk-open"],.cm-dots,.tdclr')) return; const el = h.parentElement, touch = e.pointerType === 'touch'; if (plLdAll().length < 2) return;
+  plLd = { el, id: e.pointerId, x0: e.clientX, y0: e.clientY, y: e.clientY, grab: e.clientY - h.getBoundingClientRect().top, touch, on: false, raf: 0, t: touch ? setTimeout(() => { if (plLd && !plLd.on) plLdOn(); }, 300) : 0 }; if (touch) try { e.target.releasePointerCapture(e.pointerId); } catch {}
+});
+addEventListener('pointermove', e => { const d = plLd; if (!d || e.pointerId !== d.id) return; d.y = e.clientY; if (!d.on){ const far = Math.hypot(e.clientX - d.x0, e.clientY - d.y0); if (far < (d.touch ? 9 : 5)) return; if (d.touch){ clearTimeout(d.t); plLd = null; return; } plLdOn(); } e.preventDefault(); if (!d.raf) d.raf = requestAnimationFrame(plLdDraw); });
+addEventListener('pointerup', e => { if (plLd && e.pointerId === plLd.id){ if (plLd.on) plLdDraw(); plLdEnd(true); } }); addEventListener('pointercancel', e => { if (plLd && e.pointerId === plLd.id) plLdEnd(false); }); addEventListener('blur', () => plLdEnd(false));
+document.addEventListener('touchmove', e => { if (plLd?.on) e.preventDefault(); }, { passive: false });
+for (const t of ['click', 'contextmenu']) addEventListener(t, e => { if ((t === 'contextmenu' && plLd) || (Date.now() < plLdEat && e.target.closest?.('#tdo .plls'))){ e.preventDefault(); e.stopImmediatePropagation(); if (t === 'click') plLdEat = 0; } }, true);
+addEventListener('keydown', e => { if (plLd?.on && e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); return plLdEnd(false); } const b = e.altKey && !e.metaKey && !e.ctrlKey && /^Arrow(Up|Down)$/.test(e.key) && e.target.closest?.('#tdo .plls .plh h2 button'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); const v = b.closest('.plx[data-v]').dataset.v, ks = plLdAll().map(x => x.dataset.v), i = ks.indexOf(v), j = i + (e.key === 'ArrowUp' ? -1 : 1); if (j < 0 || j >= ks.length) return; [ks[i], ks[j]] = [ks[j], ks[i]]; plLdSave(ks); document.querySelector(`#tdo .plls [data-v="${CSS.escape(v)}"] .plh h2 button`)?.focus({ preventScroll: true }); }, true);
 /* mouse or Pencil: hold a tab and drag it sideways (same feel as the subject tabs) */
 let tdTabDrag = null, tdTabEat = false;
 document.addEventListener('pointerdown', e => {
@@ -13357,6 +13398,8 @@ document.addEventListener('focusout', e => { const inp = e.target.closest?.('.td
 document.addEventListener('dblclick', e => { const t = e.target.closest?.('#tdo .tdtabs button[data-own]'); if (!t) return; e.preventDefault(); closeMenu(); todoTabRen = t.dataset.v; todoTabNew = false; todoRefresh(); const i = $('.tdtabin[data-ren]'); i?.focus(); i?.select(); });
 document.addEventListener('contextmenu', e => { const t = e.target.closest?.('#tdo .tdtabs button[data-own]'); if (!t) return; e.preventDefault(); e.stopPropagation(); todoTabMenu(t.dataset.v, t); }, true);
 function todoMoveTo(id, l){
+  /* a sublist goes with everything in it */
+  if (todoAll().find(z => z.id === id)?.k === 'h'){ closeMenu(); const sec = plSection(todoAll(), todoL(todoAll().find(z => z.id === id)), id), t0 = Date.now(), at = new Map(sec.map((x, i) => [x.id, t0 + i])); todoSave(todoAll().map(z => at.has(z.id) ? { ...todoPlace(z, l), o: at.get(z.id) } : z), 'move sublist'); todoRefresh(); return toast(`Moved to ${todoTabName(l)} with its tasks · ⌘Z to undo`, 1800); }
   const name = todoTabName(l);
   todoSave(todoAll().map(z => { return z.id === id ? todoPlace(z, l) : z; }), 'move task'); todoRefresh(); toast('Moved to ' + name, 1400);
 }
@@ -13806,7 +13849,7 @@ document.addEventListener('click', async e => {
     case 'todo-tabback': { closeMenu(); const k = a.dataset.v; undoTx = null; undoLabel = 'bring back list'; undoRecordSettings();
       S.settings = { ...S.settings, todoHide: todoHid().filter(x => x !== k) }; saveSettings(); todoTab = k; ls.set('md-todo-tab', k); todoRefresh(); return toast(`${todoTabName(k)} is back · ⌘Z to undo`, 2000); }
     case 'todo-move': e.stopPropagation(); return $('#menu') ? closeMenu() : todoMoveMenu(id, a);
-    case 'todo-addtoday': return todoAddToday([id]);
+    case 'todo-addtoday': { const z = todoAll().find(q => q.id === id); return todoAddToday(z?.k === 'h' ? plSection(todoAll(), todoL(z), id).filter(q => !q.k && !q.done).map(q => q.id) : [id]); }
     case 'todo-offtoday': return todoOffToday(id);
     case 'todo-moveto': return todoMoveTo(id, a.dataset.l);
     case 'todo-subj': return todoSetSubj(id, a.dataset.s || '');
@@ -13847,7 +13890,7 @@ document.addEventListener('click', async e => {
     case 'todo-bmove': case 'todo-bsubj': e.stopPropagation(); return todoBatchAct(act, a);
     case 'todo-baddtoday': case 'todo-bmoveto': case 'todo-bsubjto': case 'todo-btick': case 'todo-bdel': return todoBatchAct(act, a);
     case 'todo-fold': { const x = todoAll().find(z => z.id === id); if (!x) return; todoSave(todoAll().map(z => z.id === id ? (z.c ? (({ c, ...y }) => y)(z) : { ...z, c: 1 }) : z), x.c ? 'expand' : 'collapse'); return todoRefresh(); }
-    case 'todo-del': { closeMenu(); const k = todoAll().find(z => z.id === id)?.k; todoSave(todoAll().filter(z => z.id !== id), k === 'h' ? 'delete heading' : k === 'gap' ? 'remove blank space' : 'delete task'); todoRefresh(); return toast(`${k === 'h' ? 'Heading deleted' : k === 'gap' ? 'Blank space removed' : 'Task deleted'} · ⌘Z to undo`, 1800); }
+    case 'todo-del': { closeMenu(); const k = todoAll().find(z => z.id === id)?.k; todoSave(todoAll().filter(z => z.id !== id), k === 'h' ? 'delete heading' : k === 'gap' ? 'remove blank space' : 'delete task'); todoRefresh(); return toast(`${k === 'h' ? 'Sublist deleted, its tasks are still here' : k === 'gap' ? 'Blank space removed' : 'Task deleted'} · ⌘Z to undo`, 1800); }
     case 'todo-hmode': { const v = $('#tdoin')?.value || ''; todoNewKind = todoNewKind === 'h' ? '' : 'h'; todoRefresh(true); const i = $('#tdoin'); if (i){ i.value = v; i.setSelectionRange(v.length, v.length); } return; }
     case 'todo-gap': return todoAddMark('gap');
     case 'todo-kind': return todoSetKind(id, a.dataset.k || '');
@@ -21861,7 +21904,7 @@ tickCounts = function(){};
 
 /* ---------- 4, 10, 13 · lists: things glide to their new places, deleted things fold away, Undo grows them back ---------- */
 const MI_LISTS = [
-  ['.tdr[data-tid]', e => e.dataset.tid],
+  ['.tdr[data-tid]', e => (e.closest('[data-pl]')?.dataset.pl || '') + ':' + e.dataset.tid],   /* a task can be in Today and in its own list at once: two rows, two places */
   ['.dnrow', e => e.querySelector('[data-id]')?.dataset.id],
   ['.mkxe[data-id]', e => e.dataset.id],
   ['.brow[data-id]', e => e.dataset.id],
@@ -21879,7 +21922,7 @@ function miSnap(){
   MI_LISTS.forEach(([sel, key, size], li) => root.querySelectorAll(sel).forEach(el => {
     const k = key(el); if (k == null) return; const r = el.getBoundingClientRect();
     if (!r.width || r.bottom < -200 || r.top > vh + 200) return;
-    out.set(li + ':' + k, { el, r, li });
+    out.set(li + ':' + k, { el, r, li, side: !!el.closest('.plls'), pl: el.closest('[data-pl]')?.dataset.pl });
   }));
   return out;
 }
@@ -21887,6 +21930,8 @@ function miGhost(v){
   const sel = MI_LISTS[v.li][0], host = ($('#root').querySelector(sel) || v.el)?.parentElement;
   if (!host || !host.isConnected) return;
   const g = v.el.cloneNode(true), r = v.r;
+  /* a task's ghost has a list of its own to fade in, so the real last row isn't restyled and a narrow one keeps its shape */
+  if (g.matches('.tdr') && $('#tdo')){ const pl = v.pl || 'x', w = document.createElement('div'); w.className = 'mighost'; w.dataset.pl = pl; w.innerHTML = '<div class="tdl"></div>'; w.firstChild.append(g); g.removeAttribute('data-tid'); w.setAttribute('aria-hidden', 'true'); w.inert = true; w.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:4;pointer-events:none`; const q = v.side ? $('#tdo .plls .plbx') : $('#tdo .pll1'); (q || $('#tdo')).append(w); const a = miAnim(w, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-out', fill: 'forwards' }), rm = () => w.remove(); if (a) a.onfinish = rm; setTimeout(rm, 400); return; }
   g.removeAttribute('id'); g.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   g.setAttribute('aria-hidden', 'true'); g.inert = true;
   Object.assign(g.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: '0', zIndex: '4', pointerEvents: 'none', boxSizing: 'border-box' });
@@ -21902,7 +21947,7 @@ function miPlay(snap, o = {}){
   const seen = new Set(), vh = innerHeight; let n = 0;
   if (o.flash) miAccent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#888';
   MI_LISTS.forEach(([sel, key, size], li) => root.querySelectorAll(sel).forEach(el => {
-    const k = key(el); if (k == null) return; const id = li + ':' + k, old = snap.get(id); seen.add(id);
+    const k = key(el); if (k == null || el.closest('.mighost')) return; const id = li + ':' + k, old = snap.get(id); seen.add(id); if (old?.el === el) el.getAnimations().forEach(a => { if (!(a instanceof CSSAnimation) && !(a instanceof CSSTransition)) a.cancel(); });
     const r = el.getBoundingClientRect(); if (!r.width || r.bottom < -200 || r.top > vh + 200) return;
     if (old){
       const dx = old.r.left - r.left, dy = old.r.top - r.top, grow = size && r.height - old.r.height > 1;
@@ -21915,7 +21960,7 @@ function miPlay(snap, o = {}){
       if (o.flash) miAnim(el, [{ boxShadow: `inset 0 0 0 100vmax color-mix(in srgb, ${miAccent} 18%, transparent)` }, { boxShadow: 'inset 0 0 0 100vmax transparent' }], { duration: 1100, easing: 'ease-in', delay: 120 });
     }
   }));
-  if (o.leave) snap.forEach((v, id) => { if (seen.has(id) || root.contains(v.el)) return; miGhost(v); });
+  if (o.leave) snap.forEach((v, id) => { if (seen.has(id) || root.contains(v.el)) return; if (v.li === 0 && [...document.querySelectorAll(`#tdo .tdr[data-tid="${CSS.escape(v.el.dataset.tid)}"]`)].some(x => x.closest('[data-pl]')?.dataset.pl === v.pl)) return; miGhost(v); });
 }
 const MI_DEL = new Set(['todo-del', 'todo-bdel', 'dn-del', 'do-del-card', 'bm-dodel', 'hrs-del', 'cal-del', 'recent-rm', 'rs-del']);
 const MI_MOVE = new Set(['h7-tog']);   /* sorting and filtering just change */
@@ -25362,7 +25407,30 @@ const plCand = () => plWith(plLead(), () => todoTasks(todoList(null)));
 function plFirst(){ const c = plCand(); return (plTop?.d === dayKey() && c.find(x => x.id === plTop.id)) || c[0] || null; }
 function plSetFirst(id){ const x = todoAll().find(z => z.id === id); if (!x || x.k || x.done) return; if (!todoIn(x, plLead())){ if (plLead() !== 'today') return; todoAddToday([id]); } plTop = { d: dayKey(), id }; todoRefresh(); }
 /* one list's rows */
-const plRows = tab => plWith(tab, () => todoShown(todoListShow(null)).map((x, i) => todoRow(x, i)).join(''));
+/* plAddH: the sublist (a heading's id) you're adding to, in the list plAddTo. plNewH: naming a new one */
+let plAddH = '', plNewH = false;
+const plRows = tab => plWith(tab, () => {
+  const L = todoShown(todoListShow(null)), R = L.map((x, i) => todoRow(x, i)), i = plAddTo === tab && plAddH ? L.findIndex(x => x.id === plAddH) : -1; if (i < 0) return R.join('');
+  let j = i + 1; while (j < L.length && L[j].k !== 'h') j++; while (j > i + 1 && L[j - 1].k === 'gap') j--; R.splice(j, 0, `<div class="plsin">${plInput(tab)}</div>`); return R.join('');
+});
+const plInput = k => { const nm = plNewH ? '' : plAddH ? todoAll().find(x => x.id === plAddH)?.t || '' : todoTabName(k), p = plNewH ? 'Name the sublist, like 3U Maths' : 'Add to ' + nm; return `<input class="in plin" data-l="${k}" data-h="${plAddH}" maxlength="200" autocomplete="off" placeholder="${esc(p)}" aria-label="${esc(p)}">`; };
+function plAddStart(k, hid, name){ plAddTo = k; plAddH = hid || ''; plNewH = !!name; todoTab = k; if (hid){ const x = todoAll().find(z => z.id === hid); if (x?.c){ S.settings = { ...S.settings, todos: todoAll().map(z => { if (z.id !== hid) return z; const { c, ...y } = z; return y; }) }; saveSettings(); } } todoRefresh(); const i = $('#root .plin'); i?.focus({ preventScroll: true }); i?.scrollIntoView({ block: 'nearest' }); }
+function plAddStop(){ plAddTo = ''; plAddH = ''; plNewH = false; }
+/* a place at the end of a sublist, before the next one; everything is spaced out again if there's no room */
+function plSlot(all, tab, hid){
+  const L = all.filter(x => todoIn(x, tab)).sort((a, b) => todoOrd(a, tab) - todoOrd(b, tab)), i = L.findIndex(x => x.id === hid); let j = i + 1; while (j < L.length && L[j].k !== 'h') j++; while (j > i + 1 && L[j - 1].k === 'gap') j--;
+  const a = L[j - 1] ? todoOrd(L[j - 1], tab) : 0, b = L[j] ? todoOrd(L[j], tab) : null; if (b == null) return { all, o: Math.max(Date.now(), a + 1) }; if (b - a > .01) return { all, o: (a + b) / 2 };
+  const t0 = Date.now() - L.length * 1000, m = new Map(L.map((x, k) => [x.id, t0 + (k + (k >= j ? 1 : 0)) * 1000])); return { all: all.map(x => m.has(x.id) ? { ...x, [tab === 'today' && todoAlso(x) ? 'to' : 'o']: m.get(x.id) } : x), o: t0 + j * 1000 };
+}
+/* what's under a heading, ticked and folded ones included */
+function plSection(all, tab, hid){ const L = all.filter(x => todoIn(x, tab)).sort((a, b) => todoOrd(a, tab) - todoOrd(b, tab)), i = L.findIndex(x => x.id === hid); if (i < 0) return []; let j = i + 1; while (j < L.length && L[j].k !== 'h') j++; return L.slice(i, j); }
+function plNewSub(tab, t){ const at = todoAll().filter(x => todoIn(x, tab)).reduce((m, x) => Math.max(m, todoOrd(x, tab)), 0), x = { id: uid('t'), k: 'h', t: t.replace(/:\s*$/, '').slice(0, 120), s: null, done: 0, at: Date.now(), o: Math.max(Date.now(), at + 1) }; if (tab !== 'all') x.l = tab; todoSave([...todoAll(), x], 'new sublist'); return x.id; }
+/* put the sublists in this order, each with everything in it; tasks above the first one stay there */
+function plSubOrder(tab, ids){
+  const all = todoAll(), L = all.filter(x => todoIn(x, tab)).sort((a, b) => todoOrd(a, tab) - todoOrd(b, tab)), i0 = L.findIndex(x => x.k === 'h'), own = L.filter(x => x.k === 'h').map(x => x.id), want = [...ids.filter(i => own.includes(i)), ...own.filter(i => !ids.includes(i))]; if (i0 < 0 || want.join() === own.join()) return false;
+  const N = [...L.slice(0, i0), ...want.flatMap(i => plSection(all, tab, i))], S0 = L.map(x => todoOrd(x, tab)); for (let i = 1; i < S0.length; i++) if (S0[i] <= S0[i - 1]) S0[i] = S0[i - 1] + 1; const m = new Map(N.map((x, i) => [x.id, S0[i]]));
+  todoSave(all.map(x => m.has(x.id) ? { ...x, [tab === 'today' && todoAlso(x) ? 'to' : 'o']: m.get(x.id) } : x), 'move sublist'); return true;
+}
 function plBar(){
   const x = plFirst(), t = x && plTag(x), n = plCand().length; if (!x) return `<section class="plbar plbox"><div><p>Today</p><h2>${todoAll().some(z => z.done >= today0()) ? 'All done' : 'Nothing to do yet'}</h2></div></section>`;
   return `<section class="plbar plbox" data-pl="${plLead()}" aria-label="First up"><div><p>First up${x.m ? ', ' + plMin(x.m) : ''}${t && plIcons() ? `<span title="${esc(t.n)}">${plIc(t)}</span>` : ''}</p><h2>${esc(x.t)}</h2></div>${x.pp ? `<button type="button" data-act="pp-open" data-k="${esc(x.pp)}">Open the paper</button>` : ''}${n > 1 ? '<button type="button" class="plfn" data-act="pl-next">Pick another</button>' : ''}<button type="button" class="plfd" data-act="pl-first" data-id="${x.id}">Mark done</button></section>`;
@@ -25373,7 +25441,7 @@ function plListHead(k){
   if (todoTabRen === k) return `<div class="plh"><input class="tdtabin" data-ren="${k}" maxlength="40" value="${esc(nm)}" aria-label="Rename list" size="${Math.max(6, nm.length + 1)}"></div>`;
   return `<div class="plh"><h2><button type="button" data-act="pl-list" data-v="${k}" aria-haspopup="true" title="Rename, move or delete this list">${esc(nm)}</button></h2><small>${n || ''}</small><span class="grow"></span>${done ? tdClr(done, k, '', nm) : ''}<button type="button" class="plq" data-act="pl-add" data-v="${k}" aria-label="Add to ${esc(nm)}">Add</button></div>`;
 }
-const plAddBox = k => plAddTo === k ? `<input class="in plin" data-l="${k}" maxlength="200" autocomplete="off" placeholder="Add to ${esc(todoTabName(k))}" aria-label="Add to ${esc(todoTabName(k))}">` : '';
+const plAddBox = k => (plAddTo === k && !plAddH ? plInput(k) : '') + (plAddTo === k && plNewH ? '' : `<button type="button" class="plsub" data-act="pl-sub" data-v="${k}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>New sublist</button>`);
 const plNewList = () => todoTabNew ? `<div class="plh"><input class="tdtabin" data-new="1" maxlength="40" placeholder="List name" aria-label="New list name" size="16"></div>` : `<button type="button" class="plq plnew" data-act="pl-newlist">New list</button>`;
 function plLists(){
   return `<section class="plr plls"><div class="plbx" tabindex="0" role="region" aria-label="Your other lists">${todoKeys().filter(k => k !== plLead()).map(k => `<div class="plx" data-pl="${k}" data-v="${k}">${plListHead(k)}<div class="tdl" data-pl="${k}">${plRows(k)}</div>${plAddBox(k)}</div>`).join('')}${plNewList()}</div></section>`;
@@ -25442,12 +25510,32 @@ function plHtml(){
       <h1>${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</h1>${todoTabRen === lead ? plListHead(lead) : ''}<p class="plsum">${lead === 'today' ? '' : esc(todoTabName(lead)) + ': '}${say}${nr ? `<button type="button" class="plq" data-act="todo-reps">${nr} repeating</button>` : ''}${nDone ? tdClr(nDone, lead, '', todoTabName(lead)) : ''}</p>
       ${dnCard()}
       <div class="plbx pltd"><div class="tdl" data-pl="${main}">${rows}</div></div>
-      <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'New heading, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : 'New task'}${anName && todoNewKind !== 'h' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New heading' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoNewOf ? 'on' : ''}" data-act="todo-of" data-id="__new" aria-haspopup="true" title="Count up to a number, like 10 questions">${TD_N_IC}<span>${todoNewOf ? 'Up to ' + todoNewOf : 'Count'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a heading, like At school'}">${TD_H_IC}<span>Heading</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
+      <label class="tdadd ${act ? 'act' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="tdoin" autocomplete="off" maxlength="200" class="${todoNewKind === 'h' ? 'hmode' : ''}" placeholder="${todoNewKind === 'h' ? 'Name the sublist, like At school' : todoRepDays.size ? `Every ${repWords([...todoRepDays])}…` : 'New task'}${anName && todoNewKind !== 'h' ? ' in ' + esc(anName) : ''}" aria-label="${todoNewKind === 'h' ? 'New sublist' : 'New task'}"><span class="tdaddx">${todoNewKind === 'h' ? '' : `<button type="button" class="tdtimebtn ${todoNewMin ? 'on' : ''}" data-act="todo-time" data-id="__new" aria-haspopup="true" title="How long it will take">${CLOCK_IC}<span>${todoNewMin ? fmtMin(todoNewMin) : 'Time'}</span></button><button type="button" class="tdrepbtn ${todoNewOf ? 'on' : ''}" data-act="todo-of" data-id="__new" aria-haspopup="true" title="Count up to a number, like 10 questions">${TD_N_IC}<span>${todoNewOf ? 'Up to ' + todoNewOf : 'Count'}</span></button><button type="button" class="tdrepbtn ${todoRepDays.size ? 'on' : ''}" data-act="todo-repopen" aria-expanded="${todoRepOpen}" title="Repeat on certain days">${REP_IC}<span>${todoRepDays.size ? esc(repShort([...todoRepDays])) : 'Repeat'}</span></button>`}<button type="button" class="tdrepbtn tdkbtn ${todoNewKind === 'h' ? 'on' : ''}" data-act="todo-hmode" aria-pressed="${todoNewKind === 'h'}" title="${todoNewKind === 'h' ? 'Back to adding tasks' : 'Add a sublist, like At school'}">${TD_H_IC}<span>Sublist</span></button><button type="button" class="tdrepbtn tdkbtn" data-act="todo-gap" title="Add a blank space to separate things">${TD_GAP_IC}<span>Space</span></button></span></label>
       ${todoRepOpen && todoNewKind !== 'h' ? `<div class="tdrepdays" role="group" aria-label="Repeat on"><span>Every</span>${REP_DAYS.map(([d, l]) => `<button type="button" data-act="todo-repday" data-d="${d}" aria-pressed="${todoRepDays.has(d)}" title="${REP_NAMES[d]}">${l}</button>`).join('')}<span class="grow"></span><span class="tdrephint">${todoRepDays.size ? 'It shows up in Today on those days' : 'Pick the days it should show up'}</span></div>` : ''}
       ${plDoneHtml(f)}</section>
       ${plLists()}</div></div></div>`;
 }
-renderTodo = renderCal = function(){ $('#root').innerHTML = plHtml(); };
+/* make one piece of the page match new HTML, touching only what's different: rows that haven't changed are the same elements, so nothing under the
+   mouse flickers, scrolling stays, and what's moving carries on. Rows go by data-tid, lists by data-pl, the rest by place */
+const mfKey = e => e.nodeType !== 1 ? null : e.id ? '#' + e.id : e.dataset.tid ? 't' + e.dataset.tid : e.dataset.v && e.matches('.plx,.pll1,.cm-done') ? 'v' + e.dataset.v : null;
+function mfMorph(a, b){
+  if (a.isEqualNode(b)) return a;
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || mfKey(a) !== mfKey(b) || a.nodeType !== 1 || a.nodeName === 'svg' || a.nodeName === 'INPUT' || a.nodeName === 'TEXTAREA' || !a.firstElementChild || !b.firstElementChild){ a.replaceWith(b); return b; }
+  for (const { name } of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name); for (const { name, value } of b.attributes) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  const K = new Map(), B = [...b.childNodes]; for (const c of a.childNodes){ const k = mfKey(c); if (k) K.set(k, c); } const want = new Set(B.map(mfKey).filter(Boolean)); let at = a.firstChild;
+  const skip = () => { while (at){ const k = mfKey(at); if ((k && !want.has(k)) || (at.nodeType === 1 && at.matches('.mighost'))){ const n = at.nextSibling; at.remove(); at = n; } else break; } };
+  for (const c of B){ skip(); const k = mfKey(c); let m = k ? K.get(k) : at && !mfKey(at) && at.nodeName === c.nodeName && (at.nodeType !== 1 || at.classList[0] === c.classList[0]) ? at : null;
+    if (!k && !m && at && !mfKey(at) && c.nodeType === 1){ let q = at.nextSibling; for (let i = 0; q && i < 4 && !mfKey(q); i++, q = q.nextSibling) if (q.nodeName === c.nodeName && q.classList?.[0] === c.classList[0]){ while (at !== q){ const n = at.nextSibling; at.remove(); at = n; } m = q; break; } }
+    if (!m){ a.insertBefore(c, at); continue; } if (m === at) at = at.nextSibling; else a.insertBefore(m, at); mfMorph(m, c); }
+  while (at){ const n = at.nextSibling; at.remove(); at = n; }
+  return a;
+}
+/* html is a function: a name you're part way through changing is saved first (leaving its box does that, and draws the list itself), then the page is worked out */
+function mfHtml(el, html){
+  const a = document.activeElement; if (a && el.contains(a) && a.matches('.tdedit,.tdtabin')) a.blur(); el = el.isConnected ? el : $('#tdo'); const s = html().trim();
+  try { const t = document.createElement('template'); t.innerHTML = s; return mfMorph(el, t.content.firstElementChild); } catch (e){ console.error(e); const q = $('#tdo'); if (q) q.outerHTML = s; else $('#root').innerHTML = s; }
+}
+renderTodo = renderCal = function(){ const r = $('#root'), el = r.firstElementChild; if (el?.matches('#tdo.pl') && r.children.length === 1 && el.matches('.pll') && view.name === 'todo') mfHtml(el, plHtml); else r.innerHTML = plHtml(); };
 /* a change to the list redraws the page and keeps what you were typing */
 { const o = todoRefresh; todoRefresh = function(focus){
   const el = $('#tdo.pl'); if (!plOn() || !el) return o.apply(this, arguments);
@@ -25455,7 +25543,7 @@ renderTodo = renderCal = function(){ $('#root').innerHTML = plHtml(); };
   /* a list you've just made opens ready for its first task */
   if (focus && todoTab !== plLead() && todoKeys().includes(todoTab) && !q && !$('#tdoin')?.value && plMade){ plAddTo = todoTab; focus = false; }
   const made = plMade, hadL = !!el.querySelector('.plls'), at = [...el.querySelectorAll('.plbx, .plsubs')].map(b => [b.scrollTop, b.scrollLeft]); plMade = false;
-  el.outerHTML = plHtml(); if (hadL === !!$('#root .plls')) document.querySelectorAll('#tdo .plbx, #tdo .plsubs').forEach((b, i) => { if (at[i]) [b.scrollTop, b.scrollLeft] = at[i]; }); if (q && $('#root .plin')) $('#root .plin').value = qv; if (n && $('#dnin')) $('#dnin').value = nv;
+  const ti = $('#tdoin')?.value || ''; mfHtml(el, plHtml); $('#root').querySelectorAll('#tdo input:not([type="checkbox"])').forEach(i => { const d = i.getAttribute('value') || ''; if (i.value !== d) i.value = d; }); if (!focus && ti && $('#tdoin')) $('#tdoin').value = ti; if (hadL === !!$('#root .plls')) document.querySelectorAll('#tdo .plbx, #tdo .plsubs').forEach((b, i) => { if (at[i]) [b.scrollTop, b.scrollLeft] = at[i]; }); if (q && $('#root .plin')) $('#root .plin').value = qv; if (n && $('#dnin')) $('#dnin').value = nv;
   if (focus) $('#tdoin')?.focus(); else if (made) $('#root .plin')?.focus(); if (made && $('#root .plin')) $('#root .plin').scrollIntoView({ block: 'nearest' }); if (focus || made) {}  else if (was) $('#root ' + was)?.focus();
   try { h7NavCounts(); typeset?.($('#tdo')); miInsSoon?.(); } catch {}
 }; }
@@ -25507,15 +25595,17 @@ function plDayOpen(k){
 }; }
 /* the open day follows the page behind it */
 { const o = render; render = function(){ const r = o.apply(this, arguments), dl = $('#layer .plday'); if (dl){ const l = dl.querySelector('.pldl'); if (l) l.innerHTML = plDayList(dl.dataset.d); } return r; }; }
-function plQuick(l, t){
+function plQuick(l, t, hid){
+  if (plNewH){ const id = plNewSub(l, t); const i = $('#root .plin'); if (i) i.value = ''; return plAddStart(l, id); }   /* named: now its first task */
   const f = todoEff(null), cat = f?.startsWith('tc:') ? todoCat(f.slice(3)) : null;
   const x = { id: uid('t'), t: t.slice(0, 200), s: cat ? cat.parent || null : f, ...(cat ? { tc: cat.id } : {}), done: 0, at: Date.now() }; if (l !== 'all') x.l = l;
-  todoSave([...todoAll(), x], 'add task'); todoTab = l; const i = $('#root .plin'); if (i) i.value = ''; todoRefresh(); document.querySelector(`.tdr[data-tid="${x.id}"]`)?.classList.add('tdnew');
+  let all = todoAll(); if (hid && all.some(z => z.id === hid)){ const q = plSlot(all, l, hid), last = plSection(all, l, hid).filter(z => !z.k && (z.s || z.tc)).pop(); all = q.all; x.o = q.o; if (!x.s && !x.tc && last){ x.s = last.s || null; if (last.tc) x.tc = last.tc; } }   /* the same subject as the rest of the sublist */
+  todoSave([...all, x], 'add task'); todoTab = l; const i = $('#root .plin'); if (i) i.value = ''; todoRefresh(); document.querySelector(`.tdr[data-tid="${x.id}"]`)?.classList.add('tdnew');
 }
 document.addEventListener('keydown', e => { const i = e.target; if (!i?.classList?.contains('plin')) return;
-  if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); e.stopPropagation(); const v = i.value.replace(/\s+/g, ' ').trim(); if (v) plQuick(i.dataset.l, v); }
-  else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); plAddTo = ''; i.value = ''; todoRefresh(); } }, true);
-document.addEventListener('focusout', e => { const i = e.target; if (!i?.classList?.contains('plin')) return; setTimeout(() => { if (plAddTo === i.dataset.l && !document.activeElement?.classList?.contains('plin') && !$('#root .plin')?.value.trim() && plOn()){ plAddTo = ''; todoRefresh(); } }, 150); });
+  if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); e.stopPropagation(); const v = i.value.replace(/\s+/g, ' ').trim(); if (v) plQuick(i.dataset.l, v, i.dataset.h); else { plAddStop(); todoRefresh(); } }
+  else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); plAddStop(); i.value = ''; todoRefresh(); } }, true);
+document.addEventListener('focusout', e => { const i = e.target; if (!i?.classList?.contains('plin')) return; setTimeout(() => { if (plAddTo === i.dataset.l && !document.activeElement?.classList?.contains('plin') && !$('#root .plin')?.value.trim() && plOn()){ plAddStop(); todoRefresh(); } }, 150); });
 document.addEventListener('contextmenu', e => { const t = e.target.closest?.('#tdo.pl .plsubs [data-v]'); if (t && t.dataset.v !== 'all'){ e.preventDefault(); e.stopPropagation(); return plSubjEdit(t.dataset.v); } const b = e.target.closest?.('#tdo.pl .plh [data-act="pl-list"], #tdo.pl .pltabs [data-v]'); if (!b) return; e.preventDefault(); e.stopPropagation(); todoTabMenu(b.dataset.v, b); });
 /* name, icon and colour: a subject made on Plan has its own window; a Recall subject opens Customise, so it changes everywhere */
 function plSubjEdit(v){ closeMenu(); return v.startsWith('tc:') ? todoCatDialog(v.slice(3)) : nodeOf(v) ? customiseDialog(v) : null; }
@@ -25534,7 +25624,9 @@ function plAction(act, a, e){
     case 'pl-next': { const c = plCand(), i = c.findIndex(x => x.id === plFirst()?.id); plTop = { d: dayKey(), id: c[(i + 1) % c.length]?.id }; todoRefresh(); return $('#root .plfn')?.focus(); }
     case 'pl-first': { const b = document.querySelector(`#tdo .tdl .tdr[data-tid="${id}"] .tdck`); todoTab = plLead(); if (b) return b.click(); todoDone(id); return todoRefresh(); }
     case 'pl-sedit': return plSubjEdit(v);
-    case 'pl-add': plAddTo = v; todoTab = v; todoRefresh(); return $('#root .plin')?.focus();
+    case 'pl-add': return plAddStart(v);
+    case 'pl-sub': closeMenu(); return plAddStart(v, '', true);
+    case 'pl-addin': { const k = a.closest('[data-pl]')?.dataset.pl; closeMenu(); return k && plAddStart(k, id); }
     case 'pl-untick': todoDone(id); todoRefresh(); return toast('Put back · ⌘Z to undo', 1800);
     case 'pl-clear': { closeMenu(); const f = todoEff(null), gone = todoAll().filter(x => x.done && todoMatch(x, f)).length; if (!gone) return; todoSave(todoAll().filter(x => !(x.done && todoMatch(x, f))), 'clear done tasks'); todoRefresh(); return toast(`Cleared ${gone} done · ⌘Z to undo`, 1800); }
     case 'pl-list': e.stopPropagation(); if (!a.closest('#tdo')) return todoTabMenu(v, more()); return $('#menu') ? closeMenu() : todoTabMenu(v, a);
@@ -26742,7 +26834,9 @@ let cmQf = !!ls.get('md-qf', false);
 { const o = renderAppbar; renderAppbar = function(){ const r = o.apply(this, arguments); if (cmWide() && view.name === 'papers'){ const xs = [...document.querySelectorAll('#abr > .btn:not(.primary)')].slice(1); if (xs.length){ xs.forEach(b => { b.hidden = true; }); xs[0].insertAdjacentHTML('beforebegin', cmDots('cm-papers', 'More for Papers')); } } return r; }; }
 
 /* ---- Plan: today, then one other list at a time, then the days. Subjects are one filter ---- */
-let cmOpen = ls.get('md-plopen', null), cmNote = false;
+let cmOpen = ls.get('md-plopen', null), cmDn = ls.get('md-pldone', false), cmNote = false;
+/* Done this week sits at the bottom of the page, under today's tasks (Jeremy, 1 Jan 2027), not among the lists */
+function cmDone(f){ const dn = plDoneHtml(f), dl = /<ul>[\s\S]*<\/ul>/.exec(dn)?.[0] || '', dc = /<small>(\d+)<\/small>/.exec(dn)?.[1]; return !dn ? '' : `<div class="cm-done${cmDn ? ' open' : ''}"><div class="plh"><h2><button type="button" data-act="cm-fold" data-v="done" aria-expanded="${!!cmDn}">${CM_CHEV}Done this week</button></h2><small>${dc}</small><span class="grow"></span>${cmDn ? '<button type="button" class="cm-q" data-act="tsk-open">See all</button>' : ''}</div>${cmDn ? `<div class="cm-in pldn">${dl}</div>` : ''}</div>`; }
 function cmListHead(k, open){
   if (todoTabRen === k) return plListHead(k);
   const nm = todoTabName(k), n = plWith(k, () => todoNum(todoList(null))), done = todoTicked(k).length;
@@ -26750,10 +26844,9 @@ function cmListHead(k, open){
 }
 function cmLists(f){
   const ks = todoKeys().filter(k => k !== plLead()), has = k => plWith(k, () => todoTasks(todoList(null)).length);
-  if (plAddTo && ks.includes(plAddTo)) cmOpen = plAddTo; if (cmOpen == null || (cmOpen && cmOpen !== 'done' && !ks.includes(cmOpen))) cmOpen = ks.find(has) || '';
-  const dn = plDoneHtml(f), dl = /<ul>[\s\S]*<\/ul>/.exec(dn)?.[0] || '', dc = /<small>(\d+)<\/small>/.exec(dn)?.[1];
+  if (plAddTo && ks.includes(plAddTo)) cmOpen = plAddTo; if (cmOpen == null || (cmOpen && !ks.includes(cmOpen))) cmOpen = ks.find(has) || '';
   return `<section class="plr plls"><div class="plbx" tabindex="0" role="region" aria-label="Your other lists">${ks.map(k => { const open = cmOpen === k; return `<div class="plx${open ? ' open' : ''}" data-pl="${k}" data-v="${k}">${cmListHead(k, open)}${open ? `<div class="cm-in"><div class="tdl" data-pl="${k}">${plRows(k) || '<p class="g">Nothing here.</p>'}</div>${plAddBox(k)}</div>` : ''}</div>`; }).join('')}
-    ${dn ? `<div class="cm-done${cmOpen === 'done' ? ' open' : ''}"><div class="plh"><h2><button type="button" data-act="cm-fold" data-v="done" aria-expanded="${cmOpen === 'done'}">${CM_CHEV}Done this week</button></h2><small>${dc}</small><span class="grow"></span>${cmOpen === 'done' ? '<button type="button" class="cm-q" data-act="tsk-open">See all</button>' : ''}</div>${cmOpen === 'done' ? `<div class="cm-in pldn">${dl}</div>` : ''}</div>` : ''}${todoTabNew ? plNewList() : ''}</div></section>`;
+    ${todoTabNew ? plNewList() : ''}</div></section>`;
 }
 /* a long list with headings starts with only its first one open. Done once, a little after opening so a newer copy from another device wins */
 const cmT0 = Date.now();
@@ -26769,8 +26862,8 @@ function cmFoldOnce(){
   /* the date, how much there is, and three quiet buttons on one line */
   const hd = document.createElement('div'); hd.className = 'cm-pd'; const h1 = main.querySelector('h1'), sum = main.querySelector('.plsum'), nt = main.querySelector('.plnote'); hd.append(h1, sum); top.querySelector('.plsubs').replaceWith(hd);
   if (nt && !nt.classList.contains('has') && !cmNote && !dnDay){ nt.remove(); sum.insertAdjacentHTML('beforeend', '<button type="button" class="plq" data-act="cm-note">Add a note</button>'); }
-  acts.querySelector('[data-act="todo-selmode"]').hidden = !selOn; acts.insertAdjacentHTML('afterbegin', `<button type="button" class="cm-q" data-act="cm-subj" aria-haspopup="true" aria-label="Which subject to show: ${esc(nm)}">${esc(nm)}${CM_CHEV}</button>`);
-  main.querySelector('.pldn')?.remove(); { const s = el.querySelector('.plls'); const n = document.createElement('div'); n.innerHTML = cmLists(f); s.replaceWith(n.firstChild); }
+  acts.querySelector('[data-act="todo-selmode"]').hidden = true; acts.insertAdjacentHTML('afterbegin', `<button type="button" class="cm-q" data-act="cm-subj" aria-haspopup="true" aria-label="Which subject to show: ${esc(nm)}">${esc(nm)}${CM_CHEV}</button>`);
+  main.querySelector('.pldn')?.remove(); main.insertAdjacentHTML('beforeend', cmDone(f)); { const s = el.querySelector('.plls'); const n = document.createElement('div'); n.innerHTML = cmLists(f); s.replaceWith(n.firstChild); }
   return t.innerHTML; }; }
 { const o = plMenu; plMenu = function(anchor){ const r = o.apply(this, arguments); if (cmWide()) $('#menu')?.insertAdjacentHTML('afterbegin', '<button data-act="todo-selmode">Select several tasks</button><hr>'); return r; }; }
 function cmSubjMenu(a){
@@ -26792,7 +26885,8 @@ document.addEventListener('click', e => {
   if (act === 'cm-qf'){ cmQf = !cmQf; ls.set('md-qf', cmQf); hqRedraw(); if (cmQf) cmUnfold($('#hqbpanel .hqb-opts')); return $('#hqbpanel .cm-qf')?.focus({ preventScroll: true }); }
   if (act === 'cm-paper') return cmMenu(a, [...document.querySelectorAll('#hqbpanel .hqb-foot .hq-lk')].map(cmPress));
   if (act === 'cm-papers') return cmMenu(a, [...document.querySelectorAll('#abr > .btn[hidden]')].map(cmPress));
-  if (act === 'cm-fold'){ const v = a.dataset.v; cmOpen = cmOpen === v ? '' : v; plAddTo = ''; ls.set('md-plopen', cmOpen); if (cmOpen && cmOpen !== 'done') todoTab = cmOpen; todoRefresh(); if (cmOpen) cmUnfold($('#tdo .plls .cm-in')); return $(`#tdo [data-act="cm-fold"][data-v="${v}"]`)?.focus({ preventScroll: true }); }
+  if (act === 'cm-fold' && a.dataset.v === 'done'){ cmDn = !cmDn; ls.set('md-pldone', cmDn); todoRefresh(); if (cmDn) cmUnfold($('#tdo .cm-done .cm-in')); return $('#tdo .cm-done h2 button')?.focus({ preventScroll: true }); }
+  if (act === 'cm-fold'){ const v = a.dataset.v; cmOpen = cmOpen === v ? '' : v; plAddTo = ''; plAddStop(); ls.set('md-plopen', cmOpen); if (cmOpen) todoTab = cmOpen; todoRefresh(); if (cmOpen) cmUnfold($('#tdo .plls .cm-in')); return $(`#tdo [data-act="cm-fold"][data-v="${v}"]`)?.focus({ preventScroll: true }); }
   if (act === 'cm-note'){ cmNote = true; todoRefresh(); cmUnfold($('#tdo .plnote')); return $('#dnin')?.focus(); }
   if (act === 'cm-subj') return cmSubjMenu(a);
 }, true);
