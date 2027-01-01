@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20270102020207";
+<script>window.RECALL_HOSTED = true; window.RECALL_BUILD = "20270102022528";
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 /* side tabs on any screen with room: an iPad held upright too (from 28 Dec 2026), so turning it doesn't change the app. A phone on its side is wide but not tall, and keeps the phone's layout */
 if (innerWidth >= 900 || (innerWidth >= 700 && Math.min(screen.width, screen.height) >= 700)) document.documentElement.classList.add('desktop', 'hosted');
@@ -14481,7 +14481,7 @@ async function shellNudge(){
     const file = window.desktop.platform === 'win32' ? 'Recall-windows.zip' : 'Recall-mac.zip', url = rel.assets.includes(file) ? `https://github.com/whisz12/Recall/releases/latest/download/${file}` : 'https://whisz12.github.io/Recall/download.html';
     if ($('#updbar')) return;
     const v = rel.tag.replace(/^v/, ''), el = document.createElement('div'); el.id = 'updbar'; el.className = 'updbar shellbar'; el.setAttribute('role', 'status');
-    el.innerHTML = `<span><b>Recall ${esc(v)} is out.</b> This app is ${esc(info.shell)}. The new one ${verNum(rel.tag) >= verNum('1.29.0') ? 'downloads NESA HSC papers and their marking guidelines straight into Recall' : 'opens THSC papers straight inside Recall'}. Download it, unzip it and replace Recall in ${window.desktop.platform === 'win32' ? 'its folder' : 'Applications'}. Your cards stay where they are.</span><a class="btn sm primary" href="${esc(url)}" target="_blank" rel="noopener">Download ${esc(v)}</a><button class="btn sm" data-act="shell-later" data-v="${esc(rel.tag)}">Later</button>`;
+    el.innerHTML = `<span><b>Recall ${esc(v)} is out.</b> This app is ${esc(info.shell)}. ${verNum(rel.tag) >= verNum('1.32.0') ? 'THSC changed its website, so older apps can’t get its papers any more. The new one can.' : 'It has the newest downloads for past papers.'} Download it, unzip it and replace Recall in ${window.desktop.platform === 'win32' ? 'its folder' : 'Applications'}. Your cards stay where they are.</span><a class="btn sm primary" href="${esc(url)}" target="_blank" rel="noopener">Download ${esc(v)}</a><button class="btn sm" data-act="shell-later" data-v="${esc(rel.tag)}">Later</button>`;
     document.body.appendChild(el);
   } catch (e){ console.warn('release check', e); }
 }
@@ -14578,7 +14578,10 @@ const ppShownCourses = () => ppShown().flatMap(x => x.courses);
 const ppLoaded = c => !!ppIdx?.t?.[c];
 const ppKeyT = (no, t) => 't' + no + ':' + t;
 const ppHscYears = c => { const now = new Date(), yr = now.getFullYear(), last = now.getMonth() < 11 && !(c && ppNesaIdx[PP_COURSE[c]?.nesa]?.y?.[yr]) ? yr - 1 : yr; const out = []; for (let y = last; y >= PP_HSC_FROM; y--) out.push(y); return out; };
-function ppThscUrl(no, t){ const x = String(t).replace(/\(Adv\.\)/g, '__ADV__').replace(/\(Std\.\)/g, '__STD__').replace(/[^A-Za-z0-9._\- ]/g, '').replace(/__ADV__/g, '(Adv.)').replace(/__STD__/g, '(Std.)'); return 'https://thsconline.github.io/s/v/' + encodeURIComponent(no) + '/' + encodeURIComponent(x); }
+/* a paper on THSC: 'v' is its viewer, 'd' the PDF itself. THSC moved from thsconline.github.io on 31 Dec 2026. */
+const PP_THSC = 'https://www.thsconline.net/';
+const ppThscPath = (no, t) => encodeURIComponent(no) + '/' + encodeURIComponent(String(t).replace(/\(Adv\.\)/g, '__ADV__').replace(/\(Std\.\)/g, '__STD__').replace(/[^A-Za-z0-9._\- ]/g, '').replace(/__ADV__/g, '(Adv.)').replace(/__STD__/g, '(Std.)'));
+const ppThscUrl = (no, t, k = 'v') => PP_THSC + 's/' + k + '/' + ppThscPath(no, t);
 const PP_NESA = 'https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsc-exam-papers/';
 /* HSC years on an older syllabus (NESA keeps them on the course's archive page). English and Economics papers before
    2019/2020 cover different texts or content too, so they count as old as well. */
@@ -14807,25 +14810,36 @@ function ppSubjectsDialog(){
       if (view.name === 'papers') renderPapers();
     }));
 }
-/* the Mac and Windows apps (1.28+) download a THSC paper themselves, one paper per click */
+/* the Mac and Windows apps (1.32+) fetch a THSC paper for the page, one paper per click. Apps 1.28 to 1.31 asked an address
+   THSC removed on 31 Dec 2026, so they're offered the new app instead. */
 /* the iPad and the web app go through Recall's download service on Supabase (supabase/functions/thsc-paper), signed-in users only */
 let ppRelayOk = null;
-const ppCanFetch = () => !!window.desktop?.paperFetch || (cloudOn() && ppRelayOk !== false);
+const ppDeskThsc = () => !!window.desktop?.thscGet;
+const ppCanFetch = () => ppDeskThsc() || (cloudOn() && ppRelayOk !== false);
+const ppMissing = () => Object.assign(new Error('THSC hasn’t got this paper up at the moment'), { missing: true });
+async function ppThscPdf(no, title){
+  const get = async u => { try { return await window.desktop.thscGet(u); } catch { await new Promise(r => setTimeout(r, 1200)); return window.desktop.thscGet(u); } };
+  const r = await get(ppThscUrl(no, title, 'd')), b = r.bytes;
+  if (r.status === 200 && b?.length > 5 && String.fromCharCode(...b.subarray(0, 5)) === '%PDF-') return { name: r.name || title + '.pdf', bytes: b };
+  // no PDF: ask THSC whether it has the file at all, so a paper that's missing there isn't blamed on the connection
+  if (r.status === 404){ let n = null; try { const m = await get(PP_THSC + 'api/v1/getmetadata/' + ppThscPath(no, title)); if (m.status === 200) n = JSON.parse(new TextDecoder().decode(m.bytes)).count; } catch {} if (n === 0) throw ppMissing(); }
+  throw new Error(r.status === 200 ? 'THSC didn’t send a PDF' : 'THSC replied ' + r.status);
+}
 async function ppGetPaper(no, title){
-  if (window.desktop?.paperFetch){
+  if (ppDeskThsc()){
     let err = null;
-    for (let k = 0; k < 2; k++){ try { return await window.desktop.paperFetch(no, title); } catch (e){ err = e; if (/Not a THSC paper|odd reply|didn.t send a PDF/.test(String(e?.message))) break; await new Promise(r => setTimeout(r, 1200)); } }
+    try { return await ppThscPdf(no, title); } catch (e){ if (e?.missing) throw e; err = e; }
     // the app couldn't reach THSC (often a school or work network blocking it): go through Recall's download service if signed in
     if (cloudOn() && ppRelayOk !== false){ try { return await ppGetPaperRelay(no, title); } catch (e2){ if (!e2?.quiet) err = e2; } }
     const m = String(err?.message || '').replace(/^Error invoking remote method '[^']*': (Error: )?/, '');
     const net = /fetch failed|ENOTFOUND|ECONN|ETIMEDOUT|ERR_|abort|network|certificate|THSC replied 40[13]/i.test(m);
-    throw new Error(net ? `this computer couldn’t reach THSC${m ? ': ' + m : ''}. A school or work network can block it; try another Wi-Fi${cloudOn() ? '' : ', or turn on sync so Recall can fetch it for you'}` : m || 'no connection');
+    throw new Error(net ? `this computer couldn’t reach THSC${m ? ': ' + m : ''}. A school or work network can block it; try another Wi-Fi` : m || 'no connection');
   }
   return ppGetPaperRelay(no, title);
 }
 async function ppGetPaperRelay(no, title){
   const { data } = await cloud.sb.auth.getSession(), tok = data?.session?.access_token; if (!tok) throw new Error('Sign in to sync first');
-  const r = await fetch(CLOUD_URL.replace(/\/$/, '') + '/functions/v1/thsc-paper', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, apikey: CLOUD_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ no, title }) });
+  let r; try { r = await fetch(CLOUD_URL.replace(/\/$/, '') + '/functions/v1/thsc-paper', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, apikey: CLOUD_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ no, title }) }); } catch { if (navigator.onLine) ppRelayOk = false; const e = new Error('not set up'); e.quiet = true; throw e; } /* not deployed: Supabase's own 404 can't be read from a page, so it lands here */
   if (r.status === 404){ ppRelayOk = false; const e = new Error('not set up'); e.quiet = true; throw e; }
   if (!r.ok){ let m = ''; try { m = (await r.json()).error; } catch {} throw new Error(m || 'the download service replied ' + r.status); }
   ppRelayOk = true;
@@ -14842,7 +14856,7 @@ async function ppFetchOpen(item){
     return ppAddPdf(item, file);
   } catch (e){
     console.warn(where + ' download', e); ppLastErr = { at: new Date().toISOString(), src: where, paper: name, no: item.no || '', title: item.title || '', msg: String(e?.message || e || '') }; if (!$('#ppfh')) return;
-    closeDialog(); ppGetDialog(item, e?.quiet ? '' : `Couldn’t get it inside Recall: ${String(e?.message || 'no connection').replace(/^Error invoking remote method '[^']*': (Error: )?/, '').replace(/\.$/, '')}. You can still open it on ${where} and drop the PDF in.`);
+    closeDialog(); ppGetDialog(item, e?.quiet ? '' : e?.missing ? 'THSC lists this paper but hasn’t got the file up at the moment, so there’s nothing to download yet. Try again later, or add the PDF if you have it.' : `Couldn’t get it inside Recall: ${String(e?.message || 'no connection').replace(/^Error invoking remote method '[^']*': (Error: )?/, '').replace(/\.$/, '')}. You can still open it on ${where} and drop the PDF in.`, e?.missing);
   }
 }
 /* 1.29: the Mac and Windows apps fetch NESA's exam pages and PDFs for the page (nsw.gov.au sends no CORS header,
@@ -14901,21 +14915,21 @@ async function ppDiagText(){
     `When: ${ppLastErr?.at || new Date().toISOString()}`,
     `Computer: ${window.desktop ? (window.desktop.platform === 'win32' ? 'Windows' : window.desktop.platform === 'darwin' ? 'Mac' : window.desktop.platform) : 'web'} · ${navigator.userAgent.match(/Windows NT [\d.]+|Mac OS X [\d_]+/)?.[0] || ''}`,
     `App: ${i?.shell || 'web'} · page ${i?.build || window.RECALL_BUILD || '?'}${i?.ready ? ' (update ' + i.ready + ' waiting for a restart)' : ''}`,
-    `Can download itself: ${!!window.desktop?.paperFetch} · sync on: ${cloudOn()} · online: ${navigator.onLine}`,
+    `Can download itself: ${ppDeskThsc()} · sync on: ${cloudOn()} · online: ${navigator.onLine}`,
     `Paper: ${ppLastErr?.paper || ''} (${ppLastErr?.src || ''} ${ppLastErr?.no || ''}) ${ppLastErr?.title || ''}`,
     `Error: ${ppLastErr?.msg || 'none recorded'}`
   ].join('\n');
 }
-function ppGetDialog(item, why){
+function ppGetDialog(item, why, gone){ /* gone: THSC hasn't got the file, so there's nothing to open there */
   ppGetItem = item;
   const where = item.src === 'nesa' ? 'NESA' : 'THSC', url = item.src === 'nesa' ? ppNesaUrl(item.c, item.year) : ppThscUrl(item.no, item.title);
   const name = item.school === 'NSW HSC' ? `${item.year} HSC` : `${item.school} ${item.year}`;
   openDialog(`<div class="dialog ppget" role="dialog" aria-modal="true" aria-labelledby="ppgh" style="max-width:520px"><header><h2 id="ppgh">${esc(name)}</h2><button class="icon" data-act="close" aria-label="Close">${I.x}</button></header>
     <div class="body"><p class="sub" style="margin:0 0 16px">${esc(PP_COURSE[item.c].name)} · ${esc(ppSecName(item.sec, true))} · ${item.sol ? 'solutions included' : 'paper only'}</p>${why ? `<p class="ppwarn">${esc(why)}</p>` : ''}
-      <ol class="ppsteps"><li><span>Open it on ${where}${item.src === 'nesa' ? ` and download the ${item.year} exam pack` : ''}.</span><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open on ${where}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <ol class="ppsteps">${gone ? '' : `<li><span>Open it on ${where}${item.src === 'nesa' ? ` and download the ${item.year} exam pack` : ''}.</span><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open on ${where}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`}
       <li><span>Drop the PDF here, or choose it.</span><div class="zone ppzone" id="ppzone"><button class="btn primary" data-act="pp-pick">Choose PDF</button><span class="hint">or drag it in</span></div></li></ol>
-      ${item.src === 'thsc' && !why ? (window.desktop ? '<p class="hint" style="margin:12px 0 0">Recall 1.28 for Mac and Windows opens THSC papers straight in the app. <a href="https://whisz12.github.io/Recall/download.html" target="_blank" rel="noopener">Get it</a></p>' : (cloudOn() ? '' : '<p class="hint" style="margin:12px 0 0">Turn on sync (sidebar) and Recall gets THSC papers straight into the app on this device too.</p>')) : ''}
-      ${why ? `<details class="ppdiag"><summary>Details for fixing this</summary><pre id="ppdiagt">Loading…</pre><button class="btn sm" data-act="pp-copydiag">Copy details</button></details>` : ''}
+      ${item.src === 'thsc' && (!why || (window.desktop && !ppDeskThsc())) ? (ppDeskThsc() ? '' : window.desktop ? '<p class="hint" style="margin:12px 0 0">THSC changed its website, so this version of the app can’t get its papers by itself any more.' + (verNum(ls.get('md-rel', null)?.tag) >= verNum('1.32.0') ? ' Recall 1.32 can. <a href="https://whisz12.github.io/Recall/download.html" target="_blank" rel="noopener">Get it</a>' : '') + '</p>' : '') : ''}
+      ${why && !gone ? `<details class="ppdiag"><summary>Details for fixing this</summary><pre id="ppdiagt">Loading…</pre><button class="btn sm" data-act="pp-copydiag">Copy details</button></details>` : ''}
       ${item.src === 'nesa' ? `<p class="hint" style="margin:12px 0 0">NESA puts the marking guidelines in a separate PDF. Download that too and add it with Add a solutions PDF.${ppCanNesa() ? '' : ` Recall ${window.desktop ? '1.29 ' : ''}for Mac and Windows gets the paper and its marking guidelines straight into the app. <a href="https://whisz12.github.io/Recall/download.html" target="_blank" rel="noopener">Get it</a>`}</p>` : ''}
     </div></div>`, d => { ppZone(d.querySelector('#ppzone'), f => ppAddPdf(ppGetItem, f)); const t = d.querySelector('#ppdiagt'); if (t) ppDiagText().then(s => { t.textContent = s; }); });
 }

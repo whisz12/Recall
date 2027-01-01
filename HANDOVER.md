@@ -2,7 +2,7 @@
 
 Read this first in any new chat about Recall. It explains what the app is, where everything lives, how to build and ship it, and what's been decided along the way.
 
-*Last updated: 1 January 2027 (what happened each day: last section) · app shell v1.31.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
+*Last updated: 1 January 2027 (what happened each day: last section) · app shell v1.32.0 (`MIN_SHELL` 1.27.0) · page build: see `web/version.json`*
 
 > **7–8 Dec 2026: two kits, reconciled.** On 7 Dec the work was done from his Windows PC, where only the GitHub copy of the kit was reachable, and it was the 25 Nov one (shell 1.29.0, no Memorise tools). The page source was recovered from the live `index.html` (it matched this Mac kit byte for byte), so Resources is built on the right page. But that day's desktop build, wrongly numbered **1.30.0**, came from the old 1.29.0 `main.js`/`preload.js`: it has the auto-sizing but **not** this kit's microphone support (`askMic`, the media permission handler), and it was published as the GitHub `v1.30.0` release. On 8 Dec everything was rebuilt from this Mac kit: Resources + day notes on the page, the auto-sizing added to this kit's `main.js`, shell **1.31.0**. Always build from this kit (or a newer zip of it), and **upload `recall-project.zip`, `mistake-deck.html` and `HANDOVER.md` to GitHub with each release** so the copy there stays current.
 
@@ -70,7 +70,7 @@ Every device syncs through **Supabase** (email + password account, "Turn on sync
 | GitHub repo | https://github.com/whisz12/Recall (account **whisz12**, signed in to the Claude desktop app's built-in browser) |
 | Web app | https://whisz12.github.io/Recall/ |
 | Download page | https://whisz12.github.io/Recall/download.html |
-| Desktop app downloads | GitHub Releases, tag `v1.31.0` (8 Dec; `v1.30.0` on GitHub is the 7 Dec build without the microphone), assets `Recall-mac.zip` and `Recall-windows.zip` (the download page and README always link to the **latest** release) |
+| Desktop app downloads | GitHub Releases, tag `v1.32.0` once Jeremy has published it (built 2 Jan 2027; `v1.31.0` can't get THSC papers; 8 Dec; `v1.30.0` on GitHub is the 7 Dec build without the microphone), assets `Recall-mac.zip` and `Recall-windows.zip` (the download page and README always link to the **latest** release) |
 | Supabase project | `https://gdpgwwzuyqqphjxbtrql.supabase.co`. The publishable key is in `tools/cloud.json`. **Never ask for or use the service_role/secret key or the database password.** |
 | Files to upload to GitHub | On the user's Mac: `~/Error Log/Recall iPad app/` (`/Users/jeremychen/Error Log/Recall iPad app/`) |
 | This project bundle | On the user's Mac: `~/Error Log/Recall project/` (`recall-project.zip` holds everything). On his Windows PC: `Documents\Recall\Recall project\` (upload files in `Documents\Recall\Recall iPad app\`); the PC's Windows account is named Amanda. A copy of the kit is also in the GitHub repo. |
@@ -1564,3 +1564,16 @@ Jeremy: "why does it kinda glitch out", "how do i even add sublists its so buggy
 - **Done this week** is `cmDone`, under Today, folded on its own (`md-pldone`).
 - **Side lists:** pointing at a row no longer shifts anything. The clock there is gone; the time is in the ⋯ menu.
 - **Tests:** `plan_sub_t.js`, `plan_lists_drag_t.js` (both also `IPAD=1`, `MOBILE=1`), `webkit/plan.py`. Not tried on his iPad. `mi_t`, `mi2_t`, `mi3_t`, `mo_t` and `plan_t` fail the same way on the build before.
+
+### 2 Jan 2027: THSC papers work again (page build 20270102022528, app 1.32.0)
+Jeremy: "why cant i get the thsc papers anymore in my recall".
+- **Cause:** on 31 Dec 2026 THSC moved its files to new storage. It removed `api/v1/getfragment`, which `main.js` read papers from in pieces (now 404), and its old viewer on `thsconline.github.io` only says "under maintenance", so Recall's Open on THSC link was dead too.
+- **THSC now:** the whole PDF is at `https://www.thsconline.net/s/d/<number>/<title>` (404 when THSC hasn't got it); the viewer is `/s/v/...` on the same site (it answers with status 404 but works); `api/v1/getmetadata/...` gives `count` (0 = no file). Still no CORS for other sites. Their server code is public: `api.js` and `viewer.js` in github.com/thsconline/s.
+- **THSC is putting papers back a year at a time**, newest first. On 2 Jan, 2019 to 2026 had gone up and every 2018 paper tried was missing. Recall says so for a missing paper (`ppMissing`) and leaves out Open on THSC.
+- **App 1.32.0:** `thsc-get` (`window.desktop.thscGet(url)`) fetches one THSC address for the page (`THSC_OK`: thsconline.net or thsconline.github.io, `/s/` or `/api/` only, 120 MB). Which address holds a paper is now in the page (`ppThscPdf`), so the next THSC change should be a page update, not a new app.
+- **Releasing 1.32.0 is Jeremy's step:** a Claude session gets a 403 when it makes a GitHub release. Both zips are built and were handed to him on 2 Jan. Until the release is out, the page doesn't offer 1.32 (`md-rel`), and older apps use the two steps.
+- **Apps 1.28 to 1.31** can't be fixed by a page update. The page no longer asks them (`ppCanFetch` needs `thscGet`): they get Open on THSC and, once the release is out, a link to the new app; the new-app bar says why.
+- **iPad and web:** the download service (`supabase/functions/thsc-paper`) has never been deployed. A page can't read Supabase's 404 for it (no CORS), so signed-in people saw "Failed to fetch"; now it goes quietly to the two steps. The hint that turning on sync gets THSC papers was untrue and is gone. The function itself is updated for THSC's new address, if it's ever deployed.
+- **Settings in `main.js`:** the kit had an unreleased change that replaced all settings on every save. It went out as a merge that drops keys sent as `null` instead: a page that failed to load the library could otherwise have wiped papers, lists and notes kept in settings.
+- **Tests:** `thsc_shell_e2e.js` (the real app in Electron against `thsc_fake.js`), `thsc_old_t.js` (1.31, iPad signed in and out), `shell_settings_e2e.js`. The container can't reach thsconline.net, so the live addresses were checked in the built-in browser. Not yet run on a real Mac or Windows PC.
+- **Merged** onto "Plan is design B" (20270102020207) and the Papers filters before pushing; nothing in either changed. The v1.32.0 zips hold an earlier page (20270102011821); the app updates its page from GitHub, so they don't need rebuilding for this.
