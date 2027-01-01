@@ -10,6 +10,27 @@ Read this first in any new chat about Recall. It explains what the app is, where
 
 ---
 
+## Plan is design B, and Today takes part of a counted task (build 20270102020207, 2 Jan 2027)
+
+Jeremy found Plan cramped and convoluted. Of three drafts (https://claude.ai/artifact/QmWyu4FXJat5zevoykbHiy) he picked B. Code: `tools/plan_b/` (`plan.js`, `part.js`, `plan.css`, put in by `edit.py`, already applied to `src`). **It wins over anything older about Plan's layout.**
+
+- **Today** (`plgHtml`): each subject's tasks under its name once, with the time left. No lines between tasks. The list a task lives in shows only when its name isn't the subject's. Tasks with no subject are under Miscellaneous. A subject is dragged by its name, or moved from the menu on it, or with ⌥↑ ⌥↓; the order is `S.settings.plGroups` (synced; the sidebar's order until then), and the Today page (`h7PlanTasks`) uses it too. If Today has a sublist of its own, those are used instead of subjects.
+- **Lists** (`cmLists`, `pllOpen`): plain names in a panel on the right, Other apart, New list above the gap. Opening one fills the panel (`cmOpen`, kept in `md-pllist`); "All lists" goes back. Each sublist ends with New task. A sublist's Clear shows when pointed at and is in its menu. Subject icons show only in a list with more than one subject.
+- **Dragging out of an open list:** the other lists' names show along the top of the panel (`.pldrops`). On a narrow screen Today is one of them.
+- **"Do today" and "Not today"** (`plGoBtn`) show when a task is pointed at; "Not today" on a task that only lives in Today moves it to Later. On touch they're in the task's ⋯.
+- **Under 900px** (phone, iPad upright) it's two pages, Today and Lists (`plPg`, `md-plpg`). Lists brings back the open list; pressed again, the names.
+- The subject filter is in the page's ⋯ ("Show one subject"), and on the page only while it's on.
+
+**Part of a counted task in Today** (`part.js`). Jeremy: he wants to do one of 7 today, not all 7, without making a new task.
+- Putting a counted task in Today puts in the next one only: "3rd of 7". Pressing that picks how many (1, 2, ... all that's left); with more than one there's − 0 of 2 +.
+- Ticking it in Today moves the count in its own list and leaves the task open there. The last one ticks off the whole task. Afterwards "Do today" puts in the next one.
+- On the task: `tq` how many today, `tb` where the count stood, `tt` when they were finished, `tm` minutes for today's part. **Read Today's tasks through `todoSeen('today')`** (`todoList`, `todoListShow` and `todoDoneList` do): there such a task has `of` = today's part and `_s` with the real numbers. Never save those copies back; change the real task by its id with `todoPut`.
+- The done log has one line for each part ("Cog Mod 6 Homework, 3rd of 7", id `taskid:3`).
+- One that was already in Today counts as one of them too.
+
+- **Gotcha:** `.tdgo` was already a class (28px margin). Check a new name isn't used before adding it.
+- **Tests:** `plan_b_t.js` (`IPAD=1`, `UP=1`, `MOBILE=1`), `plan_part_t.js` (`IPAD=1`, `MOBILE=1`, `RM=1`), both new. `calm_t`, `plan_fold_t`, `plan_lists_drag_t`, `plan_sub_t`, `todo_clear_t`, `phone_t` and `webkit/plan.py` updated for the new layout. Not tried on his iPad.
+
 ## The filters on Past papers (build 20270102014804, 2 Jan 2027)
 
 - Three equal boxes (`.ppfbx` around each `.h7ppf`) across the width of the search; one that's set is bright (`.set`, kept right in `phPapers`), one on "Any" is grey. In a narrow column (under 345px, an iPad) the section has its own line.
