@@ -10,6 +10,12 @@ Read this first in any new chat about Recall. It explains what the app is, where
 
 ---
 
+## "Unsorted" is gone, and the line above the list in Cards is one row (build 20270102185628, 2 Jan 2027)
+
+- **Unsorted** (`looseIn`, `looseDue`, `brLoose`, `browse.loose`, `browse-loose`) is removed from Today, topic pages and Cards at Jeremy's request: don't bring it back. The cards weren't touched. They still count in the topic's total, get studied with it and show in Cards, so the rows inside a topic can add up to less than its total, on purpose. The study picker keeps a row for them ("Everything else"), or there'd be no way to leave them out.
+- **Cards, wide screens:** deck, ×, Filter and ⋯ stay on one row (they wrapped and left a gap). The deck shows its own name (the dot says the subject, the tooltip has the path) and shortens when there's no room. The count shows only when the All / Mistakes / Knowledge tabs don't already say it. The two filters are as wide as the list. Phones are unchanged.
+- Tests: `brhead_t.js` (new; `W=1280` and up), `loose_t.js` (now checks there's no such row), `kind_t.js`. `sweep.js` stops at `cd-edit` on the build before too.
+
 ## Every subject has a list, and its tasks get that subject (build 20270102023537, 2 Jan 2027)
 
 - **A list for each subject, for everyone** (`todoSubjLists`, run when Plan is drawn): made once for each subject (`S.settings.plMade`), so one that's deleted stays deleted. A list they already have with the subject's name is used. It waits for the account's first sync (`plSeedOk`), and the id is `Ls-` plus the subject's id, so two devices make the same one. `todoLists` entries now also hold `s` (the subject) and `sn` (its name then): rename the subject and the list follows; call the list something without the subject's name in it and it lets go. An empty one goes when its subject is deleted. New ones go beside the subject lists already there, or first.
@@ -1457,7 +1463,7 @@ Jeremy: "its too sensitive to my palm and keeps accidentally moving and zooming"
 ## Build 20261230151520: Mistakes or Knowledge, and his Economics cards sorted (30 Dec 2026)
 - **Cards** has All / Mistakes / Knowledge with counts under the search (`browse.kind`, `cardK(c)`: `card.kind === 'learn'` is knowledge, anything else a mistake). Shown only when the deck has both. It goes back to All when you arrive from "See all", a search or a status link.
 - **Study picker** (Choose topics / subtopics, Mix subjects) has Both / Mistakes / Knowledge (`saKind`), back to Both each time it opens, so cards don't go missing quietly. Studying uses `study.keep`.
-- "Not in a subtopic" is now "Unsorted": Jeremy doesn't like the old name. In the picker, cards straight on a topic go by their question types.
+- "Not in a subtopic" is now "Unsorted": Jeremy doesn't like the old name. (Removed altogether on 2 Jan 2027.) In the picker, cards straight on a topic go by their question types.
 - **His library, changed at his request, not by the app:** the 148 Economics cards got homes in subtopics (Topic 1: Globalisation; Trade, finance and investment flows; World growth; International business cycle; Free trade and specialisation; Protection; Trading blocs and organisations; Economic development. Topic 3: Unemployment and inflation). Done by editing `~/Recall/data.json` with Recall open, which reloads and syncs it (`onLibraryChanged`, `cloudDiff`). Backup: `~/Recall/backups/before-economics-sort-2026-12-30.json`. The Flashcards topic still shows the same cards.
 - Tests: `tools/tests/kind_t.js`, `loose_t.js`.
 
