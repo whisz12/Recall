@@ -10,6 +10,15 @@ Read this first in any new chat about Recall. It explains what the app is, where
 
 ---
 
+## Notes: / > Question from a card (build 20270102191600, 2 Jan 2027)
+
+- **Picker** (`nnPickCard`): this subject's cards first, newest on top; searches what Cards does, pictures' words too. Arrows, Enter, Esc.
+- **In the note** it's one line, `[[card:ID|Name]]` (`.qc`, `QC`/`QCL`, `nnK.qcHtml`): only which card, so it always shows the card as it is now. The name is for search and for when the card is deleted ("its card was deleted"). A device on an older build shows the line as text and keeps it.
+- The box is `nnQBox`, the same one a note about a card has (`nnQ`), with × to take it out (Backspace on the line under it does too). Show answer is per note (`nn.qa`, `noteId:cardId`) and never changes the note. `fill` keeps boxes already drawn, so their maths doesn't flash when a note is pointed at.
+- It can't go in a table cell. Anything that reads a note's own lines must skip `.qc` (find, colour).
+- Studying from Notes ("Try it again", "Revise it") now comes back to Notes, not Today (`study.nt`).
+- Test: `nn_card_t.js` (`IPAD=1`, `MOBILE=1`, `LIGHT=1`). `nn_inline_t.js` fails one check on the build before too; `nn_*` tests need `KATEX=<katex/dist>`.
+
 ## "Unsorted" is gone, and the line above the list in Cards is one row (build 20270102185628, 2 Jan 2027)
 
 - **Unsorted** (`looseIn`, `looseDue`, `brLoose`, `browse.loose`, `browse-loose`) is removed from Today, topic pages and Cards at Jeremy's request: don't bring it back. The cards weren't touched. They still count in the topic's total, get studied with it and show in Cards, so the rows inside a topic can add up to less than its total, on purpose. The study picker keeps a row for them ("Everything else"), or there'd be no way to leave them out.
