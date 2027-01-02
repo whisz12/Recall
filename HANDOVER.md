@@ -10,6 +10,12 @@ Read this first in any new chat about Recall. It explains what the app is, where
 
 ---
 
+## Boxing a question has its own cursor (build 20270102202430, 2 Jan 2027)
+
+- The browser was already asked for the system crosshair, but that's a hairline you can't see on a page of print, so it looked like nothing changed. `--boxcur` is a blue cross edged in white (falls back to `crosshair`), used in Resources (`.rsv.draw .rsov`) and past papers (`.ppstage.drawmode .ppov`). Only over the pages: a drag can't start in the margins.
+- Not seen on his Mac: the container can only check which cursor is asked for. If he says it still doesn't change, look at the Mac app (Electron) itself, not the CSS.
+- Test: `rs_cursor_t.js` (needs `/tmp/rt/formula.pdf`, any PDF with a few pages).
+
 ## Notes: / > Question from a card (build 20270102191600, 2 Jan 2027)
 
 - **Picker** (`nnPickCard`): this subject's cards first, newest on top; searches what Cards does, pictures' words too. Arrows, Enter, Esc.
